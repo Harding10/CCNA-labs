@@ -1,5 +1,7 @@
 # Corrigé de laboratoire : VLAN, VTP et trunks
 
+![Topologie du laboratoire VLAN, VTP et trunks](../image/05-lab.png)
+
 ## Objectif
 
 Reproduire la topologie de l’image, créer deux VLAN, distribuer leur
