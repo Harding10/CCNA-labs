@@ -1,0 +1,115 @@
+# TP 03 — STP/RSTP : boucle redondante et bascule
+
+- **Niveau / durée :** intermédiaire, 75 min
+- **Outils :** Packet Tracer ou GNS3, trois commutateurs IOS L2
+- **But :** observer un port redondant bloqué, choisir la racine et vérifier la
+  bascule lors d’une coupure de lien.
+
+## Topologie et adressage
+
+```text
+S1 Gi0/1 ---------------- Gi0/1 S2
+S1 Gi0/2 ---------------- Gi0/1 S3
+S2 Gi0/2 ---------------- Gi0/2 S3
+
+PC-A -- S1 Fa0/10    PC-B -- S2 Fa0/10    PC-C -- S3 Fa0/10
+```
+
+Cette liste forme le triangle redondant. Remplacez les ports si le modèle les
+nomme autrement et adaptez les interfaces dans les commandes ci-dessous.
+
+| Hôte | Port | VLAN | Adresse / masque |
+|---|---|---:|---|
+| PC-A | S1 Fa0/10 | 10 | 192.0.2.11/24 |
+| PC-B | S2 Fa0/10 | 10 | 192.0.2.12/24 |
+| PC-C | S3 Fa0/10 | 10 | 192.0.2.13/24 |
+
+Configurez les hôtes statiquement, sans passerelle. Tous les ports du triangle
+sont des trunks transportant VLAN 10.
+
+## Configuration
+
+Sur chaque switch, créez le VLAN et configurez les deux interfaces du triangle
+(adaptez le `range` si les liens ne sont pas sur les ports indiqués) :
+
+```text
+enable
+configure terminal
+vlan 10
+ name LAB-STP
+interface range gigabitEthernet 0/1 - 2
+ switchport mode trunk
+ switchport trunk allowed vlan 10
+ no shutdown
+interface fastEthernet 0/10
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+end
+```
+
+N’activez PortFast/BPDU Guard que sur le port d’hôte, jamais sur les liens
+inter-switch. Pour tester RSTP, configurez le même mode sur les trois switches :
+
+```text
+configure terminal
+spanning-tree mode rapid-pvst
+end
+```
+
+Sur S1, forcez la racine primaire; sur S2, la racine secondaire :
+
+```text
+configure terminal
+spanning-tree vlan 10 root primary
+end
+```
+
+```text
+configure terminal
+spanning-tree vlan 10 root secondary
+end
+```
+
+`rapid-pvst` et les commandes `root primary/secondary` existent sur les IOS
+utilisés dans ce TP; si une image GNS3 ne les propose pas, utilisez son mode
+PVST/RSTP disponible et configurez des priorités numériques compatibles
+(multiples de 4096).
+
+## Tests et panne contrôlée
+
+1. Attendez la convergence. Sur chaque switch, relevez :
+
+   ```text
+   show spanning-tree vlan 10
+   show spanning-tree summary
+   show interfaces trunk
+   ```
+
+   Attendu : S1 est root; un chemin redondant du triangle ne transfère pas.
+   Relevez les rôles/états effectivement affichés (alternate/discarding selon
+   le mode IOS).
+2. Depuis PC-A, pinguez PC-B et PC-C. Les trois hôtes doivent être joignables
+   malgré le port bloqué.
+3. **Injecter la panne :** arrêtez le lien S1–S2 d’un côté seulement, par
+   exemple sur S1 :
+
+   ```text
+   configure terminal
+   interface gigabitEthernet 0/1
+    shutdown
+   end
+   ```
+
+   Relancez PC-A→PC-B et consultez `show spanning-tree vlan 10` sur S2/S3.
+   Le lien redondant doit être utilisé après convergence.
+4. **Corriger :** `no shutdown` sur S1 `Gi0/1`, attendez le retour à l’état
+   stable et confirmez que S1 reste racine et que tous les pings répondent.
+
+## Validation à conserver
+
+- [ ] S1 root; un port redondant est bloqué avant la panne.
+- [ ] Les trois hôtes communiquent avant, pendant (après convergence) et après.
+- [ ] Sorties STP avant/après et lien arrêté puis rétabli consignés.

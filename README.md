@@ -25,6 +25,26 @@ et des formations de Neil Anderson, Jeremy’s IT Lab et David Bombal.
 
 ## Index des laboratoires et architectures
 
+### Parcours complet CCNA 200-301
+
+Le parcours d’apprentissage est organisé selon les six domaines du programme
+CCNA. Chaque fiche présente un niveau de difficulté, un scénario, des tâches
+détaillées et une correction pour vérifier et reproduire le laboratoire.
+
+| Domaine | Fiches |
+|---|---|
+| Fondamentaux des réseaux | [Parcours et labs](./labs/01-fondamentaux/README.md) |
+| Accès réseau | [Parcours et labs](./labs/02-acces-reseau/README.md) |
+| Connectivité IP | [Parcours et labs](./labs/03-connectivite-ip/README.md) |
+| Services IP | [Parcours et labs](./labs/04-services-ip/README.md) |
+| Fondamentaux de la sécurité | [Parcours et labs](./labs/05-securite/README.md) |
+| Automatisation et programmabilité | [Parcours et labs](./labs/06-automatisation/README.md) |
+
+Voir le [guide du parcours et la liste complète](./labs/README.md). Les fiches
+sont originales et s’inspirent du format pratique du lab
+[EtherChannel de référence](https://github.com/EZAZ-2281/CCNA-200-301-Lab/blob/main/02-etherchannel/anderson.md),
+sans en reprendre le contenu.
+
 ### 1. Labs CCNA reproduits et améliorés
 
 | Dossier | Thème et contenu | Simulateur et équipements | Source | Statut |
@@ -65,7 +85,8 @@ git clone https://github.com/Harding10/CCNA-labs.git
 cd CCNA-labs
 ```
 
-Ouvrir ensuite le dossier du laboratoire souhaité et suivre son corrigé.
+Ouvrir ensuite le dossier du laboratoire souhaité et suivre sa fiche de
+travail, puis comparer le résultat avec la correction détaillée.
 
 ---
 

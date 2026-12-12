@@ -1,0 +1,7 @@
+heure,interface,utilisation,erreurs_min,latence_ms
+10:00,Gi0/1,35,0,8
+10:01,Gi0/1,42,1,9
+10:02,Gi0/1,88,2,12
+10:03,Gi0/1,94,11,48
+10:04,Gi0/1,91,13,52
+10:05,Gi0/1,40,0,10
