@@ -56,6 +56,11 @@ Linux; si un sujet ne peut pas être simulé dans GNS3, préciser cette limite e
 proposer une observation ou simulation cohérente. N'utilisez que des images
 Cisco obtenues et utilisées conformément à leurs conditions de licence.
 
+Les README des domaines et des thèmes servent d'index. Évitez les README dans
+un sous-dossier qui ne font que répéter un lien déjà disponible dans l'index
+parent; gardez-les lorsqu'ils apportent des consignes ou un repère de navigation
+qui manque à cet index.
+
 ## Autres ressources
 
 - [Topologie VTP](./image/05-lab.png)
