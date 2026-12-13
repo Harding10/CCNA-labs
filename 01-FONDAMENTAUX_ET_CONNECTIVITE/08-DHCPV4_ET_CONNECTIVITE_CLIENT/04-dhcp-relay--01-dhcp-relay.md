@@ -1,107 +1,112 @@
-**Niveau de difficulté : Junior**
+**Niveau de difficulté : Intermédiaire**
 
-# Lab 02 — Relayer DHCP vers un autre réseau
+# Relayer DHCP entre deux sous-réseaux Cisco
 
-## Objectif
+## Scénario et objectif
 
-Configurer `ip helper-address` et observer comment le routeur relaie les
-requêtes DHCP entre le réseau client et le réseau du serveur.
+Le serveur DHCP est dans un sous-réseau différent des clients. Configurez
+`ip helper-address` sur le routeur de passerelle et vérifiez qu’un VPCS
+obtient un bail du pool distant.
 
-## Prérequis
+## Rappel minimal
 
-Avoir terminé [le lab DHCP simple](../../04-SERVICES_RESEAU/01-DHCPV4/01-pool-dhcp--01-dhcp-simple.md). Cette maquette sépare
-le serveur DHCP des clients pour observer le rôle du relais.
+Les broadcasts DHCP d’un client ne traversent pas un routeur. Le relais
+reçoit la requête sur l’interface client, l’envoie au serveur en unicast et
+indique le sous-réseau client pour que le serveur choisisse le bon pool.
 
-## Topologie
+## Matériel, topologie et plan d’adressage
+
+GNS3 avec deux routeurs IOSv (R1 relais, R2 serveur DHCP), deux switches
+IOSvL2 et un VPCS. Packet Tracer peut utiliser un Server-PT comme serveur.
+Projet isolé uniquement.
 
 ```text
-Serveur DHCP ── SW1 ── R1 G0/0
-                         G0/1 ── SW2 ── PC-A
+R2 (serveur DHCP) — SW1 — R1 G0/0
+                              G0/1 — SW2 — PC-A (VPCS)
 ```
 
 | Équipement | Adresse |
 |---|---|
+| R2 G0/0 | `192.0.2.10/24` |
 | R1 G0/0 côté serveur | `192.0.2.1/24` |
-| Serveur DHCP | `192.0.2.10/24`, passerelle `192.0.2.1` |
 | R1 G0/1 côté clients | `198.51.100.1/24` |
-| Pool à distribuer | `198.51.100.100–198.51.100.149/24` |
-| Passerelle annoncée aux clients | `198.51.100.1` |
+| Pool client | `198.51.100.100–198.51.100.149/24` |
+| Passerelle annoncée | `198.51.100.1` |
 
-Utilisez un serveur Packet Tracer ou Linux avec un service DHCP configuré. Ces
-préfixes sont réservés à la documentation et au laboratoire.
+Les préfixes sont réservés à la documentation; ne connectez pas la
+maquette à un réseau externe.
+Dans Packet Tracer, utilisez un PC via **Desktop > IP Configuration** et
+un Server-PT via **Services > DHCP**; `ip dhcp` est la commande VPCS propre
+à GNS3. Les commandes IOS s’appliquent aux routeurs simulés qui les prennent
+en charge.
 
-## Configuration du routeur relais
+## Étapes et configuration IOS
 
-```text
-enable
-configure terminal
-interface GigabitEthernet0/0
- description VERS-SERVEUR-DHCP
- ip address 192.0.2.1 255.255.255.0
- no shutdown
-interface GigabitEthernet0/1
- description VERS-CLIENTS
- ip address 198.51.100.1 255.255.255.0
- ip helper-address 192.0.2.10
- no shutdown
-end
-show ip interface brief
-```
+1. Configurez les interfaces :
+   ```ios
+   R1(config)# interface g0/0
+   R1(config-if)# ip address 192.0.2.1 255.255.255.0
+   R1(config-if)# no shutdown
+   R1(config)# interface g0/1
+   R1(config-if)# ip address 198.51.100.1 255.255.255.0
+   R1(config-if)# ip helper-address 192.0.2.10
+   R1(config-if)# no shutdown
+   R2(config)# interface g0/0
+   R2(config-if)# ip address 192.0.2.10 255.255.255.0
+   R2(config-if)# no shutdown
+   ```
+2. Sur R2, créez le pool distant et une route de retour vers le réseau
+   client :
+   ```ios
+   R2(config)# ip dhcp excluded-address 198.51.100.1 198.51.100.99
+   R2(config)# ip dhcp excluded-address 198.51.100.150 198.51.100.254
+   R2(config)# ip dhcp pool CLIENTS-LAB
+   R2(dhcp-config)# network 198.51.100.0 255.255.255.0
+   R2(dhcp-config)# default-router 198.51.100.1
+   R2(dhcp-config)# end
+   R2# configure terminal
+   R2(config)# ip route 198.51.100.0 255.255.255.0 192.0.2.1
+   R2(config)# end
+   ```
+3. Vérifiez les liens avec `show ip interface brief` sur les deux routeurs
+   et `show ip route` sur R2.
+4. Sur PC-A, lancez `ip dhcp`, puis `show ip`. Le bail attendu est dans
+   `.100–.149/24` avec passerelle `.1`. Sur R2, relevez
+   `show ip dhcp binding` et `show ip dhcp pool`.
+5. Pour prouver le rôle du relais, retirez temporairement
+   `ip helper-address 192.0.2.10` de R1 G0/1, renouvelez le bail dans VPCS
+   et observez l’échec. Rétablissez le helper et relancez `ip dhcp`.
 
-Sur le serveur, créez un pool pour `198.51.100.0/24`, avec la passerelle
-`198.51.100.1` et une plage `.100–.149`. Le serveur doit avoir une route de
-retour vers le réseau client, normalement via `192.0.2.1`.
+### Variante Packet Tracer avec Server-PT
 
-## Tests
+Remplacez R2 par Server-PT à `192.0.2.10/24`, passerelle
+`192.0.2.1`. Dans **Services > DHCP**, mettez le service sur **On**, nommez
+le pool `CLIENTS-LAB`, saisissez la passerelle `198.51.100.1`, l’adresse de
+départ `198.51.100.100`, le masque `255.255.255.0` et 50 utilisateurs, puis
+cliquez **Add/Save** selon la version. Gardez R1 G0/1 configuré avec
+`ip helper-address 192.0.2.10`; dans PC-A, choisissez DHCP. La route de
+retour est la passerelle statique du serveur `192.0.2.1`. Pour la panne
+contrôlée, retirez/restaurez le helper sur R1 comme à l’étape 5.
+Vérifiez le bail dans **Services > DHCP** et avec `ipconfig` sur le PC.
 
-1. Vérifiez le ping entre le serveur et `192.0.2.1`.
-2. Configurez PC-A en DHCP et demandez un bail.
-3. Vérifiez que PC-A reçoit une adresse `198.51.100.100–149/24` et la
-   passerelle `198.51.100.1`.
-4. Depuis PC-A, pinguez `198.51.100.1`, puis testez le serveur selon les
-   routes disponibles.
-5. Sur IOS, vérifiez les messages DHCP et l'état de l'interface. Sur le
-   serveur, vérifiez que le bail a été créé.
+## Résultat attendu et livrable
 
-## Panne contrôlée
+Le client reçoit une adresse du pool distant uniquement avec le helper
+configuré et une route de retour valide. Remettez le schéma, les sorties
+`show ip interface brief`, `show ip route`, `show ip dhcp binding` et les
+résultats avant/après retrait du helper.
 
-Dans la maquette seulement, retirez `ip helper-address 192.0.2.10`, renouvelez
-le bail et observez l'échec. Rétablissez la commande et renouvelez à nouveau.
-Ne laissez pas une ancienne adresse en cache fausser le test : libérez puis
-renouvelez le bail du client.
+## Dépannage et remise à zéro
 
-## Résultat attendu
+Vérifiez helper sur la bonne interface, pool et exclusions, connectivité
+entre R1 et R2, route de retour et VLAN de PC-A. Réinitialisez le bail de
+VPCS avec `ip dhcp`, retirez `ip helper-address` et la route de test si
+nécessaire, puis arrêtez la maquette. N’utilisez aucun serveur DHCP ou
+réseau de production.
 
-Le client reçoit le pool du sous-réseau distant uniquement lorsque le relais
-est configuré. Si le test échoue, vérifier le serveur DHCP, la passerelle et
-la route de retour, l'adresse du helper et l'interface de clients.
+## Limites de Packet Tracer et GNS3
 
-## Atelier pratique GNS3 — Lab 02 : Relayer DHCP vers un autre réseau
-
-
-**Scénario :** Un petit LAN doit attribuer automatiquement un bail IPv4 à PC-A depuis un routeur IOS.
-
-### Topologie et mise en place
-
-1. Ajoutez `R1 (IOSv) — SW1 (IOSvL2) — PC-A (VPCS)`; reliez R1 `Gi0/0` au switch, PC-A à un port access du même VLAN.
-2. Configurez R1 et son pool ci-dessous; laissez PC-A en attente de bail avec `ip dhcp`.
-
-### Configuration IOS / VPCS
-
-```ios
-R1# configure terminal
-R1(config)# interface gi0/0
-R1(config-if)# ip address 192.0.2.1 255.255.255.0
-R1(config-if)# no shutdown
-R1(config)# ip dhcp excluded-address 192.0.2.1 192.0.2.20
-R1(config)# ip dhcp pool LAB
-R1(dhcp-config)# network 192.0.2.0 255.255.255.0
-R1(dhcp-config)# default-router 192.0.2.1
-R1(dhcp-config)# end
-```
-
-VPCS `ip dhcp`/`show ip` doit afficher un bail `192.0.2.x/24` hors plage exclue et passerelle `192.0.2.1`; `show ip dhcp binding` doit lister le client.
-
-### Dépannage et remise à zéro
-
-Dépannage : vérifiez VLAN/liaison, pool et exclusion avec `show ip dhcp pool`, puis `show ip interface brief`. Sur VPCS relancez `ip dhcp`. Nettoyez le pool de test avec `no ip dhcp pool LAB` et retirez l’IP/interface avant de fermer.
+Selon l’image IOS, certains compteurs DHCP ou commandes de diagnostic
+peuvent différer. Packet Tracer peut fournir un service DHCP par Server-PT;
+GNS3 utilise ici le pool IOS de R2. Notez le comportement effectivement
+affiché et n’inférez pas une panne si une commande n’est pas implémentée.

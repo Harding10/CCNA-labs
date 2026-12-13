@@ -1,56 +1,68 @@
 **Niveau de difficulté : Junior**
 
-# Lab — Lire et comparer une table ARP
+# Lire la table ARP d’un routeur Cisco
 
-## Objectif
+## Scénario
 
-Comparer les voisins IPv4 mémorisés avant et après un ping.
+Un technicien veut distinguer les voisins locaux du prochain saut. Générez
+un ping dans le LAN puis un ping vers un deuxième LAN et observez la table
+ARP du routeur dans une maquette isolée.
 
-## Manipulations
+## Rappel minimal
 
-1. Sous Linux, affichez `ip neigh`; sous Windows, utilisez `arp -a`; sur
-   Cisco IOS, utilisez `show ip arp`.
-2. Notez les entrées avant trafic.
-3. Pinguez un hôte local puis une passerelle et affichez à nouveau la table.
-4. Associez l'adresse IP, la MAC, l'interface et l'état lorsque la commande
-   les fournit.
-5. N'effacez les entrées que dans votre propre environnement de laboratoire;
-   la syntaxe varie selon l'OS.
+ARP associe une IPv4 locale à une MAC. Un routeur conserve une table de
+voisins par interface; pour une destination distante, le poste utilise la
+MAC de sa passerelle et le routeur résout celle du prochain hôte.
 
-## Résultat attendu
+## Matériel, topologie et adressage
 
-Le voisin local et la passerelle peuvent apparaître après les tests. Les
-entrées dynamiques expirent et leur état dépend de l'OS; une table vide ne
-prouve pas une panne.
+Packet Tracer ou GNS3 : `PC-A — SW1 — R1 — SW2 — PC-B`. PC-A
+`192.0.2.10/24`, passerelle `.1`; R1 G0/0 `.1/24`; R1 G0/1
+`198.51.100.1/24`; PC-B `198.51.100.10/24`, passerelle `.1`.
+Préfixes de documentation, sans connexion externe.
 
-## Remise
+Dans Packet Tracer, configurez les PC via **Desktop > IP Configuration**;
+les commandes `ip` sont celles des VPCS sous GNS3.
 
-Remettez les sorties avant/après et identifiez l'entrée associée à la
-passerelle.
+## Étapes
 
-## Atelier pratique GNS3 — Lab : Lire et comparer une table ARP
+1. Configurez les VPCS :
+   ```text
+   PC-A> ip 192.0.2.10/24 192.0.2.1
+   PC-B> ip 198.51.100.10/24 198.51.100.1
+   ```
+   Puis configurez les deux interfaces de R1 :
+   ```ios
+   R1(config)# interface g0/0
+   R1(config-if)# ip address 192.0.2.1 255.255.255.0
+   R1(config-if)# no shutdown
+   R1(config)# interface g0/1
+   R1(config-if)# ip address 198.51.100.1 255.255.255.0
+   R1(config-if)# no shutdown
+   R1# show ip interface brief
+   R1# show ip arp
+   ```
+2. Depuis PC-A, pinguez la passerelle `192.0.2.1`, puis relevez
+   `R1# show ip arp`. Associez l’entrée à G0/0.
+3. Depuis PC-A, pinguez PC-B `198.51.100.10`. Affichez de nouveau la table
+   ARP sur R1; identifiez l’entrée du PC-B sur G0/1.
+4. Dans Packet Tracer Simulation ou une capture GNS3 limitée au lien de la
+   maquette, relevez une requête et réponse ARP. Ne capturez aucun réseau
+   réel.
+5. Si la table ne change pas, utilisez uniquement dans Packet Tracer
+   **Reset Simulation**; dans GNS3, redémarrez les nœuds VPCS de test, puis
+   relancez les pings.
 
+## Résultat attendu et livrable
 
-**Scénario :** Un poste doit joindre sa passerelle puis un hôte distant; observez quand il résout ARP localement et quand il envoie à la MAC du routeur.
+Après le ping, `show ip arp` affiche les voisins sur les interfaces
+correspondantes. Une table vide avant génération de trafic est normale.
+Remettez les sorties avant/après, les deux pings et une annotation indiquant
+quelle MAC est résolue sur chaque LAN.
 
-### Topologie et mise en place
+## Dépannage et remise à zéro
 
-1. Créez `PC-A — SW1 — R1 — SW2 — PC-B`, deux LANs `192.0.2.0/24` et `198.51.100.0/24`; configurez R1 `.1` sur chaque LAN et deux hôtes `.10`.
-2. Activez les interfaces, configurez les VPCS avec leurs passerelles et ajoutez routes statiques aller-retour sur R1 (réseaux connectés directement).
-
-### Configuration IOS / VPCS
-
-```ios
-R1(config)# interface gi0/0
-R1(config-if)# ip address 192.0.2.1 255.255.255.0
-R1(config-if)# no shutdown
-R1(config)# interface gi0/1
-R1(config-if)# ip address 198.51.100.1 255.255.255.0
-R1(config-if)# no shutdown
-```
-
-VPCS `ping 192.0.2.1` puis `ping 198.51.100.10`; `show arp` sur IOS et commande `arp`/`show` prise en charge par VPCS révèlent voisins locaux. Capture GNS3 sur le lien pour ICMP/ARP.
-
-### Dépannage et remise à zéro
-
-Dépannage : testez dans l’ordre IP locale, passerelle, interface routeur et adresse distante; vérifiez `show ip route`, `show ip arp`, `show interfaces`. Videz le cache VPCS par `clear arp` si supporté ou redémarrez son nœud.
+Vérifiez les interfaces `up/up`, les IP/mask, les passerelles et
+`show ip route`. Si la capture reste vide, vérifiez que le bon lien virtuel
+est sélectionné. Réinitialisez la simulation et arrêtez la maquette; ne
+videz jamais de table ARP sur un équipement réel.

@@ -1,63 +1,57 @@
-**Niveau de difficulté : Intermédiaire**
+**Niveau de difficulté : Junior**
 
 # Connecter un ordinateur sur un port access
 
-## Objectifs pédagogiques
+## Scénario et objectif
 
-Réaliser les opérations propres à la notion de ce dossier, expliquer les décisions de commutation/routage et interpréter les preuves observées.
+Raccordez deux postes d’un même service au VLAN 10 et vérifiez leur
+connectivité locale. Vous devez distinguer l’état du lien, l’affectation du
+port et l’adressage IP.
 
-## Prérequis et sécurité
+## Rappel minimal
 
-Connaître Ethernet, IPv4 et la navigation IOS utiles au thème. Travailler exclusivement dans Packet Tracer, GNS3 ou une maquette isolée; ne pas relier l’exercice à Internet ou à un réseau de production. Les noms d’interfaces et certaines commandes varient selon le modèle; vérifier leur disponibilité avant usage.
+Un port access transporte un seul VLAN non taggé vers un terminal. Les
+postes du même VLAN et sous-réseau peuvent communiquer sans routeur.
 
-## Topologie et adressage
+## Matériel, topologie et adressage
 
-S1 Fa0/1-PC-A et Fa0/2-PC-B en VLAN 30; 192.0.2.10/.11/24; passerelle facultative.
+Packet Tracer ou GNS3 avec un switch Cisco simulé et deux PC/VPCS. Topologie
+`PC-A — SW1 — PC-B` sur `Gi0/0` et `Gi0/1`. PC-A `192.0.2.10/24`,
+PC-B `192.0.2.20/24`; VLAN 10, sans passerelle. Maquette isolée uniquement.
 
-## Configuration de départ
+Dans Packet Tracer, utilisez deux PC et configurez-les via **Desktop > IP
+Configuration**; les commandes `ip` sont propres aux VPCS de GNS3.
 
-Créer VLAN 30; ports `switchport mode access`, `switchport access vlan 30`; PortFast facultatif.
+## Étapes
 
-## Manipulations
+1. Câblez les hôtes et configurez leurs IP (`PC-A> ip 192.0.2.10/24`,
+   `PC-B> ip 192.0.2.20/24`; Packet Tracer : Desktop > IP Configuration).
+2. Créez et nommez le VLAN, puis configurez les deux ports :
+   ```ios
+   SW1(config)# vlan 10
+   SW1(config-vlan)# name POSTES
+   SW1(config)# interface range gi0/0 - 1
+   SW1(config-if-range)# switchport mode access
+   SW1(config-if-range)# switchport access vlan 10
+   SW1(config-if-range)# no shutdown
+   SW1# show vlan brief
+   SW1# show interfaces status
+   ```
+3. Lancez `PC-A> ping 192.0.2.20`, puis relevez
+   `SW1# show mac address-table dynamic`.
+4. Créez VLAN 20 avec `SW1(config)# vlan 20`, déplacez temporairement Gi0/1
+   au VLAN 20, relancez le ping, puis réaffectez-le au VLAN 10 et vérifiez le
+   retour de la connectivité.
 
-1. Configurer les adresses.
-2. Pinguer PC à PC.
-3. Vérifier VLAN, `show interfaces fa0/1 switchport` et table MAC.
-4. Introduire puis corriger masque erroné de test.
+## Résultat, preuve et limites
 
-## Vérification et résultats attendus
+Le ping réussit lorsque les deux ports appartiennent au VLAN 10, échoue
+entre VLAN 10 et VLAN 20 sans routage, puis réussit après restauration.
+Remettez les sorties `show vlan brief`, `show interfaces status`, la table
+MAC et les trois résultats de ping. Les noms d’interfaces peuvent varier.
 
-Ports up/access VLAN 30, MAC apprises et PC joignables dans le même sous-réseau.
+## Dépannage et remise à zéro
 
-## Livrable
-
-Fiche PC (port, VLAN, IP/masque/GW, MAC), tests et anomalie corrigée.
-
-## Atelier pratique GNS3 — Connecter un ordinateur sur un port access
-
-
-**Scénario :** Une équipe doit isoler un équipement terminal virtuel (poste, VM, AP ou IoT) dans un VLAN et vérifier son accès au réseau local.
-
-### Topologie et mise en place
-
-1. Créez `VPCS (hôte simulé) — SW1 (IOSvL2)`; pour tester la segmentation, ajoutez un second VPCS sur `Gi0/1`. GNS3 ne fournit pas de radio Wi-Fi, d’hyperviseur/overlay, de téléphone, d’alimentation PoE ni de comportement IoT réel : ici le VPCS représente seulement un hôte Ethernet.
-2. Sur le terminal VPCS, affectez `ip 192.0.2.10/24` (et `.20/24` au second), puis `show ip`. Utilisez les ports d’accès qui correspondent aux nœuds.
-
-### Configuration IOS / VPCS
-
-```ios
-SW1# configure terminal
-SW1(config)# vlan 30
-SW1(config-vlan)# name TERMINAUX-LAB
-SW1(config)# interface gi0/0
-SW1(config-if)# switchport mode access
-SW1(config-if)# switchport access vlan 30
-SW1(config-if)# no shutdown
-SW1(config)# end
-```
-
-`show vlan brief` doit associer `Gi0/0` au VLAN 30; `show mac address-table dynamic` apprend le MAC après le ping. Deux hôtes du VLAN 30 communiquent sans routage.
-
-### Dépannage et remise à zéro
-
-Dépannage : confirmez port/VLAN/adresse et que les deux hôtes sont dans le même sous-réseau. Retirez le câble virtuel et le VLAN de test, ou restaurez le projet sauvegardé; n’interprétez pas ce test comme validation de Wi-Fi/PoE.
+Vérifiez d’abord l’état du port, puis le VLAN d’accès et le masque. Rétablissez
+PC-A et PC-B dans le VLAN 10 et leurs adresses indiquées; contrôlez le ping,
+puis arrêtez la maquette. Ne connectez pas de terminal à un réseau réel.

@@ -1,63 +1,66 @@
 **Niveau de difficulté : Intermédiaire**
 
-# Configurer un port pour téléphone IP et PC
+# Préparer un port access pour téléphone IP et PC
 
-## Objectifs pédagogiques
+## Scénario et objectif
 
-Réaliser les opérations propres à la notion de ce dossier, expliquer les décisions de commutation/routage et interpréter les preuves observées.
+Un téléphone IP et un PC partagent un port de commutateur. Préparez le
+port pour un VLAN de données et un VLAN voix; observez la configuration
+sans raccorder de téléphone ou de réseau téléphonique réel.
 
-## Prérequis et sécurité
+## Rappel minimal
 
-Connaître Ethernet, IPv4 et la navigation IOS utiles au thème. Travailler exclusivement dans Packet Tracer, GNS3 ou une maquette isolée; ne pas relier l’exercice à Internet ou à un réseau de production. Les noms d’interfaces et certaines commandes varient selon le modèle; vérifier leur disponibilité avant usage.
+Le VLAN access porte le trafic de données non taggé; `switchport voice vlan`
+annonce le VLAN voix à un téléphone compatible. La commande ne crée ni
+service téléphonique, ni alimentation PoE, ni appel.
 
-## Topologie et adressage
+## Matériel, topologie et adressage
 
-PC relié au téléphone puis S1 Fa0/5; VLAN data 10, voix 110; sous-réseaux 192.0.2.0/24 et 198.51.100.0/24.
+Packet Tracer ou GNS3 avec un switch Cisco simulé et un VPCS (représentant
+le PC). Affectez Gi0/5 au poste de test, VLAN data 10 et VLAN voix 20.
+Raccordez uniquement le VPCS au port; téléphone non simulé. Maquette isolée.
 
-## Configuration de départ
+Dans Packet Tracer, utilisez un PC et configurez-le via **Desktop > IP
+Configuration**; les commandes `ip` sont propres aux VPCS de GNS3.
 
-Créer VLAN 10/110; port `switchport mode access`, `switchport access vlan 10`, `switchport voice vlan 110`; annoncer par CDP/LLDP selon plateforme.
+## Étapes
 
-## Manipulations
+1. Créez les VLAN :
+   ```ios
+   SW1(config)# vlan 10
+   SW1(config-vlan)# name DATA
+   SW1(config)# vlan 20
+   SW1(config-vlan)# name VOICE
+   ```
+2. Configurez le port de laboratoire :
+   ```ios
+   SW1(config)# interface gi0/5
+   SW1(config-if)# switchport mode access
+   SW1(config-if)# switchport access vlan 10
+   SW1(config-if)# switchport voice vlan 20
+   SW1(config-if)# no shutdown
+   SW1# show interfaces gi0/5 switchport
+   SW1# show vlan brief
+   ```
+   Si l’image IOSvL2 ne reconnaît pas la commande voice, consignez
+   « commande non prise en charge » et ne remplacez pas par une commande
+   approximative.
+3. Connectez le VPCS à Gi0/5, configurez `ip 192.0.2.10/24`, puis vérifiez
+   le port avec `show interfaces status` et la table MAC.
+4. Relevez ce qui est visible pour le VLAN data et ce qui ne peut pas être
+   observé sans téléphone compatible (négociation/tag voix, DHCP voix,
+   appels).
 
-1. Vérifier `show interfaces fa0/5 switchport`.
-2. Connecter téléphone et PC.
-3. Observer affectation VLAN; si disponible configurer DHCP/TFTP locaux de lab.
-4. Tester data et voix séparément; documenter les services manquants.
+## Résultat, preuve et limites
 
-## Vérification et résultats attendus
+La configuration affiche le VLAN access 10 et, si pris en charge, le VLAN
+voix 20. Remettez les sorties de vérification, le modèle/IOS de l’image et
+une liste « simulé / non simulé ». Le ping d’un VPCS ne valide pas un appel
+VoIP ni un téléphone.
 
-Port combine VLAN access data et voice; un appel exige aussi DHCP/TFTP/contrôleur, non fournis par switchport seul.
+## Dépannage et remise à zéro
 
-## Livrable
-
-Schéma, config, sorties VLAN et services requis.
-
-## Atelier pratique GNS3 — Configurer un port pour téléphone IP et PC
-
-
-**Scénario :** Une équipe doit isoler un équipement terminal virtuel (poste, VM, AP ou IoT) dans un VLAN et vérifier son accès au réseau local.
-
-### Topologie et mise en place
-
-1. Créez `VPCS (hôte simulé) — SW1 (IOSvL2)`; pour tester la segmentation, ajoutez un second VPCS sur `Gi0/1`. GNS3 ne fournit pas de radio Wi-Fi, d’hyperviseur/overlay, de téléphone, d’alimentation PoE ni de comportement IoT réel : ici le VPCS représente seulement un hôte Ethernet.
-2. Sur le terminal VPCS, affectez `ip 192.0.2.10/24` (et `.20/24` au second), puis `show ip`. Utilisez les ports d’accès qui correspondent aux nœuds.
-
-### Configuration IOS / VPCS
-
-```ios
-SW1# configure terminal
-SW1(config)# vlan 30
-SW1(config-vlan)# name TERMINAUX-LAB
-SW1(config)# interface gi0/0
-SW1(config-if)# switchport mode access
-SW1(config-if)# switchport access vlan 30
-SW1(config-if)# no shutdown
-SW1(config)# end
-```
-
-`show vlan brief` doit associer `Gi0/0` au VLAN 30; `show mac address-table dynamic` apprend le MAC après le ping. Deux hôtes du VLAN 30 communiquent sans routage.
-
-### Dépannage et remise à zéro
-
-Dépannage : confirmez port/VLAN/adresse et que les deux hôtes sont dans le même sous-réseau. Retirez le câble virtuel et le VLAN de test, ou restaurez le projet sauvegardé; n’interprétez pas ce test comme validation de Wi-Fi/PoE.
+Vérifiez la présence des VLAN, le nom de l’interface et la prise en charge
+de `show interfaces ... switchport`. Retirez uniquement la configuration
+de laboratoire ou restaurez le projet sauvegardé; arrêtez la maquette.
+N’utilisez aucun téléphone ou switch de production.

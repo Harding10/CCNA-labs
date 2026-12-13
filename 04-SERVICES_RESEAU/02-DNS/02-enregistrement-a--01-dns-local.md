@@ -5,7 +5,7 @@
 
 ## Scénario
 
-Dans un segment GNS3 isolé, R1 (`192.0.2.1/24`) fournit une résolution locale à PC-A (VPCS, `192.0.2.10/24`) ; la mission porte sur « créer et tester un enregistrement dns local sans contacter de DNS externe ».
+Dans une maquette Cisco Packet Tracer isolée, Server0 fournit DNS aux clients PC-A et PC-B raccordés à SW1. La mission porte sur « créer et tester un enregistrement dns local sans contacter de DNS externe ».
 
 ## Objectif et topologie
 

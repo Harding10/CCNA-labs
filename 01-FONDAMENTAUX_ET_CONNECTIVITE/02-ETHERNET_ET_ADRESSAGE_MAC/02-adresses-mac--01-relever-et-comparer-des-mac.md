@@ -1,59 +1,74 @@
 **Niveau de difficulté : Junior**
 
-# Lab — Relever et comparer des adresses MAC
+# Relever et comparer des adresses MAC
 
-## Objectif
+## Scénario et objectif
 
-Trouver l'adresse MAC d'un poste et observer son usage pour atteindre un
-voisin local.
+Comparez l’adresse MAC d’un poste, celle de sa destination locale et celle
+de la passerelle lors d’un échange routé, sans lire les adresses d’un réseau
+réel.
 
-## Manipulations
+## Rappel minimal
 
-1. Sous Linux, exécutez `ip link`; sous Windows, `ipconfig /all`; sous macOS,
-   `ifconfig`. Relevez l'adresse matérielle de l'interface active.
-2. Dans Packet Tracer, ouvrez **Config > FastEthernet** (ou l'interface
-   équivalente) et relevez la MAC du PC.
-3. Pinguez un autre hôte du même réseau.
-4. Dans Simulation/Wireshark, relevez les MAC source et destination de la
-   trame et comparez-les aux équipements connus.
-5. Répétez vers une passerelle si vous avez une maquette routée. La MAC
-   destination locale est alors celle de la passerelle.
+Les MAC identifient les interfaces sur un lien local. Lorsqu’un paquet
+traverse un routeur, les adresses IP de bout en bout restent les mêmes dans
+ce TP, mais les MAC sont remplacées sur chaque lien.
 
-## Résultat attendu
+## Matériel, topologie et adressage
 
-La MAC source correspond à l'interface émettrice du lien. La destination est
-celle du prochain équipement sur ce lien; elle peut être différente de la MAC
-de l'hôte distant visé.
+GNS3 ou Packet Tracer avec trois VPCS, deux switchs et un routeur Cisco
+simulé : `PC-A — SW1 — R1 — SW2 — PC-B`, avec PC-C aussi relié à SW1.
+PC-A `192.0.2.10/24`, PC-C `192.0.2.20/24`, passerelle `.1`; PC-B
+`198.51.100.10/24`, passerelle `.1`; R1 `.1` dans chaque LAN. Projet isolé
+uniquement.
 
-## Remise
+Dans Packet Tracer, configurez les PC dans **Desktop > IP Configuration**;
+les commandes `ip` et captures de lien mentionnées ci-dessous concernent
+VPCS/GNS3.
 
-Fournissez les adresses relevées, le test utilisé et une capture ou observation
-qui relie la MAC source/destination aux interfaces.
+## Étapes
 
-## Atelier pratique GNS3 — Lab — Relever et comparer des adresses MAC
+1. Configurez PC-A `ip 192.0.2.10/24 192.0.2.1`, PC-C
+   `ip 192.0.2.20/24 192.0.2.1` et PC-B
+   `ip 198.51.100.10/24 198.51.100.1`. Configurez R1 :
+   ```ios
+   R1(config)# interface g0/0
+   R1(config-if)# ip address 192.0.2.1 255.255.255.0
+   R1(config-if)# no shutdown
+   R1(config)# interface g0/1
+   R1(config-if)# ip address 198.51.100.1 255.255.255.0
+   R1(config-if)# no shutdown
+   R1# show ip interface brief
+   ```
+2. Sur SW1 et SW2, relevez l’adresse MAC apprise après trafic :
+   ```ios
+   SW1# show mac address-table dynamic
+   SW2# show mac address-table dynamic
+   R1# show ip arp
+   ```
+3. Depuis PC-A, pinguez son voisin local `192.0.2.20` et relevez les
+   détails du PDU dans Packet Tracer Simulation ou une capture du lien
+   virtuel GNS3.
+4. Pinguez ensuite `198.51.100.10`. Notez la MAC destination du premier
+   lien et comparez-la à la MAC du PC-B observée sur son LAN.
+5. Complétez la grille :
 
+   | Trafic observé | MAC destination sur le segment | Interface apprise |
+   |---|---|---|
+   | PC-A vers PC-C local | MAC de PC-C | port local SW1 |
+   | PC-A vers PC-B distant | MAC de R1 G0/0 | port de R1 sur SW1 |
+   | R1 vers PC-B | MAC de PC-B | port de PC-B sur SW2 |
 
-**Scénario :** Deux postes du même VLAN échangent un ping; relevez la preuve concrète liée à l’apprentissage et la transmission Ethernet.
+## Résultat attendu et livrable
 
-### Topologie et mise en place
+Pour le trafic local, la MAC destination appartient au PC-C. Pour le trafic
+routé, le premier segment utilise la MAC de la passerelle; le second utilise
+celle de PC-B. Remettez la grille, les sorties MAC/ARP et deux captures ou
+vues PDU annotées.
 
-1. Dans GNS3, ajoutez `PC-A (VPCS) — SW1 (IOSvL2) — PC-B (VPCS)`, câblez les VPCS sur `Gi0/0` et `Gi0/1` et vérifiez les noms réels avec `show interfaces status`.
-2. Dans VPCS, saisissez `ip 192.0.2.10/24` et `ip 192.0.2.20/24`; lancez une capture GNS3 sur le lien seulement si vous devez analyser les champs d’une trame.
+## Dépannage et remise à zéro
 
-### Configuration IOS / VPCS
-
-```ios
-SW1# configure terminal
-SW1(config)# interface range gi0/0 - 1
-SW1(config-if-range)# switchport mode access
-SW1(config-if-range)# switchport access vlan 1
-SW1(config-if-range)# no shutdown
-SW1(config)# end
-SW1# show mac address-table dynamic
-```
-
-PC-A `ping 192.0.2.20` reçoit des réponses; `show mac address-table dynamic` apprend les deux MAC sur les ports attendus. Une capture de lien GNS3 montre Ethernet/IP/ICMP selon les détails réellement disponibles.
-
-### Dépannage et remise à zéro
-
-Si le ping échoue, vérifiez `show interfaces status`, même VLAN, masque et table MAC. Fermez la capture, remettez les ports en VLAN initial et arrêtez la maquette; le switch virtuel ne simule pas les caractéristiques physiques du média.
+Vérifiez les ports, les VLAN, les IP et la route vers le LAN distant.
+Attendez l’apprentissage après un ping, puis relancez `show mac
+address-table dynamic`. Fermez les captures et arrêtez le projet; n’observez
+pas de trames d’un réseau réel.

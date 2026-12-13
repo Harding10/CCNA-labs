@@ -1,63 +1,63 @@
 **Niveau de difficulté : Intermédiaire**
 
-# Connecter des hôtes virtualisés à des VLAN
+# Connecter des hôtes simulés à des VLAN
 
-## Objectifs pédagogiques
+## Scénario et objectif
 
-Réaliser les opérations propres à la notion de ce dossier, expliquer les décisions de commutation/routage et interpréter les preuves observées.
+Deux hôtes virtualisés sont supposés appartenir à des réseaux distincts.
+Utilisez des VPCS pour tester l’affectation VLAN et l’isolement de couche 2,
+sans modifier les interfaces d’un hyperviseur local.
 
-## Prérequis et sécurité
+## Rappel minimal
 
-Connaître Ethernet, IPv4 et la navigation IOS utiles au thème. Travailler exclusivement dans Packet Tracer, GNS3 ou une maquette isolée; ne pas relier l’exercice à Internet ou à un réseau de production. Les noms d’interfaces et certaines commandes varient selon le modèle; vérifier leur disponibilité avant usage.
+Un port access affecte un terminal à un seul VLAN. Un hôte virtualisé avec
+plusieurs interfaces peut être associé à plusieurs VLAN, mais le VPCS de
+ce TP n’émule ni hyperviseur, ni vSwitch, ni interface virtuelle multiple.
 
-## Topologie et adressage
+## Matériel, topologie et adressage
 
-Hôte H1 port S1 Fa0/20; VM-A VLAN 10, VM-B VLAN 20, sous-réseaux distincts; vSwitch/bridge local.
+GNS3 ou Packet Tracer, un switch Cisco simulé et deux VPCS. PC-A sur Gi0/0,
+VLAN 10, `192.0.2.10/24`; PC-B sur Gi0/1, VLAN 20, `198.51.100.10/24`.
+Aucune passerelle. Les réseaux d’exemple sont réservés à la documentation.
 
-## Configuration de départ
+Dans Packet Tracer, utilisez deux PC et configurez-les via **Desktop > IP
+Configuration**; les commandes `ip` s’appliquent aux VPCS de GNS3.
 
-Un seul VLAN non taggé: access; hôte taguant plusieurs VLAN et vSwitch compatible: trunk `switchport trunk allowed vlan 10,20`.
+## Étapes
 
-## Manipulations
+1. Configurez les adresses des deux VPCS et relevez-les avec `show ip`.
+2. Créez VLAN 10 et 20 et affectez les ports :
+   ```ios
+   SW1(config)# vlan 10
+   SW1(config-vlan)# name VM-A
+   SW1(config)# vlan 20
+   SW1(config-vlan)# name VM-B
+   SW1(config)# interface gi0/0
+   SW1(config-if)# switchport mode access
+   SW1(config-if)# switchport access vlan 10
+   SW1(config)# interface gi0/1
+   SW1(config-if)# switchport mode access
+   SW1(config-if)# switchport access vlan 20
+   SW1(config-if)# no shutdown
+   SW1# show vlan brief
+   ```
+3. Depuis PC-A, lancez `ping 198.51.100.10`; relevez l’échec attendu et
+   `show mac address-table dynamic`.
+4. Dans la maquette, réaffectez temporairement Gi0/1 à VLAN 10 et donnez à
+   PC-B `192.0.2.20/24`. Testez le ping, puis restaurez le VLAN 20 et
+   l’adresse de départ.
+5. Documentez les commandes qu’un administrateur vérifierait sur un
+   vSwitch réel, sans les exécuter sur un hyperviseur.
 
-1. Documenter VM→port group→vNIC→carte physique→switch.
-2. Configurer VLAN IDs des port groups et switch.
-3. Tester VM même VLAN; observer absence d’inter-VLAN sans routeur.
-4. Vérifier trunk/access; ne pas modifier la carte réseau de production.
+## Résultat, preuve et limites
 
-## Vérification et résultats attendus
+La communication est isolée entre VLAN 10/20 et fonctionne dans le même
+VLAN. Remettez le schéma, `show vlan brief`, la table MAC et les tests avant,
+pendant et après le changement. Les résultats ne valident pas un trunk
+d’hyperviseur ou un mode de carte virtuelle.
 
-Tags et VLAN alignés; segmentation correcte; aucun routage implicite entre VLAN.
+## Dépannage et remise à zéro
 
-## Livrable
-
-Schéma virtualisé, captures port groups, sortie switch et matrice des tests.
-
-## Atelier pratique GNS3 — Connecter des hôtes virtualisés à des VLAN
-
-
-**Scénario :** Une équipe doit isoler un équipement terminal virtuel (poste, VM, AP ou IoT) dans un VLAN et vérifier son accès au réseau local.
-
-### Topologie et mise en place
-
-1. Créez `VPCS (hôte simulé) — SW1 (IOSvL2)`; pour tester la segmentation, ajoutez un second VPCS sur `Gi0/1`. GNS3 ne fournit pas de radio Wi-Fi, d’hyperviseur/overlay, de téléphone, d’alimentation PoE ni de comportement IoT réel : ici le VPCS représente seulement un hôte Ethernet.
-2. Sur le terminal VPCS, affectez `ip 192.0.2.10/24` (et `.20/24` au second), puis `show ip`. Utilisez les ports d’accès qui correspondent aux nœuds.
-
-### Configuration IOS / VPCS
-
-```ios
-SW1# configure terminal
-SW1(config)# vlan 30
-SW1(config-vlan)# name TERMINAUX-LAB
-SW1(config)# interface gi0/0
-SW1(config-if)# switchport mode access
-SW1(config-if)# switchport access vlan 30
-SW1(config-if)# no shutdown
-SW1(config)# end
-```
-
-`show vlan brief` doit associer `Gi0/0` au VLAN 30; `show mac address-table dynamic` apprend le MAC après le ping. Deux hôtes du VLAN 30 communiquent sans routage.
-
-### Dépannage et remise à zéro
-
-Dépannage : confirmez port/VLAN/adresse et que les deux hôtes sont dans le même sous-réseau. Retirez le câble virtuel et le VLAN de test, ou restaurez le projet sauvegardé; n’interprétez pas ce test comme validation de Wi-Fi/PoE.
+Vérifiez IP, préfixes, ports et VLAN. Restaurez PC-B à
+`198.51.100.10/24` en VLAN 20, contrôlez la configuration et arrêtez la
+maquette. Aucun hôte local ou réseau partagé n’est modifié.

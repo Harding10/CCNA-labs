@@ -1,61 +1,69 @@
 **Niveau de difficulté : Intermédiaire**
 
-# Lab — Observer le réseau d'un conteneur local
+# Observer l’équivalent réseau d’un terminal virtualisé
 
-## Objectif
+## Scénario
 
-Observer une interface et une adresse réseau dans un conteneur local sans
-exposer de service au réseau externe.
+Un conteneur de test doit rester dans un segment isolé. Comme Packet Tracer
+et GNS3 ne modélisent pas les espaces réseau d’un moteur de conteneurs,
+utilisez un VPCS comme terminal IP de substitution et observez ce que la
+maquette Cisco permet réellement de vérifier.
 
-## Manipulations
+## Rappel minimal
 
-Avec Docker déjà installé et un accès autorisé :
+Un conteneur peut disposer d’une interface et d’une adresse dans un réseau
+virtuel; le moteur et son mode réseau déterminent l’accès à l’hôte et aux
+autres réseaux. Le VPCS ci-dessous ne simule ni conteneur, ni moteur Docker,
+ni NAT de conteneur.
 
-1. Vérifiez la présence de l'outil avec `docker version`.
-2. Démarrez une image de test connue en réseau bridge et ouvrez un shell
-   (`docker run --rm -it alpine sh` si l'image est déjà disponible).
-3. Dans le conteneur, utilisez `ip address` et `ip route` si ces outils sont
-   présents; sinon, consignez précisément la limite de l'image.
-4. Comparez les informations à celles de l'hôte. Terminez le conteneur avec
-   `exit`.
-5. N'ajoutez aucun port publié (`-p`) dans cet exercice.
+## Matériel, topologie et adressage
 
-## Résultat attendu
+GNS3 ou Packet Tracer, un switch Cisco simulé, deux VPCS. Reliez PC-A à
+S1 Fa0/1 et PC-B à S1 Fa0/2. Les deux appartiennent au VLAN 30 et utilisent
+`192.0.2.0/24` : PC-A `.10`, PC-B `.20`; aucune passerelle n’est requise.
 
-Le conteneur dispose généralement d'une interface dans un réseau virtuel et
-d'une route via la passerelle bridge. Les détails dépendent du moteur et de
-sa configuration.
+Dans Packet Tracer, utilisez deux PC et configurez-les via **Desktop > IP
+Configuration**; la syntaxe VPCS des étapes est réservée à GNS3.
 
-## Remise
+## Étapes
 
-Fournissez les sorties de l'hôte et du conteneur et expliquez la différence
-entre réseau de conteneur et interface physique.
+1. Configurez les VPCS :
+   ```text
+   PC-A> ip 192.0.2.10/24
+   PC-B> ip 192.0.2.20/24
+   PC-A> show ip
+   ```
+2. Sur S1, créez le VLAN et affectez les deux ports :
+   ```ios
+   SW1(config)# vlan 30
+   SW1(config-vlan)# name TERMINAUX-LAB
+   SW1(config)# interface range gi0/0 - 1
+   SW1(config-if-range)# switchport mode access
+   SW1(config-if-range)# switchport access vlan 30
+   SW1(config-if-range)# no shutdown
+   SW1# show vlan brief
+   ```
+   Adaptez les ports à ceux réellement câblés.
+3. Depuis PC-A, lancez `ping 192.0.2.20`, puis relevez la table avec
+   `SW1# show mac address-table dynamic`.
+4. Pour vérifier l’isolation, créez VLAN 40 (`vlan 40`, `name TEST-ISO`),
+   affectez temporairement PC-B à ce VLAN avec
+   `switchport access vlan 40` et relancez le ping. Notez le résultat, puis
+   remettez immédiatement le port dans le VLAN 30.
+5. Comparez les observations — adresse, VLAN, MAC apprise, connectivité —
+   avec les éléments qu’il faudrait inspecter dans un moteur de conteneurs;
+   ne prétendez pas que la maquette a exécuté un conteneur.
 
-## Atelier pratique GNS3 — Lab : Observer le réseau d'un conteneur local
+## Résultat à vérifier et livrable
 
+Les hôtes communiquent dans le VLAN 30, cessent de communiquer quand PC-B
+passe au VLAN 40, puis communiquent de nouveau après restauration. Remettez
+les sorties `show ip`, `show vlan brief`, la table MAC et un tableau
+« observation Cisco / notion de conteneur illustrée / limite ».
 
-**Scénario :** Une équipe doit isoler un équipement terminal virtuel (poste, VM, AP ou IoT) dans un VLAN et vérifier son accès au réseau local.
+## Dépannage et remise à zéro
 
-### Topologie et mise en place
-
-1. Créez `VPCS (hôte simulé) — SW1 (IOSvL2)`; pour tester la segmentation, ajoutez un second VPCS sur `Gi0/1`. GNS3 ne fournit pas de radio Wi-Fi, d’hyperviseur/overlay, de téléphone, d’alimentation PoE ni de comportement IoT réel : ici le VPCS représente seulement un hôte Ethernet.
-2. Sur le terminal VPCS, affectez `ip 192.0.2.10/24` (et `.20/24` au second), puis `show ip`. Utilisez les ports d’accès qui correspondent aux nœuds.
-
-### Configuration IOS / VPCS
-
-```ios
-SW1# configure terminal
-SW1(config)# vlan 30
-SW1(config-vlan)# name TERMINAUX-LAB
-SW1(config)# interface gi0/0
-SW1(config-if)# switchport mode access
-SW1(config-if)# switchport access vlan 30
-SW1(config-if)# no shutdown
-SW1(config)# end
-```
-
-`show vlan brief` doit associer `Gi0/0` au VLAN 30; `show mac address-table dynamic` apprend le MAC après le ping. Deux hôtes du VLAN 30 communiquent sans routage.
-
-### Dépannage et remise à zéro
-
-Dépannage : confirmez port/VLAN/adresse et que les deux hôtes sont dans le même sous-réseau. Retirez le câble virtuel et le VLAN de test, ou restaurez le projet sauvegardé; n’interprétez pas ce test comme validation de Wi-Fi/PoE.
+Vérifiez le câblage, les interfaces, le VLAN d’accès et les adresses. Pour
+réinitialiser, remettez le port de PC-B dans le VLAN 30, rétablissez ses
+paramètres IP et vérifiez le ping. Arrêtez le projet. Aucun conteneur, hôte
+Linux local ni service externe n’est utilisé.

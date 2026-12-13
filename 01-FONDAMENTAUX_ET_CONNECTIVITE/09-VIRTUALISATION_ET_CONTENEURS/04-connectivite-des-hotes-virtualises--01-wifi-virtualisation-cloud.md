@@ -33,11 +33,16 @@ Dans le panneau **Wireless** de l'AP, créez le SSID et la clé. Associez le cli
 4. Désactivez/réactivez le lien Ethernet AP–switch dans la maquette. Vérifiez l'association côté client, le ping de passerelle et le retour du service après rétablissement.
 5. Si les paramètres radio sont exposés, comparez deux emplacements/canaux dans le simulateur et relevez uniquement les valeurs observées. Packet Tracer ne mesure pas un environnement RF réel; n'inventez pas de portée ou débit.
 
-## Relevé pratique virtualisation / cloud
+## Observation complémentaire — responsabilité du service cloud
 
-1. Sur Linux, exécutez `systemd-detect-virt` et `lscpu | grep -E 'Hypervisor|Virtualization'`; sur Windows, ouvrez **Gestionnaire des tâches > Performances > CPU** et relevez la présence d'un hyperviseur. Consignez ce que le système rapporte. Si un hyperviseur de type 2 est déjà installé, démarrez une VM existante et relevez son interface/adresse réseau sans créer de VM ni changer les réglages de l'hôte.
-2. Dans une plateforme cloud d'apprentissage déjà fournie par votre cours, ouvrez une ressource de calcul ou une application d'exemple et relevez le panneau qui montre qui gère l'OS et qui gère l'application. À défaut d'accès cloud, utilisez la page de détails d'une VM locale et indiquez « cloud non disponible »; ne créez pas de ressource facturable.
-3. Remplissez un court relevé de mesures (outil, valeur/état, conclusion limitée à ce que l'outil a montré). Ce relevé remplace toute question d'exposé.
+Cette partie est facultative et ne remplace pas la maquette Cisco. Si le cours
+fournit déjà un environnement cloud pédagogique, consultez uniquement sa
+fiche de service ou son panneau de détails : relevez qui gère le système
+d’exploitation et qui gère l’application. N’ouvrez pas de compte, ne créez
+pas de ressource et ne saisissez aucune donnée personnelle. Sans accès
+fourni, inscrivez « service cloud non disponible » et comparez les modèles
+IaaS/PaaS/SaaS à partir du rappel du cours. Cette observation ne nécessite
+aucune commande Linux locale ni modification de poste.
 
 ## Dépannage attendu
 
@@ -58,30 +63,12 @@ Ajoutez un deuxième client au SSID `CCNA-LAB`. Laissez-le en DHCP, relevez son 
 
 Paramètres non secrets, pings/HTTP, panne introduite et rétablie, sortie Wi-Fi ou relevé de simulation. Ne rendez jamais la clé Wi-Fi ni une donnée de connexion personnelle.
 
-## Atelier pratique GNS3 — Lab 06 : Raccorder un client Wi-Fi et vérifier le service
+## Limites de simulation et remise à zéro
 
-**Scénario :** Une équipe doit isoler un équipement terminal virtuel (poste, VM, AP ou IoT) dans un VLAN et vérifier son accès au réseau local.
-
-### Topologie et mise en place
-
-1. Créez `VPCS (hôte simulé) — SW1 (IOSvL2)`; pour tester la segmentation, ajoutez un second VPCS sur `Gi0/1`. GNS3 ne fournit pas de radio Wi-Fi, d’hyperviseur/overlay, de téléphone, d’alimentation PoE ni de comportement IoT réel : ici le VPCS représente seulement un hôte Ethernet.
-2. Sur le terminal VPCS, affectez `ip 192.0.2.10/24` (et `.20/24` au second), puis `show ip`. Utilisez les ports d’accès qui correspondent aux nœuds.
-
-### Configuration IOS / VPCS
-
-```ios
-SW1# configure terminal
-SW1(config)# vlan 30
-SW1(config-vlan)# name TERMINAUX-LAB
-SW1(config)# interface gi0/0
-SW1(config-if)# switchport mode access
-SW1(config-if)# switchport access vlan 30
-SW1(config-if)# no shutdown
-SW1(config)# end
-```
-
-`show vlan brief` doit associer `Gi0/0` au VLAN 30; `show mac address-table dynamic` apprend le MAC après le ping. Deux hôtes du VLAN 30 communiquent sans routage.
-
-### Dépannage et remise à zéro
-
-Dépannage : confirmez port/VLAN/adresse et que les deux hôtes sont dans le même sous-réseau. Retirez le câble virtuel et le VLAN de test, ou restaurez le projet sauvegardé; n’interprétez pas ce test comme validation de Wi-Fi/PoE.
+La maquette Packet Tracer est l’environnement principal de ce TP. Elle permet
+d’observer association, adressage, DHCP et accès au service dans les limites
+des modèles disponibles; elle ne mesure pas un environnement radio réel.
+GNS3 ne simulant pas l’association Wi-Fi de ce scénario, n’utilisez pas de
+VPCS comme substitut pour conclure sur le SSID, la clé ou la radio. À la fin,
+remettez le client en DHCP, rétablissez la clé identique à l’AP et le lien
+Ethernet, supprimez les réglages de test et arrêtez la maquette.

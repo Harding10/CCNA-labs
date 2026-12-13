@@ -1,61 +1,65 @@
 **Niveau de difficulté : Intermédiaire**
 
-# Lab — Vérifier l'adressage réseau d'une machine virtuelle
+# Vérifier l’adressage d’un hôte virtuel dans une maquette Cisco
 
-## Objectif
+## Scénario
 
-Identifier l'interface virtuelle, son adresse IP, sa passerelle et ses
-voisins.
+Un poste virtuel ne joint pas sa passerelle. Relevez les mêmes éléments qu’un
+administrateur vérifierait sur une VM — interface, adresse, préfixe et
+passerelle — puis localisez la panne sans modifier une machine réelle.
 
-## Manipulations
+## Rappel minimal
 
-1. Démarrez une VM Linux sur un réseau host-only ou réseau de lab.
-2. Exécutez `ip link`, `ip address`, `ip route` et `ip neigh`.
-3. Identifiez l'interface virtuelle et le serveur DHCP éventuel.
-4. Pinguez la passerelle virtuelle. Si l'accès est prévu, testez ensuite
-   seulement une adresse autorisée.
-5. Comparez l'adresse de la VM à celle de l'hôte et vérifiez si elles sont
-   dans le même réseau.
+Un hôte a besoin d’une adresse unique, d’un préfixe cohérent et d’une
+passerelle joignable pour atteindre un autre réseau. Un VPCS représente ici
+un terminal IP; il ne simule ni système d’exploitation invité ni
+hyperviseur.
 
-Ne changez pas le réseau de la VM de laboratoire vers une interface pontée
-sans comprendre les services qui pourraient devenir accessibles au LAN.
+## Matériel, topologie et adressage
 
-## Résultat attendu
+Packet Tracer ou GNS3, un VPCS, un switch et un routeur Cisco simulé.
+Topologie `PC-A — S1 — R1`. PC-A : `192.0.2.10/24`, passerelle
+`192.0.2.1`; R1 G0/0 : `192.0.2.1/24`. Utilisez uniquement cette maquette
+isolée.
 
-Les commandes donnent l'adressage, la route par défaut et les voisins. Un
-échec de ping peut être dû à l'isolation ou à un pare-feu, pas uniquement à
-une mauvaise IP.
+Dans Packet Tracer, configurez le PC par **Desktop > IP Configuration**;
+les commandes VPCS ci-dessous s’appliquent à GNS3.
 
-## Remise
+## Étapes
 
-Joignez les sorties (en masquant toute information personnelle) et le schéma
-hôte / hyperviseur / VM / réseau virtuel.
+1. Créez la topologie et configurez PC-A :
+   ```text
+   PC-A> ip 192.0.2.10/24 192.0.2.1
+   PC-A> show ip
+   ```
+2. Configurez l’interface LAN de R1 :
+   ```ios
+   R1(config)# interface g0/0
+   R1(config-if)# ip address 192.0.2.1 255.255.255.0
+   R1(config-if)# no shutdown
+   R1# show ip interface brief
+   R1# show ip arp
+   ```
+3. Vérifiez l’état initial avec `PC-A> ping 192.0.2.1`. Notez l’adresse,
+   le préfixe et la passerelle affichés par `show ip`.
+4. Dans la maquette seulement, remplacez l’adresse du VPCS par
+   `192.0.3.10/24` avec la même passerelle, puis relancez le ping. Expliquez
+   pourquoi les deux hôtes ne partagent plus le même préfixe.
+5. Restaurez `PC-A> ip 192.0.2.10/24 192.0.2.1` et confirmez que le ping
+   fonctionne de nouveau.
 
-## Atelier pratique GNS3 — Lab : Vérifier l'adressage réseau d'une machine virtuelle
+## Résultat à vérifier et livrable
 
+Le ping réussit avec `192.0.2.10/24`, échoue avec le préfixe erroné, puis
+réussit après restauration. Remettez `show ip`, `show ip interface brief`,
+les trois résultats du ping et une fiche « symptôme / donnée vérifiée /
+conclusion ». Ne copiez pas de données issues d’un poste personnel.
 
-**Scénario :** Une équipe doit isoler un équipement terminal virtuel (poste, VM, AP ou IoT) dans un VLAN et vérifier son accès au réseau local.
+## Dépannage et remise à zéro
 
-### Topologie et mise en place
-
-1. Créez `VPCS (hôte simulé) — SW1 (IOSvL2)`; pour tester la segmentation, ajoutez un second VPCS sur `Gi0/1`. GNS3 ne fournit pas de radio Wi-Fi, d’hyperviseur/overlay, de téléphone, d’alimentation PoE ni de comportement IoT réel : ici le VPCS représente seulement un hôte Ethernet.
-2. Sur le terminal VPCS, affectez `ip 192.0.2.10/24` (et `.20/24` au second), puis `show ip`. Utilisez les ports d’accès qui correspondent aux nœuds.
-
-### Configuration IOS / VPCS
-
-```ios
-SW1# configure terminal
-SW1(config)# vlan 30
-SW1(config-vlan)# name TERMINAUX-LAB
-SW1(config)# interface gi0/0
-SW1(config-if)# switchport mode access
-SW1(config-if)# switchport access vlan 30
-SW1(config-if)# no shutdown
-SW1(config)# end
-```
-
-`show vlan brief` doit associer `Gi0/0` au VLAN 30; `show mac address-table dynamic` apprend le MAC après le ping. Deux hôtes du VLAN 30 communiquent sans routage.
-
-### Dépannage et remise à zéro
-
-Dépannage : confirmez port/VLAN/adresse et que les deux hôtes sont dans le même sous-réseau. Retirez le câble virtuel et le VLAN de test, ou restaurez le projet sauvegardé; n’interprétez pas ce test comme validation de Wi-Fi/PoE.
+Vérifiez d’abord l’état de G0/0, puis adresse, préfixe, passerelle et câble
+virtuel. La commande IOS attendue est `show ip interface brief`; si l’image
+ne reconnaît pas `g0/0`, relevez son nom avec `show ip interface brief` et
+adaptez. À la fin, rétablissez l’adresse initiale et arrêtez la maquette.
+Cette activité n’observe pas un hyperviseur réel ni les commandes d’un OS
+invité.

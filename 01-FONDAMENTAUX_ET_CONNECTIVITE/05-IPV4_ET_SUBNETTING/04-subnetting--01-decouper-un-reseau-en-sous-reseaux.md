@@ -16,8 +16,9 @@ routeur et à un PC dans deux sous-réseaux distincts.
 
 ## Validation
 
-1. Faites vos calculs sans simulateur, puis comparez avec une calculatrice
-   CIDR ou un script local.
+1. Faites les calculs à la main avant de construire la maquette; vérifiez
+   ensuite les résultats avec les adresses et préfixes configurés dans le
+   simulateur Cisco.
 2. Configurez les deux interfaces du routeur et les hôtes dans Packet Tracer.
 3. Vérifiez le ping local dans chaque sous-réseau.
 4. Testez le ping inter-réseaux avant et après configuration du routage.
@@ -33,31 +34,64 @@ dans chacun des deux sous-réseaux.
 Remettez le tableau des quatre blocs, la topologie et les tests avant/après
 routage. Les adresses utilisées sont réservées à la documentation.
 
-## Atelier pratique GNS3 — Lab : Découper un réseau IPv4 en sous-réseaux
+## Atelier pratique GNS3 — Découper `192.0.2.0/24` en quatre `/26`
 
+**Scénario :** Le laboratoire doit séparer deux équipes dans les premier et
+deuxième blocs `/26`; calculez les limites, configurez les deux LAN et
+vérifiez les adresses directement connectées.
 
-**Scénario :** Deux postes d’un même LAN reçoivent des IPv4 planifiées; le test révèle l’effet du préfixe et de la passerelle.
+### Matériel, topologie et plan d’adressage
 
-### Topologie et mise en place
+Utilisez GNS3 avec deux VPCS, deux switches IOSvL2 et un routeur IOSv,
+uniquement dans un projet isolé. Reliez `PC-A — SW1 — R1 G0/0` et
+`R1 G0/1 — SW2 — PC-B`.
 
-1. Ajoutez `R1 (IOSv) — SW1 (IOSvL2) — PC-A (VPCS) et PC-B (VPCS)` (IOSvL2 facultatif pour visualiser le port); placez les deux VPCS dans le même VLAN.
-2. Pour un LAN de documentation, assignez PC-A `192.0.2.10/24`, PC-B `192.0.2.20/24`; utilisez `show ip` pour contrôler adresse et préfixe.
+| Équipement | Adresse / préfixe | Rôle |
+|---|---|---|
+| R1 G0/0 | `192.0.2.1/26` | Passerelle équipe A |
+| PC-A | `192.0.2.10/26` | Hôte équipe A |
+| R1 G0/1 | `192.0.2.65/26` | Passerelle équipe B |
+| PC-B | `192.0.2.70/26` | Hôte équipe B |
 
-### Configuration IOS / VPCS
+Avant de configurer, calculez les adresses réseau, plages hôtes et
+broadcast des quatre blocs de `192.0.2.0/24`.
 
-```ios
-R1(config)# interface gi0/0
-R1(config-if)# ip address 192.0.2.1 255.255.255.0
-R1(config-if)# no shutdown
-```
+### Étapes et commandes
 
-```text
-PC-A> ip 192.0.2.10/24 192.0.2.1
-PC-B> ip 192.0.2.20/24 192.0.2.1
-```
+1. Configurez les VPCS :
+   ```text
+   PC-A> ip 192.0.2.10/26 192.0.2.1
+   PC-B> ip 192.0.2.70/26 192.0.2.65
+   PC-A> show ip
+   PC-B> show ip
+   ```
+2. Configurez les interfaces du routeur :
+   ```ios
+   R1(config)# interface g0/0
+   R1(config-if)# ip address 192.0.2.1 255.255.255.192
+   R1(config-if)# no shutdown
+   R1(config)# interface g0/1
+   R1(config-if)# ip address 192.0.2.65 255.255.255.192
+   R1(config-if)# no shutdown
+   R1# show ip interface brief
+   R1# show ip route
+   ```
+3. Vérifiez le ping vers chaque passerelle, puis depuis PC-A lancez
+   `ping 192.0.2.70`. Les préfixes sont directement connectés à R1; aucune
+   route statique n’est nécessaire.
+4. Comparez les résultats calculés à `show ip route` et expliquez pourquoi
+   `.64` est l’adresse réseau du deuxième bloc `/26`, pas une adresse hôte.
 
-`PC-A> ping 192.0.2.20` doit recevoir des réponses; `show ip` confirme le masque. Pour illustrer un mauvais masque, modifiez-le temporairement puis rétablissez `/24`.
+### Résultat, preuve et remise à zéro
+
+La table de R1 doit afficher `192.0.2.0/26` et `192.0.2.64/26` comme réseaux
+directement connectés; les deux passerelles et le ping inter-LAN répondent.
+Remettez le tableau des quatre blocs, `show ip route`, `show ip interface
+brief` et les résultats des pings.
 
 ### Dépannage et remise à zéro
 
-Dépannage : comparez réseau/préfixe, doublons IP et état des liens; `show mac address-table dynamic` sur SW1 doit apprendre les deux MAC après ping. Réinitialisez les VPCS avec `ip dhcp` ou fermez le projet.
+Vérifiez que le masque est `255.255.255.192`, que chaque hôte utilise la
+passerelle de son bloc et que les interfaces sont `up/up`. Réinitialisez
+les VPCS aux adresses du tableau, arrêtez le projet et ne reliez pas la
+maquette à un réseau réel.

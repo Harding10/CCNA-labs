@@ -1,63 +1,83 @@
 **Niveau de difficulté : Intermédiaire**
 
-# Raccorder une appliance réseau dans un VLAN de transit
+# Raccorder une appliance simulée dans un VLAN de transit
 
-## Objectifs pédagogiques
+## Scénario et objectif
 
-Réaliser les opérations propres à la notion de ce dossier, expliquer les décisions de commutation/routage et interpréter les preuves observées.
+Deux sous-réseaux doivent communiquer via un équipement de couche 3. Utilisez
+un routeur Cisco simulé comme appliance de transit, puis relevez les preuves
+de couche 2 et de routage. N’utilisez aucune appliance de production.
 
-## Prérequis et sécurité
+## Rappel minimal
 
-Connaître Ethernet, IPv4 et la navigation IOS utiles au thème. Travailler exclusivement dans Packet Tracer, GNS3 ou une maquette isolée; ne pas relier l’exercice à Internet ou à un réseau de production. Les noms d’interfaces et certaines commandes varient selon le modèle; vérifier leur disponibilité avant usage.
+Une appliance raccordée à un VLAN de transit possède une interface dans ce
+segment; la communication vers d’autres réseaux dépend de ses routes et de
+la configuration des équipements voisins. Ce TP illustre le transit IP, pas
+les fonctions propres à un pare-feu, IDS ou équipement propriétaire.
 
-## Topologie et adressage
+## Matériel, topologie et adressage
 
-PC VLAN 10 192.0.2.10/24; S1 Fa0/24 VLAN 100 transit vers R1 G0/0 192.0.2.1/24; réseau aval 198.51.100.0/24 simulé.
+GNS3 ou Packet Tracer : `PC-A — SW1 — R1 — PC-B`; PC-A sur SW1 Gi0/0 et
+R1 G0/0 sur SW1 Gi0/1. PC-A
+`192.0.2.10/24`, R1 G0/0 `192.0.2.1/24`; R1 G0/1 `198.51.100.1/24`,
+PC-B `198.51.100.10/24`. Les deux ports du switch et l’interface LAN de R1
+sont dans VLAN 10; toute la maquette reste isolée.
 
-## Configuration de départ
+Dans Packet Tracer, configurez les PC via **Desktop > IP Configuration**;
+les commandes `ip` ci-dessous sont celles des VPCS sous GNS3.
 
-Créer VLAN 10/100; port appliance access VLAN 100 si non taggé; IP/routes uniquement dans Packet Tracer/GNS3 isolé.
+## Étapes
 
-## Manipulations
+1. Configurez les deux VPCS :
+   ```text
+   PC-A> ip 192.0.2.10/24 192.0.2.1
+   PC-B> ip 198.51.100.10/24 198.51.100.1
+   ```
+   Créez VLAN
+   10 et placez les ports reliés à PC-A et R1 G0/0 dans ce VLAN :
+   ```ios
+   SW1(config)# vlan 10
+   SW1(config-vlan)# name TRANSIT-LAB
+   SW1(config)# interface gi0/0
+   SW1(config-if)# switchport mode access
+   SW1(config-if)# switchport access vlan 10
+   SW1(config-if)# no shutdown
+   SW1(config)# interface gi0/1
+   SW1(config-if)# switchport mode access
+   SW1(config-if)# switchport access vlan 10
+   SW1(config-if)# no shutdown
+   SW1(config)# end
+   ```
+   Les ports doivent correspondre au câblage réel de la maquette.
+2. Configurez R1 :
+   ```ios
+   R1(config)# interface g0/0
+   R1(config-if)# ip address 192.0.2.1 255.255.255.0
+   R1(config-if)# no shutdown
+   R1(config)# interface g0/1
+   R1(config-if)# ip address 198.51.100.1 255.255.255.0
+   R1(config-if)# no shutdown
+   R1# show ip interface brief
+   R1# show ip route
+   ```
+3. Depuis PC-A, testez dans l’ordre `ping 192.0.2.1`, puis
+   `ping 198.51.100.10`. Vérifiez la table de commutation avec
+   `SW1# show mac address-table dynamic`.
+4. Arrêtez temporairement G0/1 avec `shutdown`, répétez le test vers PC-B,
+   puis restaurez `no shutdown`. Notez les changements dans `show ip
+   interface brief` et confirmez le retour du ping.
+5. Décrivez quelles preuves seraient nécessaires pour tester un pare-feu
+   réel; ne présentez pas le routeur IOS comme un pare-feu équivalent.
 
-1. Étiqueter interfaces inside/transit; confirmer câblage.
-2. Configurer IP/route retour.
-3. Tester voisin direct puis réseau aval; consulter ARP/routes.
-4. Confirmer que l’interface outside ne rejoint aucun réseau réel.
+## Résultat, preuve et limites
 
-## Vérification et résultats attendus
+Le ping passerelle réussit; le ping distant réussit lorsque les deux
+interfaces de R1 sont actives et échoue pendant l’arrêt de G0/1. Remettez
+le schéma, les sorties de routage/état, les tests et les limites de
+l’émulation.
 
-Port dans VLAN transit, adjacence et routes présentes; panne de route différenciée d’une panne L2.
+## Dépannage et remise à zéro
 
-## Livrable
-
-Plan interfaces/VLAN/IP, routes, résultats et attestation d’isolation.
-
-## Atelier pratique GNS3 — Raccorder une appliance réseau dans un VLAN de transit
-
-
-**Scénario :** Une équipe doit isoler un équipement terminal virtuel (poste, VM, AP ou IoT) dans un VLAN et vérifier son accès au réseau local.
-
-### Topologie et mise en place
-
-1. Créez `VPCS (hôte simulé) — SW1 (IOSvL2)`; pour tester la segmentation, ajoutez un second VPCS sur `Gi0/1`. GNS3 ne fournit pas de radio Wi-Fi, d’hyperviseur/overlay, de téléphone, d’alimentation PoE ni de comportement IoT réel : ici le VPCS représente seulement un hôte Ethernet.
-2. Sur le terminal VPCS, affectez `ip 192.0.2.10/24` (et `.20/24` au second), puis `show ip`. Utilisez les ports d’accès qui correspondent aux nœuds.
-
-### Configuration IOS / VPCS
-
-```ios
-SW1# configure terminal
-SW1(config)# vlan 30
-SW1(config-vlan)# name TERMINAUX-LAB
-SW1(config)# interface gi0/0
-SW1(config-if)# switchport mode access
-SW1(config-if)# switchport access vlan 30
-SW1(config-if)# no shutdown
-SW1(config)# end
-```
-
-`show vlan brief` doit associer `Gi0/0` au VLAN 30; `show mac address-table dynamic` apprend le MAC après le ping. Deux hôtes du VLAN 30 communiquent sans routage.
-
-### Dépannage et remise à zéro
-
-Dépannage : confirmez port/VLAN/adresse et que les deux hôtes sont dans le même sous-réseau. Retirez le câble virtuel et le VLAN de test, ou restaurez le projet sauvegardé; n’interprétez pas ce test comme validation de Wi-Fi/PoE.
+Vérifiez VLAN, état des interfaces, adresses et passerelles. Restaurez G0/1
+avec `no shutdown`, contrôlez `show ip interface brief`, puis arrêtez le
+projet. Les réseaux ne doivent pas être reliés à un LAN réel.

@@ -1,71 +1,58 @@
 **Niveau de difficulté : Junior**
 
-# Lab — Analyser une trame Ethernet
+# Analyser une trame Ethernet dans une maquette
+
+## Scénario
+
+Comparez une trame de résolution ARP et une trame ICMP dans un LAN Cisco
+isolé. Identifiez les adresses MAC et le protocole encapsulé, puis reliez
+ces valeurs aux adresses IP.
 
 ## Objectif
 
-Repérer les champs Ethernet visibles dans une capture locale et distinguer
-l'adresse MAC de l'adresse IP.
+Repérer les champs visibles d’une trame Ethernet II sans capturer le trafic
+d’un hôte ou d’un réseau externe.
 
-## Manipulations
+## Matériel, topologie et adressage
 
-Sur votre propre ordinateur ou une maquette autorisée :
+Packet Tracer ou GNS3, un switch Cisco simulé et deux VPCS. Topologie
+`PC-A — SW1 — PC-B`; PC-A `192.0.2.10/24`, PC-B `192.0.2.20/24`, même
+VLAN. Les adresses sont réservées à la documentation.
 
-1. Démarrez une capture Wireshark sur une interface Ethernet active.
-2. Pinguez la passerelle locale pour générer du trafic. Filtrez avec `arp or
-   icmp`.
-3. Ouvrez une trame Ethernet II et relevez MAC source, MAC destination et le
-   type de protocole encapsulé, si Wireshark l'affiche.
-4. Ouvrez le paquet IP/ICMP encapsulé et relevez les adresses IP source et
-   destination.
-5. Comparez une trame ARP et une trame ICMP; notez que les champs internes ne
-   sont pas les mêmes.
+Dans Packet Tracer, configurez les PC via **Desktop > IP Configuration**;
+la syntaxe `ip` est pour les VPCS de GNS3.
 
-Ne capturez que le trafic de votre appareil ou d'un environnement pour lequel
-vous avez une autorisation.
+## Étapes
 
-## Grille
+1. Dans Packet Tracer, passez en **Simulation** et filtrez ARP et ICMP. Dans
+   GNS3, démarrez une capture Wireshark uniquement sur le lien PC-A–SW1 ou
+   PC-B–SW1 de votre projet.
+2. Configurez les VPCS (`PC-A> ip 192.0.2.10/24`,
+   `PC-B> ip 192.0.2.20/24`), puis depuis PC-A lancez
+   `ping 192.0.2.20`. Laissez le premier échange ARP apparaître avant ICMP.
+3. Ouvrez une trame ARP et une trame ICMP; relevez les champs disponibles :
 
-| Capture | MAC source | MAC destination | Contenu ou protocole indiqué |
-|---|---|---|---|
-| ARP | | | |
-| ICMP | | | |
+   | Trame | MAC source | MAC destination | Type / protocole | IP source/destination |
+   |---|---|---|---|---|
+   | ARP | | | | |
+   | ICMP dans Ethernet | | | | |
 
-## Résultat attendu
+4. Comparez les MAC source/destination aux ports appris avec
+   `SW1# show mac address-table dynamic`.
+5. Dans GNS3, si une capture n’affiche pas tous les champs ou si le modèle
+   ne permet pas de décoder le paquet, notez exactement la limite; n’inférez
+   pas les champs absents.
 
-Les MAC identifient les interfaces sur le lien local; les IP identifient les
-extrémités logiques du paquet. Pour joindre un réseau distant, les MAC sont
-celles du lien courant et non nécessairement celles des hôtes finaux.
+## Résultat attendu et livrable
 
-## Remise
+La trame Ethernet transporte le protocole indiqué par son champ type; la
+trame locale contient les MAC des interfaces du segment, tandis que les IP
+indiquent les extrémités logiques du paquet. Remettez la grille et deux
+captures ou vues Simulation annotées.
 
-Joignez deux captures annotées ou les détails de paquets, puis résumez la
-différence entre adresse MAC et adresse IP.
+## Dépannage et remise à zéro
 
-## Atelier pratique GNS3 — Lab — Analyser une trame Ethernet
-
-
-**Scénario :** Deux postes du même VLAN échangent un ping; relevez la preuve concrète liée à l’apprentissage et la transmission Ethernet.
-
-### Topologie et mise en place
-
-1. Dans GNS3, ajoutez `PC-A (VPCS) — SW1 (IOSvL2) — PC-B (VPCS)`, câblez les VPCS sur `Gi0/0` et `Gi0/1` et vérifiez les noms réels avec `show interfaces status`.
-2. Dans VPCS, saisissez `ip 192.0.2.10/24` et `ip 192.0.2.20/24`; lancez une capture GNS3 sur le lien seulement si vous devez analyser les champs d’une trame.
-
-### Configuration IOS / VPCS
-
-```ios
-SW1# configure terminal
-SW1(config)# interface range gi0/0 - 1
-SW1(config-if-range)# switchport mode access
-SW1(config-if-range)# switchport access vlan 1
-SW1(config-if-range)# no shutdown
-SW1(config)# end
-SW1# show mac address-table dynamic
-```
-
-PC-A `ping 192.0.2.20` reçoit des réponses; `show mac address-table dynamic` apprend les deux MAC sur les ports attendus. Une capture de lien GNS3 montre Ethernet/IP/ICMP selon les détails réellement disponibles.
-
-### Dépannage et remise à zéro
-
-Si le ping échoue, vérifiez `show interfaces status`, même VLAN, masque et table MAC. Fermez la capture, remettez les ports en VLAN initial et arrêtez la maquette; le switch virtuel ne simule pas les caractéristiques physiques du média.
+Vérifiez IP, masque, VLAN et état des liens virtuels. Si aucune trame
+n’apparaît, relancez le ping après avoir activé la capture sur le bon lien.
+Arrêtez la capture et la maquette à la fin; ne démarrez pas Wireshark sur une
+interface réelle pour cet exercice.

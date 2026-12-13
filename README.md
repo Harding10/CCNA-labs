@@ -10,10 +10,10 @@ les objectifs numérotés et les dossiers associés.
 
 ## Bien commencer
 
-1. Choisissez un domaine dans le [parcours CCNA](#parcours-ccna).
-2. Ouvrez le README du domaine, puis celui du thème qui vous intéresse.
-3. Suivez l'énoncé du lab : scénario, topologie, configuration et vérifications.
-4. Consultez le corrigé après avoir essayé de réaliser le lab.
+1. Commencez par le domaine [Fondamentaux et connectivité](./01-FONDAMENTAUX_ET_CONNECTIVITE/README.md), placé en premier pour apprendre les bases.
+2. Dans son README, suivez le parcours conseillé et commencez par le lab [Premier ping local](./01-FONDAMENTAUX_ET_CONNECTIVITE/07-ARP_ET_ICMP/04-ping--01-ping-local.md).
+3. Dans chaque thème, ouvrez son README, réalisez l'énoncé d'un lab et consultez le corrigé après votre essai.
+4. Passez ensuite aux autres domaines du [parcours CCNA](#parcours-ccna).
 
 Pour planifier l'apprentissage, consultez la [feuille de route](./FEUILLE_DE_ROUTE.md),
 le [programme de référence](./PROGRAMME_OFFICIEL_CCNA_V2.md) et le
@@ -31,9 +31,12 @@ le [programme de référence](./PROGRAMME_OFFICIEL_CCNA_V2.md) et le
 8. [Automatisation et IA](./08-AUTOMATISATION_ET_IA/)
 9. [IPv6](./09-IPV6/)
 
-### Quelques labs pour démarrer
+### Premier lab conseillé
 
-- [Premier ping local](./01-FONDAMENTAUX_ET_CONNECTIVITE/07-ARP_ET_ICMP/04-ping--01-ping-local.md)
+- [Premier ping local — commencez ici](./01-FONDAMENTAUX_ET_CONNECTIVITE/07-ARP_ET_ICMP/04-ping--01-ping-local.md)
+
+### Autres labs pour découvrir le parcours
+
 - [Ping vers une passerelle](./01-FONDAMENTAUX_ET_CONNECTIVITE/06-PASSERELLE_ET_CONNECTIVITE/03-connectivite-distante--01-ping-passerelle.md)
 - [VLAN et trunk 802.1Q](./02-COMMUTATION_ET_ACCES_RESEAU/03-TRUNK_802_1Q/02-configuration-trunk--01-vlan-trunks.md)
 - [DHCP simple](./04-SERVICES_RESEAU/01-DHCPV4/01-pool-dhcp--01-dhcp-simple.md)
@@ -49,6 +52,28 @@ adapté à la difficulté.
   interpréter les résultats des commandes.
 - **Avancé** : scénarios intégrés, dépannage, sécurité ou automatisation; le
   diagnostic et les validations sont à justifier.
+
+## Apprendre surtout par la pratique
+
+Le parcours privilégie les manipulations : la théorie doit rester courte et
+servir directement à comprendre l'exercice. Pour chaque thème, choisis une
+fiche, prépare la maquette, suis les étapes, exécute les commandes, observe les
+résultats puis explique ce que tu as constaté. La correction sert à comparer
+après ton essai, pas à remplacer la pratique.
+
+Une fiche guidée devrait, selon le sujet, contenir :
+
+1. le niveau et le but de l'exercice;
+2. un rappel minimum pour savoir quoi faire;
+3. le scénario, le matériel, la topologie et les adresses;
+4. les étapes concrètes et les commandes à saisir;
+5. les résultats à vérifier et les preuves à relever;
+6. un dépannage de base et la remise à l'état initial.
+
+Si une manipulation ne peut pas être réalisée dans Packet Tracer ou GNS3,
+la fiche doit l'expliquer clairement et proposer une activité pratique
+pertinente dans l'environnement indiqué, plutôt qu'une longue explication
+théorique seule.
 
 ## Environnements et sécurité
 

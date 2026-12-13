@@ -1,65 +1,73 @@
 **Niveau de difficulté : Junior**
 
-# Lab — Comparer les modèles OSI et TCP/IP
+# Comparer les modèles OSI et TCP/IP dans Packet Tracer
 
-## Objectif
+## Scénario
 
-Classer les protocoles utilisés dans un test local et dans une requête Web
-selon les modèles OSI et TCP/IP.
+Vous devez expliquer les informations échangées lorsqu’un poste envoie un
+ping puis ouvre une page Web sur un serveur du même LAN. Observez les PDU
+dans une maquette Cisco et associez chaque protocole à ses couches.
 
-## Manipulations
+## Objectifs
 
-1. Réalisez un ping autorisé vers `127.0.0.1`. Associez ICMP à la couche
-   Internet du modèle TCP/IP et à la couche réseau OSI.
-2. Sur un hôte Linux avec Python 3, lancez `python3 -m http.server 8000
-   --bind 127.0.0.1`, puis ouvrez `http://127.0.0.1:8000/` depuis le même
-   hôte. Arrêtez le serveur avec Ctrl+C.
-3. Si disponible, capturez le trafic loopback avec Wireshark ou
-   `sudo tcpdump -ni lo 'tcp port 8000'`. Identifiez HTTP, TCP et IP.
-4. Complétez la grille :
+- Associer Ethernet, IP, ICMP, TCP et HTTP aux fonctions des deux modèles.
+- Distinguer une couche du modèle d’un protocole réellement visible.
+- Expliquer pourquoi les couches OSI et TCP/IP ne se découpent pas
+  exactement de la même façon.
 
-| Fonction observée | Exemple | TCP/IP | OSI |
-|---|---|---|---|
-| Application | HTTP | Application | Application |
-| Transport fiable | TCP | Transport | Transport |
-| Adressage logique | IPv4/IPv6 | Internet | Réseau |
-| Trame locale | Ethernet, si capturée | Accès réseau | Liaison |
+## Rappel minimal
 
-## Résultat attendu
+| TCP/IP | Correspondance OSI usuelle |
+|---|---|
+| Application | Application, présentation, session |
+| Transport | Transport |
+| Internet | Réseau |
+| Accès réseau | Liaison et physique |
 
-Les deux modèles décrivent des fonctions qui se recouvrent, mais ne regroupent
-pas toujours les couches de la même façon. Une capture loopback ne prouve pas
-le passage sur une trame Ethernet physique.
+Ce regroupement est un modèle pédagogique; il ne signifie pas que chaque
+protocole occupe une seule couche OSI dans tous les cas.
 
-## Remise
+## Matériel, topologie et adressage
 
-Conservez la grille et une capture ou sortie annotée. Précisez les éléments
-non visibles dans votre environnement.
+Packet Tracer, un switch 2960, PC-A et Server-PT dans le même VLAN. PC-A :
+`192.0.2.10/24`; serveur : `192.0.2.20/24`. Aucun routeur ni accès externe.
+Les adresses sont réservées à la documentation.
 
-## Atelier pratique GNS3 — Lab — Comparer les modèles OSI et TCP/IP
+## Étapes
 
+1. Construisez `PC-A — SW1 — Server-PT` et configurez les deux IP dans
+   Desktop > IP Configuration.
+2. Sur Server-PT, ouvrez **Services > HTTP** et activez HTTP. Dans
+   **Services > DNS**, si vous testez aussi la résolution de noms, ajoutez
+   `web.lab` → `192.0.2.20`; sinon, utilisez directement l’adresse IP.
+3. Dans PC-A, ouvrez **Desktop > Command Prompt**, lancez
+   `ping 192.0.2.20`, puis ouvrez **Web Browser** vers
+   `http://192.0.2.20`.
+4. Passez en **Simulation**. Filtrez l’affichage sur ARP, ICMP, TCP et HTTP,
+   puis relancez ping et HTTP. Ouvrez chaque PDU et relevez les informations
+   affichées par Packet Tracer dans les vues OSI et Inbound/Outbound PDU.
+5. Complétez cette grille avec les observations de la maquette :
 
-**Scénario :** Deux postes du même VLAN échangent un ping; relevez la preuve concrète liée à l’encapsulation/couche décrite par cette leçon.
+   | Fonction | Protocole observé | Couche TCP/IP | Couche(s) OSI |
+   |---|---|---|---|
+   | Application Web | HTTP | Application | Application |
+   | Transport Web | TCP | Transport | Transport |
+   | Test de connectivité | ICMP | Internet | Réseau |
+   | Livraison locale | Ethernet / ARP | Accès réseau | Liaison / physique |
 
-### Topologie et mise en place
+6. Notez les champs réellement visibles (MAC, IP, ports si présents) et
+   distinguez-les des fonctions théoriques que le simulateur ne montre pas.
 
-1. Dans GNS3, ajoutez `PC-A (VPCS) — SW1 (IOSvL2) — PC-B (VPCS)`, câblez les VPCS sur `Gi0/0` et `Gi0/1` et vérifiez les noms réels avec `show interfaces status`.
-2. Dans VPCS, saisissez `ip 192.0.2.10/24` et `ip 192.0.2.20/24`; lancez une capture GNS3 sur le lien seulement si vous devez analyser les champs d’une trame.
+## Résultat attendu et livrable
 
-### Configuration IOS / VPCS
+Le ping produit des PDU ICMP; l’accès à la page produit une séquence TCP puis
+HTTP. Remettez le schéma, la grille remplie et une capture ou transcription
+annotée d’un PDU. Une vue OSI de Packet Tracer est une représentation
+pédagogique et non une capture physique.
 
-```ios
-SW1# configure terminal
-SW1(config)# interface range gi0/0 - 1
-SW1(config-if-range)# switchport mode access
-SW1(config-if-range)# switchport access vlan 1
-SW1(config-if-range)# no shutdown
-SW1(config)# end
-SW1# show mac address-table dynamic
-```
+## Dépannage et remise à zéro
 
-PC-A `ping 192.0.2.20` reçoit des réponses; `show mac address-table dynamic` apprend les deux MAC sur les ports attendus. Une capture de lien GNS3 montre Ethernet/IP/ICMP selon les détails réellement disponibles.
-
-### Dépannage et remise à zéro
-
-Si le ping échoue, vérifiez `show interfaces status`, même VLAN, masque et table MAC. Fermez la capture, remettez les ports en VLAN initial et arrêtez la maquette; le switch virtuel ne simule pas les caractéristiques physiques du média.
+Vérifiez les adresses et masques, l’état des interfaces, le service HTTP et
+le filtre Simulation. Réinitialisez la simulation, restaurez les adresses
+du tableau, désactivez les services inutilisés et arrêtez le projet. Ne
+connectez pas la maquette à un réseau réel.

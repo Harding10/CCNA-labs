@@ -1,63 +1,61 @@
 **Niveau de difficulté : Intermédiaire**
 
-# Relier un point d’accès à un VLAN de lab
+# Raccorder le port filaire d’un point d’accès à un VLAN de lab
 
-## Objectifs pédagogiques
+## Scénario et objectif
 
-Réaliser les opérations propres à la notion de ce dossier, expliquer les décisions de commutation/routage et interpréter les preuves observées.
+Un AP autonome à SSID unique doit être raccordé à un VLAN de laboratoire.
+Configurez le port filaire de gestion comme port access, puis vérifiez
+l’apprentissage L2. La maquette ne doit pas être raccordée à un AP réel.
 
-## Prérequis et sécurité
+## Rappel minimal
 
-Connaître Ethernet, IPv4 et la navigation IOS utiles au thème. Travailler exclusivement dans Packet Tracer, GNS3 ou une maquette isolée; ne pas relier l’exercice à Internet ou à un réseau de production. Les noms d’interfaces et certaines commandes varient selon le modèle; vérifier leur disponibilité avant usage.
+Pour un AP à SSID unique, le lien vers le switch peut être un port access
+du VLAN correspondant. Plusieurs SSID/VLAN nécessitent une prise en charge
+du trunk par l’AP et le switch; ne la présumez pas.
 
-## Topologie et adressage
+## Matériel, topologie et adressage
 
-AP S1 Fa0/8, SSID LAB-INVITES VLAN 50, client 192.0.2.10/24; réseau isolé sans Internet.
+GNS3 ou Packet Tracer, switch Cisco simulé, deux VPCS. Topologie
+`PC-MGMT — SW1 Gi0/0` et `PC-CLIENT — SW1 Gi0/1`; VLAN 50. Adresse de
+gestion représentée par PC-MGMT `192.0.2.10/24`, client simulé
+`192.0.2.20/24`. Aucun signal radio n’est nécessaire.
 
-## Configuration de départ
+Dans Packet Tracer, utilisez deux PC et configurez-les via **Desktop > IP
+Configuration**; les commandes VPCS sont réservées à GNS3.
 
-Pour un SSID: port access VLAN 50; créer VLAN. Pour multi-SSID taggé, trunk seulement si AP/vSwitch le supportent; SSID de test WPA2.
+## Étapes
 
-## Manipulations
+1. Créez VLAN 50 et configurez les deux ports :
+   ```ios
+   SW1(config)# vlan 50
+   SW1(config-vlan)# name WLAN-LAB
+   SW1(config)# interface range gi0/0 - 1
+   SW1(config-if-range)# switchport mode access
+   SW1(config-if-range)# switchport access vlan 50
+   SW1(config-if-range)# no shutdown
+   SW1# show vlan brief
+   SW1# show interfaces status
+   ```
+2. Affectez les IP aux VPCS avec `ip 192.0.2.10/24` et
+   `ip 192.0.2.20/24`; lancez `PC-MGMT> ping 192.0.2.20`.
+3. Relevez `SW1# show mac address-table dynamic`; vérifiez que les deux
+   MAC sont apprises sur les ports prévus.
+4. Déplacez Gi0/1 dans VLAN 60 et vérifiez l’échec du ping. Restaurez le
+   port dans VLAN 50 et confirmez le retour du ping.
+5. Écrivez les commandes et preuves nécessaires à un véritable AP
+   multi-SSID/taggé, mais marquez cette partie « non testée » : elle dépend
+   du modèle et n’est pas reproduite par ces VPCS.
 
-1. Créer SSID isolé et clé de test non réutilisée.
-2. Associer client et attribuer IP de lab.
-3. Vérifier VLAN/port et MAC apprise.
-4. Tester ressource locale; comparer access et trunk multi-SSID.
+## Résultat, preuve et limites
 
-## Vérification et résultats attendus
+Les deux hôtes communiquent lorsqu’ils sont dans le VLAN 50 et sont isolés
+après le changement de VLAN. Remettez le plan de ports/VLAN, les sorties et
+les résultats du ping. GNS3 ne simule ni association Wi-Fi, ni chiffrement,
+ni portée radio; cette activité teste uniquement le raccordement Ethernet.
 
-Client associé et dans VLAN 50; seules ressources du lab attendues, aucune connexion Wi-Fi réelle requise.
+## Dépannage et remise à zéro
 
-## Livrable
-
-Paramètres non secrets, plan IP/VLAN, preuves d’association/connectivité; ne pas livrer de clé réutilisable.
-
-## Atelier pratique GNS3 — Relier un point d’accès à un VLAN de lab
-
-
-**Scénario :** Une équipe doit isoler un équipement terminal virtuel (poste, VM, AP ou IoT) dans un VLAN et vérifier son accès au réseau local.
-
-### Topologie et mise en place
-
-1. Créez `VPCS (hôte simulé) — SW1 (IOSvL2)`; pour tester la segmentation, ajoutez un second VPCS sur `Gi0/1`. GNS3 ne fournit pas de radio Wi-Fi, d’hyperviseur/overlay, de téléphone, d’alimentation PoE ni de comportement IoT réel : ici le VPCS représente seulement un hôte Ethernet.
-2. Sur le terminal VPCS, affectez `ip 192.0.2.10/24` (et `.20/24` au second), puis `show ip`. Utilisez les ports d’accès qui correspondent aux nœuds.
-
-### Configuration IOS / VPCS
-
-```ios
-SW1# configure terminal
-SW1(config)# vlan 30
-SW1(config-vlan)# name TERMINAUX-LAB
-SW1(config)# interface gi0/0
-SW1(config-if)# switchport mode access
-SW1(config-if)# switchport access vlan 30
-SW1(config-if)# no shutdown
-SW1(config)# end
-```
-
-`show vlan brief` doit associer `Gi0/0` au VLAN 30; `show mac address-table dynamic` apprend le MAC après le ping. Deux hôtes du VLAN 30 communiquent sans routage.
-
-### Dépannage et remise à zéro
-
-Dépannage : confirmez port/VLAN/adresse et que les deux hôtes sont dans le même sous-réseau. Retirez le câble virtuel et le VLAN de test, ou restaurez le projet sauvegardé; n’interprétez pas ce test comme validation de Wi-Fi/PoE.
+Vérifiez port, état, VLAN d’accès et IP. Réaffectez Gi0/1 à VLAN 50, vérifiez
+le ping et arrêtez le projet. N’utilisez pas de SSID ou de clé d’un réseau
+réel; aucune diffusion radio n’est effectuée.

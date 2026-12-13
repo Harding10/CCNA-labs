@@ -19,12 +19,16 @@ les exercices de dépannage.
 
 ## Méthode pour chaque notion
 
-1. Lire l'objectif et vérifier les prérequis du lab.
-2. Dessiner ou ouvrir la topologie et relever les interfaces réellement disponibles.
-3. Tenter la configuration sans recopier la correction.
-4. Vérifier avec les commandes `show`, `ping`, `traceroute` ou une capture.
-5. Si le lab le prévoit, injecter une panne uniquement dans la maquette, la diagnostiquer et la corriger.
-6. Noter les résultats et remettre l'environnement dans son état initial.
+1. Lis seulement le rappel nécessaire et l'objectif; vérifie les prérequis.
+2. Construis ou ouvres la topologie de labo et relève les interfaces réelles.
+3. Suis l'exercice guidé en saisissant toi-même les commandes; ne commence pas
+   par recopier la correction.
+4. Vérifie le résultat avec `show`, `ping`, `traceroute` ou une capture, et
+   note les preuves.
+5. Si le lab prévoit une panne, introduis-la uniquement dans la maquette,
+   diagnostique-la et corrige-la.
+6. Compare ensuite avec la correction et remets l'environnement à l'état
+   initial.
 
 Les dossiers `10-LABORATOIRES` et leurs équivalents regroupent les emplacements
 communs pour les énoncés/corrigés intégrateurs. Les fiches spécifiques restent

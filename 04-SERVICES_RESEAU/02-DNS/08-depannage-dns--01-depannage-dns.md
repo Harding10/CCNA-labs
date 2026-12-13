@@ -5,7 +5,7 @@
 
 ## Scénario
 
-Dans un segment GNS3 isolé, R1 (`192.0.2.1/24`) fournit une résolution locale à PC-A (VPCS, `192.0.2.10/24`) ; la mission porte sur « diagnostiquer une zone dns incorrecte sans contacter de DNS externe ».
+Dans une maquette GNS3 isolée, IOSv R1 et SW1 forment le réseau Cisco; PC-A (VM Linux cliente) et DNS1 (VM Linux avec BIND 9) sont raccordés à SW1. La mission porte sur « diagnostiquer une zone dns incorrecte sans contacter de DNS externe ».
 
 ## Objectifs
 
@@ -15,10 +15,23 @@ Dans un segment GNS3 isolé, R1 (`192.0.2.1/24`) fournit une résolution locale 
 
 ## Prérequis
 
-BIND 9 déjà installé sur DNS1 et une zone `lab.test` de laboratoire. Travaillez
-sur cette maquette isolée et gardez une copie du fichier initial.
+Dans GNS3, utilisez un IOSv R1, un commutateur IOSvL2 SW1, une VM Linux DNS1 avec BIND 9 et une VM cliente Linux PC-A avec `dig`. Les deux VM doivent être raccordées au réseau isolé de SW1; elles jouent uniquement les rôles de serveur et client de la maquette Cisco. Installez `bind9`/`dnsutils` sur DNS1 et `dnsutils` sur PC-A si nécessaire. N’ajoutez aucun nœud Cloud/NAT et n’envoyez aucune requête vers Internet.
 
 ## Topologie et adressage
+
+**Maquette Cisco/GNS3 obligatoire :** reliez R1 (IOSv G0/0), SW1 (IOSvL2), PC-A et DNS1 dans un projet sans Cloud/NAT. Placez les deux VM Linux sur le même LAN de laboratoire que R1; PC-A utilise `192.0.2.10/24`, DNS1 `192.0.2.53/24` et R1 G0/0 `192.0.2.1/24`. Configurez R1 depuis sa console :
+
+```ios
+configure terminal
+interface GigabitEthernet0/0
+ ip address 192.0.2.1 255.255.255.0
+ no shutdown
+end
+show ip interface brief
+```
+
+Configurez la passerelle `192.0.2.1` sur PC-A et DNS1. Si cette fiche teste IPv6, raccordez aussi les deux VM sur le même VLAN IPv6 de documentation et configurez le préfixe indiqué ci-dessous sur R1. Le service DNS autoritaire/récursif est fourni par la VM DNS1; le routeur IOS reste le réseau Cisco de la maquette, il ne remplace pas BIND.
+
 
 ```text
 Client 192.0.2.10 ── L2 ── DNS1 192.0.2.53

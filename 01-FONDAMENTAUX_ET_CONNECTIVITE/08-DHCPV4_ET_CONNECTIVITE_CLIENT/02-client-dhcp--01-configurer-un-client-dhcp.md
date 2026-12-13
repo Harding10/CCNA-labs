@@ -7,25 +7,28 @@
 Demander une configuration réseau automatiquement et vérifier l'adresse, la
 passerelle et le DNS reçus.
 
-## Manipulations
+## Matériel, topologie et manipulations
 
-1. Dans Packet Tracer, sélectionnez **Desktop > IP Configuration > DHCP**.
-2. Dans une VM Linux de laboratoire, affichez l'interface avec `ip address`
-   et la route avec `ip route`; configurez l'interface de la VM par
-   l'interface de gestion de l'hyperviseur pour utiliser DHCP.
-3. Vérifiez que le client reçoit une adresse, un préfixe/masque, une route par
-   défaut et, si fourni, un serveur DNS.
-4. Pinguez d'abord la passerelle; ne testez un nom DNS qu'après avoir confirmé
-   la connectivité IP.
-5. Comparez au mode statique, puis remettez DHCP.
+Utilisez Packet Tracer avec un PC, un switch et un routeur Cisco configuré
+comme serveur DHCP, ou GNS3 avec un VPCS et un routeur IOS. La maquette doit
+rester isolée. Avec Packet Tracer, sélectionnez **Desktop > IP Configuration
+> DHCP**; avec VPCS, lancez `ip dhcp`, puis `show ip`.
 
-Ne libérez pas le bail d'une interface réelle qui vous donne accès à distance.
+1. Relevez l'adresse, le masque/préfixe, la passerelle et le DNS reçus.
+2. Vérifiez la passerelle avec `ping <adresse-de-la-passerelle>`.
+3. Comparez les valeurs au pool et aux options configurés sur IOS avec
+   `show ip dhcp pool` et `show ip dhcp binding`.
+4. Passez temporairement le client en statique avec une adresse de test
+   disponible dans la maquette, observez l’état, puis remettez-le en DHCP.
+5. Renouvelez le bail uniquement dans le simulateur; ne libérez pas le bail
+   d’une interface réelle.
 
 ## Résultat attendu
 
 Les paramètres proviennent du serveur DHCP et sont cohérents avec le réseau
-de la maquette. Une adresse `169.254.x.x` sur Windows peut signaler qu'aucun
-bail n'a été obtenu, mais confirmez avec l'état du serveur et les journaux.
+de la maquette. Sans bail, vérifiez l’état du service, le pool, l’interface
+client et les VLAN plutôt que de tirer une conclusion à partir d’une
+adresse automatique locale.
 
 ## Remise
 

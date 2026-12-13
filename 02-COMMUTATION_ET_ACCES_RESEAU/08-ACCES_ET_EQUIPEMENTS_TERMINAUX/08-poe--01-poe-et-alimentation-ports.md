@@ -1,63 +1,60 @@
 **Niveau de difficulté : Intermédiaire**
 
-# Vérifier l’alimentation PoE d’un port
+# Observer l’état PoE annoncé par un switch de laboratoire
 
-## Objectifs pédagogiques
+## Scénario et objectif
 
-Réaliser les opérations propres à la notion de ce dossier, expliquer les décisions de commutation/routage et interpréter les preuves observées.
+Un AP ou téléphone de laboratoire nécessite une alimentation PoE. Vérifiez
+ce que le modèle simulé permet réellement d’observer, sans raccorder ni
+alimenter de matériel physique.
 
-## Prérequis et sécurité
+## Rappel minimal
 
-Connaître Ethernet, IPv4 et la navigation IOS utiles au thème. Travailler exclusivement dans Packet Tracer, GNS3 ou une maquette isolée; ne pas relier l’exercice à Internet ou à un réseau de production. Les noms d’interfaces et certaines commandes varient selon le modèle; vérifier leur disponibilité avant usage.
+Un switch PoE détecte et alimente des terminaux compatibles dans les limites
+de son budget. Une simulation peut omettre la détection, les classes de
+puissance ou le budget; une commande absente n’est pas une preuve de panne.
 
-## Topologie et adressage
+## Matériel, topologie et adressage
 
-S1 Fa0/5 vers téléphone/AP compatible de lab; Fa0/6 libre; VLAN voix facultatif.
+Packet Tracer ou GNS3, switch Cisco simulé et un PC/VPCS relié à Gi0/5.
+Aucun terminal PoE physique n’est utilisé. Il n’y a pas d’adressage IP
+requis pour consulter l’état d’alimentation.
 
-## Configuration de départ
+Packet Tracer permet d’utiliser l’interface de l’appareil simulé; GNS3
+permet seulement les commandes IOS annoncées par l’image et peut ne pas
+modéliser PoE du tout.
 
-Conserver détection automatique (`power inline auto` si pris en charge); ne jamais forcer sur charge inconnue.
+## Étapes
 
-## Manipulations
+1. Vérifiez le modèle du switch simulé et ses interfaces. Dans Packet
+   Tracer, ouvrez le switch et relevez les capacités PoE affichées dans
+   l’interface de l’appareil, si disponibles.
+2. Dans IOS, essayez uniquement la commande de consultation :
+   ```ios
+   SW1# show power inline
+   SW1# show interfaces status
+   ```
+   Si `show power inline` est refusée ou non implémentée, notez exactement
+   « non pris en charge par cette image »; ne tentez pas d’activer ou de
+   forcer l’alimentation.
+3. Relevez pour Gi0/5 l’état, la puissance/classe si affichée et le budget
+   total si présent. Distinguez valeur affichée, valeur absente et
+   comportement simulé.
+4. Comparez les observations à la documentation du modèle Cisco utilisé
+   dans le cours; n’inférez aucune puissance physique à partir d’un port
+   VPCS.
 
-1. Lire `show power inline` ou équivalent et budget.
-2. Connecter terminal PoE connu; relever classe, puissance, statut.
-3. Débrancher proprement et confirmer budget libéré.
-4. Noter limites du simulateur; pas de charge non-PoE ni forçage.
+## Résultat, preuve et limites
 
-## Vérification et résultats attendus
+Le livrable est une capture ou transcription des commandes/interfaces,
+l’identification de l’image et un tableau « valeur observée / non
+disponible / interprétation limitée ». Packet Tracer/GNS3 ne valident pas
+une négociation électrique réelle, le câblage, la conformité ou la charge
+physique.
 
-Terminal détecté dans budget; retrait libère le port; résultats dépendent du modèle.
+## Dépannage et remise à zéro
 
-## Livrable
-
-Table terminal/port/classe/puissance/état, budget avant-après et limites.
-
-## Atelier pratique GNS3 — Vérifier l’alimentation PoE d’un port
-
-
-**Scénario :** Une équipe doit isoler un équipement terminal virtuel (poste, VM, AP ou IoT) dans un VLAN et vérifier son accès au réseau local.
-
-### Topologie et mise en place
-
-1. Créez `VPCS (hôte simulé) — SW1 (IOSvL2)`; pour tester la segmentation, ajoutez un second VPCS sur `Gi0/1`. GNS3 ne fournit pas de radio Wi-Fi, d’hyperviseur/overlay, de téléphone, d’alimentation PoE ni de comportement IoT réel : ici le VPCS représente seulement un hôte Ethernet.
-2. Sur le terminal VPCS, affectez `ip 192.0.2.10/24` (et `.20/24` au second), puis `show ip`. Utilisez les ports d’accès qui correspondent aux nœuds.
-
-### Configuration IOS / VPCS
-
-```ios
-SW1# configure terminal
-SW1(config)# vlan 30
-SW1(config-vlan)# name TERMINAUX-LAB
-SW1(config)# interface gi0/0
-SW1(config-if)# switchport mode access
-SW1(config-if)# switchport access vlan 30
-SW1(config-if)# no shutdown
-SW1(config)# end
-```
-
-`show vlan brief` doit associer `Gi0/0` au VLAN 30; `show mac address-table dynamic` apprend le MAC après le ping. Deux hôtes du VLAN 30 communiquent sans routage.
-
-### Dépannage et remise à zéro
-
-Dépannage : confirmez port/VLAN/adresse et que les deux hôtes sont dans le même sous-réseau. Retirez le câble virtuel et le VLAN de test, ou restaurez le projet sauvegardé; n’interprétez pas ce test comme validation de Wi-Fi/PoE.
+Vérifiez le modèle et la syntaxe disponible avec `show ?`; si la commande
+n’existe pas, consignez la limite et arrêtez l’activité de consultation.
+Aucune configuration n’est modifiée : fermez la maquette sans action sur
+un équipement réel ou de production.

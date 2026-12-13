@@ -1,75 +1,78 @@
 **Niveau de difficulté : Junior**
 
-# Lab 03 — Tester l'état d'une interface et isoler une panne physique
+# Diagnostiquer l’état d’une interface Cisco simulée
 
-## Parcours
+## Scénario
 
-- **Difficulté principale :** Débutant
-- **Durée principale :** 45 min
-- **Extension pratique :** Débutant + — 20 min
-- **Prérequis :** Lab 01 ; savoir identifier l'interface utilisée.
+PC1 ne joint plus PC2. Distinguez une perte de lien simulée d’un port arrêté
+administrativement, puis confirmez le rétablissement dans Packet Tracer ou
+GNS3. Aucun câble ou équipement réel ne doit être manipulé.
 
-## Mission
+## Rappel minimal
 
-Faites passer une interface de l'état opérationnel à l'état défaillant de deux façons : câble débranché et désactivation logicielle. Comparez les états et les compteurs avant/après, puis restaurez le lien.
+`show interfaces status` donne un aperçu du port; `show interfaces
+<interface>` fournit état, vitesse/duplex et compteurs selon la plateforme.
+Un port administrativement arrêté n’a pas le même état qu’un port sans lien.
+Un état `up` ne garantit pas la connectivité IP.
 
-## Matériel et étapes
+## Matériel, topologie et adressage
 
-Packet Tracer : PC1, SW1, SW2 et deux câbles. Reliez PC1 à SW1 puis SW1 à SW2. Notez les noms de ports et la vitesse/duplex affichés.
+Packet Tracer ou GNS3 avec deux PC/VPCS et deux switches Cisco simulés :
+`PC1 — SW1 — SW2 — PC2`. Utilisez un même VLAN et le réseau
+`192.0.2.0/24`; PC1 `.10`, PC2 `.20`. Maquette isolée, sans connexion
+externe.
 
-Sur SW1, exécutez (adaptez le port choisi) :
+## Étapes
 
-```text
-enable
-show interfaces status
-show interfaces FastEthernet0/1
-show ip interface brief
-```
+1. Câblez la topologie, configurez les deux IP et confirmez
+   `ping 192.0.2.20`. Sur SW1, identifiez les ports réellement utilisés :
+   ```ios
+   SW1# show interfaces status
+   SW1# show interfaces gi0/1
+   SW1# show ip interface brief
+   ```
+2. Dans Packet Tracer/GNS3, déconnectez uniquement le câble virtuel PC1–SW1.
+   Attendez quelques secondes, relancez `show interfaces status` et notez
+   l’état; reconnectez le lien et confirmez le ping.
+3. Sur le port d’accès de PC1, simulez une panne administrative :
+   ```ios
+   SW1(config)# interface gi0/1
+   SW1(config-if)# shutdown
+   SW1# show interfaces status
+   SW1# show interfaces gi0/1
+   ```
+   Puis rétablissez-le :
+   ```ios
+   SW1(config)# interface gi0/1
+   SW1(config-if)# no shutdown
+   SW1# show interfaces status
+   ```
+4. Après quelques pings, relevez les compteurs avec `show interfaces
+   gi0/1`. Notez si l’image expose vitesse et duplex; n’imposez pas de
+   valeurs pour créer artificiellement une panne.
+5. Si Packet Tracer propose un choix de média, relevez les options affichées
+   pour le modèle simulé. Ne concluez pas à la catégorie, au brochage, à la
+   portée ou à l’intégrité physique d’un câble.
 
-1. Relevez l'état initial et les compteurs. Débranchez PC1–SW1, attendez 5 secondes, puis relisez les commandes. Rebranchez et vérifiez le rétablissement.
-2. Sur le port d'accès PC1 (Fa0/1 sur un 2960 courant), faites `configure terminal`, `interface FastEthernet0/1`, `shutdown`, `end`. Relevez l'état, puis réactivez-le avec `configure terminal`, `interface FastEthernet0/1`, `no shutdown`, `end`. Si le modèle utilise d'autres noms, remplacez Fa0/1 par le port relevé dans `show interfaces status`.
-3. Comparez les deux résultats : perte de lien par absence de porteuse versus arrêt administratif. Ne désactivez pas un port de réseau de production.
-4. Sur PC1, vérifiez aussi l'état de sa carte : Windows `Get-NetAdapter`; Linux `ip link show` et (si présent) `ethtool <interface>`.
+## Résultat attendu et livrable
 
-## Résolution guidée
+Le câble virtuel déconnecté et le port `shutdown` produisent des états
+distincts dans la mesure où l’image les expose; `no shutdown` et le
+raccordement rétablissent le ping. Remettez les ports utilisés, les sorties
+avant/après, les compteurs, le diagnostic et une capture de l’état simulé.
 
-| Observation | Action de contrôle |
+| Observation | Indice à vérifier |
 |---|---|
-| `connected` / `up`, erreurs stables | Le lien physique est présent ; tester ensuite l'IP |
-| `notconnect` / `down` | Vérifier les deux ports, câble, alimentation et module |
-| `disabled` / `administratively down` | Vérifier la configuration et réactiver seulement si voulu |
-| `up` mais erreurs qui augmentent | Lire `show interfaces`/`ip -s link`, vérifier média, extrémité et paramètres |
+| `connected` / `up` | Tester ensuite VLAN et IP |
+| `notconnect` / `down` | Vérifier le câble virtuel et les deux ports |
+| `disabled` / `administratively down` | Examiner l’état administratif |
+| Erreurs visibles | Relever compteurs et limites de l’image |
 
-Un lien `up` ne garantit pas la connectivité IP. L'autonégociation choisit des capacités compatibles entre extrémités. **Extension pratique :** comparez dans Packet Tracer vitesse/duplex de deux ports avec `show interfaces status`. Sur un port isolé compatible, configurez `speed auto` et `duplex auto`, relisez l'état, puis restaurez cette configuration après tout essai. Ne forcez pas des valeurs différentes sur les extrémités.
+## Dépannage et remise à zéro
 
-## Manipulation des médias
-
-Dans Packet Tracer, remplacez un lien cuivre par une liaison fibre seulement si les équipements/ports le prennent en charge; relevez la présence d'un lien et le débit rapporté. Sinon, relevez dans l'interface de l'outil les médias proposés pour votre équipement et consignez exactement ce que l'outil ne simule pas. Sur un hôte réel, relevez le type de média et vitesse via `ethtool` (Linux) ou `Get-NetAdapter` (Windows) sans débrancher le réseau en service.
-
-## À rendre
-
-Ports utilisés, sorties avant/après, panne provoquée, diagnostic appuyé sur un indice et confirmation du rétablissement.
-
-## Atelier pratique GNS3 — Lab 03 : Tester l'état d'une interface et isoler une panne physique
-
-**Scénario :** Un routeur IOSv doit fournir une interface IPv4 fonctionnelle au poste de test.
-
-### Topologie et mise en place
-
-1. Créez `R1 (IOSv) — SW1 (IOSvL2) — PC-A (VPCS)`; notez les interfaces réelles via `show ip interface brief`.
-2. Adressez l’interface LAN de R1, activez-la et attribuez au VPCS une adresse du même sous-réseau.
-
-### Configuration IOS / VPCS
-
-```ios
-R1(config)# interface gi0/0
-R1(config-if)# description LAN-LAB
-R1(config-if)# ip address 192.0.2.1 255.255.255.0
-R1(config-if)# no shutdown
-```
-
-VPCS `ip 192.0.2.10/24 192.0.2.1`, `show ip`, `ping 192.0.2.1`; R1 `show ip interface brief` doit indiquer `up/up` et l’adresse prévue.
-
-### Dépannage et remise à zéro
-
-Dépannage : vérifiez port/link, `no shutdown`, masque/VLAN et compteurs `show interfaces gi0/0`. Enlevez l’IP avec `default interface gi0/0` ou restaurez la configuration initiale.
+Adaptez `Gi0/1` au nom relevé dans `show interfaces status`. Vérifiez le
+port aux deux extrémités, le VLAN et l’état administratif. Rebranchez le
+câble virtuel, exécutez `no shutdown`, relancez le ping et arrêtez la
+maquette. Packet Tracer/GNS3 ne mesurent ni signal, ni qualité du média, ni
+compteurs physiques réels; n’effectuez aucune manipulation sur un réseau
+en service.

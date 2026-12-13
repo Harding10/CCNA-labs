@@ -135,54 +135,6 @@ end
 
 Réactivez ensuite la commande PAT originale.
 
-## Variante Linux si aucun IOS NAT n'est disponible
-
-Utiliser un routeur Linux dans GNS3 avec `eth0` côté LAN et `eth1` côté R2/lien externe. Installer `nftables` si nécessaire; les interfaces et adresses doivent suivre le plan ci-dessus. Si R2 n'est pas IOS, configurer un second routeur Linux avec `198.51.100.2/24` sur `eth0` et `203.0.113.1/24` sur `eth1` :
-
-```sh
-sudo ip link set eth0 up
-sudo ip addr add 198.51.100.2/24 dev eth0
-sudo ip link set eth1 up
-sudo ip addr add 203.0.113.1/24 dev eth1
-sudo sysctl -w net.ipv4.ip_forward=1
-```
-
-Le serveur reste `203.0.113.10/24` avec passerelle `.1`. Ne configurez aucune route retour sur R2 vers `192.168.20.0/24`.
-
-```sh
-sudo apt-get update
-sudo apt-get install -y nftables
-sudo ip link set eth0 up
-sudo ip addr add 192.168.20.1/24 dev eth0
-sudo ip link set eth1 up
-sudo ip addr add 198.51.100.1/24 dev eth1
-sudo ip route replace default via 198.51.100.2
-sudo sysctl -w net.ipv4.ip_forward=1
-sudo nft add table ip nat_lab
-sudo nft 'add chain ip nat_lab postrouting { type nat hook postrouting priority srcnat; policy accept; }'
-sudo nft add rule ip nat_lab postrouting oifname "eth1" ip saddr 192.168.20.0/24 masquerade
-sudo nft add table inet nat_lab_filter
-sudo nft 'add chain inet nat_lab_filter forward { type filter hook forward priority filter; policy drop; }'
-sudo nft add rule inet nat_lab_filter forward iifname "eth0" oifname "eth1" ip saddr 192.168.20.0/24 accept
-sudo nft add rule inet nat_lab_filter forward iifname "eth1" oifname "eth0" ct state established,related accept
-```
-
-Ajouter sur le routeur Linux la route par défaut via `198.51.100.2`; R2 relie ensuite le réseau serveur. Vérifier la traduction avec `sudo nft list table ip nat_lab` et le test HTTP ci-dessus.
-
-Pour le test sans NAT avec cette variante, retirer puis remettre la règle de masquerading et retenter le HTTP :
-
-```sh
-sudo nft flush chain ip nat_lab postrouting
-# curl depuis les clients : l'aller peut passer, la réponse ne trouve pas le LAN privé
-sudo nft add rule ip nat_lab postrouting oifname "eth1" ip saddr 192.168.20.0/24 masquerade
-```
-
-Nettoyer à la fin en supprimant les seules tables créées par ce lab (`sudo nft delete table ip nat_lab` et `sudo nft delete table inet nat_lab_filter`) et rétablir l'état initial du nœud.
-
-**Réussite si :** les deux clients obtiennent la page `NAT-PAT lab OK`; les traductions affichent des adresses inside-local `.10` et `.11` et l'adresse inside-global `198.51.100.1` avec des ports/flux distincts; la liste NAT compte les paquets; après suppression de la règle, le HTTP échoue; après réactivation, il réussit à nouveau.
-
-Si une entrée manque, vérifier l'ordre inside/outside, l'ACL, les adresses des clients, le service HTTP et l'état des interfaces. Une panne du test sans NAT est attendue : pour un essai séparé avec routage, ajouter une route de retour sur un routeur externe contrôlé, mais ne pas modifier la séquence principale.
-
 ## Variante de traduction statique (facultative)
 
 Sur un équipement de lab seulement, traduire un hôte privé `192.168.20.50` vers une adresse libre du segment simulé :

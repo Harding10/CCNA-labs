@@ -5,7 +5,7 @@
 
 ## Scénario
 
-Dans un projet GNS3 isolé, R1 et PC-A (VPCS) forment un réseau d'administration de documentation (`192.0.2.0/24`) ; la mission porte sur « sftp : dépôt de fichiers par compte dédié avec des identifiants jetables réservés au lab ».
+Dans un projet GNS3 isolé, R1 (IOSv) et SW1 (IOSvL2) fournissent le réseau Cisco auquel sont raccordés un client Linux et un serveur Linux OpenSSH. Les VM ne sont que les clients/serveurs de transfert de cette maquette; elles ne constituent pas une alternative locale. La mission porte sur « sftp : dépôt de fichiers par compte dédié avec des identifiants jetables réservés au lab ».
 
 > **Périmètre sûr :** gardez les liens de cette maquette dans GNS3 (aucun nœud Cloud/NAT vers un réseau réel) ; utilisez uniquement les VPCS et les adresses de documentation indiqués ici.
 
@@ -17,17 +17,34 @@ Configurer un compte SFTP dédié sur une VM de laboratoire, interdire l’authe
 
 ## Prérequis
 
-Connaître Linux et SSH; deux VMs Linux dans GNS3/VirtualBox. Les commandes sont exécutées uniquement sur les VMs jetables de ce lab.
+Connaître Linux et SSH; GNS3 avec un IOSv R1, un commutateur IOSvL2 SW1 et deux VM Linux jetables (client et serveur OpenSSH). Les commandes Linux sont exécutées uniquement sur les deux VM de cette maquette Cisco.
 
 ## Topologie isolée
 
-Client `192.0.2.10` et serveur OpenSSH `192.0.2.20` sur réseau host-only. Aucune redirection de port vers Internet; données non sensibles de démonstration.
+Dans GNS3, raccordez R1 G0/0, le client Linux et le serveur OpenSSH à SW1 sur le même LAN. Attribuez R1 `192.0.2.1/24`, au client `192.0.2.10/24` et au serveur `192.0.2.20/24`; utilisez `192.0.2.1` comme passerelle des deux VM. Aucune connexion Cloud/NAT ou redirection de port vers Internet; données non sensibles de démonstration.
 
 ## Manipulations
 
 Exécuter les commandes sur les équipements de la maquette seulement. Adapter les noms d’interfaces aux images choisies; sauvegarder la configuration de départ et garder un accès console/local de secours. Les mots de passe/clefs ci-dessous sont des exemples jetables.
 
 ```text
+! Sur R1, préparer et vérifier le LAN Cisco de la maquette
+configure terminal
+interface GigabitEthernet0/0
+ ip address 192.0.2.1 255.255.255.0
+ no shutdown
+end
+show ip interface brief
+# Sur les VM Linux, adapter eth0 à l'interface raccordée dans GNS3.
+# Client :
+sudo ip addr replace 192.0.2.10/24 dev eth0
+sudo ip link set eth0 up
+sudo ip route replace default via 192.0.2.1
+# Serveur :
+sudo ip addr replace 192.0.2.20/24 dev eth0
+sudo ip link set eth0 up
+sudo ip route replace default via 192.0.2.1
+ping -c 3 192.0.2.1
 ! Serveur Debian/Ubuntu de lab: compte dédié et répertoire chroot
 sudo groupadd sftp_lab
 sudo useradd -g sftp_lab -d /upload -s /usr/sbin/nologin depotlab
@@ -39,6 +56,7 @@ sudo chmod 750 /srv/sftp/depotlab/upload
 ! Sur le client, générer une clé jetable puis afficher uniquement sa clé publique
 ssh-keygen -t ed25519 -f ~/.ssh/lab_ed25519
 cat ~/.ssh/lab_ed25519.pub
+printf 'fichier synthétique de démonstration\n' > ~/fichier-demo.txt
 ! Sur le serveur, créer /etc/ssh/authorized_keys/depotlab et y coller la ligne publique complète
 sudo install -d -o root -g root -m 755 /etc/ssh/authorized_keys
 sudoedit /etc/ssh/authorized_keys/depotlab
