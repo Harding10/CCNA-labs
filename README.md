@@ -1,11 +1,22 @@
 # CCNA 200-301 — parcours de laboratoires
 
-Ce dépôt organise les travaux pratiques par domaines du CCNA, puis par notion.
-Chaque compétence dispose d'un dossier de thème avec un index lisible et ses
-fiches directement accessibles. Les énoncés et corrigés intégrateurs restent
-séparés lorsqu'ils nécessitent un parcours commun.
+Projet personnel de préparation au CCNA 200-301, organisé pour apprendre et
+réviser les notions réseau à travers des travaux pratiques guidés.
 
-## Parcours
+**Auteur : JEREMIE HARDING**
+
+## Bien commencer
+
+1. Choisissez un domaine dans le [parcours CCNA](#parcours-ccna).
+2. Ouvrez le README du domaine, puis celui du thème qui vous intéresse.
+3. Suivez l'énoncé du lab : scénario, topologie, configuration et vérifications.
+4. Consultez le corrigé après avoir essayé de réaliser le lab.
+
+Pour planifier l'apprentissage, consultez la [feuille de route](./FEUILLE_DE_ROUTE.md),
+le [programme de référence](./PROGRAMME_OFFICIEL_CCNA_V2.md) et le
+[suivi de progression](./SUIVI_DE_PROGRESSION.md).
+
+## Parcours CCNA
 
 1. [Fondamentaux et connectivité](./01-FONDAMENTAUX_ET_CONNECTIVITE/)
 2. [Commutation et accès réseau](./02-COMMUTATION_ET_ACCES_RESEAU/)
@@ -17,51 +28,37 @@ séparés lorsqu'ils nécessitent un parcours commun.
 8. [Automatisation et IA](./08-AUTOMATISATION_ET_IA/)
 9. [IPv6](./09-IPV6/)
 
-Consultez la [feuille de route](./FEUILLE_DE_ROUTE.md), le [programme de
-référence](./PROGRAMME_OFFICIEL_CCNA_V2.md) et le [suivi de progression](./SUIVI_DE_PROGRESSION.md).
-
-## Premiers labs
+### Quelques labs pour démarrer
 
 - [Premier ping local](./01-FONDAMENTAUX_ET_CONNECTIVITE/07-ARP_ET_ICMP/04-ping--01-ping-local.md)
 - [Ping vers une passerelle](./01-FONDAMENTAUX_ET_CONNECTIVITE/06-PASSERELLE_ET_CONNECTIVITE/03-connectivite-distante--01-ping-passerelle.md)
 - [VLAN et trunk 802.1Q](./02-COMMUTATION_ET_ACCES_RESEAU/03-TRUNK_802_1Q/02-configuration-trunk--01-vlan-trunks.md)
-- [VTP](./02-COMMUTATION_ET_ACCES_RESEAU/04-VTP/01-vtp-et-dtp--01-vtp-vlan-trunks.md)
 - [DHCP simple](./04-SERVICES_RESEAU/01-DHCPV4/01-pool-dhcp--01-dhcp-simple.md)
 - [ACL IPv4](./05-SECURITE_RESEAU/01-ACL_IPV4/02-acl-etendue--01-acl-ipv4.md)
 
-Les laboratoires sont destinés à Packet Tracer, GNS3 ou à des environnements
-locaux explicitement décrits. N'exécutez les tests de sécurité que dans une
-maquette isolée ou un environnement pour lequel vous avez une autorisation.
+## Niveaux de difficulté
 
-## Niveaux et déroulement des travaux pratiques
+Chaque lab affiche son niveau dès la première ligne et présente un scénario
+adapté à la difficulté.
 
-Les fiches indiquent leur difficulté et commencent par un scénario concret.
-Elles guident ensuite la réalisation de la topologie, la configuration des
-équipements Cisco, les vérifications et, lorsque c'est pertinent, le dépannage
-et le retour à l'état initial.
-
-- **Junior** : premières configurations guidées, un équipement ou un réseau
-  local simple.
-- **Intermédiaire** : plusieurs équipements, VLAN, routage ou services, avec
-  interprétation des sorties.
+- **Junior** : premières configurations guidées et réseau local simple.
+- **Intermédiaire** : plusieurs équipements, VLAN, routage ou services; il faut
+  interpréter les résultats des commandes.
 - **Avancé** : scénarios intégrés, dépannage, sécurité ou automatisation; le
-  diagnostic et la validation sont à justifier.
+  diagnostic et les validations sont à justifier.
 
-GNS3 peut être utilisé pour les travaux pratiques avec des équipements Cisco
-IOS/IOSv/IOSvL2 compatibles et des hôtes VPCS. Les fonctionnalités dépendent
-des images disponibles : chaque fiche doit signaler les limites éventuelles
-et proposer une vérification réaliste pour son sujet. Les fiches de lab restent
-orientées Cisco/GNS3 : ne pas remplacer le scénario par une alternative locale
-Linux; si un sujet ne peut pas être simulé dans GNS3, préciser cette limite et
-proposer une observation ou simulation cohérente. N'utilisez que des images
-Cisco obtenues et utilisées conformément à leurs conditions de licence.
+## Environnements et sécurité
 
-Les README des domaines et des thèmes servent d'index. Évitez les README dans
-un sous-dossier qui ne font que répéter un lien déjà disponible dans l'index
-parent; gardez-les lorsqu'ils apportent des consignes ou un repère de navigation
-qui manque à cet index.
+Les travaux pratiques sont conçus pour Packet Tracer ou GNS3, selon les
+fonctionnalités disponibles dans les images utilisées. Les fiches décrivent
+les limites de simulation lorsqu'il y en a et proposent des vérifications
+adaptées. N'utilisez que des images Cisco obtenues et utilisées conformément à
+leurs conditions de licence.
 
-## Autres ressources
+Réalisez les tests de sécurité uniquement dans une maquette isolée ou dans un
+environnement pour lequel vous avez une autorisation.
+
+## Ressources
 
 - [Topologie VTP](./image/05-lab.png)
 - [Dépôt GitHub](https://github.com/Harding10/CCNA-labs)
