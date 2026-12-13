@@ -1,97 +1,62 @@
-# CCNA 200-301 & Network Engineering Labs 🚀
+# CCNA 200-301 — parcours de laboratoires
 
-Bienvenue dans ce dépôt consacré à mes travaux pratiques d’ingénierie réseau
-et de sécurité réalisés sous **GNS3** et **Cisco Packet Tracer**.
+Ce dépôt organise les travaux pratiques par domaines du CCNA, puis par notion.
+Chaque compétence dispose d'un dossier dédié; les laboratoires existants sont
+rangés au plus près de leur sujet. Les sous-dossiers encore vides sont des
+emplacements prévus pour compléter le parcours.
 
----
+## Parcours
 
-## Vue d’ensemble & démarche
+1. [Fondamentaux et connectivité](./01-FONDAMENTAUX_ET_CONNECTIVITE/)
+2. [Commutation et accès réseau](./02-COMMUTATION_ET_ACCES_RESEAU/)
+3. [Routage IPv4](./03-ROUTAGE_IPV4/)
+4. [Services réseau](./04-SERVICES_RESEAU/)
+5. [Sécurité réseau](./05-SECURITE_RESEAU/)
+6. [Exploitation et supervision](./06-EXPLOITATION_ET_SUPERVISION/)
+7. [Wi-Fi et infrastructures modernes](./07-WIFI_ET_INFRASTRUCTURES_MODERNES/)
+8. [Automatisation et IA](./08-AUTOMATISATION_ET_IA/)
+9. [IPv6](./09-IPV6/)
 
-Ce référentiel rassemble deux types de réalisations techniques :
+Consultez la [feuille de route](./FEUILLE_DE_ROUTE.md), le [programme de
+référence](./PROGRAMME_OFFICIEL_CCNA_V2.md) et le [suivi de progression](./SUIVI_DE_PROGRESSION.md).
 
-1. **Laboratoires CCNA reproduits et enrichis** : mise en pratique de scénarios
-   de référence, complétée par des schémas, configurations, vérifications et
-   explications adaptées aux équipements et aux images IOS utilisés.
-2. **Architectures et laboratoires personnels** : topologies réseau et
-   sécurité conçues sous GNS3 ou Cisco Packet Tracer, autour de sujets comme
-   les architectures d’entreprise, la redondance, les VPN, la segmentation et
-   les pare-feu.
+## Premiers labs
 
-Les laboratoires de référence s’inspirent notamment du dépôt
-[EZAZ-2281/CCNA-200-301-Lab](https://github.com/EZAZ-2281/CCNA-200-301-Lab)
-et des formations de Neil Anderson, Jeremy’s IT Lab et David Bombal.
+- [Premier ping local](./01-FONDAMENTAUX_ET_CONNECTIVITE/07-ARP_ET_ICMP/04-PING/01-ping-local.md)
+- [Ping vers une passerelle](./01-FONDAMENTAUX_ET_CONNECTIVITE/06-PASSERELLE_ET_CONNECTIVITE/03-CONNECTIVITE_DISTANTE/01-ping-passerelle.md)
+- [VLAN et trunk 802.1Q](./02-COMMUTATION_ET_ACCES_RESEAU/03-TRUNK_802_1Q/02-CONFIGURATION_TRUNK/01-vlan-trunks.md)
+- [VTP](./02-COMMUTATION_ET_ACCES_RESEAU/04-VTP/01-VTP_ET_DTP/01-vtp-vlan-trunks.md)
+- [DHCP simple](./04-SERVICES_RESEAU/01-DHCPV4/01-POOL_DHCP/01-dhcp-simple.md)
+- [ACL IPv4](./05-SECURITE_RESEAU/01-ACL_IPV4/02-ACL_ETENDUE/01-acl-ipv4.md)
 
----
+Les laboratoires sont destinés à Packet Tracer, GNS3 ou à des environnements
+locaux explicitement décrits. N'exécutez les tests de sécurité que dans une
+maquette isolée ou un environnement pour lequel vous avez une autorisation.
 
-## Index des laboratoires et architectures
+## Niveaux et déroulement des travaux pratiques
 
-### Parcours complet CCNA 200-301
+Les fiches indiquent leur difficulté et commencent par un scénario concret.
+Elles guident ensuite la réalisation de la topologie, la configuration des
+équipements Cisco, les vérifications et, lorsque c'est pertinent, le dépannage
+et le retour à l'état initial.
 
-Le parcours d’apprentissage est organisé selon les six domaines du programme
-CCNA. Chaque fiche présente un niveau de difficulté, un scénario, des tâches
-détaillées et une correction pour vérifier et reproduire le laboratoire.
+- **Junior** : premières configurations guidées, un équipement ou un réseau
+  local simple.
+- **Intermédiaire** : plusieurs équipements, VLAN, routage ou services, avec
+  interprétation des sorties.
+- **Avancé** : scénarios intégrés, dépannage, sécurité ou automatisation; le
+  diagnostic et la validation sont à justifier.
 
-| Domaine | Fiches |
-|---|---|
-| Fondamentaux des réseaux | [Parcours et labs](./labs/01-fondamentaux/README.md) |
-| Accès réseau | [Parcours et labs](./labs/02-acces-reseau/README.md) |
-| Connectivité IP | [Parcours et labs](./labs/03-connectivite-ip/README.md) |
-| Services IP | [Parcours et labs](./labs/04-services-ip/README.md) |
-| Fondamentaux de la sécurité | [Parcours et labs](./labs/05-securite/README.md) |
-| Automatisation et programmabilité | [Parcours et labs](./labs/06-automatisation/README.md) |
+GNS3 peut être utilisé pour les travaux pratiques avec des équipements Cisco
+IOS/IOSv/IOSvL2 compatibles et des hôtes VPCS. Les fonctionnalités dépendent
+des images disponibles : chaque fiche doit signaler les limites éventuelles
+et proposer une vérification réaliste pour son sujet. Les fiches de lab restent
+orientées Cisco/GNS3 : ne pas remplacer le scénario par une alternative locale
+Linux; si un sujet ne peut pas être simulé dans GNS3, préciser cette limite et
+proposer une observation ou simulation cohérente. N'utilisez que des images
+Cisco obtenues et utilisées conformément à leurs conditions de licence.
 
-Voir le [guide du parcours et la liste complète](./labs/README.md). Les fiches
-sont originales et s’inspirent du format pratique du lab
-[EtherChannel de référence](https://github.com/EZAZ-2281/CCNA-200-301-Lab/blob/main/02-etherchannel/anderson.md),
-sans en reprendre le contenu.
+## Autres ressources
 
-### 1. Labs CCNA reproduits et améliorés
-
-| Dossier | Thème et contenu | Simulateur et équipements | Source | Statut |
-|---|---|---|---|---|
-| [`05-vtp-dtp`](./05-vtp-dtp/jeremie-harding.md) | **VLAN, VTP, trunks 802.1Q et routage inter-VLAN** — VLAN ENG et SALE, rôles VTP serveur/transparent/client, ports d’accès, trunks, plan d’adressage et tests de connectivité | **GNS3** (`SW1`, `SW2`, `SW3`, `R1`) | Inspiré de `EZAZ-2281` et de labs CCNA | ✅ Corrigé disponible |
-
-### 2. Labs et architectures personnels
-
-| Dossier | Architecture et objectifs techniques | Technologies et simulateurs | Statut |
-|---|---|---|---|
-| *(À venir)* | **Architecture hiérarchique d’entreprise** (Core / Distribution / Access avec redondance Dual-Homing) | GNS3 / Packet Tracer, Cisco IOS, STP, EtherChannel, routage | 🔄 En cours |
-| *(À venir)* | **Accès distant sécurisé** (VPN, authentification multi-facteurs et pare-feu) | GNS3, OpenVPN, MFA, Linux / pfSense | 🔄 En cours |
-
----
-
-## Contenu des laboratoires
-
-Selon le laboratoire, son dossier peut contenir :
-
-- un document de présentation ou un corrigé avec le contexte, le plan
-  d’adressage, les étapes de configuration et les commandes de vérification ;
-- une image de la topologie ;
-- des fichiers de configuration ou de simulation (`.pkt`, projets GNS3),
-  lorsqu’ils sont disponibles.
-
-Par exemple, le corrigé du lab VTP/DTP se trouve dans
-[`05-vtp-dtp/jeremie-harding.md`](./05-vtp-dtp/jeremie-harding.md), et son
-image dans [`image/05-lab.png`](./image/05-lab.png).
-
----
-
-## Démarrer
-
-Cloner le dépôt :
-
-```bash
-git clone https://github.com/Harding10/CCNA-labs.git
-cd CCNA-labs
-```
-
-Ouvrir ensuite le dossier du laboratoire souhaité et suivre sa fiche de
-travail, puis comparer le résultat avec la correction détaillée.
-
----
-
-## À propos de l’auteur
-
-**DEGRY Jérémie Harding Beh** — *Network, Systems & Security Engineer*  
-🔗 [LinkedIn](https://www.linkedin.com/in/jeremie-harding) • 🐙 GitHub :
-[@Harding10](https://github.com/Harding10)
+- [Topologie VTP](./image/05-lab.png)
+- [Dépôt GitHub](https://github.com/Harding10/CCNA-labs)
