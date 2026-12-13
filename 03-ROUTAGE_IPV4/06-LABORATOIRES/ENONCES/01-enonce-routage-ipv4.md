@@ -1,12 +1,12 @@
 **Niveau de difficulté : Intermédiaire**
 
-# Énoncé pratique : bâtir un réseau routé
+# Énoncé pratique : dépanner des routes statiques IPv4
 
 > **Environnement sûr :** réaliser ce TP uniquement dans Packet Tracer, GNS3 ou une maquette isolée. Ne connectez pas ces configurations à un réseau de production. Les interfaces `G0/0`/`G0/1` sont des exemples : adaptez-les au matériel.
 
 ## Objectifs pédagogiques
 
-Construire une topologie multi-routeur; comparer routage statique et OSPF; valider chemin primaire, panne et retour.
+Diagnostiquer puis corriger une panne de routage statique entre deux LAN IPv4.
 
 ## Prérequis
 
@@ -16,59 +16,49 @@ Construire une topologie multi-routeur; comparer routage statique et OSPF; valid
 
 ## Topologie et plan d’adressage
 
-Quatre routeurs R1–R2–R3 avec R4 optionnel pour un second chemin. LAN utilisateur derrière R1 `192.168.10.0/24`; LAN serveur derrière R3 `192.168.30.0/24`; liaisons R1–R2 `10.0.12.0/30`, R2–R3 `10.0.23.0/30`; R1–R4–R3 de secours `10.0.14.0/30`, `10.0.43.0/30`. Hôtes .10, passerelles .1. Tout reste dans Packet Tracer/GNS3 isolé.
-
-> Les adresses de documentation RFC 5737 éventuellement utilisées dans ce TP sont réservées aux exemples et ne doivent pas être annoncées sur Internet.
+Utilisez deux routeurs et deux hôtes : `PC-A — R1 — R2 — PC-B`. R1 LAN :
+`192.168.10.1/24`, transit `10.0.12.1/30`; R2 transit `10.0.12.2/30`,
+LAN `192.168.20.1/24`. PC-A : `192.168.10.10/24`, passerelle
+`192.168.10.1`; PC-B : `192.168.20.10/24`, passerelle `192.168.20.1`.
+Réalisez le lab dans Packet Tracer ou GNS3 isolé.
 
 ## Configuration et observations
 
-1. **Préparation.** Dessinez la topologie, attribuez les interfaces sans chevauchement et créez un tableau des préfixes, masques, interfaces, passerelles et Router IDs. Choisissez des interfaces réellement présentes dans votre image.
-2. **Adressage.** Configurez les liens /30 et les deux LAN /24. Utilisez `show ip interface brief` et `ping` voisin pour vérifier chaque liaison avant d’ajouter le routage.
-3. **Partie A — routes statiques.** Configurez les routes aller/retour de R1 à R3 via R2. Testez PC-A↔PC-B, consignez `show ip route` et `traceroute`. Ajoutez ensuite un chemin via R4 avec distance administrative plus élevée; interrompez le lien primaire uniquement dans la maquette et observez la route flottante.
-4. **Partie B — OSPFv2.** Retirez proprement les statiques avant d’activer OSPF aire 0 sur les liens et LAN (LAN passifs). Définissez des Router IDs uniques. Vérifiez `show ip ospf neighbor`, `show ip route ospf` et les pings. Comparez la convergence après une panne contrôlée.
-5. **Résultats et remise en état.** Documentez les écarts, restaurez les interfaces, sauvegardez une version statique et une version OSPF du projet. N’utilisez aucune adresse ou équipement d’un réseau de production.
+1. Configurez les adresses des quatre interfaces et les deux hôtes selon le plan.
+2. Vérifiez `show ip interface brief`, puis confirmez depuis chaque routeur que le voisin de transit répond.
+3. Avant d’ajouter les routes, testez les pings locaux vers chaque passerelle et notez l’échec du ping entre les LAN.
+4. Relevez les trois défauts préparés dans le scénario : masque incorrect sur R1 côté transit, next-hop erroné dans la route de R1 et passerelle par défaut incorrecte sur PC-B. R2 n’a pas encore de route de retour.
+5. Corrigez un défaut à la fois, dans l’ordre masque → next-hop/route aller → passerelle et route retour. Après chaque correction, consignez le résultat des tests sans modifier d’autres paramètres.
+6. Vérifiez les routes statiques dans `show ip route`, testez le ping PC-A↔PC-B dans les deux sens, puis restaurez le projet ou sauvegardez uniquement son état corrigé.
 
 ## Vérification et résultats attendus
 
-Tous les voisins attendus sont joignables, les routes retour existent, et les PC communiquent. Avec le scénario de secours, la route primaire doit céder au chemin à AD supérieure; sous OSPF, les routes O apparaissent après formation des adjacences. Les mesures de convergence dépendent du simulateur.
+Les interfaces sont `up/up`, les deux routes statiques distantes sont présentes et le ping entre PC-A et PC-B réussit dans les deux sens. Le rapport identifie séparément les causes et prouve la correction de chacune.
 
 Contrôles utiles selon la plateforme: `show ip interface brief`, `show ip route`, `show ip protocols`, `show ip arp`, `ping` et `traceroute`. Notez les différences entre IOS réel, IOSv et Packet Tracer plutôt que de conclure à une erreur si une commande n’est pas implémentée.
 
 ## Livrable
 
-Rendre le fichier `.pkt` ou projet GNS3, schéma et plan IP, configurations, sorties de vérification, tableau comparatif statique/OSPF et chronologie de panne. Sans simulateur, fournir les configurations et résultats simulés.
+Rendre le fichier Packet Tracer/GNS3, le schéma et le plan IP, les configurations avant/après, les sorties de vérification et un tableau symptôme → preuve → cause → correction.
 
-## Atelier pratique GNS3 — Énoncé pratique : bâtir un réseau routé
+## Atelier pratique GNS3 — Reproduire le même dépannage
 
-
-**Scénario :** Deux routeurs IOSv relient le LAN `192.0.2.0/24` au LAN `198.51.100.0/24`; PC-A doit joindre PC-B en suivant la route pertinente au sujet.
+**Scénario :** Rétablir la connectivité IPv4 entre les deux LAN après avoir trouvé les mêmes défauts que dans l’énoncé.
 
 ### Topologie et mise en place
 
-1. Créez `PC-A — R1 — R2 — PC-B`; R1–R2=`10.0.12.0/30` (.1/.2), LANs=`192.0.2.0/24` et `198.51.100.0/24` (.1 passerelles). VPCS : `PC-A> ip 192.0.2.10/24 192.0.2.1`; `PC-B> ip 198.51.100.10/24 198.51.100.1`.
-2. Adressez `Gi0/0` LAN et `Gi0/1` transit sur chaque routeur, `no shutdown`; vérifiez les interfaces avant d’ajouter la route.
+1. Créez `PC-A — R1 — R2 — PC-B`; reprenez exactement le plan d’adressage de l’énoncé. Configurez les VPCS avec `ip 192.168.10.10/24 192.168.10.1` et `ip 192.168.20.10/24 192.168.20.1`.
+2. Adressez `Gi0/0` LAN et `Gi0/1` transit sur chaque routeur. Commencez par un état fautif : R1 transit en `/24`, route de R1 vers `192.168.20.0/24` via `10.0.12.3`, passerelle PC-B `192.168.20.254`, et aucune route de retour sur R2.
 
 ### Configuration IOS / VPCS
 
-```ios
-R1(config)# interface gi0/0
-R1(config-if)# ip address 192.0.2.1 255.255.255.0
-R1(config-if)# no shutdown
-R1(config)# interface gi0/1
-R1(config-if)# ip address 10.0.12.1 255.255.255.252
-R1(config-if)# no shutdown
-R2(config)# interface gi0/0
-R2(config-if)# ip address 10.0.12.2 255.255.255.252
-R2(config-if)# no shutdown
-R2(config)# interface gi0/1
-R2(config-if)# ip address 198.51.100.1 255.255.255.0
-R2(config-if)# no shutdown
-R1(config)# ip route 198.51.100.0 255.255.255.0 10.0.12.2
-R2(config)# ip route 192.0.2.0 255.255.255.0 10.0.12.1
-```
-
-`show ip route` montre les préfixes distants en `S`; `traceroute 198.51.100.10` sur IOS/VPCS (selon support), puis ping de PC-A à PC-B, confirment le chemin aller-retour.
+Appliquez les corrections une par une : masque `/30` sur R1, route aller via
+`10.0.12.2`, route retour sur R2 via `10.0.12.1` et passerelle PC-B
+`192.168.20.1`. `show ip route` doit montrer les préfixes distants en `S`;
+les pings PC-A↔PC-B doivent réussir dans les deux sens.
 
 ### Dépannage et remise à zéro
 
-Dépannage : confirmez `show ip interface brief`, next-hop directement joignable, masque et route retour. Inspectez `show ip route`/`show ip route <préfixe>`; retirez les statiques `no ip route ...` avant de restaurer le projet.
+Vérifiez `show ip interface brief`, le masque du transit, le next-hop, la
+passerelle et la route retour. Restaurer l’état initial en supprimant seulement
+les routes ajoutées et en rechargeant le projet GNS3 non sauvegardé.

@@ -1,14 +1,10 @@
 # 03 Routage Statique Ipv6
 
-Notions et laboratoires associés.
+[Retour au domaine 09-Ipv6](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [01 Route Reseau Ipv6](./01-ROUTE_RESEAU_IPV6/)
-- [02 Route Hote Ipv6](./02-ROUTE_HOTE_IPV6/)
-- [03 Route Par Defaut Ipv6](./03-ROUTE_PAR_DEFAUT_IPV6/)
-- [04 Route Flottante Ipv6](./04-ROUTE_FLOTTANTE_IPV6/)
-## Laboratoires pratiques IPv6
-- [Route hôte IPv6](./02-ROUTE_HOTE_IPV6/01-route-hote-ipv6.md)
-- [Route par défaut IPv6](./03-ROUTE_PAR_DEFAUT_IPV6/01-route-defaut-ipv6.md)
-- [Route flottante IPv6](./04-ROUTE_FLOTTANTE_IPV6/01-route-flottante-ipv6.md)
+- [Lab 04 — Routage IPv6 statique](./01-route-reseau-ipv6--01-routage-ipv6.md)
+- [Lab — Ajouter une route hôte IPv6](./02-route-hote-ipv6--01-route-hote-ipv6.md)
+- [Lab — Configurer une route IPv6 par défaut](./03-route-par-defaut-ipv6--01-route-defaut-ipv6.md)
+- [Lab — Déployer une route flottante IPv6](./04-route-flottante-ipv6--01-route-flottante-ipv6.md)

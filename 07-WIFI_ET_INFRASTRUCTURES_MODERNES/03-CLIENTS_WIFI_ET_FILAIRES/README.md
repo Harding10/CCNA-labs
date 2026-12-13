@@ -1,18 +1,12 @@
 # 03 Clients Wifi Et Filaires
 
-Notions et laboratoires associés.
+[Retour au domaine 07-Wifi Et Infrastructures Modernes](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [01 Client Windows](./01-CLIENT_WINDOWS/)
-  - [TP — Diagnostiquer un client Windows](./01-CLIENT_WINDOWS/01-diagnostiquer-client-windows.md)
-- [02 Client Macos](./02-CLIENT_MACOS/)
-  - [TP — Vérifier un client macOS](./02-CLIENT_MACOS/01-verifier-client-macos.md)
-- [03 Client Linux](./03-CLIENT_LINUX/)
-  - [TP — Diagnostiquer un client Linux](./03-CLIENT_LINUX/01-diagnostiquer-client-linux.md)
-- [04 Configuration Ip](./04-CONFIGURATION_IP/)
-  - [TP — Configurer l’adressage IP d’un client](./04-CONFIGURATION_IP/01-configurer-adressage-client.md)
-- [05 Reachability](./05-REACHABILITY/)
-  - [TP 06 — WLAN : association, WPA2 et DHCP](./05-REACHABILITY/01-wlan.md)
-- [06 Depannage Connectivite](./06-DEPANNAGE_CONNECTIVITE/)
-  - [TP — Dépanner une connectivité Wi-Fi](./06-DEPANNAGE_CONNECTIVITE/01-depanner-client-wifi.md)
+- [TP — Diagnostiquer un client Windows](./01-client-windows--01-diagnostiquer-client-windows.md)
+- [TP — Vérifier un client macOS](./02-client-macos--01-verifier-client-macos.md)
+- [TP — Diagnostiquer un client Linux](./03-client-linux--01-diagnostiquer-client-linux.md)
+- [TP — Configurer l’adressage IP d’un client](./04-configuration-ip--01-configurer-adressage-client.md)
+- [TP 06 — WLAN : association, WPA2 et DHCP](./05-reachability--01-wlan.md)
+- [TP — Dépanner une connectivité Wi-Fi de bout en bout](./06-depannage-connectivite--01-depanner-client-wifi.md)

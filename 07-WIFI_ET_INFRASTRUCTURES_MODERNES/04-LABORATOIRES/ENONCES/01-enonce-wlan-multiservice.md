@@ -16,7 +16,8 @@ VLAN, trunk 802.1Q, IPv4 `/24`, DHCP, WLAN et sécurité WPA2-AES/WPA3. Packet T
 
 ## Topologie / plan
 
-Construire `2 clients Wi-Fi — AP1 — SW1 — R1`, avec un serveur DHCP de laboratoire facultatif.
+Construire `2 clients Wi-Fi — AP1 — SW1 — R1`. R1 ou le switch de couche 3
+fournit les passerelles; le routeur de l’atelier GNS3 fournit aussi DHCP.
 
 | Usage | VLAN | Réseau / passerelle | Adressage |
 |---|---:|---|---|
@@ -29,7 +30,9 @@ SSID `FORMATION-LAB`, WPA2-AES ou WPA3. Employer une clé fictive robuste hors l
 
 1. Créer le schéma et étiqueter interfaces, VLAN, passerelles et liens trunk/access.
 2. Configurer les VLAN 10 et 20 ainsi que les trunks nécessaires; limiter les VLAN autorisés à ceux du scénario.
-3. Configurer les sous-interfaces/SVI de R1 pour `.10.1` et `.20.1`, puis les pools DHCP client avec exclusion `.1-.50`.
+3. Configurer les passerelles VLAN 10/20 sur un routeur-on-a-stick ou un switch
+   de couche 3, puis le pool DHCP sur la passerelle du VLAN 20. Exclure
+   `.1-.99` et `.151-.254` afin que les baux restent dans `.100-.150`.
 4. Attribuer à l’AP l’adresse de gestion `192.168.10.2/24`, passerelle `.10.1`. Créer le SSID et l’associer au VLAN 20.
 5. Connecter les deux clients; relever leur bail, masque, passerelle et état d’association.
 6. Vérifier ping de chaque client vers `192.168.20.1`, puis vers l’autre client si la politique de la maquette l’autorise.
@@ -47,7 +50,10 @@ Fournir le fichier de simulation, un schéma final, configurations expurgées, t
 
 **Limite de simulation Wi-Fi :** GNS3 avec IOSv/IOSvL2 ne fournit pas de nœud radio/AP/WLC générique et ne simule ni RF, ni RSSI, ni association. Cet atelier utilise uniquement des VPCS câblés pour valider le transport Ethernet/IP; les comportements radio mentionnés se vérifient dans Packet Tracer compatible ou sur du matériel autorisé.
 
-**Mise en place :** Dans un projet isolé, ajouter R1 (IOSv), SW1 (IOSvL2) et PC1/PC2 (VPCS); relier SW1 Gi0/0–PC1, Gi0/1–PC2, Gi0/2–R1 Gi0/0. Adapter les noms aux interfaces disponibles de l’image. Dans la console IOS de SW1, créer VLAN10 et affecter les trois ports en accès; sur R1, adresser Gi0/0. Dans les consoles VPCS, configurer les adresses ci-dessous.
+**Mise en place :** Dans un projet isolé, ajouter R1 (IOSv), SW1 (IOSvL2) et
+PC1/PC2 (VPCS); relier SW1 Gi0/0–PC1, Gi0/1–PC2 et Gi0/2–R1 Gi0/0. Adapter
+les noms aux interfaces de l’image. Les VPCS sont des clients filaires déjà
+associés; GNS3 ne valide pas SSID, WPA ou association radio.
 
 ```text
 SW1# configure terminal
@@ -61,16 +67,22 @@ SW1(config-if-range)# no shutdown
 SW1(config)# end
 R1# configure terminal
 R1(config)# interface g0/0
-R1(config-if)# ip address 192.0.2.1 255.255.255.0
+R1(config-if)# ip address 192.168.10.1 255.255.255.0
 R1(config-if)# no shutdown
 R1(config-if)# end
-PC1> ip 192.0.2.10/24 192.0.2.1
-PC2> ip 192.0.2.20/24 192.0.2.1
+SW1(config)# interface vlan 10
+SW1(config-if)# ip address 192.168.10.2 255.255.255.0
+SW1(config-if)# no shutdown
+SW1(config)# ip default-gateway 192.168.10.1
+PC1> ip 192.168.10.10/24 192.168.10.1
+PC2> ip 192.168.10.20/24 192.168.10.1
 ```
 
 **Manipulation :**
 
-Pour ce scénario, remplacer le LAN commun par le mapping VLAN du tableau; les deux VPCS sont des clients câblés de test, pas des stations Wi-Fi.
+Pour passer à la topologie de l’énoncé, placez les clients en VLAN 20, gardez
+VLAN 10 pour la gestion de SW1 et remplacez l’adresse IP portée directement
+par Gi0/0 par deux sous-interfaces 802.1Q.
 
 ```text
 SW1(config)# vlan 20
@@ -85,12 +97,22 @@ R1(config)# interface g0/0
 R1(config-if)# no ip address
 R1(config)# interface g0/0.10
 R1(config-subif)# encapsulation dot1Q 10
-R1(config-subif)# ip address 192.0.2.1 255.255.255.0
+R1(config-subif)# ip address 192.168.10.1 255.255.255.0
 R1(config)# interface g0/0.20
 R1(config-subif)# encapsulation dot1Q 20
-R1(config-subif)# ip address 198.51.100.1 255.255.255.0
-PC1> ip 198.51.100.10/24 198.51.100.1
-PC2> ip 198.51.100.11/24 198.51.100.1
+R1(config-subif)# ip address 192.168.20.1 255.255.255.0
+R1(config)# ip dhcp excluded-address 192.168.20.1 192.168.20.99
+R1(config)# ip dhcp excluded-address 192.168.20.151 192.168.20.254
+R1(config)# ip dhcp pool WLAN-CLIENTS
+R1(dhcp-config)# network 192.168.20.0 255.255.255.0
+R1(dhcp-config)# default-router 192.168.20.1
+R1(dhcp-config)# end
+SW1(config)# interface vlan 10
+SW1(config-if)# ip address 192.168.10.2 255.255.255.0
+SW1(config-if)# no shutdown
+SW1(config)# ip default-gateway 192.168.10.1
+PC1> ip dhcp
+PC2> ip dhcp
 ```
 Pour tester SSID/WPA/association, transférer le scénario à Packet Tracer compatible ou à un AP physique isolé.
 
@@ -100,10 +122,13 @@ Pour tester SSID/WPA/association, transférer le scénario à Packet Tracer comp
 SW1# show vlan brief
 SW1# show interfaces trunk
 R1# show ip interface brief
-PC1> ping 198.51.100.1
+PC1> ping 192.168.20.1
 ```
 
-Les clients restent en VLAN20 et atteignent leur passerelle; la gestion est séparée. GNS3 ne fournit ni signal, association ni contrôleur WLAN.
+Les clients VLAN20 obtiennent leur bail DHCP et atteignent la passerelle
+`192.168.20.1`; la gestion SW1 reste sur VLAN10. Cette validation filaire ne
+prouve pas l’association Wi-Fi.
 
-**Dépannage et remise à zéro :** Vérifier trunk autorisé, port client, dot1Q et DHCP/adresse; supprimer seulement VLAN/interfaces créés et ne pas enregistrer de clé réelle.
-Pour les ateliers qui conservent le LAN commun, vérifier le socle avec `SW1# show vlan brief`, `R1# show ip interface brief`, `PC1> show ip` et `PC1> ping 192.0.2.1`; une topologie de remplacement se valide avec les adresses et passerelles de son propre plan. Garder les modifications dans ce projet GNS3, jamais sur un réseau réel.
+**Dépannage et remise à zéro :** Vérifiez VLAN, ports access, trunk, sous-
+interfaces, SVI de gestion et pool DHCP. Retirez les VLAN/sous-interfaces de
+lab après validation; ne saisissez pas de clé Wi-Fi réelle.

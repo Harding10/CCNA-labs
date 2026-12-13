@@ -11,24 +11,47 @@
 Avoir lu l’énoncé « mini-projet d’automatisation contrôlée »; bases JSON et VLAN.
 
 ## Matériel et données
-Python 3 standard facultatif. Jeu fictif : état souhaité VLAN 20 sur `Gi0/1` de SW1/SW2/SW3; état observé : SW1=20, SW2=10, SW3=20; VLAN 20 déclaré sur les trois.
+Python 3 standard facultatif. Jeu fictif : VLAN 20 est attendu sur `Gi0/1`
+de SW1, SW2 et SW3; l’état observé est VLAN 20 sur SW1/SW3 et VLAN 10 sur
+SW2. VLAN 20 existe sur les trois équipements.
 
 ## Étapes
-1. Encodez les états dans deux dictionnaires locaux; ne saisissez aucun secret ni adresse réelle.
-2. Utilisez une comparaison déterministe :
+1. Encodez l’état souhaité et l’état observé dans le même schéma JSON :
    ```python
-   souhaite = {"SW1": 20, "SW2": 20, "SW3": 20}
-   observe = {"SW1": 20, "SW2": 10, "SW3": 20}
-   for switch, vlan in souhaite.items():
-       if switch not in observe:
-           print("ERREUR équipement absent:", switch)
-       elif observe[switch] != vlan:
-           print(f"DIFF {switch} Gi0/1: VLAN {observe[switch]} -> {vlan}")
+   import json
+
+   souhaite = json.loads("""{
+     "SW1": {"vlans": [10, 20], "ports": {"Gi0/1": 20}},
+     "SW2": {"vlans": [10, 20], "ports": {"Gi0/1": 20}},
+     "SW3": {"vlans": [10, 20], "ports": {"Gi0/1": 20}}
+   }""")
+   observe = json.loads("""{
+     "SW1": {"vlans": [10, 20], "ports": {"Gi0/1": 20}},
+     "SW2": {"vlans": [10, 20], "ports": {"Gi0/1": 10}},
+     "SW3": {"vlans": [10, 20], "ports": {"Gi0/1": 20}}
+   }""")
+
+   for switch, attendu in souhaite.items():
+       actuel = observe.get(switch)
+       if actuel is None:
+           print(f"ERREUR équipement absent: {switch}")
+       elif 20 not in actuel["vlans"]:
+           print(f"ERREUR VLAN 20 absent: {switch}")
+       elif actuel["ports"].get("Gi0/1") != attendu["ports"]["Gi0/1"]:
+           print(
+               f"DIFF {switch} Gi0/1: VLAN "
+               f"{actuel['ports'].get('Gi0/1')} -> "
+               f"{attendu['ports']['Gi0/1']}"
+           )
    ```
-3. Résultat attendu : `DIFF SW2 Gi0/1: VLAN 10 -> 20`. SW1 et SW3 ne produisent aucune ligne.
-4. Ajoutez un contrôle préalable que la liste des VLAN connus pour chaque équipement contient 20; sinon, arrêtez la comparaison avec une erreur plutôt que proposer le changement.
-5. Remplacez l’état observé de SW2 par 20 et relancez : aucune ligne `DIFF` ne doit s’afficher. Cette propriété illustre l’idempotence du contrôle.
-6. Présentez à l’opérateur l’objet, port, VLAN d’origine, VLAN cible et impact; ne construisez pas de connexion ou de commande de déploiement. La mise en production nécessiterait validation topologique, fenêtre de changement, sauvegarde et retour arrière.
+2. Résultat attendu : `DIFF SW2 Gi0/1: VLAN 10 -> 20`. SW1 et SW3 ne
+   produisent aucune ligne.
+3. Si l’équipement est absent ou VLAN 20 n’existe pas, le contrôle signale une
+   erreur et ne propose pas de changement.
+4. Remplacez l’état observé de SW2 par VLAN 20 et relancez : aucune ligne
+   `DIFF` ne doit s’afficher. C’est le contrôle idempotent attendu.
+5. Présentez l’objet, le port, le VLAN d’origine, le VLAN cible et l’impact;
+   ne créez pas de connexion ni de commande de déploiement.
 
 ## Validation / résultat attendu
 Un seul écart dans le cas initial, zéro écart une fois conforme, erreur bloquante si VLAN absent. L’exercice n’ouvre aucune connexion réseau.
@@ -36,18 +59,16 @@ Un seul écart dans le cas initial, zéro écart une fois conforme, erreur bloqu
 ## Livrable
 Sortie de comparaison des deux états, contrôle de précondition et fiche de changement avec validation/retour arrière.
 
-## Atelier GNS3 — Mise en contexte pratique
+## Atelier pratique GNS3 — Alimenter le contrôle avec un état de lab
 
-- **Scénario :** La correction du mini-projet est validée contre un état observable de switches GNS3, sans utiliser le script pour pousser une configuration.
-- **Topologie :** dans GNS3, créez `VPCS-A — R1 (IOSv)`. Reliez le VPCS à `G0/0` et choisissez `192.0.2.0/24` (documentation). Sur R1 :
-  ```text
-  configure terminal
-  hostname R1
-  interface GigabitEthernet0/0
-   ip address 192.0.2.1 255.255.255.0
-   no shutdown
-  end
-  ```
-  Sur VPCS-A : `ip 192.0.2.10/24 192.0.2.1`. Vérifiez avant l’activité : `show ip interface brief` doit afficher G0/0 `up/up`, puis `ping 192.0.2.1` doit répondre.
-- **Étapes :** Dans GNS3, configurez SW1 et SW2 IOSvL2 manuellement selon les états de correction; relevez `show vlan brief` et `show running-config | section vlan`. Comparez les valeurs au JSON local et exécutez seulement les tests/assertions prévus par les fichiers fournis.
-- **Vérification / attendu :** `show ip interface brief` et `show running-config interface g0/0` doivent toujours correspondre à l’état de base; depuis VPCS-A, `ping 192.0.2.1` reste concluant. Attendu : tests JSON/hôte/VLAN valides, seul l’écart SW2 apparaît au premier contrôle puis disparaît après correction manuelle. Si une commande IOS n’est pas supportée, notez-le et vérifiez l’état depuis la console; effacez uniquement les changements faits au lab.
+Créez trois IOSvL2 isolés nommés SW1, SW2 et SW3. Sur chacun, créez VLAN 10
+et VLAN 20. Configurez `Gi0/1` en access VLAN 20 sur SW1 et SW3, mais en
+access VLAN 10 sur SW2. Aucun lien vers un réseau extérieur ni aucune connexion
+automatisée n’est nécessaire.
+
+Sur chaque switch, relevez `show vlan brief` et reportez manuellement dans
+l’objet JSON local les VLAN disponibles et l’affectation de `Gi0/1`. Le script
+compare uniquement ces données locales. Il doit signaler SW2 comme seul écart;
+après correction manuelle de SW2 vers VLAN 20 et nouvelle collecte, le rapport
+ne doit plus contenir de `DIFF`. La topologie GNS3 n’est pas pilotée par le
+script.

@@ -1,10 +1,11 @@
 **Niveau de difficulté : Intermédiaire**
 
-# Corrigé — Segmentation VLAN et trunk
+# Corrigé — Segmenter deux VLAN et dépanner un trunk
 
 ## Objectifs pédagogiques
 
-Réaliser les opérations propres à la notion de ce dossier, expliquer les décisions de commutation/routage et interpréter les preuves observées.
+Segmenter deux VLAN, assurer leur routage et localiser un VLAN retiré du trunk
+inter-switch.
 
 ## Prérequis et sécurité
 
@@ -12,57 +13,51 @@ Connaître Ethernet, IPv4 et la navigation IOS utiles au thème. Travailler excl
 
 ## Topologie et adressage
 
-Deux switches S1/S2, hôtes VLAN 10 (192.0.2.0/24) et VLAN 20 (198.51.100.0/24), passerelles .1; trunk; route-on-a-stick ou MLS.
+Quatre hôtes, S1/S2 et R1 en router-on-a-stick. PC-A/PC-B sont VLAN 10
+(`192.0.2.0/24`, passerelle `192.0.2.1`); PC-C/PC-D sont VLAN 20
+(`198.51.100.0/24`, passerelle `198.51.100.1`). S1–S2 et S1–R1 sont des
+trunks autorisant VLAN 10 et 20.
 
 ## Configuration de départ
 
-Créer VLAN 10/20; ports PC access; trunks autorisent 10,20; routeur: sous-interfaces `encapsulation dot1Q 10/20`; ou MLS: SVIs .1 et `ip routing`.
+Créer VLAN 10/20 sur les deux switches, affecter deux ports access par
+switch et configurer les deux trunks. R1 fournit les passerelles par deux
+sous-interfaces 802.1Q.
 
 ## Manipulations
 
-1. État fautif: VLAN 20 retiré de la liste d’un trunk. 2. Tester pings; noter VLAN 10 ok/VLAN 20 en échec. 3. Collecter show VLAN/trunk/IP/routes des deux côtés. 4. Ajouter VLAN 20 à la liste sur les deux trunks; retester. 5. Sauvegarder état final de maquette.
+L’état nominal permet les pings entre les hôtes de chaque VLAN et vers leurs
+passerelles. Retirer VLAN 20 du trunk S1–S2 : les hôtes VLAN 20 situés sur des
+switches différents ne communiquent plus; VLAN 10 reste fonctionnel. La cause
+est la liste des VLAN autorisés sur les deux extrémités du trunk. Restaurer
+`switchport trunk allowed vlan 10,20` sur les deux ports, puis refaire les
+tests.
 
 ## Vérification et résultats attendus
 
-VLAN présents, trunk up et VLAN 10/20 autorisés; passerelles/routage configurés; cause: allowed-list incomplète/asymétrique.
+Les deux trunks sont actifs et transportent VLAN 10/20; R1 a ses deux
+sous-interfaces up; les pings inter-switch des deux VLAN réussissent après
+correction. Le VLAN 10 doit rester opérationnel durant la panne VLAN 20.
 
 ## Livrable
 
 Schéma final, configs clés, sorties avant-après, matrice des pings. Complète l’énoncé `../ENONCES/01-lab-segmentation-vlan-trunk.md`.
 
-## Atelier pratique GNS3 — Corrigé — Segmentation VLAN et trunk
+## Atelier pratique GNS3 — Configuration de référence
 
+Reprenez la topologie de l’énoncé : S1/S2 (IOSvL2), R1 (IOSv) et quatre VPCS.
+Sur les deux switches, créez VLAN 10 BUREAU et VLAN 20 SUPPORT. Sur S1, réservez
+Gi0/0 au trunk S2, Gi0/1 au trunk R1, Gi0/2 à PC-A (VLAN 10) et Gi0/3 à PC-C
+(VLAN 20). Sur S2, Gi0/0 est le trunk S1, Gi0/2 relie PC-B (VLAN 10) et Gi0/3
+relie PC-D (VLAN 20). Autorisez VLAN 10,20 sur les trois ports trunk.
 
-**Scénario :** Deux postes du VLAN 10 doivent rester dans le même domaine L2 à travers un trunk entre deux switches; un VLAN non autorisé sert de panne contrôlée.
+Sur R1, configurez Gi0/0.10 avec `encapsulation dot1Q 10` et
+`192.0.2.1/24`, puis Gi0/0.20 avec `encapsulation dot1Q 20` et
+`198.51.100.1/24`. Configurez PC-A/B en `192.0.2.10/24` et
+`192.0.2.20/24`, passerelle `192.0.2.1`; configurez PC-C/D en
+`198.51.100.10/24` et `198.51.100.20/24`, passerelle `198.51.100.1`.
 
-### Topologie et mise en place
-
-1. Reliez `PC-A — S1 (IOSvL2) — S2 (IOSvL2) — PC-B` avec port inter-switch `Gi0/0` et ports d’accès `Gi0/1`.
-2. Configurez VPCS `192.0.2.10/24` et `192.0.2.20/24`; aucune passerelle n’est requise.
-
-### Configuration IOS / VPCS
-
-```ios
-S1(config)# vlan 10
-S1(config-vlan)# exit
-S1(config)# interface gi0/0
-S1(config-if)# switchport mode trunk
-S1(config-if)# switchport trunk allowed vlan 10
-S1(config)# interface gi0/1
-S1(config-if)# switchport mode access
-S1(config-if)# switchport access vlan 10
-S2(config)# vlan 10
-S2(config-vlan)# exit
-S2(config)# interface gi0/0
-S2(config-if)# switchport mode trunk
-S2(config-if)# switchport trunk allowed vlan 10
-S2(config)# interface gi0/1
-S2(config-if)# switchport mode access
-S2(config-if)# switchport access vlan 10
-```
-
-`show interfaces trunk` doit lister VLAN 10 et `show vlan brief` les ports d’accès; PC-A pingue PC-B. Retirez temporairement VLAN 10 de la liste autorisée d’un côté : le ping échoue, puis rétablissez-le.
-
-### Dépannage et remise à zéro
-
-Vérifiez l’existence VLAN, trunk, allowed list et ports d’accès aux deux extrémités. Remettez `switchport trunk allowed vlan 10` et restaurez les ports/projet après le test.
+Vérifiez les pings nominaux dans les deux VLAN. Pour reproduire la panne,
+retirez VLAN 20 de la liste autorisée du trunk S1–S2 aux deux extrémités;
+seuls les tests VLAN 20 entre switches échouent. Restaurez la liste et
+confirmez le retour des pings. Le trunk vers R1 conserve VLAN 10 et 20.

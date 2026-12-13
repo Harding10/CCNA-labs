@@ -1,13 +1,8 @@
 # 10 Laboratoires
 
-Notions et laboratoires associés.
+[Retour au domaine 02-Commutation Et Acces Reseau](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [Corrections](./CORRECTIONS/)
-- [Enonces](./ENONCES/)
-
-## Laboratoires créés dans les sous-thèmes
-
-- [Corrigé — Segmentation VLAN et trunk](./CORRECTIONS/01-corrige-lab-segmentation-vlan-trunk.md)
-- [Énoncé — Concevoir une segmentation VLAN redondante](./ENONCES/01-lab-segmentation-vlan-trunk.md)
+- [Corrigé — Segmenter deux VLAN et dépanner un trunk](./CORRECTIONS/01-corrige-lab-segmentation-vlan-trunk.md)
+- [Énoncé — Segmenter deux VLAN et dépanner un trunk](./ENONCES/01-lab-segmentation-vlan-trunk.md)

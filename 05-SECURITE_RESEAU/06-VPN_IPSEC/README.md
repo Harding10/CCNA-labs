@@ -1,18 +1,11 @@
 # 06 Vpn Ipsec
 
-Notions et laboratoires associés.
+[Retour au domaine 05-Securite Reseau](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [01 Principes Vpn](./01-PRINCIPES_VPN/)
-- [02 Vpn Remote Access](./02-VPN_REMOTE_ACCESS/)
-- [03 Vpn Site To Site](./03-VPN_SITE_TO_SITE/)
-- [04 Protocoles Ipsec](./04-PROTOCOLES_IPSEC/)
-- [05 Modes Transport Et Tunnel](./05-MODES_TRANSPORT_ET_TUNNEL/)
-
-## Laboratoires ajoutés
-
-- [Politique et tunnel IPsec isolé](./01-PRINCIPES_VPN/01-vpn-ipsec-politique.md)
-- [Accès distant VPN simulé](./02-VPN_REMOTE_ACCESS/01-acces-distant-vpn-simule.md)
-- [Choisir des paramètres IPsec](./04-PROTOCOLES_IPSEC/01-ipsec-algorithmes-negociation.md)
-- [Comparer mode transport et mode tunnel](./05-MODES_TRANSPORT_ET_TUNNEL/01-ipsec-modes-transport-tunnel.md)
+- [VPN IPsec : formaliser une politique et vérifier un tunnel isolé](./01-principes-vpn--01-vpn-ipsec-politique.md)
+- [Accès distant VPN : segmenter un client distant de test](./02-vpn-remote-access--01-acces-distant-vpn-simule.md)
+- [Lab 04 — Tunnel VPN IPsec site-à-site](./03-vpn-site-to-site--01-vpn-site-a-site.md)
+- [IPsec : comparer et choisir des paramètres actuels](./04-protocoles-ipsec--01-ipsec-algorithmes-negociation.md)
+- [IPsec : comparer mode transport et mode tunnel](./05-modes-transport-et-tunnel--01-ipsec-modes-transport-tunnel.md)

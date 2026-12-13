@@ -1,9 +1,9 @@
 # CCNA 200-301 — parcours de laboratoires
 
 Ce dépôt organise les travaux pratiques par domaines du CCNA, puis par notion.
-Chaque compétence dispose d'un dossier dédié; les laboratoires existants sont
-rangés au plus près de leur sujet. Les sous-dossiers encore vides sont des
-emplacements prévus pour compléter le parcours.
+Chaque compétence dispose d'un dossier de thème avec un index lisible et ses
+fiches directement accessibles. Les énoncés et corrigés intégrateurs restent
+séparés lorsqu'ils nécessitent un parcours commun.
 
 ## Parcours
 
@@ -22,12 +22,12 @@ référence](./PROGRAMME_OFFICIEL_CCNA_V2.md) et le [suivi de progression](./SUI
 
 ## Premiers labs
 
-- [Premier ping local](./01-FONDAMENTAUX_ET_CONNECTIVITE/07-ARP_ET_ICMP/04-PING/01-ping-local.md)
-- [Ping vers une passerelle](./01-FONDAMENTAUX_ET_CONNECTIVITE/06-PASSERELLE_ET_CONNECTIVITE/03-CONNECTIVITE_DISTANTE/01-ping-passerelle.md)
-- [VLAN et trunk 802.1Q](./02-COMMUTATION_ET_ACCES_RESEAU/03-TRUNK_802_1Q/02-CONFIGURATION_TRUNK/01-vlan-trunks.md)
-- [VTP](./02-COMMUTATION_ET_ACCES_RESEAU/04-VTP/01-VTP_ET_DTP/01-vtp-vlan-trunks.md)
-- [DHCP simple](./04-SERVICES_RESEAU/01-DHCPV4/01-POOL_DHCP/01-dhcp-simple.md)
-- [ACL IPv4](./05-SECURITE_RESEAU/01-ACL_IPV4/02-ACL_ETENDUE/01-acl-ipv4.md)
+- [Premier ping local](./01-FONDAMENTAUX_ET_CONNECTIVITE/07-ARP_ET_ICMP/04-ping--01-ping-local.md)
+- [Ping vers une passerelle](./01-FONDAMENTAUX_ET_CONNECTIVITE/06-PASSERELLE_ET_CONNECTIVITE/03-connectivite-distante--01-ping-passerelle.md)
+- [VLAN et trunk 802.1Q](./02-COMMUTATION_ET_ACCES_RESEAU/03-TRUNK_802_1Q/02-configuration-trunk--01-vlan-trunks.md)
+- [VTP](./02-COMMUTATION_ET_ACCES_RESEAU/04-VTP/01-vtp-et-dtp--01-vtp-vlan-trunks.md)
+- [DHCP simple](./04-SERVICES_RESEAU/01-DHCPV4/01-pool-dhcp--01-dhcp-simple.md)
+- [ACL IPv4](./05-SECURITE_RESEAU/01-ACL_IPV4/02-acl-etendue--01-acl-ipv4.md)
 
 Les laboratoires sont destinés à Packet Tracer, GNS3 ou à des environnements
 locaux explicitement décrits. N'exécutez les tests de sécurité que dans une

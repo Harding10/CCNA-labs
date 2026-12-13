@@ -1,13 +1,9 @@
 # 04 Administration Securisée
 
-Notions et laboratoires associés.
+[Retour au domaine 05-Securite Reseau](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [01 Ssh](./01-SSH/)
-- [02 Securisation Acces Equipements](./02-SECURISATION_ACCES_EQUIPEMENTS/)
-- [03 Verification Acces](./03-VERIFICATION_ACCES/)
-
-## Laboratoires ajoutés
-
-- [Vérifier et durcir les chemins d’administration](./03-VERIFICATION_ACCES/01-audit-plan-acces.md)
+- [TP 07 — Console et gestion SSH d’un switch](./01-ssh--01-gestion-equipements.md)
+- [Lab 01 — Durcissement d’un équipement Cisco IOS](./02-securisation-acces-equipements--01-durcissement.md)
+- [Vérifier et durcir les chemins d’administration](./03-verification-acces--01-audit-plan-acces.md)

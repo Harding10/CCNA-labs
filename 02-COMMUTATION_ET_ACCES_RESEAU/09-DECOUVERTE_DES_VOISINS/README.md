@@ -1,14 +1,9 @@
 # 09 Decouverte Des Voisins
 
-Notions et laboratoires associés.
+[Retour au domaine 02-Commutation Et Acces Reseau](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [01 Cdp](./01-CDP/)
-- [02 Lldp](./02-LLDP/)
-- [03 Validation Documentation Reseau](./03-VALIDATION_DOCUMENTATION_RESEAU/)
-
-## Laboratoires créés dans les sous-thèmes
-
-- [Découvrir les voisins avec LLDP](./02-LLDP/01-decouverte-voisins-lldp.md)
-- [Valider un schéma réseau par découverte de voisins](./03-VALIDATION_DOCUMENTATION_RESEAU/01-validation-documentation-reseau.md)
+- [TP 05 — Découverte de voisins CDP et LLDP](./01-cdp--01-decouverte-voisins.md)
+- [Découvrir les voisins avec LLDP](./02-lldp--01-decouverte-voisins-lldp.md)
+- [Valider un schéma réseau par découverte de voisins](./03-validation-documentation-reseau--01-validation-documentation-reseau.md)

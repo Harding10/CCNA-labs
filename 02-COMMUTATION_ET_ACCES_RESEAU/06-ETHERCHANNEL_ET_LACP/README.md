@@ -1,18 +1,11 @@
 # 06 Etherchannel Et Lacp
 
-Notions et laboratoires associés.
+[Retour au domaine 02-Commutation Et Acces Reseau](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [01 Fonctionnement Etherchannel](./01-FONCTIONNEMENT_ETHERCHANNEL/)
-- [02 Lacp](./02-LACP/)
-- [03 Etherchannel Layer 2](./03-ETHERCHANNEL_LAYER_2/)
-- [04 Etherchannel Layer 3](./04-ETHERCHANNEL_LAYER_3/)
-- [05 Depannage Etherchannel](./05-DEPANNAGE_ETHERCHANNEL/)
-
-## Laboratoires créés dans les sous-thèmes
-
-- [Observer un EtherChannel redondant](./01-FONCTIONNEMENT_ETHERCHANNEL/01-fonctionnement-etherchannel.md)
-- [Créer un EtherChannel L2 en LACP](./03-ETHERCHANNEL_LAYER_2/01-etherchannel-layer-2.md)
-- [Configurer un EtherChannel routé L3](./04-ETHERCHANNEL_LAYER_3/01-etherchannel-layer-3.md)
-- [Diagnostiquer un EtherChannel LACP non agrégé](./05-DEPANNAGE_ETHERCHANNEL/01-depannage-etherchannel.md)
+- [Observer un EtherChannel redondant](./01-fonctionnement-etherchannel--01-fonctionnement-etherchannel.md)
+- [TP 04 — EtherChannel LACP avec redondance vérifiable](./02-lacp--01-etherchannel.md)
+- [Créer un EtherChannel L2 en LACP](./03-etherchannel-layer-2--01-etherchannel-layer-2.md)
+- [Configurer un EtherChannel routé L3](./04-etherchannel-layer-3--01-etherchannel-layer-3.md)
+- [Diagnostiquer un EtherChannel LACP non agrégé](./05-depannage-etherchannel--01-depannage-etherchannel.md)

@@ -1,13 +1,13 @@
 # 03 Cablage Et Interfaces
 
-Sous-thèmes de cette notion.
+[Retour au domaine 01-Fondamentaux Et Connectivite](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [01 Cables Cuivre](./01-CABLES_CUIVRE/)
-- [02 Fibre Optique](./02-FIBRE_OPTique/)
-- [03 Brochage Et Connecteurs](./03-BROCHAGE_ET_CONNECTEURS/)
-- [04 Vitesse Et Duplex](./04-VITESSE_ET_DUPLEX/)
-- [05 Collisions Et Erreurs](./05-COLLISIONS_ET_ERREURS/)
-- [06 Niveaux De Signal Et Distance](./06-NIVEAUX_DE_SIGNAL_ET_DISTANCE/)
-- [07 Diagnostic Des Interfaces](./07-DIAGNOSTIC_DES_INTERFACES/)
+- [Lab — Choisir et vérifier un câble cuivre](./01-cables-cuivre--01-choisir-un-cable-cuivre.md)
+- [Lab — Comparer une liaison fibre et une liaison cuivre](./02-fibre-optique--01-comparer-les-liaisons-fibre.md)
+- [Lab — Identifier broches et connecteurs réseau](./03-brochage-et-connecteurs--01-identifier-les-connecteurs.md)
+- [Lab — Vérifier vitesse et duplex d'une interface](./04-vitesse-et-duplex--01-verifier-vitesse-duplex.md)
+- [Lab — Lire les compteurs d'erreurs d'interface](./05-collisions-et-erreurs--01-lire-les-compteurs-d-erreurs.md)
+- [Lab — Documenter portée et média d'une liaison](./06-niveaux-de-signal-et-distance--01-documenter-portee-et-media.md)
+- [Lab — Diagnostiquer une interface physique](./07-diagnostic-des-interfaces--01-diagnostiquer-une-interface.md)

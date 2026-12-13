@@ -1,4 +1,4 @@
-**Niveau de difficulté : Avancé**
+**Niveau de difficulté : Intermédiaire**
 
 # Correction — Déployer un WLAN de formation multi-VLAN
 
@@ -22,7 +22,9 @@ L’énoncé correspondant, les bases VLAN/trunk, DHCP et IPv4. Cette correction
 
 1. Créer VLAN 10 et 20 sur SW1. Vérifier leur état actif et que les ports d’accès sont affectés selon le rôle.
 2. Configurer le trunk vers R1 et autoriser explicitement 10,20. Vérifier l’encapsulation/état trunk selon la plateforme.
-3. Sur R1, créer les interfaces logiques VLAN 10 (`192.168.10.1/24`) et VLAN 20 (`192.168.20.1/24`). Exclure les adresses `.1-.50` du pool VLAN 20 et annoncer `.20.1` comme passerelle.
+3. Sur R1, créer les interfaces logiques VLAN 10 (`192.168.10.1/24`) et VLAN
+   20 (`192.168.20.1/24`). Exclure `.1-.99` et `.151-.254` du pool VLAN 20,
+   afin de réserver les baux `.100-.150`, puis annoncer `.20.1` comme passerelle.
 4. Régler la gestion AP sur `192.168.10.2/24`, passerelle `.10.1`; créer `FORMATION-LAB`, activer WPA2-AES/WPA3 et mapper le SSID au VLAN 20.
 5. Connecter deux clients et renouveler leurs baux. Relever les adresses attribuées; effectuer `ping` vers `.20.1`.
 6. En cas d’échec, localiser le point de rupture : association et sécurité, VLAN sur le port AP, trunk, interface R1, puis pool DHCP. Restaurer ensuite l’état nominal.
@@ -37,7 +39,9 @@ Rendre le projet de simulation, la table de vérification (composant, état atte
 
 ## Atelier pratique GNS3 — Corriger un WLAN multiservice en couche filaire
 
-**Limite de simulation Wi-Fi :** GNS3 avec IOSv/IOSvL2 ne fournit pas de nœud radio/AP/WLC générique et ne simule ni RF, ni RSSI, ni association. Cet atelier utilise uniquement des VPCS câblés pour valider le transport Ethernet/IP; les comportements radio mentionnés se vérifient dans Packet Tracer compatible ou sur du matériel autorisé.
+**Limite de simulation Wi-Fi :** GNS3 avec IOSv/IOSvL2 et VPCS ne simule ni
+association, ni WPA, ni RF. Les VPCS représentent ici des clients déjà associés;
+la partie radio reste à valider dans Packet Tracer ou sur un AP autorisé.
 
 **Mise en place :** Dans un projet isolé, ajouter R1 (IOSv), SW1 (IOSvL2) et PC1/PC2 (VPCS); relier SW1 Gi0/0–PC1, Gi0/1–PC2, Gi0/2–R1 Gi0/0. Adapter les noms aux interfaces disponibles de l’image. Dans la console IOS de SW1, créer VLAN10 et affecter les trois ports en accès; sur R1, adresser Gi0/0. Dans les consoles VPCS, configurer les adresses ci-dessous.
 
@@ -53,16 +57,18 @@ SW1(config-if-range)# no shutdown
 SW1(config)# end
 R1# configure terminal
 R1(config)# interface g0/0
-R1(config-if)# ip address 192.0.2.1 255.255.255.0
+R1(config-if)# ip address 192.168.10.1 255.255.255.0
 R1(config-if)# no shutdown
 R1(config-if)# end
-PC1> ip 192.0.2.10/24 192.0.2.1
-PC2> ip 192.0.2.20/24 192.0.2.1
+PC1> ip 192.168.10.10/24 192.168.10.1
+PC2> ip 192.168.10.20/24 192.168.10.1
 ```
 
 **Manipulation :**
 
-Remplacer la configuration LAN commune par un trunk 802.1Q et deux passerelles IOS; VPCS représente uniquement des clients déjà associés.
+Pour passer à la topologie de l’énoncé, placez les deux clients en VLAN 20 et
+remplacez le LAN commun par un trunk 802.1Q vers R1. Le VLAN 10 reste réservé à
+la gestion de SW1; aucune association radio n’est simulée.
 
 ```text
 SW1(config)# vlan 20
@@ -77,12 +83,22 @@ R1(config)# interface g0/0
 R1(config-if)# no ip address
 R1(config)# interface g0/0.10
 R1(config-subif)# encapsulation dot1Q 10
-R1(config-subif)# ip address 192.0.2.1 255.255.255.0
+R1(config-subif)# ip address 192.168.10.1 255.255.255.0
 R1(config)# interface g0/0.20
 R1(config-subif)# encapsulation dot1Q 20
-R1(config-subif)# ip address 198.51.100.1 255.255.255.0
-PC1> ip 198.51.100.10/24 198.51.100.1
-PC2> ip 198.51.100.11/24 198.51.100.1
+R1(config-subif)# ip address 192.168.20.1 255.255.255.0
+R1(config)# ip dhcp excluded-address 192.168.20.1 192.168.20.99
+R1(config)# ip dhcp excluded-address 192.168.20.151 192.168.20.254
+R1(config)# ip dhcp pool WLAN-CLIENTS
+R1(dhcp-config)# network 192.168.20.0 255.255.255.0
+R1(dhcp-config)# default-router 192.168.20.1
+R1(dhcp-config)# end
+SW1(config)# interface vlan 10
+SW1(config-if)# ip address 192.168.10.2 255.255.255.0
+SW1(config-if)# no shutdown
+SW1(config)# ip default-gateway 192.168.10.1
+PC1> ip dhcp
+PC2> ip dhcp
 ```
 Les ports client restent VLAN20; l’AP et le contrôleur radio ne sont pas simulés.
 
@@ -92,10 +108,14 @@ Les ports client restent VLAN20; l’AP et le contrôleur radio ne sont pas simu
 SW1# show vlan brief
 SW1# show interfaces trunk
 R1# show ip route connected
-PC1> ping 198.51.100.1
+PC1> ping 192.168.20.1
 ```
 
-Clients VLAN20 obtiennent/portent une IP `.20/24` et pinguent la passerelle VLAN20; VLAN10 reste distinct. Ce n’est pas une preuve d’association WLAN.
+Les deux VPCS reçoivent des adresses distinctes dans `192.168.20.0/24` et
+pinguent `192.168.20.1`. Vérifiez aussi l’IP de gestion SW1 `192.168.10.2`,
+`show vlan brief`, `show interfaces trunk` et `show ip dhcp binding`. Ce n’est
+pas une preuve d’association WLAN.
 
-**Dépannage et remise à zéro :** Si VLAN client fuit vers gestion, vérifier mode access/trunk et sous-interface; retirer les VLAN/sous-interfaces de lab après validation.
-Pour les ateliers qui conservent le LAN commun, vérifier le socle avec `SW1# show vlan brief`, `R1# show ip interface brief`, `PC1> show ip` et `PC1> ping 192.0.2.1`; une topologie de remplacement se valide avec les adresses et passerelles de son propre plan. Garder les modifications dans ce projet GNS3, jamais sur un réseau réel.
+**Dépannage et remise à zéro :** Vérifiez le port access VLAN 20, le trunk,
+les sous-interfaces et le pool DHCP. Retirez les VLAN/sous-interfaces de lab
+après validation; ne saisissez pas de clé Wi-Fi réelle.

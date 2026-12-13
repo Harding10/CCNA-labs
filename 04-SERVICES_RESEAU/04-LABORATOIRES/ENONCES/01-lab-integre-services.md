@@ -20,6 +20,10 @@ Packet Tracer ou GNS3, deux routeurs IOS, deux clients, un serveur Linux avec
 BIND 9 et HTTP. Utilisez exclusivement les réseaux de documentation ci-dessous
 dans un réseau virtuel isolé; ne créez pas de pont vers Internet.
 
+Dans GNS3, utilisez deux clients Linux pour tester DNS et ouvrir la page HTTP;
+VPCS peut servir à vérifier les baux et les pings, mais ne remplace pas un
+navigateur Web. Dans Packet Tracer, utilisez les PC et Services intégrés.
+
 ## Topologie et adressage
 
 ```text
@@ -109,7 +113,8 @@ pour passerelle `203.0.113.1`; son nom `www.lab.test` pointe vers
    Dans Packet Tracer, activez plutôt **Services > HTTP**. Configurez PC-A et
    PC-B en DHCP et renouvelez leurs baux. Depuis chacun, vérifiez la passerelle,
    interrogez `www.lab.test` et ouvrez `http://www.lab.test:8080/` (port 80
-   dans Packet Tracer).
+   dans Packet Tracer). Dans GNS3, utilisez les clients Linux pour la requête
+   DNS et HTTP.
 
 ## Vérification et critères de réussite
 

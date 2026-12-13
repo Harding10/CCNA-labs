@@ -1,19 +1,12 @@
 # 01 Fondamentaux Ipv6
 
-Notions et laboratoires associés.
+[Retour au domaine 09-Ipv6](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [01 Structure Adresse Ipv6](./01-STRUCTURE_ADRESSE_IPV6/)
-- [02 Types D Adresses](./02-TYPES_D_ADRESSES/)
-- [03 Adresses Unicast](./03-ADRESSES_UNICAST/)
-- [04 Prefixes Ipv6](./04-PREFIXES_IPV6/)
-- [05 Subnetting Ipv6](./05-SUBNETTING_IPV6/)
-- [06 Modified Eui 64](./06-MODIFIED_EUI_64/)
-## Laboratoires pratiques IPv6
-- [Structure d’une adresse IPv6](./01-STRUCTURE_ADRESSE_IPV6/01-structure-adresse-ipv6.md)
-- [Types d’adresses IPv6](./02-TYPES_D_ADRESSES/01-types-adresses-ipv6.md)
-- [Adresses unicast](./03-ADRESSES_UNICAST/01-adresses-unicast-ipv6.md)
-- [Préfixes IPv6](./04-PREFIXES_IPV6/01-prefixes-ipv6.md)
-- [Subnetting IPv6](./05-SUBNETTING_IPV6/01-subnetting-ipv6.md)
-- [Modified EUI-64](./06-MODIFIED_EUI_64/01-modified-eui-64-ipv6.md)
+- [Lab — Comprendre la structure d’une adresse IPv6](./01-structure-adresse-ipv6--01-structure-adresse-ipv6.md)
+- [Lab — Identifier les types d’adresses IPv6](./02-types-d-adresses--01-types-adresses-ipv6.md)
+- [Lab — Configurer les adresses unicast IPv6](./03-adresses-unicast--01-adresses-unicast-ipv6.md)
+- [Lab — Travailler avec les préfixes IPv6](./04-prefixes-ipv6--01-prefixes-ipv6.md)
+- [Lab — Découper un espace IPv6 en sous-réseaux](./05-subnetting-ipv6--01-subnetting-ipv6.md)
+- [Lab — Générer une adresse modified EUI-64](./06-modified-eui-64--01-modified-eui-64-ipv6.md)

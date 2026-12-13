@@ -14,45 +14,35 @@ requêtes ICMP Echo. Le ping inverse doit également recevoir des réponses.
 
 ## Après le changement de masque
 
-Avec `192.0.2.11/25`, PC-B considère appartenir à `192.0.2.0/25`. PC-A,
-configuré en `192.0.2.10/24`, pense toujours que PC-B est local. Ce désaccord
-sur le préfixe peut entraîner un échec ou un comportement asymétrique selon
-la simulation; le test doit être documenté, sans interpréter une première
-perte ARP comme une panne persistante.
+Avec PC-B en `192.0.2.130/25`, il considère PC-A (`192.0.2.10`) comme distant,
+mais aucune passerelle n’est configurée; le ping échoue. PC-A, toujours en
+`/24`, considère PC-B local et envoie une requête ARP. Cette asymétrie illustre
+la décision locale/distante prise à partir du masque.
 
 Après restauration de `255.255.255.0` sur PC-B, les deux hôtes ont des
 paramètres cohérents et le ping doit fonctionner à nouveau.
 
 ## Points à vérifier
 
-- PC-A : `192.0.2.10/24`; PC-B : `192.0.2.11/24`.
+- PC-A : `192.0.2.10/24`; PC-B : `192.0.2.130/24`.
 - Les deux liens sont actifs et les adresses ne sont pas dupliquées.
 - Aucune passerelle n'est nécessaire pour joindre un hôte du même réseau.
 - Le masque détermine si une destination est considérée locale ou distante.
 
-## Atelier pratique GNS3 — Correction — Premier ping et adressage IPv4
+## Atelier pratique GNS3 — Vérifier la correction
 
+Recréez la topologie de l’énoncé : `PC-A (VPCS) — SW1 (IOSvL2) — PC-B
+(VPCS)`, sans routeur ni passerelle.
 
-**Scénario :** Un poste neuf doit recevoir une adresse d’un LAN de test et joindre sa passerelle après configuration IPv4.
-
-### Topologie et mise en place
-
-1. Ajoutez `R1 (IOSv) — SW1 (IOSvL2) — PC-A (VPCS)`; reliez R1 `Gi0/0` et PC-A à deux ports access du même VLAN.
-2. Dans VPCS, demandez `ip 192.0.2.10/24 192.0.2.1` après configuration du routeur.
-
-### Configuration IOS / VPCS
-
-```ios
-R1# configure terminal
-R1(config)# interface gi0/0
-R1(config-if)# ip address 192.0.2.1 255.255.255.0
-R1(config-if)# no shutdown
-R1(config)# end
-R1# show ip interface brief
+```text
+PC-A> ip 192.0.2.10/24
+PC-B> ip 192.0.2.130/24
+PC-A> ping 192.0.2.130
+PC-B> ping 192.0.2.10
 ```
 
-VPCS : `ip 192.0.2.10/24 192.0.2.1`, `show ip`, `ping 192.0.2.1`. Le ping doit répondre et l’interface doit être `up/up`.
-
-### Dépannage et remise à zéro
-
-Vérifiez VLAN, lien, passerelle, masque et `show interfaces gi0/0`; effacez l’adresse avec `default interface gi0/0` ou restaurez le projet non sauvegardé.
+Les pings réussissent avec le masque `/24`. Avec PC-B temporairement en
+`192.0.2.130/25`, le test échoue; après restauration du
+masque `/24`, les réponses reprennent. `show ip` sur VPCS et la table MAC de
+SW1 confirment les paramètres et l’apprentissage des deux hôtes. Aucun
+routeur ne participe à cet échange local.

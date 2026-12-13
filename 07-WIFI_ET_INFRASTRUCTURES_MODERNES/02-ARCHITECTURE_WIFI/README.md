@@ -1,12 +1,9 @@
 # 02 Architecture Wifi
 
-Notions et laboratoires associés.
+[Retour au domaine 07-Wifi Et Infrastructures Modernes](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [01 Point D Acces Autonome](./01-POINT_D_ACCES_AUTONOME/)
-  - [TP — Configurer un point d’accès autonome](./01-POINT_D_ACCES_AUTONOME/01-configurer-ap-autonome.md)
-- [02 Point D Acces Avec Controleur](./02-POINT_D_ACCES_AVEC_CONTROLEUR/)
-  - [TP — Mettre en service un WLAN avec contrôleur](./02-POINT_D_ACCES_AVEC_CONTROLEUR/01-mettre-en-service-wlan-controle.md)
-- [03 Architecture Controller Based](./03-ARCHITECTURE_CONTROLLER_BASED/)
-  - [TP — Suivre les plans de contrôle et de données](./03-ARCHITECTURE_CONTROLLER_BASED/01-suivre-plan-de-controle-et-donnees.md)
+- [TP — Configurer un point d’accès autonome](./01-point-d-acces-autonome--01-configurer-ap-autonome.md)
+- [TP — Mettre en service un WLAN avec contrôleur](./02-point-d-acces-avec-controleur--01-mettre-en-service-wlan-controle.md)
+- [TP — Suivre les plans de contrôle et de données](./03-architecture-controller-based--01-suivre-plan-de-controle-et-donnees.md)

@@ -1,13 +1,8 @@
 # 06 Laboratoires
 
-Notions et laboratoires associés.
+[Retour au domaine 03-Routage Ipv4](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [Corrections](./CORRECTIONS/)
-- [Enonces](./ENONCES/)
-
-## Laboratoires pratiques
-
-- [Corrections — Correction guidée : rétablir un routage IPv4](./CORRECTIONS/01-correction-routage-integre.md)
-- [Enonces — Énoncé pratique : bâtir un réseau routé](./ENONCES/01-enonce-routage-ipv4.md)
+- [Correction guidée : dépanner des routes statiques IPv4](./CORRECTIONS/01-correction-routage-integre.md)
+- [Énoncé pratique : dépanner des routes statiques IPv4](./ENONCES/01-enonce-routage-ipv4.md)

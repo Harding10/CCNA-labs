@@ -1,11 +1,11 @@
 **Niveau de difficulté : Intermédiaire**
 
-# Lab — Appliquer la correction d’un laboratoire IPv6 intégré
+# Correction — Routage IPv6 statique siège-agence
 
 ## Fiche
 
 - **Durée :** 45 à 75 minutes
-- **Scénario :** La correction du lab siège-agence est validée par les états observés dans GNS3, pas seulement par les commandes écrites.
+- **Scénario :** Le réseau siège-agence de l’énoncé est validé par les routes et pings observés dans GNS3.
 - **Objectifs :**
   - appliquer le concept IPv6 concerné sur Cisco ou un équivalent local;
   - vérifier les interfaces, les tables et la connectivité par des commandes exactes;
@@ -28,7 +28,7 @@ LAN-A       link          LAN-B
 | R1 G0/1 — transit | `2001:db8:12::1/64` |
 | R2 G0/0 — transit | `2001:db8:12::2/64` |
 | R2 G0/1 — LAN-B | `2001:db8:20::1/64` |
-| PC-A | `2001:db8:30::10/64` |
+| PC-A | `2001:db8:10:1::10/64` |
 | PC-B | `2001:db8:20::10/64` |
 
 Les adresses link-local `FE80::/10` peuvent être présentes automatiquement. Elles restent locales au lien et ne remplacent pas les adresses globales de documentation ci-dessus.
@@ -48,27 +48,29 @@ R1
 configure terminal
 ipv6 unicast-routing
 interface GigabitEthernet0/0
- ipv6 address 2001:db8:30:1::1/64
+ ipv6 address 2001:db8:10:1::1/64
  no shutdown
 interface GigabitEthernet0/1
- ipv6 address 2001:db8:30:12::1/64
+ ipv6 address 2001:db8:12::1/64
  no shutdown
-ipv6 route 2001:db8:30:2::/64 2001:db8:30:12::2
+ipv6 route 2001:db8:20::/64 2001:db8:12::2
 end
 
 R2
 configure terminal
 ipv6 unicast-routing
 interface GigabitEthernet0/0
- ipv6 address 2001:db8:30:12::2/64
+ ipv6 address 2001:db8:12::2/64
  no shutdown
 interface GigabitEthernet0/1
- ipv6 address 2001:db8:30:2::1/64
+ ipv6 address 2001:db8:20::1/64
  no shutdown
-ipv6 route 2001:db8:30:1::/64 2001:db8:30:12::1
+ipv6 route 2001:db8:10:1::/64 2001:db8:12::1
 end
 ```
-Configurez les passerelles PC-A `2001:db8:30:1::1` et PC-B `2001:db8:30:2::1`.
+Configurez PC-A `2001:db8:10:1::10/64` avec passerelle
+`2001:db8:10:1::1`, et PC-B `2001:db8:20::10/64` avec passerelle
+`2001:db8:20::1`.
 
 ## Vérification et résultats attendus
 
@@ -94,9 +96,11 @@ Retirez temporairement un élément lié au sujet — adresse secondaire, route,
 - résultats avant panne, pendant la panne et après restauration;
 - brève explication du problème observé et justification du mécanisme IPv6 utilisé.
 
-## Atelier GNS3 IOSv — Manipulation ciblée
+## Atelier pratique GNS3 IOSv — Reproduire le même scénario
 
-- **Scénario :** La correction du lab siège-agence est validée par les états observés dans GNS3, pas seulement par les commandes écrites.
-- **Topologie / préparation :** Recréez VPCS-A—R1 IOSv—R2 IOSv—VPCS-B avec les préfixes de documentation de la correction. Configurez interfaces, `ipv6 unicast-routing` et routes aller-retour; lancez `show ipv6 interface brief`, `show ipv6 route`, `show ipv6 neighbors` puis pings locaux et distants.
-- **Vérification / résultat attendu :** Routes connected/static aux deux extrémités, voisin transit et ping bout en bout réussis. Vérifiez état/prefixe puis next-hop/retour si échec; reset `no ipv6 route ...` et `default interface` sur les seuls ports de lab. Contrôlez avec `show ipv6 interface brief`, `show ipv6 route`, `show ipv6 neighbors` et, pour OSPFv3, `show ipv6 ospf neighbor`.
-- **Dépannage / remise à zéro :** vérifiez dans l’ordre le câblage, état up/up, préfixe /64, passerelle, routage et fonctionnalité IOS ciblée. Retirez les lignes spécifiques avec `no ...` ou réinitialisez uniquement une interface de laboratoire par `default interface g0/0`; si une fonction n’est pas prise en charge par l’image, consignez la limite au lieu d’en inventer l’exécution.
+Recréez `PC-A — SW1 — R1 — R2 — SW2 — PC-B` avec les adresses, routes et
+passerelles de cette correction et de l’énoncé. Les commandes IPv6 VPCS peuvent
+varier selon la version; utilisez leur aide intégrée, sans remplacer le test par
+IPv4. Vérifiez les routes et les pings dans les deux sens. Retirez puis
+restaurez la route statique de R1 vers `2001:db8:20::/64`; le résultat doit
+correspondre à celui demandé dans l’énoncé.

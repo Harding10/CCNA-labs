@@ -14,14 +14,14 @@ Dans Packet Tracer, reliez PC-A et PC-B à un même switch.
 | Hôte | Adresse IPv4 | Masque | Passerelle |
 |---|---|---|---|
 | PC-A | `192.0.2.10` | `255.255.255.0` | Aucune |
-| PC-B | `192.0.2.11` | `255.255.255.0` | Aucune |
+| PC-B | `192.0.2.130` | `255.255.255.0` | Aucune |
 
 Ces adresses sont réservées à la documentation.
 
 ## Travail demandé
 
 1. Configurez les deux postes et vérifiez que les liens sont actifs.
-2. Depuis PC-A, lancez `ping 192.0.2.11`, puis répétez le test depuis PC-B.
+2. Depuis PC-A, lancez `ping 192.0.2.130`, puis répétez le test depuis PC-B.
 3. Relevez les résultats et expliquez le rôle d'ARP avant le premier échange
    ICMP.
 4. Changez temporairement le masque de PC-B en `255.255.255.128`, retestez,
@@ -34,29 +34,26 @@ Ces adresses sont réservées à la documentation.
 Le schéma, les paramètres IP, les résultats des pings avant et après le
 changement du masque, et une courte explication.
 
-## Atelier pratique GNS3 — Énoncé — Premier ping et adressage IPv4
+## Atelier pratique GNS3 — Reproduire le même scénario
 
+**Topologie :** Reliez `PC-A (VPCS) — SW1 (IOSvL2) — PC-B (VPCS)`. Aucun
+routeur ni passerelle n’est nécessaire : les deux hôtes sont dans le même
+sous-réseau.
 
-**Scénario :** Un poste neuf doit recevoir une adresse d’un LAN de test et joindre sa passerelle après configuration IPv4.
+**Configuration :**
 
-### Topologie et mise en place
-
-1. Ajoutez `R1 (IOSv) — SW1 (IOSvL2) — PC-A (VPCS)`; reliez R1 `Gi0/0` et PC-A à deux ports access du même VLAN.
-2. Dans VPCS, demandez `ip 192.0.2.10/24 192.0.2.1` après configuration du routeur.
-
-### Configuration IOS / VPCS
-
-```ios
-R1# configure terminal
-R1(config)# interface gi0/0
-R1(config-if)# ip address 192.0.2.1 255.255.255.0
-R1(config-if)# no shutdown
-R1(config)# end
-R1# show ip interface brief
+```text
+PC-A> ip 192.0.2.10/24
+PC-B> ip 192.0.2.130/24
+PC-A> ping 192.0.2.130
+PC-B> ping 192.0.2.10
 ```
 
-VPCS : `ip 192.0.2.10/24 192.0.2.1`, `show ip`, `ping 192.0.2.1`. Le ping doit répondre et l’interface doit être `up/up`.
+Le premier ping peut perdre un paquet pendant la résolution ARP; les suivants
+doivent réussir. Changez temporairement le masque de PC-B en `/25`, répétez le
+test, puis restaurez `/24`. PC-B considère alors PC-A comme distant et ne peut
+pas l’atteindre sans passerelle; le ping échoue.
 
-### Dépannage et remise à zéro
-
-Vérifiez VLAN, lien, passerelle, masque et `show interfaces gi0/0`; effacez l’adresse avec `default interface gi0/0` ou restaurez le projet non sauvegardé.
+**À vérifier :** `show ip` sur les deux VPCS; sur SW1,
+`show mac address-table dynamic`. Le test porte sur les mêmes deux hôtes,
+adresses, masque et absence de passerelle que la maquette Packet Tracer.

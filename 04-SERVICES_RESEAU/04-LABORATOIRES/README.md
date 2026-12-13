@@ -1,13 +1,8 @@
 # 04 Laboratoires
 
-Notions et laboratoires associés.
+[Retour au domaine 04-Services Reseau](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [Corrections](./CORRECTIONS/)
-- [Enonces](./ENONCES/)
-
-## Laboratoire intégré
-
-- [Énoncé — DHCP, DNS et PAT](./ENONCES/01-lab-integre-services.md)
-- [Correction — DHCP, DNS et PAT](./CORRECTIONS/01-correction-lab-integre-services.md)
+- [Correction — Déployer DHCP, DNS et PAT dans une maquette](./CORRECTIONS/01-correction-lab-integre-services.md)
+- [Énoncé — Déployer DHCP, DNS et PAT dans une maquette](./ENONCES/01-lab-integre-services.md)

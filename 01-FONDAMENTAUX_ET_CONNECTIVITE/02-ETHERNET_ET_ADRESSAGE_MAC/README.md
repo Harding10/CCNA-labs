@@ -1,9 +1,9 @@
 # 02 Ethernet Et Adressage Mac
 
-Sous-thèmes de cette notion.
+[Retour au domaine 01-Fondamentaux Et Connectivite](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [01 Trames Ethernet](./01-TRAMES_ETHERNET/)
-- [02 Adresses Mac](./02-ADRESSES_MAC/)
-- [03 Table Mac](./03-TABLE_MAC/)
+- [Lab — Analyser une trame Ethernet](./01-trames-ethernet--01-analyser-une-trame-ethernet.md)
+- [Lab — Relever et comparer des adresses MAC](./02-adresses-mac--01-relever-et-comparer-des-mac.md)
+- [Lab — Observer l'apprentissage de la table MAC](./03-table-mac--01-observer-la-table-mac.md)

@@ -1,10 +1,8 @@
 # 04 Laboratoires
 
-Notions et laboratoires associés.
+[Retour au domaine 07-Wifi Et Infrastructures Modernes](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [Corrections](./CORRECTIONS/)
-  - [Correction — WLAN multi-VLAN](./CORRECTIONS/01-correction-wlan-multiservice.md)
-- [Enonces](./ENONCES/)
-  - [Énoncé — WLAN multi-VLAN](./ENONCES/01-enonce-wlan-multiservice.md)
+- [Correction — Déployer un WLAN de formation multi-VLAN](./CORRECTIONS/01-correction-wlan-multiservice.md)
+- [Énoncé — Déployer un WLAN de formation multi-VLAN](./ENONCES/01-enonce-wlan-multiservice.md)

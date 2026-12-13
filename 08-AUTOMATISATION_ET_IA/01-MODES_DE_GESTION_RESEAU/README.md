@@ -1,10 +1,10 @@
 # 01 Modes De Gestion Reseau
 
-Notions et laboratoires associés.
+[Retour au domaine 08-Automatisation Et Ia](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [01 Device Based](./01-DEVICE_BASED/) — [TP](./01-DEVICE_BASED/01-configuration-locale.md)
-- [02 Cloud Based](./02-CLOUD_BASED/) — [TP](./02-CLOUD_BASED/01-gestion-cloud-simulee.md)
-- [03 Controller Based](./03-CONTROLLER_BASED/)
-- [04 Automation Based](./04-AUTOMATION_BASED/) — [TP](./04-AUTOMATION_BASED/01-automatisation-par-donnees.md)
+- [TP — Gestion device-based : préparer une configuration locale](./01-device-based--01-configuration-locale.md)
+- [TP — Gestion cloud-based avec un inventaire fictif](./02-cloud-based--01-gestion-cloud-simulee.md)
+- [TP 01 — Piloter un réseau avec un contrôleur local simulé](./03-controller-based--01-controleurs.md)
+- [TP — Gestion automation-based : détecter un écart par données](./04-automation-based--01-automatisation-par-donnees.md)

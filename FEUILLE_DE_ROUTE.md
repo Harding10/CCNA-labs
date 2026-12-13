@@ -6,7 +6,7 @@ accueille des labs de découverte, de configuration et de dépannage.
 
 ## Ordre conseillé
 
-1. [Fondamentaux et connectivité](./01-FONDAMENTAUX_ET_CONNECTIVITE/) — commencez par le [ping local](./01-FONDAMENTAUX_ET_CONNECTIVITE/07-ARP_ET_ICMP/04-PING/01-ping-local.md), puis passerelle, ARP/ICMP, IPv4, DHCP et architecture réseau.
+1. [Fondamentaux et connectivité](./01-FONDAMENTAUX_ET_CONNECTIVITE/) — commencez par le [ping local](./01-FONDAMENTAUX_ET_CONNECTIVITE/07-ARP_ET_ICMP/04-ping--01-ping-local.md), puis passerelle, ARP/ICMP, IPv4, DHCP et architecture réseau.
 2. [Commutation et accès réseau](./02-COMMUTATION_ET_ACCES_RESEAU/) — MAC, VLAN, trunks, VTP, SVI, routage inter-VLAN, EtherChannel, STP et CDP/LLDP.
 3. [Routage IPv4](./03-ROUTAGE_IPV4/) — lecture des routes, routes statiques, OSPFv2 puis redondance de passerelle.
 4. [Services réseau](./04-SERVICES_RESEAU/) — DHCPv4, DNS, puis NAT/PAT.

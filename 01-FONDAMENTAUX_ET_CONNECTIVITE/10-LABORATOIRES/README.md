@@ -1,8 +1,8 @@
 # 10 Laboratoires
 
-Sous-thèmes de cette notion.
+[Retour au domaine 01-Fondamentaux Et Connectivite](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [Corrections](./CORRECTIONS/)
-- [Enonces](./ENONCES/)
+- [Correction — Premier ping et adressage IPv4](./CORRECTIONS/01-premier-ping-et-adressage-ipv4.md)
+- [Énoncé — Premier ping et adressage IPv4](./ENONCES/01-premier-ping-et-adressage-ipv4.md)

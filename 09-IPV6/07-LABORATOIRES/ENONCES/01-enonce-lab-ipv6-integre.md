@@ -1,6 +1,6 @@
 **Niveau de difficulté : Intermédiaire**
 
-# Lab — Réaliser un énoncé de laboratoire IPv6 intégré
+# Énoncé — Routage IPv6 statique siège-agence
 
 ## Fiche
 
@@ -28,7 +28,7 @@ LAN-A       link          LAN-B
 | R1 G0/1 — transit | `2001:db8:12::1/64` |
 | R2 G0/0 — transit | `2001:db8:12::2/64` |
 | R2 G0/1 — LAN-B | `2001:db8:20::1/64` |
-| PC-A | `2001:db8:30::10/64` |
+| PC-A | `2001:db8:10:1::10/64` |
 | PC-B | `2001:db8:20::10/64` |
 
 Les adresses link-local `FE80::/10` peuvent être présentes automatiquement. Elles restent locales au lien et ne remplacent pas les adresses globales de documentation ci-dessus.
@@ -41,16 +41,36 @@ Les adresses link-local `FE80::/10` peuvent être présentes automatiquement. El
 4. Appliquez la manipulation propre au sujet, vérifiez les sorties, puis créez et corrigez une panne précise.
 5. Relevez les preuves avant et après restauration.
 
-## Mise en œuvre
+## Configuration attendue
 
-Mission élève : documentez puis réalisez ces conditions sans ouvrir la correction.
+Utilisez exclusivement les préfixes du tableau. Activez `ipv6 unicast-routing`
+sur R1 et R2, puis ajoutez une route statique vers le LAN distant sur chaque
+routeur :
 
-1. R1 LAN-A `2001:db8:30:1::1/64`, R1-R2 `2001:db8:30:12::1/64`.
-2. R2 transit `2001:db8:30:12::2/64`, R2 LAN-B `2001:db8:30:2::1/64`.
-3. PC-A `2001:db8:30:1::10/64`, PC-B `2001:db8:30:2::10/64`.
-4. Activez `ipv6 unicast-routing` et configurez les routes statiques de retour.
+```text
+R1(config)# ipv6 unicast-routing
+R1(config)# interface g0/0
+R1(config-if)# ipv6 address 2001:db8:10:1::1/64
+R1(config-if)# no shutdown
+R1(config)# interface g0/1
+R1(config-if)# ipv6 address 2001:db8:12::1/64
+R1(config-if)# no shutdown
+R1(config)# ipv6 route 2001:db8:20::/64 2001:db8:12::2
 
-Les livrables exigent une capture de `show ipv6 route`, les pings aller-retour et le test d’une panne temporaire.
+R2(config)# ipv6 unicast-routing
+R2(config)# interface g0/0
+R2(config-if)# ipv6 address 2001:db8:12::2/64
+R2(config-if)# no shutdown
+R2(config)# interface g0/1
+R2(config-if)# ipv6 address 2001:db8:20::1/64
+R2(config-if)# no shutdown
+R2(config)# ipv6 route 2001:db8:10:1::/64 2001:db8:12::1
+```
+
+Configurez PC-A en `2001:db8:10:1::10/64` avec passerelle
+`2001:db8:10:1::1`, et PC-B en `2001:db8:20::10/64` avec passerelle
+`2001:db8:20::1`. Utilisez les commandes de configuration IPv6 propres au
+client/simulateur.
 
 ## Vérification et résultats attendus
 
@@ -76,9 +96,17 @@ Retirez temporairement un élément lié au sujet — adresse secondaire, route,
 - résultats avant panne, pendant la panne et après restauration;
 - brève explication du problème observé et justification du mécanisme IPv6 utilisé.
 
-## Atelier GNS3 IOSv — Manipulation ciblée
+## Atelier pratique GNS3 IOSv — Reproduire le même scénario
 
-- **Scénario :** Le siège et l’agence doivent communiquer en IPv6 avec adresses, routage aller-retour et preuves de vérification.
-- **Topologie / préparation :** GNS3 : câblez VPCS-A—R1 IOSv—R2 IOSv—VPCS-B; utilisez LAN `2001:db8:10:1::/64` et `2001:db8:20::/64`, transit `2001:db8:12::/64`; activez IPv6 routing et les routes demandées dans l’énoncé.
-- **Vérification / résultat attendu :** Attendu : interfaces up/up, routes aller-retour, voisins et ping distant. Collectez `show ipv6 interface brief`, `show ipv6 route`, `show ipv6 neighbors`; vérifiez le premier saut en échec. Retirez routes/adresses avant fermeture. Contrôlez avec `show ipv6 interface brief`, `show ipv6 route`, `show ipv6 neighbors` et, pour OSPFv3, `show ipv6 ospf neighbor`.
-- **Dépannage / remise à zéro :** vérifiez dans l’ordre le câblage, état up/up, préfixe /64, passerelle, routage et fonctionnalité IOS ciblée. Retirez les lignes spécifiques avec `no ...` ou réinitialisez uniquement une interface de laboratoire par `default interface g0/0`; si une fonction n’est pas prise en charge par l’image, consignez la limite au lieu d’en inventer l’exécution.
+Dans GNS3, câblez `PC-A — SW1 — R1 — R2 — SW2 — PC-B`. Reprenez sans
+modification les adresses et routes statiques du tableau et de la configuration
+attendue ci-dessus. Activez IPv6 sur les interfaces IOSv et configurez les deux
+VPCS avec les adresses et passerelles indiquées. Les commandes de configuration
+IPv6 des VPCS peuvent varier selon leur version; vérifiez leur aide intégrée.
+Ne remplacez pas IPv6 par IPv4.
+
+Vérifiez `show ipv6 interface brief`, `show ipv6 route`, `show ipv6 neighbors`,
+les pings PC-A→PC-B et PC-B→PC-A. Pour la panne contrôlée, retirez puis
+restaurez uniquement la route statique R1→LAN-B. Le ping distant doit échouer
+pendant la panne et reprendre après restauration; les réseaux locaux doivent
+rester joignables.

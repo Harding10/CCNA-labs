@@ -1,10 +1,10 @@
 # 03 Ansible
 
-Notions et laboratoires associés.
+[Retour au domaine 08-Automatisation Et Ia](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [01 Principes Ansible](./01-PRINCIPES_ANSIBLE/) — [TP](./01-PRINCIPES_ANSIBLE/01-premier-playbook-sans-equipement.md)
-- [02 Inventaires](./02-INVENTAIRES/) — [TP](./02-INVENTAIRES/01-inventaire-reseau-fictif.md)
-- [03 Playbooks](./03-PLAYBOOKS/) — [TP](./03-PLAYBOOKS/01-playbook-deploiement-simule.md)
-- [04 Execution Commandes Reseau](./04-EXECUTION_COMMANDES_RESEAU/) — [TP](./04-EXECUTION_COMMANDES_RESEAU/01-commandes-reseau-en-mode-simulation.md)
+- [TP — Principes Ansible : idempotence sur localhost](./01-principes-ansible--01-premier-playbook-sans-equipement.md)
+- [TP — Inventaires Ansible : structurer un parc fictif](./02-inventaires--01-inventaire-reseau-fictif.md)
+- [TP — Playbooks : rendre un déploiement réseau lisible et vérifiable](./03-playbooks--01-playbook-deploiement-simule.md)
+- [TP — Commandes réseau avec Ansible : interroger une sortie fictive](./04-execution-commandes-reseau--01-commandes-reseau-en-mode-simulation.md)

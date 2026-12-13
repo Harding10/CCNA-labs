@@ -1,8 +1,8 @@
 # 02 Infrastructure As Code
 
-Notions et laboratoires associés.
+[Retour au domaine 08-Automatisation Et Ia](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [01 Principes Iac](./01-PRINCIPES_IAC/)
-- [02 Gestion Declarative](./02-GESTION_DECLARATIVE/)
+- [TP 02 — Manipuler du JSON et une API REST locale](./01-principes-iac--01-json-api-rest.md)
+- [TP 03 — Automatiser et vérifier une configuration déclarative](./02-gestion-declarative--01-automatisation-config.md)

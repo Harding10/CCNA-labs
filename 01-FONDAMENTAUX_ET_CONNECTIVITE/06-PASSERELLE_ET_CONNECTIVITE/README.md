@@ -1,10 +1,10 @@
 # 06 Passerelle Et Connectivite
 
-Sous-thèmes de cette notion.
+[Retour au domaine 01-Fondamentaux Et Connectivite](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [01 Passerelle Par Defaut](./01-PASSERELLE_PAR_DEFAUT/)
-- [02 Connectivite Locale](./02-CONNECTIVITE_LOCALE/)
-- [03 Connectivite Distante](./03-CONNECTIVITE_DISTANTE/)
-- [04 Tests De Connectivite](./04-TESTS_DE_CONNECTIVITE/)
+- [Lab — Comprendre la passerelle par défaut](./01-passerelle-par-defaut--01-comprendre-la-passerelle-par-defaut.md)
+- [Lab — Tester la connectivité dans un même LAN](./02-connectivite-locale--01-tester-la-connectivite-locale.md)
+- [Lab 02 — Pinguer la passerelle et un autre réseau](./03-connectivite-distante--01-ping-passerelle.md)
+- [Lab — Ordonner les tests de connectivité](./04-tests-de-connectivite--01-ordonner-les-tests-de-connectivite.md)

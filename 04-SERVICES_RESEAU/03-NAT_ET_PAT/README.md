@@ -1,25 +1,14 @@
 # 03 Nat Et Pat
 
-Notions et laboratoires associés.
+[Retour au domaine 04-Services Reseau](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [01 Fonctionnement Nat](./01-FONCTIONNEMENT_NAT/)
-- [02 Nat Statique](./02-NAT_STATIQUE/)
-- [03 Nat Dynamique](./03-NAT_DYNAMIQUE/)
-- [04 Pat Overload](./04-PAT_OVERLOAD/)
-- [05 Inside Et Outside](./05-INSIDE_ET_OUTSIDE/)
-- [06 Acl Nat](./06-ACL_NAT/)
-- [07 Table Des Translations](./07-TABLE_DES_TRANSLATIONS/)
-- [08 Depannage Nat](./08-DEPANNAGE_NAT/)
-
-## Laboratoires du domaine
-
-- [Fonctionnement du NAT](./01-FONCTIONNEMENT_NAT/01-fonctionnement-nat.md)
-- [NAT statique](./02-NAT_STATIQUE/01-nat-statique.md)
-- [NAT dynamique](./03-NAT_DYNAMIQUE/01-nat-dynamique.md)
-- [PAT overload](./04-PAT_OVERLOAD/01-pat-overload.md)
-- [Inside et outside](./05-INSIDE_ET_OUTSIDE/01-inside-outside.md)
-- [ACL pour NAT](./06-ACL_NAT/01-acl-nat.md)
-- [Table des traductions](./07-TABLE_DES_TRANSLATIONS/01-table-translations-nat.md)
-- [Dépannage NAT/PAT](./08-DEPANNAGE_NAT/01-nat-pat.md)
+- [Lab — Observer le fonctionnement du NAT](./01-fonctionnement-nat--01-fonctionnement-nat.md)
+- [Lab — Publier un serveur avec une traduction NAT statique](./02-nat-statique--01-nat-statique.md)
+- [Lab — Allouer des adresses avec un pool de NAT dynamique](./03-nat-dynamique--01-nat-dynamique.md)
+- [Lab — Partager une adresse avec PAT overload](./04-pat-overload--01-pat-overload.md)
+- [Lab — Marquer les interfaces NAT inside et outside](./05-inside-et-outside--01-inside-outside.md)
+- [Lab — Sélectionner les sources NAT avec une ACL](./06-acl-nat--01-acl-nat.md)
+- [Lab — Lire et réinitialiser la table des traductions NAT](./07-table-des-translations--01-table-translations-nat.md)
+- [Lab 02 — NAT/PAT](./08-depannage-nat--01-nat-pat.md)

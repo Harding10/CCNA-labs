@@ -1,11 +1,8 @@
 # 07 Laboratoires
 
-Notions et laboratoires associés.
+[Retour au domaine 09-Ipv6](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [Corrections](./CORRECTIONS/)
-- [Enonces](./ENONCES/)
-## Laboratoires pratiques IPv6
-- [Énoncé intégré](./ENONCES/01-enonce-lab-ipv6-integre.md)
-- [Correction intégrée](./CORRECTIONS/01-correction-lab-ipv6-integre.md)
+- [Correction — Routage IPv6 statique siège-agence](./CORRECTIONS/01-correction-lab-ipv6-integre.md)
+- [Énoncé — Routage IPv6 statique siège-agence](./ENONCES/01-enonce-lab-ipv6-integre.md)

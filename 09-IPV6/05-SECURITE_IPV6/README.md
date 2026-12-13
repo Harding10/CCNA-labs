@@ -1,9 +1,7 @@
 # 05 Securite Ipv6
 
-Notions et laboratoires associés.
+[Retour au domaine 09-Ipv6](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [01 Ra Guard](./01-RA_GUARD/)
-## Laboratoires pratiques IPv6
-- [RA Guard](./01-RA_GUARD/01-ra-guard-ipv6.md)
+- [Lab — Sécuriser les annonces routeur avec RA Guard](./01-ra-guard--01-ra-guard-ipv6.md)

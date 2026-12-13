@@ -1,13 +1,8 @@
 # 07 Laboratoires
 
-Notions et laboratoires associés.
+[Retour au domaine 05-Securite Reseau](../README.md)
 
-## Sous-thèmes
+## Contenu
 
-- [Corrections](./CORRECTIONS/)
-- [Enonces](./ENONCES/)
-
-## Laboratoires ajoutés
-
-- [Énoncé intégrateur : sécuriser une agence isolée](./ENONCES/01-enonce-securisation-agence.md)
-- [Correction commentée de l’agence](./CORRECTIONS/01-correction-securisation-agence.md)
+- [Correction commentée : sécurisation d’une agence isolée](./CORRECTIONS/01-correction-securisation-agence.md)
+- [Énoncé intégrateur : sécuriser une agence CCNA isolée](./ENONCES/01-enonce-securisation-agence.md)

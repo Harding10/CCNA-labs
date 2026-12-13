@@ -25,6 +25,10 @@ BIND/HTTP (ou un serveur Packet Tracer). Gardez tous les équipements dans un
 réseau virtuel isolé et n’utilisez pas les adresses de documentation hors du
 lab.
 
+Dans GNS3, les deux clients qui testent DNS et HTTP doivent être des hôtes
+Linux; VPCS peut vérifier le bail DHCP et la connectivité IP, mais ne fournit
+pas de navigateur Web. Dans Packet Tracer, utilisez les PC et Services intégrés.
+
 ## Topologie corrigée et adressage
 
 ```text
