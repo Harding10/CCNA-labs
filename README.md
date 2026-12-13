@@ -1,7 +1,10 @@
 # CCNA 200-301 — parcours de laboratoires
 
-Projet personnel de préparation au CCNA 200-301, organisé pour apprendre et
-réviser les notions réseau à travers des travaux pratiques guidés.
+Projet personnel de préparation au CCNA 200-301 v2.0, organisé selon les
+domaines du blueprint Cisco pour apprendre et réviser les notions réseau à
+travers des travaux pratiques guidés. Consultez le
+[référentiel de préparation](./PROGRAMME_OFFICIEL_CCNA_V2.md) pour retrouver
+les objectifs numérotés et les dossiers associés.
 
 **Auteur : JEREMIE HARDING**
 
