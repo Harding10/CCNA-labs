@@ -121,18 +121,16 @@ la configuration de référence.
 3. Pendant que la capture tourne, lance depuis la console de `PC1` :
 
    ```text
-PC1> ping 192.0.2.20               
+   PC1> ping 192.0.2.20
 
-84 bytes from 192.0.2.20 icmp_seq=1 ttl=64 time=1.964 ms
-84 bytes from 192.0.2.20 icmp_seq=2 ttl=64 time=2.257 ms
-84 bytes from 192.0.2.20 icmp_seq=3 ttl=64 time=20.787 ms
-84 bytes from 192.0.2.20 icmp_seq=4 ttl=64 time=2.171 ms
-84 bytes from 192.0.2.20 icmp_seq=5 ttl=64 time=2.292 ms
+   84 bytes from 192.0.2.20 icmp_seq=1 ttl=64 time=1.964 ms
+   84 bytes from 192.0.2.20 icmp_seq=2 ttl=64 time=2.257 ms
+   84 bytes from 192.0.2.20 icmp_seq=3 ttl=64 time=20.787 ms
+   84 bytes from 192.0.2.20 icmp_seq=4 ttl=64 time=2.171 ms
+   84 bytes from 192.0.2.20 icmp_seq=5 ttl=64 time=2.292 ms
 
-PC1>
+   PC1>
    ```
-
-
 
 4. Arrête la capture ou observe les échanges, puis remplace le filtre par
    `icmp` pour n'afficher que les requêtes et réponses **Echo (ping) request**
