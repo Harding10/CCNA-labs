@@ -72,7 +72,7 @@ Suis ces repères dans les détails des événements :
   OSI, les paquets échangés restent toutefois des messages ICMP de couche 3,
   sans TCP, UDP ni numéro de port.
 
-
+## **[The End]**
 
 <h2 align="center">🧭 Parcours — GNS3 avec Wireshark</h2>
 
@@ -212,3 +212,5 @@ Ce laboratoire met en relation les observations suivantes :
 - IPv4 identifie les deux postes avec les adresses source et destination,
 - ICMP transporte les messages Echo Request et Echo Reply utilisés par `ping`,
 - `ping` n'utilise ni TCP ni UDP et ne dépend donc d'aucun numéro de port.
+
+## **[The End]**
