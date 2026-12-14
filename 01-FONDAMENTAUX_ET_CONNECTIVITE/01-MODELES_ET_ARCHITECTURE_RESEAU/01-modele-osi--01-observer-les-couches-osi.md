@@ -4,8 +4,10 @@
 
 ## Objectif
 
-Capturer un ping entre deux postes du même réseau, puis associer les éléments
-observés aux couches OSI. Choisis **un seul** parcours : Packet Tracer ou GNS3.
+Cette fiche présente une maquette de référence, son plan d’adressage et les
+réglages nécessaires. Chaque personne doit obtenir la même configuration,
+puis observer le même échange `ping` dans Packet Tracer ou dans GNS3 avec
+Wireshark.
 
 Les deux postes utiliseront les adresses de documentation suivantes :
 
@@ -14,12 +16,16 @@ Les deux postes utiliseront les adresses de documentation suivantes :
 | PC-A | `192.0.2.10` | `255.255.255.0` |
 | PC-B | `192.0.2.20` | `255.255.255.0` |
 
-Ils sont dans le même réseau; aucune passerelle ni connexion à un réseau réel
-n'est nécessaire.
+Ils appartiennent au même réseau local. Les adresses `192.0.2.10` et
+`192.0.2.20` sont utilisées uniquement comme valeurs de référence.
 
-## Partie 1 — Packet Tracer
+<h2 align="center">🧭 Parcours — Packet Tracer</h2>
 
-![Capture du lab Packet Tracer](../../image/01/1.png)
+![Maquette Packet Tracer réalisée par l'auteur](../../image/01/1.png)
+
+Reproduis cette topologie : deux PC reliés au même switch, PC-A en
+`192.0.2.10/24` et PC-B en `192.0.2.20/24`. Les captures insérées dans cette
+partie montrent le montage de référence et les manipulations.
 
 ### Étape 1 — Construire et configurer
 
@@ -34,6 +40,7 @@ n'est nécessaire.
    ```text
    ping 192.0.2.20
    ```
+   ![Ping exécuté depuis PC-A dans Packet Tracer](../../image/01/1.2.png)
 
    Si le premier essai perd un paquet, relance le ping une fois.
 
@@ -48,6 +55,7 @@ n'est nécessaire.
    par Packet Tracer.
 
 ### Étape 3 — Relier les observations aux couches OSI
+![Analyse des paquets dans Packet Tracer](../../image/01/1.3.png)
 
 Suis ces repères dans les détails des événements :
 
@@ -59,34 +67,18 @@ Suis ces repères dans les détails des événements :
   `192.0.2.20`, le TTL si visible et le protocole ICMP (`1`).
 - **Couche 3 — ICMP :** relève le type 8 pour Echo Request et le type 0 pour
   Echo Reply.
-- **Couche 7 — Application :** note que l'action de test a été lancée avec
-  l'utilitaire `ping`. Le protocole transporté est ICMP, pas TCP ou UDP; il
-  n'y a donc pas de numéro de port.
+- **Couche 7 — Application :** l'utilisateur lance le test avec l'utilitaire
+  `ping`. `ping` est ici l'application qui génère l'échange. Dans le modèle
+  OSI, les paquets échangés restent toutefois des messages ICMP de couche 3,
+  sans TCP, UDP ni numéro de port.
 
-Complète le tableau avec les valeurs affichées par Packet Tracer. Écris
-« non visible » lorsqu'un champ n'est pas présenté; ne déduis pas une valeur
-que tu n'as pas observée.
 
-| Élément observé | Couche OSI | Preuve Packet Tracer |
-|---|---|---|
-| Lien Ethernet | 1 — Physique | État observé : `[actif / autre]`; aucun signal brut observé |
-| Trame et adresses MAC | 2 — Liaison | MAC source `[valeur]`, MAC destination `[valeur]`, type `[valeur ou non visible]` |
-| Paquet IPv4 | 3 — Réseau | Source `[valeur]`, destination `[valeur]`, TTL `[valeur ou non visible]`, protocole `[valeur]` |
-| Echo Request | 3 — Réseau | Type ICMP `[valeur]` |
-| Echo Reply | 3 — Réseau | Type ICMP `[valeur]` |
-| Application de test | 7 — Application | `ping 192.0.2.20`, lancé depuis PC-A |
-| TCP/UDP | Non utilisé | Aucun en-tête ou port TCP/UDP dans l'échange ICMP |
 
-### Étape 4 — Vérifier et remettre
+<h2 align="center">🧭 Parcours — GNS3 avec Wireshark</h2>
 
-Vérifie que le ping répond, que les adresses source/destination correspondent
-aux deux PC et que tu as distingué les types ICMP aller/retour. Remets le
-tableau complété et une capture ou les événements de simulation annotés.
-
-Pour revenir à l'état initial, efface les événements de simulation et laisse
-les deux PC et le switch dans leur configuration de départ.
-
-## Partie 2 — GNS3 avec Wireshark
+Cette variante utilise exactement le même scénario, la même topologie et les
+mêmes adresses que la procédure Packet Tracer : deux VPCS reliés au switch
+SW1 IOSvL2. Les commandes ci-dessous constituent la configuration de référence.
 
 ### Étape 1 — Construire et configurer
 
@@ -146,7 +138,7 @@ les deux PC et le switch dans leur configuration de départ.
 
 ### Étape 3 — Lire les paquets dans Wireshark
 
-![Capture de l'analyse dans Wireshark](../../image/01/1.3.png)
+
 
 Sélectionne l'Echo Request, puis déplie les sections dans **Packet Details**.
 Répète l'observation sur l'Echo Reply.
@@ -161,43 +153,41 @@ Répète l'observation sur l'Echo Reply.
   `Protocol: ICMP (1)`.
 - **Couche 3 — ICMP :** dans **Internet Control Message Protocol**, relève
   Type 8 pour Echo Request et Type 0 pour Echo Reply.
-- **Couche 7 — Application :** note que l'utilisateur a lancé `ping`. Le
-  paquet contient ICMP et non un en-tête TCP ou UDP; aucun numéro de port n'est
-  présent.
+- **Couche 7 — Application :** l'utilisateur lance le test avec `ping`. Cette
+  application génère des messages ICMP, sans en-tête TCP ou UDP ni numéro de
+  port. ICMP reste un protocole de couche réseau.
 
 La première résolution peut aussi produire une requête ARP diffusée sur le
 LAN. Elle sert à trouver la MAC de PC-B et ne doit pas être confondue avec
 l'Echo Request.
 
-### Étape 4 — Compléter le tableau de remise
-
-Remplace les valeurs entre crochets avec les informations de ta capture.
-N'invente pas les champs absents : inscris « non visible ».
-
-| Élément observé | Couche OSI | Preuve Wireshark |
-|---|---|---|
-| Interface et trame | 1 — Physique | Interface `[nom]`, longueur `[valeur]`; signal brut non observé |
-| Trame et adresses MAC | 2 — Liaison | Ethernet II : Src `[MAC PC-A]`, Dst `[MAC PC-B]`, Type `[0x0800]` |
-| Paquet IPv4 | 3 — Réseau | Src `[192.0.2.10]`, Dst `[192.0.2.20]`, TTL `[valeur]`, Protocol `[ICMP / 1]` |
-| Echo Request | 3 — Réseau | ICMP Type `[8]`, source `[192.0.2.10]`, destination `[192.0.2.20]` |
-| Echo Reply | 3 — Réseau | ICMP Type `[0]`, source `[192.0.2.20]`, destination `[192.0.2.10]` |
-| Application de test | 7 — Application | `ping 192.0.2.20`, lancé depuis PC-A |
-| TCP/UDP | Non utilisé | Aucun en-tête TCP/UDP ou numéro de port dans le paquet ICMP |
-
-Compare les MAC source/destination avec `show mac address-table dynamic` sur
-SW1. Cette commande indique sur quels ports le switch a appris les MAC; elle ne
-remplace pas les champs observés dans la capture.
-
-### Étape 5 — Vérifier et remettre
+### Étape 4 — Vérifier la capture
 
 Vérifie que Wireshark contient les requêtes et réponses ICMP, que les
 adresses correspondent au plan et que les types sont 8 à l'aller et 0 au
-retour. Remets le tableau complété, une capture annotée et une courte note sur
-les éventuels champs non visibles.
+retour. Compare les adresses MAC source et destination avec la table MAC du
+switch :
+
+```text
+SW1# show mac address-table dynamic
+```
+
+Cette commande indique sur quels ports le switch a appris les MAC; elle ne
+remplace pas les champs observés dans la capture.
 
 Si la capture est vide, vérifie que tu as démarré la capture sur le lien
 PC-A–SW1 avant d'envoyer le ping. Si tu ne vois que ICMP, utilise
 `arp or icmp`; ARP peut déjà être dans la table des voisins.
 
 Pour revenir à l'état initial, arrête Wireshark et la maquette. Aucune
-configuration de routeur ni aucun changement à un réseau réel n'est nécessaire.
+configuration de routeur supplémentaire n'est nécessaire.
+
+### Synthèse
+
+Ce laboratoire met en relation les observations suivantes :
+
+- ARP permet de découvrir l'adresse MAC correspondant à une adresse IPv4 locale,
+- Ethernet transporte la trame entre les deux équipements du réseau local,
+- IPv4 identifie les deux postes avec les adresses source et destination,
+- ICMP transporte les messages Echo Request et Echo Reply utilisés par `ping`,
+- `ping` n'utilise ni TCP ni UDP et ne dépend donc d'aucun numéro de port.
