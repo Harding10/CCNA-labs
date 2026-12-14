@@ -76,111 +76,134 @@ Suis ces repères dans les détails des événements :
 
 <h2 align="center">🧭 Parcours — GNS3 avec Wireshark</h2>
 
+![Topologie GNS3 avec deux VPCS reliés au switch](../../image/01/2.1.png)
+
 Cette variante utilise exactement le même scénario, la même topologie et les
-mêmes adresses que la procédure Packet Tracer : deux VPCS reliés au switch
-SW1 IOSvL2. Les commandes ci-dessous constituent la configuration de référence.
+mêmes adresses que la procédure Packet Tracer : deux VPCS (`PC1` et `PC2`)
+reliés au switch `sw1`. Les commandes et observations ci-dessous constituent
+la configuration de référence.
 
 ### Étape 1 — Construire et configurer
 
-1. Place deux VPCS et un switch IOSvL2. Relie PC-A à `Gi0/0` et PC-B à
-   `Gi0/1`; vérifie les noms de ports avec `show interfaces status`.
-2. Dans les consoles VPCS, saisis :
+1. Place deux VPCS et le switch `sw1` dans GNS3. Relie `PC1` à `Et0/1` et
+   `PC2` à `Et0/2`, puis vérifie les interfaces avec `show interfaces status`.
+2. Dans les consoles VPCS, configure les adresses IP :
 
    ```text
-   PC-A> ip 192.0.2.10/24
-   PC-B> ip 192.0.2.20/24
+   PC1> ip 192.0.2.10/24
+   PC2> ip 192.0.2.20/24
    ```
 
-3. Dans la console de SW1, configure les deux ports :
+3. Les ports du switch sont déjà en mode accès sur le VLAN 1 par défaut.
+   Vérifie leur état dans la console de `sw1` :
 
    ```text
-   SW1# configure terminal
-   SW1(config)# interface range gi0/0 - 1
-   SW1(config-if-range)# switchport mode access
-   SW1(config-if-range)# switchport access vlan 1
-   SW1(config-if-range)# no shutdown
-   SW1(config-if-range)# end
-   SW1# show interfaces status
+   sw1# show interfaces status
    ```
 
-   Si l'image n'accepte pas `interface range`, configure `Gi0/0` et `Gi0/1`
-   séparément.
-
-4. Vérifie le ping depuis PC-A :
+4. Vérifie la connectivité depuis `PC1` :
 
    ```text
-   PC-A> ping 192.0.2.20
+   PC1> ping 192.0.2.20
    ```
-
-   Continue lorsque le ping répond. Si le premier essai perd un paquet pendant
-   l'apprentissage ARP, relance-le une fois.
 
 ### Étape 2 — Capturer le ping
 
-1. Dans GNS3, fais un clic droit sur le lien **PC-A–SW1**, puis choisis
-   **Start capture**. Ouvre la capture dans Wireshark.
-2. Dans le filtre d'affichage, saisis :
+1. Dans GNS3, fais un clic droit sur le lien `PC1 Ethernet0 to sw1 Ethernet0/1`,
+   puis choisis **Start capture** pour ouvrir la capture en direct dans
+   Wireshark.
+2. Dans la barre de filtre d'affichage de Wireshark, saisis :
 
    ```text
    arp or icmp
    ```
 
-   Ce filtre affiche la résolution ARP et les paquets ICMP.
-3. Pendant la capture, relance :
+3. Pendant que la capture tourne, lance depuis la console de `PC1` :
 
    ```text
-   PC-A> ping 192.0.2.20
+PC1> ping 192.0.2.20               
+
+84 bytes from 192.0.2.20 icmp_seq=1 ttl=64 time=1.964 ms
+84 bytes from 192.0.2.20 icmp_seq=2 ttl=64 time=2.257 ms
+84 bytes from 192.0.2.20 icmp_seq=3 ttl=64 time=20.787 ms
+84 bytes from 192.0.2.20 icmp_seq=4 ttl=64 time=2.171 ms
+84 bytes from 192.0.2.20 icmp_seq=5 ttl=64 time=2.292 ms
+
+PC1>
    ```
 
-4. Arrête la capture. Sélectionne un paquet **Echo (ping) request**, puis
-   l'**Echo (ping) reply** correspondant. Pour ne garder que les pings, remplace
-   le filtre par `icmp`.
+
+
+4. Arrête la capture ou observe les échanges, puis remplace le filtre par
+   `icmp` pour n'afficher que les requêtes et réponses **Echo (ping) request**
+   et **Echo (ping) reply**.
+
+![Liste des paquets ICMP dans Wireshark](../../image/01/2.2.png)
+
+> *Observation relevée :* 20 paquets ICMP sont affichés entre `192.0.2.10` et
+> `192.0.2.20`, avec un TTL de 64. Les requêtes et réponses forment des paires;
+> par exemple, les paquets 11 et 12.
 
 ### Étape 3 — Lire les paquets dans Wireshark
 
+Sélectionne d'abord le paquet **Echo (ping) request** (paquet 11), puis déplie
+les sections dans **Packet Details**. Répète l'observation sur le paquet
+**Echo (ping) reply** correspondant (paquet 12).
 
+- **Couche 1 — Physique (`Frame 11` / `Frame 12`) :** taille de trame observée
+  de **98 octets** (`98 bytes on wire`, `784 bits`). Aucun signal électrique
+  ou onde radio n'est visible.
+- **Couche 2 — Liaison (`Ethernet II`) :**
+  - Paquet 11 (Echo Request) : `Src` = `00:50:79:66:68:00`, `Dst` =
+    `00:50:79:66:68:01`, `Type` = `IPv4 (0x0800)`.
+  - Paquet 12 (Echo Reply) : `Src` = `00:50:79:66:68:01`, `Dst` =
+    `00:50:79:66:68:00`, `Type` = `IPv4 (0x0800)`.
+- **Couche 3 — Réseau (`Internet Protocol Version 4`) :**
+  - Paquet 11 (Echo Request) : source `192.0.2.10`, destination `192.0.2.20`,
+    `Time to Live` = `64`, `Protocol` = `ICMP (1)`.
+  - Paquet 12 (Echo Reply) : source `192.0.2.20`, destination `192.0.2.10`,
+    `Protocol` = `ICMP (1)`.
+- **Couche 3 — ICMP (`Internet Control Message Protocol`) :**
+  - Paquet 11 : `Type: Echo (ping) request (8)`, `Code: 0`,
+    `Sequence Number (BE): 1`, `[Response frame: 12]`.
+  - Paquet 12 : `Type: Echo (ping) reply (0)`, en réponse au paquet 11.
+- **Couche 7 — Application :** la commande `ping` déclenche l'échange ICMP
+  sans en-tête TCP ou UDP ni numéro de port. ICMP reste un protocole de couche
+  réseau.
 
-Sélectionne l'Echo Request, puis déplie les sections dans **Packet Details**.
-Répète l'observation sur l'Echo Reply.
+![Détails ICMP du paquet Echo Request dans Wireshark](../../image/01/2.3.png)
+>
+> *Observation relevée :* `Type: Echo (ping) request (8)` et `Code: 0` sont
+> visibles; aucune couche TCP ou UDP n'est présente.
 
-- **Couche 1 — Physique :** la capture indique une interface et la taille de
-  trame; elle ne montre ni les signaux électriques du câble ni des ondes radio.
-- **Couche 2 — Liaison :** dans **Ethernet II**, relève `Src`, `Dst` et
-  `Type`. Pour le ping, le type attendu est IPv4 (`0x0800`). La MAC destination
-  est celle de PC-B, puisque les deux postes sont dans le même LAN.
-- **Couche 3 — Réseau :** dans **Internet Protocol Version 4**, relève source
-  `192.0.2.10`, destination `192.0.2.20`, le TTL observé et
-  `Protocol: ICMP (1)`.
-- **Couche 3 — ICMP :** dans **Internet Control Message Protocol**, relève
-  Type 8 pour Echo Request et Type 0 pour Echo Reply.
-- **Couche 7 — Application :** l'utilisateur lance le test avec `ping`. Cette
-  application génère des messages ICMP, sans en-tête TCP ou UDP ni numéro de
-  port. ICMP reste un protocole de couche réseau.
+![Détails Ethernet et IPv4 du paquet Echo Reply dans Wireshark](../../image/01/2.4.png)
+> *Observation relevée :* les adresses MAC (`00:50:79:66:68:01` →
+> `00:50:79:66:68:00`) et IPv4 (`192.0.2.20` → `192.0.2.10`) sont inversées
+> pour l'Echo Reply.
 
 La première résolution peut aussi produire une requête ARP diffusée sur le
-LAN. Elle sert à trouver la MAC de PC-B et ne doit pas être confondue avec
+LAN. Elle sert à trouver la MAC de `PC2` et ne doit pas être confondue avec
 l'Echo Request.
 
-### Étape 4 — Vérifier la capture
+### Étape 4 — Vérifier la capture et la table MAC
 
-Vérifie que Wireshark contient les requêtes et réponses ICMP, que les
-adresses correspondent au plan et que les types sont 8 à l'aller et 0 au
-retour. Compare les adresses MAC source et destination avec la table MAC du
-switch :
+Vérifie la cohérence entre Wireshark (adresses IP, adresses MAC, types ICMP
+`8` à l'aller et `0` au retour) et la table d'adresses MAC dynamique du switch :
 
 ```text
-SW1# show mac address-table dynamic
+sw1# show mac address-table dynamic
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+   1    0050.7966.6800    DYNAMIC     Et0/1
+   1    0050.7966.6801    DYNAMIC     Et0/2
+Total Mac Addresses for this criterion: 2
 ```
 
-Cette commande indique sur quels ports le switch a appris les MAC; elle ne
-remplace pas les champs observés dans la capture.
-
-Si la capture est vide, vérifie que tu as démarré la capture sur le lien
-PC-A–SW1 avant d'envoyer le ping. Si tu ne vois que ICMP, utilise
-`arp or icmp`; ARP peut déjà être dans la table des voisins.
-
-Pour revenir à l'état initial, arrête Wireshark et la maquette. Aucune
-configuration de routeur supplémentaire n'est nécessaire.
+La table montre que le switch a appris l'adresse MAC de `PC1` sur `Et0/1` et
+celle de `PC2` sur `Et0/2`.
 
 ### Synthèse
 
