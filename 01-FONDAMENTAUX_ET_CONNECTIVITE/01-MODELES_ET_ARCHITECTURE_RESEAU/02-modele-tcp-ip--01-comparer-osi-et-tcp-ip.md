@@ -2,6 +2,8 @@
 
 # Comparer les modèles OSI et TCP/IP dans Packet Tracer
 
+![Topologie Packet Tracer avec PC0, Switch0 et Server0](../../image/P-01/02/1.png)
+
 ## Scénario
 
 Un poste (`PC0` / `PC-A`) envoie un `ping`, puis ouvre une page Web hébergée
@@ -43,8 +45,6 @@ toutes les couches.
   |---|---|---|
   | `PC0` (`PC-A`) | `192.0.2.10` | `255.255.255.0` |
   | `Server0` (`Server-PT`) | `192.0.2.20` | `255.255.255.0` |
-
-![Topologie Packet Tracer avec PC0, Switch0 et Server0](../../image/P-01/02/1.png)
 
 > *Observation relevée :* les deux équipements sont reliés au switch
 > `2960-24TT` dans le même VLAN et utilisent les adresses du plan ci-dessus.
