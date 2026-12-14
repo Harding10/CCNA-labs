@@ -21,7 +21,7 @@ Ils appartiennent au même réseau local. Les adresses `192.0.2.10` et
 
 <h2 align="center">🧭 Parcours — Packet Tracer</h2>
 
-![Maquette Packet Tracer réalisée par l'auteur](../../image/01/1.png)
+![Maquette Packet Tracer réalisée par l'auteur](../../image/P-01/01/1.png)
 
 Reproduis cette topologie : deux PC reliés au même switch, PC-A en
 `192.0.2.10/24` et PC-B en `192.0.2.20/24`. Les captures insérées dans cette
@@ -40,7 +40,7 @@ partie montrent le montage de référence et les manipulations.
    ```text
    ping 192.0.2.20
    ```
-   ![Ping exécuté depuis PC-A dans Packet Tracer](../../image/01/1.2.png)
+   ![Ping exécuté depuis PC-A dans Packet Tracer](../../image/P-01/01/1.2.png)
 
    Si le premier essai perd un paquet, relance le ping une fois.
 
@@ -55,7 +55,7 @@ partie montrent le montage de référence et les manipulations.
    par Packet Tracer.
 
 ### Étape 3 — Relier les observations aux couches OSI
-![Analyse des paquets dans Packet Tracer](../../image/01/1.3.png)
+![Analyse des paquets dans Packet Tracer](../../image/P-01/01/1.3.png)
 
 Suis ces repères dans les détails des événements :
 
@@ -76,7 +76,7 @@ Suis ces repères dans les détails des événements :
 
 <h2 align="center">🧭 Parcours — GNS3 avec Wireshark</h2>
 
-![Topologie GNS3 avec deux VPCS reliés au switch](../../image/01/2.1.png)
+![Topologie GNS3 avec deux VPCS reliés au switch](../../image/P-01/01/2.1.png)
 
 Cette variante utilise exactement le même scénario, la même topologie et les
 mêmes adresses que la procédure Packet Tracer : deux VPCS (`PC1` et `PC2`)
@@ -136,7 +136,7 @@ la configuration de référence.
    `icmp` pour n'afficher que les requêtes et réponses **Echo (ping) request**
    et **Echo (ping) reply**.
 
-![Liste des paquets ICMP dans Wireshark](../../image/01/2.2.png)
+![Liste des paquets ICMP dans Wireshark](../../image/P-01/01/2.2.png)
 
 > *Observation relevée :* 20 paquets ICMP sont affichés entre `192.0.2.10` et
 > `192.0.2.20`, avec un TTL de 64. Les requêtes et réponses forment des paires;
@@ -169,12 +169,12 @@ les sections dans **Packet Details**. Répète l'observation sur le paquet
   sans en-tête TCP ou UDP ni numéro de port. ICMP reste un protocole de couche
   réseau.
 
-![Détails ICMP du paquet Echo Request dans Wireshark](../../image/01/2.3.png)
+![Détails ICMP du paquet Echo Request dans Wireshark](../../image/P-01/01/2.3.png)
 >
 > *Observation relevée :* `Type: Echo (ping) request (8)` et `Code: 0` sont
 > visibles; aucune couche TCP ou UDP n'est présente.
 
-![Détails Ethernet et IPv4 du paquet Echo Reply dans Wireshark](../../image/01/2.4.png)
+![Détails Ethernet et IPv4 du paquet Echo Reply dans Wireshark](../../image/P-01/01/2.4.png)
 > *Observation relevée :* les adresses MAC (`00:50:79:66:68:01` →
 > `00:50:79:66:68:00`) et IPv4 (`192.0.2.20` → `192.0.2.10`) sont inversées
 > pour l'Echo Reply.
