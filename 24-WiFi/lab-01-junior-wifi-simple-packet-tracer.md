@@ -1,0 +1,109 @@
+# Lab 01 — Un réseau Wi-Fi simple (Packet Tracer)
+
+**Niveau : Junior**
+
+## Objectif
+
+Créer un réseau sans fil sécurisé en WPA2 : un point d'accès, deux portables qui s'y connectent, et un routeur qui leur distribue une adresse.
+
+## Outil
+
+Cisco Packet Tracer. Ce lab n'est pas faisable dans GNS3 (pas de radio).
+
+## Topologie
+
+```text
+Laptop-A ·····(Wi-Fi)·····┐
+                          AP1 ──(câble)── SW1 ──(câble)── R1
+Laptop-B ·····(Wi-Fi)·····┘
+```
+
+| Équipement (Packet Tracer) | Modèle | Adresse |
+|---|---|---|
+| AP1 | Access Point-PT | Pas d'adresse nécessaire |
+| SW1 | Switch 2960 | |
+| R1 | Routeur 2911 (ou 1941) | `192.0.2.1/24`, serveur DHCP |
+| Laptop-A, Laptop-B | Laptop-PT (carte sans fil intégrée) | DHCP |
+
+Le réseau Wi-Fi : SSID `LAB-WIFI`, sécurité WPA2-PSK / AES, mot de passe `Lab-Wifi-2026`.
+
+## Prérequis
+
+[DHCP, lab 01](../05-DHCP/lab-01-junior-dhcp-simple.md).
+
+## Configuration
+
+### R1 (en ligne de commande)
+
+```text
+enable
+configure terminal
+hostname R1
+interface GigabitEthernet0/0
+ ip address 192.0.2.1 255.255.255.0
+ no shutdown
+exit
+ip dhcp excluded-address 192.0.2.1 192.0.2.99
+ip dhcp pool WIFI
+ network 192.0.2.0 255.255.255.0
+ default-router 192.0.2.1
+end
+write memory
+```
+
+### SW1
+
+```text
+enable
+configure terminal
+hostname SW1
+interface range FastEthernet0/1 - 2
+ switchport mode access
+ no shutdown
+end
+write memory
+```
+
+Relie `R1 Gi0/0` à `SW1 Fa0/1`, et `AP1 Port 0` à `SW1 Fa0/2`.
+
+### Le point d'accès (interface graphique)
+
+Clique sur AP1, onglet **Config**, puis **Port 1** (la radio) :
+
+1. **SSID** : `LAB-WIFI`
+2. **Authentication** : `WPA2-PSK`
+3. **PSK Pass Phrase** : `Lab-Wifi-2026`
+4. **Encryption Type** : `AES`
+
+### Les portables (interface graphique)
+
+Pour chaque portable, onglet **Config**, **Wireless0** :
+
+1. **SSID** : `LAB-WIFI`
+2. **Authentication** : `WPA2-PSK`, **PSK Pass Phrase** : `Lab-Wifi-2026`, **Encryption** : `AES`
+3. **IP Configuration** : `DHCP`
+
+Si le portable est un modèle sans carte sans fil, éteins-le, remplace sa carte réseau filaire par le module sans fil `WPC300N`, rallume-le.
+
+## Vérification
+
+1. Dans Packet Tracer, un trait en pointillé relie chaque portable à l'AP : l'association a réussi.
+2. Portable, **Command Prompt** : `ipconfig`. Adresse `192.0.2.100` ou voisine, passerelle `192.0.2.1`.
+3. `ping 192.0.2.1` : succès. `ping <adresse de l'autre portable>` : succès.
+4. Sur R1 : `show ip dhcp binding` : deux baux.
+5. **Test de sécurité.** Change le mot de passe sur Laptop-B (`mauvais-mdp`) : l'association échoue, le trait pointillé disparaît, et `ipconfig` n'obtient pas d'adresse.
+
+## À retenir
+
+- Le point d'accès fait le pont entre la radio et le câble : il n'a pas besoin d'adresse IP pour transmettre.
+- Un SSID ouvert (sans mot de passe) laisse n'importe qui se connecter. WPA2 ou WPA3 est la base.
+- L'adresse IP vient de DHCP, comme sur un réseau filaire.
+
+## Si ça ne marche pas
+
+| Symptôme | À vérifier |
+|---|---|
+| Aucun trait pointillé | SSID identique (majuscules), même sécurité des deux côtés ? |
+| Associé mais pas d'adresse | Pool DHCP de R1, liaison `AP1`–`SW1`–`R1`. |
+
+**Suite : [lab 02](lab-02-intermediaire-ssid-par-vlan.md).**

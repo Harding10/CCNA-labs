@@ -1,0 +1,135 @@
+# Lab 05 — Dépanner le routage statique
+
+**Niveau : Avancé**
+
+## Objectif
+
+Sur la maquette du lab 02, quatre pannes de routage statique sont introduites une par une. Pour chacune : observer le symptôme, trouver la route en cause, corriger, prouver. Les solutions sont à la fin.
+
+## Topologie
+
+La maquette du [lab 02](lab-02-junior-routes-statiques-3-routeurs.md) : PC-A, R1, R2, R3, avec PC-C (`203.0.113.10`) et PC-D (`203.0.113.200`) sur le LAN C.
+
+## Prérequis
+
+Le lab 02 fonctionne : PC-A pingue PC-C et PC-D. Applique **une panne à la fois**, puis remets l'état d'origine.
+
+## Méthode
+
+1. `trace` depuis PC-A vers la destination : où ça s'arrête ?
+2. `show ip route <destination>` sur le dernier routeur vu : quelle route le routeur choisit-il vraiment ?
+3. Compare `show running-config | include ip route` et `show ip route static` : une route écrite mais absente de la table est un indice.
+
+---
+
+## Panne 1
+
+Sur R1 :
+
+```text
+configure terminal
+no ip route 203.0.113.0 255.255.255.0 10.0.12.2
+ip route 203.0.113.0 255.255.255.0 10.0.12.5
+end
+```
+
+**Symptôme.** PC-A n'atteint plus le LAN C. `trace` ne dépasse pas `192.0.2.1`.
+**À trouver :** pourquoi `show ip route static` sur R1 n'affiche plus cette route alors qu'elle est dans la configuration.
+
+## Panne 2
+
+Sur R3 :
+
+```text
+configure terminal
+no ip route 192.0.2.0 255.255.255.0 10.0.23.1
+end
+```
+
+**Symptôme.** PC-A n'atteint plus PC-C. `trace` affiche `192.0.2.1`, `10.0.12.2`, `10.0.23.2`, puis des `*`.
+**À trouver :** quel routeur reçoit les paquets mais ne peut pas répondre.
+
+## Panne 3
+
+Sur R1 :
+
+```text
+configure terminal
+no ip route 203.0.113.0 255.255.255.0 10.0.12.2
+ip route 203.0.113.0 255.255.255.128 10.0.12.2
+end
+```
+
+**Symptôme.** PC-A joint PC-C (`203.0.113.10`) mais pas PC-D (`203.0.113.200`).
+**À trouver :** quelles adresses la route couvre-t-elle, et laquelle manque ?
+
+## Panne 4
+
+Sur R2 :
+
+```text
+configure terminal
+ip route 203.0.113.0 255.255.255.128 Null0
+end
+```
+
+**Symptôme.** PC-A joint PC-D (`203.0.113.200`) mais pas PC-C (`203.0.113.10`). `trace` vers PC-C s'arrête sur R2.
+**À trouver :** la commande qui montre quelle route R2 applique réellement à `203.0.113.10`.
+
+---
+
+## Solutions
+
+### Panne 1
+
+**Cause.** Le prochain saut `10.0.12.5` n'est pas dans le réseau `10.0.12.0/30` de R1 : R1 ne sait pas comment l'atteindre. IOS n'installe pas une route dont le prochain saut est injoignable.
+**Preuve.** `show ip route static` ne liste pas la route ; `show running-config | include ip route` l'affiche.
+**Correction.**
+
+```text
+configure terminal
+no ip route 203.0.113.0 255.255.255.0 10.0.12.5
+ip route 203.0.113.0 255.255.255.0 10.0.12.2
+end
+```
+
+### Panne 2
+
+**Cause.** Les paquets de PC-A arrivent jusqu'à R3 et PC-C répond, mais R3 n'a plus de route vers `192.0.2.0/24` : sa réponse est perdue.
+**Preuve.** `show ip route 192.0.2.10` sur R3 : `% Network not in table`.
+**Correction.**
+
+```text
+configure terminal
+ip route 192.0.2.0 255.255.255.0 10.0.23.1
+end
+```
+
+### Panne 3
+
+**Cause.** La route a un masque `/25` : elle ne couvre que `203.0.113.0` à `203.0.113.127`. PC-D, en `.200`, est en dehors.
+**Preuve.** `show ip route 203.0.113.200` sur R1 : `% Network not in table`. `show ip route 203.0.113.10` donne la route.
+**Correction.**
+
+```text
+configure terminal
+no ip route 203.0.113.0 255.255.255.128 10.0.12.2
+ip route 203.0.113.0 255.255.255.0 10.0.12.2
+end
+```
+
+### Panne 4
+
+**Cause.** R2 a deux routes qui correspondent à `203.0.113.10` : la route correcte `203.0.113.0/24` et la route `/25` vers `Null0`. La plus précise gagne : tout le trafic vers la moitié basse du LAN C est jeté.
+**Preuve.** `show ip route 203.0.113.10` sur R2 : `203.0.113.0/25 ... Null0`. `show ip route 203.0.113.200` : la route `/24` vers R3.
+**Correction.**
+
+```text
+configure terminal
+no ip route 203.0.113.0 255.255.255.128 Null0
+end
+```
+
+## À retenir
+
+Les pannes de routage statique se trouvent avec `show ip route <adresse>` : il montre la route **réellement choisie**, pas celle qu'on croit avoir écrite.

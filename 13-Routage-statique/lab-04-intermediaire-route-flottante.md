@@ -1,0 +1,139 @@
+# Lab 04 — Route flottante (lien de secours)
+
+**Niveau : Intermédiaire**
+
+## Objectif
+
+Configurer deux routes vers le même réseau : une principale, et une de secours qui n'apparaît dans la table que si la première disparaît. Tu coupes le lien principal et tu vérifies que le trafic bascule.
+
+## Topologie
+
+```text
+                      ┌──(Gi0/1)── lien principal ──(Gi0/0)──┐
+PC-A ─ SW-A ─(Gi0/0) R1                                        R2 ── Loopback0
+                      └──(Gi0/2)── lien de secours ─(Gi0/1)──┘
+```
+
+| Équipement | Interface | Adresse |
+|---|---|---|
+| R1 | Gi0/0 | `192.0.2.1/24` (LAN A) |
+| R1 | Gi0/1 | `10.0.12.1/30` (principal) |
+| R1 | Gi0/2 | `10.0.13.1/30` (secours) |
+| R2 | Gi0/0 | `10.0.12.2/30` (principal) |
+| R2 | Gi0/1 | `10.0.13.2/30` (secours) |
+| R2 | Loopback0 | `203.0.113.1/24` (réseau distant) |
+| PC-A | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
+
+## Prérequis
+
+[Lab 03](lab-03-intermediaire-route-par-defaut.md).
+
+## Configuration
+
+### SW-A
+
+```text
+enable
+configure terminal
+hostname SW-A
+interface range GigabitEthernet0/0 - 1
+ switchport mode access
+ no shutdown
+exit
+interface GigabitEthernet0/1
+ spanning-tree portfast
+end
+write memory
+```
+
+### R1
+
+```text
+enable
+configure terminal
+hostname R1
+interface GigabitEthernet0/0
+ description LAN-A
+ ip address 192.0.2.1 255.255.255.0
+ no shutdown
+exit
+interface GigabitEthernet0/1
+ description LIEN-PRINCIPAL
+ ip address 10.0.12.1 255.255.255.252
+ no shutdown
+exit
+interface GigabitEthernet0/2
+ description LIEN-SECOURS
+ ip address 10.0.13.1 255.255.255.252
+ no shutdown
+exit
+ip route 203.0.113.0 255.255.255.0 10.0.12.2
+ip route 203.0.113.0 255.255.255.0 10.0.13.2 200
+end
+write memory
+```
+
+Le `200` à la fin de la seconde route est sa **distance administrative** : plus elle est haute, moins la route est préférée (une route statique normale vaut 1).
+
+### R2
+
+```text
+enable
+configure terminal
+hostname R2
+interface GigabitEthernet0/0
+ description LIEN-PRINCIPAL
+ ip address 10.0.12.2 255.255.255.252
+ no shutdown
+exit
+interface GigabitEthernet0/1
+ description LIEN-SECOURS
+ ip address 10.0.13.2 255.255.255.252
+ no shutdown
+exit
+interface Loopback0
+ ip address 203.0.113.1 255.255.255.0
+exit
+ip route 192.0.2.0 255.255.255.0 10.0.12.1
+ip route 192.0.2.0 255.255.255.0 10.0.13.1 200
+end
+write memory
+```
+
+### PC-A
+
+```text
+PC-A> ip 192.0.2.10/24 192.0.2.1
+```
+
+## Vérification
+
+### État normal
+
+1. Sur R1 : `show ip route 203.0.113.0`. Une seule route active, `via 10.0.12.2`, `[1/0]`.
+2. Sur R1 : `show running-config | include ip route`. Les deux routes sont écrites, mais la seconde n'est pas dans la table de routage.
+3. `PC-A> ping 203.0.113.1 -c 3` : succès.
+
+### Bascule
+
+1. Lance `PC-A> ping 203.0.113.1 -t`.
+2. Coupe le lien principal **aux deux extrémités** :
+   - sur R1 : `interface GigabitEthernet0/1` puis `shutdown` ;
+   - sur R2 : `interface GigabitEthernet0/0` puis `shutdown`.
+3. Quelques pings se perdent, puis les réponses reviennent. Sur R1 : `show ip route 203.0.113.0` : la route passe par `10.0.13.2` avec `[200/0]`.
+4. Remets `no shutdown` aux deux extrémités : la route principale revient, `[1/0]`.
+
+## À retenir
+
+- Une route flottante est une route normale avec une distance administrative plus haute. Elle reste cachée tant que la meilleure route existe.
+- Il faut une route de secours **dans les deux sens** : aller sur R1, retour sur R2.
+- Elle ne réagit que si l'interface du routeur lui-même tombe. Si la panne est plus loin sur le chemin, la route principale reste active et le trafic se perd : il faudrait un mécanisme de surveillance, qui dépasse ce dossier.
+
+## Si ça ne marche pas
+
+| Symptôme | À vérifier |
+|---|---|
+| Le ping ne reprend pas après la coupure | La route de secours existe-t-elle sur **R2** aussi (`show running-config | include ip route`) ? |
+| Les deux routes sont dans la table | La distance `200` est-elle bien écrite après le prochain saut ? |
+
+**Suite : [lab 05](lab-05-avance-depannage-routage-statique.md).**

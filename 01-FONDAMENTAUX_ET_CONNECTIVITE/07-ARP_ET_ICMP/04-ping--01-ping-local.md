@@ -59,28 +59,50 @@ Si le ping échoue, vérifiez d'abord le câblage, les adresses, le masque et
 l'absence de doublon IP. Ne modifiez qu'un paramètre à la fois, puis retestez.
 
 ## Atelier pratique GNS3 — Lab 01 : Réussir son premier ping sur un réseau local
+**Scénario :** Deux postes GNS3 doivent communiquer directement sur un même LAN.
 
+### Topologie GNS3
 
-**Scénario :** Un poste doit joindre sa passerelle puis un hôte distant; observez quand il résout ARP localement et quand il envoie à la MAC du routeur.
-
-### Topologie et mise en place
-
-1. Créez `PC-A — SW1 — R1 — SW2 — PC-B`, deux LANs `192.0.2.0/24` et `198.51.100.0/24`; configurez R1 `.1` sur chaque LAN et deux hôtes `.10`.
-2. Activez les interfaces, configurez les VPCS avec leurs passerelles et ajoutez routes statiques aller-retour sur R1 (réseaux connectés directement).
-
-### Configuration IOS / VPCS
-
-```ios
-R1(config)# interface gi0/0
-R1(config-if)# ip address 192.0.2.1 255.255.255.0
-R1(config-if)# no shutdown
-R1(config)# interface gi0/1
-R1(config-if)# ip address 198.51.100.1 255.255.255.0
-R1(config-if)# no shutdown
+```text
+PC-A ──(Gi0/1)── SW1 ──(Gi0/2)── PC-B
 ```
 
-VPCS `ping 192.0.2.1` puis `ping 198.51.100.10`; `show arp` sur IOS et commande `arp`/`show` prise en charge par VPCS révèlent voisins locaux. Capture GNS3 sur le lien pour ICMP/ARP.
+Utilisez deux VPCS et un IOSvL2. Les adresses restent celles du tableau Packet
+Tracer ci-dessus.
+
+### Configuration GNS3
+
+```ios
+SW1(config)# interface range gi0/1 - 2
+SW1(config-if-range)# description VERS-PC
+SW1(config-if-range)# switchport mode access
+SW1(config-if-range)# spanning-tree portfast
+SW1(config-if-range)# no shutdown
+```
+
+Configurez les VPCS :
+
+```text
+PC-A> ip 192.0.2.10/24
+PC-B> ip 192.0.2.11/24
+```
+
+Attendez que les liens soient actifs, puis lancez les tests.
+
+### Vérifications GNS3
+
+- Sur PC-A : `ping 192.0.2.11 -c 4`.
+- Sur PC-A : `arp` puis `clear arp` avant un nouveau ping.
+- Sur SW1 : `show mac address-table dynamic`.
+- Sur PC-A : `ping 192.0.2.99 -c 2` pour observer qu’une adresse absente du
+  réseau ne reçoit aucune réponse.
+
+Le premier ping peut être perdu pendant la résolution ARP. Relancez-le sans
+changer la configuration pour confirmer la connectivité.
 
 ### Dépannage et remise à zéro
 
-Dépannage : testez dans l’ordre IP locale, passerelle, interface routeur et adresse distante; vérifiez `show ip route`, `show ip arp`, `show interfaces`. Videz le cache VPCS par `clear arp` si supporté ou redémarrez son nœud.
+Si le ping échoue, vérifiez `show ip` sur les VPCS, `show interfaces status`
+sur SW1 et l’absence d’adresses en double. Pour repartir d’un état propre,
+arrêtez les nœuds sans les sauvegarder ou effacez la configuration IOS puis
+redémarrez SW1.

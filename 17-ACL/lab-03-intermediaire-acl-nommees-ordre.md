@@ -1,0 +1,87 @@
+# Lab 03 — ACL nommées et ordre des règles
+
+**Niveau : Intermédiaire**
+
+## Objectif
+
+Modifier une ACL existante sans la reconstruire : lire les numéros de séquence, insérer une règle à un endroit précis, en supprimer une, et voir pourquoi l'ordre des règles est décisif.
+
+## Topologie
+
+La maquette commune du [README](README.md).
+
+## Prérequis
+
+[Lab 02](lab-02-intermediaire-acl-etendue.md). Garde sa configuration complète, avec l'ACL `LAN-A-VERS-B` appliquée en `in` sur `Gi0/0` de R1.
+
+## Manipulation
+
+### 1. Lire les numéros de séquence
+
+Sur R1 : `show access-lists LAN-A-VERS-B`. Chaque règle porte un numéro (`10`, `20`, …). IOS les attribue de dix en dix pour laisser de la place entre elles.
+
+### 2. Insérer une règle en tête
+
+On veut interdire le ping de PC-B vers n'importe où, avant les autres règles :
+
+```text
+configure terminal
+ip access-list extended LAN-A-VERS-B
+ 1 deny icmp host 192.0.2.11 any
+end
+```
+
+1. `show access-lists LAN-A-VERS-B` : la règle `1` est en première position.
+2. `PC-B> ping 198.51.100.10 -c 2` : **échec**.
+3. `PC-A> ping 198.51.100.10 -c 2` : succès.
+
+### 3. Supprimer une règle
+
+```text
+configure terminal
+ip access-list extended LAN-A-VERS-B
+ no 1
+end
+```
+
+PC-B pingue de nouveau.
+
+### 4. L'erreur d'ordre classique
+
+On place par erreur un `permit` large **avant** le `deny` :
+
+```text
+configure terminal
+ip access-list extended LAN-A-VERS-B
+ 1 permit ip any any
+end
+```
+
+1. Sur R2 : `telnet 198.51.100.20` : la connexion **réussit**, alors que la règle `deny tcp ... eq 23` existe toujours.
+2. `show access-lists LAN-A-VERS-B` : le compteur de `deny tcp` ne bouge plus. Le `permit ip any any` en tête a déjà accepté le paquet : la première règle qui correspond gagne, les suivantes ne sont jamais lues.
+3. Corrige : `ip access-list extended LAN-A-VERS-B` puis `no 1`. Reteste le Telnet : il est de nouveau refusé.
+
+### 5. Remettre de l'ordre
+
+```text
+configure terminal
+ip access-list resequence LAN-A-VERS-B 10 10
+end
+```
+
+`show access-lists` : les règles sont renumérotées 10, 20, 30…
+
+## À retenir
+
+- Pas besoin de supprimer et recréer une ACL : on édite par numéro de séquence.
+- Règles **précises en haut**, règles **larges en bas**.
+- Une ACL numérotée à l'ancienne (`access-list 101 ...`) se modifie moins facilement : préfère les ACL nommées.
+
+## Si ça ne marche pas
+
+| Symptôme | À vérifier |
+|---|---|
+| `1 deny ...` est refusé | Es-tu bien dans `ip access-list extended LAN-A-VERS-B` ? |
+| Le comportement ne change pas | Efface les ARP/connexions de test et réessaie ; vérifie `show access-lists`. |
+
+**Suite : [lab 04](lab-04-intermediaire-sens-placement.md).**

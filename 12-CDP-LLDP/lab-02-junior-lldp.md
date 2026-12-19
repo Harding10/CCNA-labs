@@ -1,0 +1,75 @@
+# Lab 02 — LLDP : la découverte standard
+
+**Niveau : Junior**
+
+## Objectif
+
+Activer LLDP, lire ses voisins, et comprendre ses différences avec CDP : LLDP fonctionne avec du matériel d'autres marques.
+
+## Topologie
+
+Celle du [lab 01](lab-01-junior-cdp.md).
+
+```text
+R1 ──(Gi0/0)────(Gi0/0)── SW1 ──(Gi0/1)────(Gi0/0)── SW2
+```
+
+| Équipement | Interface | Adresse |
+|---|---|---|
+| R1 | Gi0/0 | `192.0.2.1/24` |
+| SW1 | Vlan1 | `192.0.2.11/24` |
+| SW2 | Vlan1 | `192.0.2.12/24` |
+
+## Prérequis
+
+[Lab 01](lab-01-junior-cdp.md). Reprends la configuration de base du lab 01 pour R1, SW1 et SW2.
+
+## Configuration
+
+LLDP est **désactivé** par défaut sur Cisco. Sur R1, SW1 et SW2 :
+
+```text
+configure terminal
+lldp run
+end
+write memory
+```
+
+Pour voir LLDP seul, coupe CDP sur les trois équipements :
+
+```text
+configure terminal
+no cdp run
+end
+```
+
+## Vérification
+
+1. Sur SW1 : `show lldp neighbors`. Tu vois `R1` et `SW2`, avec les colonnes `Local Intf`, `Hold-time`, `Capability` (R pour routeur, B pour bridge) et `Port ID`.
+2. Sur SW1 : `show lldp neighbors detail`. Pour chaque voisin : `System Name`, description du système, adresse de gestion si elle est annoncée, et les capacités.
+3. Sur SW1 : `show lldp`. Les minuteurs globaux : envoi toutes les 30 secondes, durée de validité de 120 secondes.
+4. Sur SW1 : `show lldp traffic`. Les compteurs d'annonces envoyées et reçues.
+5. Contrôler par interface : sur `SW1 Gi0/1`, `no lldp transmit` puis `no lldp receive`. SW2 disparaît de la table de SW1 une fois le délai de validité écoulé.
+
+### CDP et LLDP côte à côte
+
+| | CDP | LLDP |
+|---|---|---|
+| Origine | Cisco | IEEE 802.1AB (standard) |
+| Activé par défaut | Oui | Non |
+| Période d'envoi par défaut | 60 s | 30 s |
+| Interopérabilité | Cisco uniquement | Toutes marques |
+| Commande de voisins | `show cdp neighbors` | `show lldp neighbors` |
+
+## À retenir
+
+Sur un réseau mixte (téléphones IP, matériel d'autres marques), c'est LLDP qui fait fonctionner la découverte. Sur un réseau 100 % Cisco, les deux peuvent coexister.
+
+## Si ça ne marche pas
+
+| Symptôme | À vérifier |
+|---|---|
+| `show lldp neighbors` est vide | `lldp run` est-il présent des deux côtés ? Attends 30 secondes. |
+| La commande `lldp run` est inconnue | Ton image ne gère pas LLDP : fais seulement le lab CDP. |
+
+**Suite : [lab 03](lab-03-intermediaire-explorer-reseau-cdp.md).**

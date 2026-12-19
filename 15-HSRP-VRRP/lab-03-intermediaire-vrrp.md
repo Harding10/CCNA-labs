@@ -1,0 +1,84 @@
+# Lab 03 — VRRP : le standard
+
+**Niveau : Intermédiaire**
+
+## Objectif
+
+Remplacer HSRP par VRRP sur la même maquette : même idée (une passerelle virtuelle partagée), mais avec un protocole standard, non propriétaire Cisco.
+
+## Topologie
+
+La maquette commune du [README](README.md).
+
+## Prérequis
+
+[Lab 01](lab-01-intermediaire-hsrp.md). Reprends sa configuration complète (SW1, R1, R2, R3, PC-A).
+
+## Configuration
+
+Sur **R1** et **R2**, retire d'abord HSRP :
+
+```text
+configure terminal
+interface GigabitEthernet0/0
+ no standby 1 ip
+ no standby 1 priority
+ no standby 1 preempt
+end
+```
+
+### R1 (maître)
+
+```text
+configure terminal
+interface GigabitEthernet0/0
+ vrrp 1 ip 192.0.2.1
+ vrrp 1 priority 110
+end
+write memory
+```
+
+### R2 (secours)
+
+```text
+configure terminal
+interface GigabitEthernet0/0
+ vrrp 1 ip 192.0.2.1
+end
+write memory
+```
+
+R2 garde la priorité par défaut, `100`. Avec VRRP, la reprise du rôle de maître (`preempt`) est **activée par défaut**.
+
+## Vérification
+
+1. Sur R1 : `show vrrp brief`. Le groupe `1`, priorité `110`, état **`Master`**, adresse virtuelle `192.0.2.1`.
+2. Sur R2 : `show vrrp brief` : état **`Backup`**.
+3. `PC-A> ping 192.0.2.1 -c 2` et `PC-A> ping 203.0.113.1 -c 3` : succès.
+4. `PC-A> arp` : l'entrée de `192.0.2.1` est la MAC virtuelle VRRP, de la forme `0000.5e00.0101` (`5e00.01` suivi du numéro de groupe en hexadécimal).
+5. Lance `PC-A> ping 203.0.113.1 -t`. Sur R1 : `interface GigabitEthernet0/0` puis `shutdown`. R2 devient `Master` en quelques secondes. `no shutdown` : R1 reprend le rôle.
+
+## HSRP et VRRP côte à côte
+
+| | HSRP | VRRP |
+|---|---|---|
+| Origine | Cisco | IETF (standard) |
+| Routeur principal | `Active` | `Master` |
+| Routeur de secours | `Standby` | `Backup` |
+| Reprise du rôle | À activer (`preempt`) | Active par défaut |
+| MAC virtuelle | `0000.0c07.acXX` | `0000.5e00.01XX` |
+| Commande de vérification | `show standby brief` | `show vrrp brief` |
+
+## À retenir
+
+Si ton réseau mélange des marques, utilise VRRP. Dans un réseau 100 % Cisco, HSRP est plus courant. Les deux répondent au même besoin.
+
+## Si ça ne marche pas
+
+| Symptôme | À vérifier |
+|---|---|
+| Les deux routeurs sont `Master` | Même numéro de groupe et même adresse virtuelle ? |
+| La commande `vrrp 1 ip` est inconnue | Ton image ne gère pas VRRP : reste sur le lab HSRP. |
+| L'adresse virtuelle ne répond pas | HSRP a-t-il été retiré ? `show standby brief` doit être vide. |
+
+**Suite : [lab 04](lab-04-avance-depannage-hsrp.md).**
