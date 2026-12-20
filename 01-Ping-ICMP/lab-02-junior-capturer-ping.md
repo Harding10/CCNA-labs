@@ -37,26 +37,37 @@ Recopie la configuration du lab 01 (SW1, PC-A, PC-B).
 
 1. Dans GNS3, clic droit sur le lien entre PC-A et SW1, puis **Start capture**. Wireshark s'ouvre.
 2. Dans Wireshark, mets le filtre d'affichage : `arp || icmp`.
-3. Sur PC-A : `clear arp` puis `ping 192.0.2.11 -c 2`.
+3. Sur PC-A : `clear arp` puis `ping 192.0.2.11 -c 4`.
 
 ## Ce que tu dois voir
 
-| Ordre | Protocole | Contenu |
-|---|---|---|
-| 1 | ARP | Requête : « Who has 192.0.2.11? Tell 192.0.2.10 », envoyée en broadcast (`ff:ff:ff:ff:ff:ff`) |
-| 2 | ARP | Réponse : « 192.0.2.11 is at » suivi de l'adresse MAC de PC-B |
-| 3 | ICMP | Echo (ping) request de `192.0.2.10` vers `192.0.2.11` |
-| 4 | ICMP | Echo (ping) reply en retour |
+### 1. Résolution ARP (paquets 8 et 9)
 
-Clique sur un paquet ICMP et ouvre les couches :
+Avant le premier ping, PC-A (`192.0.2.10`) connaît l'adresse IP de destination, mais pas encore son adresse MAC.
 
-- **Ethernet II** : les MAC source et destination (celles de PC-A et PC-B).
-- **Internet Protocol** : les IP source et destination, et le champ **TTL**, qui vaut 64 sur un VPCS.
-- **Internet Control Message Protocol** : le type 8 pour la requête, 0 pour la réponse.
+- **Paquet 8 (`ARP Request`)** : `Private_66:68:00` envoie une requête en broadcast à tout le réseau : « Qui a `192.0.2.11` ? Dites-le à `192.0.2.10`. »
+- **Paquet 9 (`ARP Reply`)** : `192.0.2.11` répond directement en unicast à `Private_66:68:00` : « `192.0.2.11` est à l'adresse MAC `00:50:79:66:68:01`. »
+
+### 2. Les 4 pings ICMP (paquets 10–13 et 15–18)
+
+Une fois l'adresse MAC apprise, le trafic ICMP commence. Tu vois **4 allers-retours**, espacés d'environ une seconde chacun :
+
+- **Paquets 10 et 11** : `seq=1` — `Echo request`, puis `Echo reply`.
+- **Paquets 12 et 13** : `seq=2`.
+- **Paquets 15 et 16** : `seq=3`.
+- **Paquets 17 et 18** : `seq=4`.
+
+Dans les détails IP, `ttl=64` indique qu'aucun routeur n'a décrémenté le TTL. La taille de `98` octets correspond à la trame capturée.
+
+Les numéros de paquets peuvent varier selon les autres trames capturées. Repère aussi les paquets par leur protocole, leurs adresses et leur numéro de séquence (`seq`).
+
+![Capture Wireshark des échanges ARP et ICMP, avec une trame STP au paquet 14.](../image/01-Ping-ICMP/lab-02-junior-capturer-ping/image.png)
+
+Le paquet 14 visible sur cette capture est une trame STP, indépendante du ping. Le filtre `arp || icmp` la masque lorsqu'il est appliqué.
 
 ## Vérification
 
-- Relance `ping 192.0.2.11 -c 2` sans `clear arp` : il n'y a plus de paquets ARP, car PC-A a déjà la réponse en mémoire.
+- Relance `ping 192.0.2.11 -c 4` sans `clear arp` : il n'y a plus de paquets ARP, car PC-A a déjà la réponse en mémoire.
 - La MAC de PC-B vue dans la réponse ARP est la même que dans `show ip` sur PC-B.
 
 ## Si ça ne marche pas
