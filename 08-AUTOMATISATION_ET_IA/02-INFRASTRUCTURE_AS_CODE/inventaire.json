@@ -1,7 +1,0 @@
-{
-  "equipements": [
-    {"id": "SW1", "adresse": "192.0.2.11", "role": "acces"},
-    {"id": "SW2", "adresse": "192.0.2.12", "role": "acces"},
-    {"id": "R1", "adresse": "192.0.2.13", "role": "routage"}
-  ]
-}

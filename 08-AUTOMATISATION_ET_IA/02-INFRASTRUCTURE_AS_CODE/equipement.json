@@ -1,9 +1,0 @@
-{
-  "id": "sw-01",
-  "nom": "Commutateur de laboratoire",
-  "etat": "actif",
-  "interfaces": [
-    {"nom": "GigabitEthernet0/1", "etat": "up"},
-    {"nom": "GigabitEthernet0/2", "etat": "down"}
-  ]
-}
