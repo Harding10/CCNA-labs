@@ -1,0 +1,109 @@
+# Lab 04 — OSPFv3 : le routage dynamique en IPv6
+
+**Niveau : Intermédiaire**
+
+## Objectif
+
+Faire apprendre aux routeurs leurs réseaux IPv6 avec OSPFv3, sans route statique, et comparer avec OSPFv2.
+
+## Topologie
+
+```text
+R1 (Loopback1) ──(Gi0/0)────(Gi0/0)── R2 (Loopback1)
+```
+
+| Équipement | Interface | Adresse |
+|---|---|---|
+| R1 | Loopback1 | `2001:db8:10:1::1/64` (LAN A) |
+| R1 | Gi0/0 | `2001:db8:12::1/64` |
+| R2 | Gi0/0 | `2001:db8:12::2/64` |
+| R2 | Loopback1 | `2001:db8:10:2::1/64` (LAN B) |
+
+## Prérequis
+
+[Lab 03](lab-03-intermediaire-routage-statique-ipv6.md) et [OSPF, lab 02](../14-OSPF/lab-02-intermediaire-router-id-passive.md).
+
+## Configuration
+
+### R1
+
+```text
+enable
+configure terminal
+hostname R1
+ipv6 unicast-routing
+ipv6 router ospf 1
+ router-id 1.1.1.1
+exit
+interface Loopback1
+ ipv6 address 2001:db8:10:1::1/64
+ ipv6 ospf 1 area 0
+ ipv6 ospf network point-to-point
+exit
+interface GigabitEthernet0/0
+ ipv6 address 2001:db8:12::1/64
+ ipv6 ospf 1 area 0
+ no shutdown
+end
+write memory
+```
+
+### R2
+
+```text
+enable
+configure terminal
+hostname R2
+ipv6 unicast-routing
+ipv6 router ospf 1
+ router-id 2.2.2.2
+exit
+interface Loopback1
+ ipv6 address 2001:db8:10:2::1/64
+ ipv6 ospf 1 area 0
+ ipv6 ospf network point-to-point
+exit
+interface GigabitEthernet0/0
+ ipv6 address 2001:db8:12::2/64
+ ipv6 ospf 1 area 0
+ no shutdown
+end
+write memory
+```
+
+Deux différences avec OSPFv2 :
+
+- Pas de commande `network` : on active OSPFv3 **sur chaque interface** avec `ipv6 ospf 1 area 0`.
+- Le **router-id** est toujours un nombre de 32 bits au format IPv4 (`1.1.1.1`). Sur un routeur qui n'a aucune adresse IPv4, il faut le fixer à la main, sinon OSPFv3 ne démarre pas.
+
+## Vérification
+
+1. Sur R1 : `show ipv6 ospf neighbor`. Un voisin `2.2.2.2`, état `FULL/DR` ou `FULL/BDR`, via `GigabitEthernet0/0`.
+2. Sur R1 : `show ipv6 route ospf`. Une ligne `O  2001:DB8:10:2::/64 [110/2]`, avec comme prochain saut l'adresse **locale au lien** de R2 (`FE80::...`). OSPFv3 utilise toujours `FE80::` pour ses prochains sauts.
+3. Sur R1 : `show ipv6 ospf interface brief`. `Gi0/0` et `Lo1` en `Area 0`, avec leur coût.
+4. Sur R1 : `ping 2001:db8:10:2::1 source Loopback1`. Succès : le retour est connu par OSPFv3.
+5. Sur R1 : `show ipv6 protocols`. Le processus OSPFv3 1 et son router-id.
+
+## Comparaison OSPFv2 et OSPFv3
+
+| | OSPFv2 | OSPFv3 |
+|---|---|---|
+| Protocole routé | IPv4 | IPv6 |
+| Activation | `network ... area` dans le processus | `ipv6 ospf <id> area <zone>` sur chaque interface |
+| Router-id | Pris d'une adresse IPv4 si absent | **À définir** si aucune adresse IPv4 |
+| Prochain saut | Adresse IPv4 du voisin | Adresse locale au lien du voisin |
+| Voisinage, DR/BDR, coût | Identiques | Identiques |
+
+## À retenir
+
+Le fonctionnement d'OSPF ne change pas : voisins, zones, DR/BDR, coût. Seuls changent l'activation (par interface) et les adresses utilisées.
+
+## Si ça ne marche pas
+
+| Symptôme | À vérifier |
+|---|---|
+| Aucun voisin | `show ipv6 ospf interface brief` : l'interface est-elle dans le processus ? Les deux côtés ont-ils `ipv6 unicast-routing` ? |
+| `OSPFv3 ... no router-id` | Définis `router-id` dans `ipv6 router ospf`. |
+| La route manque | La loopback a-t-elle `ipv6 ospf 1 area 0` et `ipv6 ospf network point-to-point` ? |
+
+**Suite : [lab 05](lab-05-intermediaire-dhcpv6.md).**

@@ -1,92 +1,74 @@
-# CCNA 200-301 — parcours de laboratoires
+# Labs CCNA — pratique, pas à pas
 
-Projet personnel de préparation au CCNA 200-301 v2.0, organisé selon les
-domaines du blueprint Cisco pour apprendre et réviser les notions réseau à
-travers des travaux pratiques guidés. Consultez le
-[référentiel de préparation](./PROGRAMME_OFFICIEL_CCNA_V2.md) pour retrouver
-les objectifs numérotés et les dossiers associés.
+Un dépôt de **labs réseau à recopier** pour préparer le CCNA (200-301, version 2.0). Chaque lab contient la configuration complète de **tous** les équipements, la liste des vérifications et, pour les plus avancés, des pannes à dépanner. Aucune théorie à lire : on configure, on teste, on comprend.
 
-**Auteur : JEREMIE HARDING**
+## Par où commencer
 
-## Bien commencer
+1. Installe **GNS3** avec les images **IOSv** (routeurs) et **IOSvL2** (switches), et utilise des **VPCS** pour les PC.
+2. Ouvre [01-Ping-ICMP](01-Ping-ICMP/README.md) et suis les dossiers **dans l'ordre**.
+3. Dans chaque dossier, fais les labs dans l'ordre : Junior, puis Intermédiaire, puis Avancé.
+4. Quand tu es à l'aise, passe aux [projets](28-Projets/README.md) qui assemblent plusieurs notions.
 
-1. Commencez par le domaine [Fondamentaux et connectivité](./01-FONDAMENTAUX_ET_CONNECTIVITE/README.md), placé en premier pour apprendre les bases.
-2. Dans son README, suivez le parcours conseillé et commencez par le lab [Premier ping local](./01-FONDAMENTAUX_ET_CONNECTIVITE/07-ARP_ET_ICMP/04-ping--01-ping-local.md).
-3. Dans chaque thème, ouvrez son README, réalisez l'énoncé d'un lab et consultez le corrigé après votre essai.
-4. Passez ensuite aux autres domaines du [parcours CCNA](#parcours-ccna).
+## Les dossiers
 
-Pour planifier l'apprentissage, consultez la [feuille de route](./FEUILLE_DE_ROUTE.md),
-le [programme de référence](./PROGRAMME_OFFICIEL_CCNA_V2.md) et le
-[suivi de progression](./SUIVI_DE_PROGRESSION.md).
+| Dossier | Notion | Labs |
+|---|---|---|
+| [01-Ping-ICMP](01-Ping-ICMP/) | Tester une connexion | 5 |
+| [02-ARP](02-ARP/) | Adresses IP et MAC | 3 |
+| [03-Switch-de-base](03-Switch-de-base/) | Configuration d'un switch, table MAC | 3 |
+| [04-IPv4-Subnetting](04-IPv4-Subnetting/) | Masques, sous-réseaux, VLSM | 4 |
+| [05-DHCP](05-DHCP/) | Adresses automatiques | 6 |
+| [06-DNS](06-DNS/) | Noms de machines | 4 |
+| [07-VLAN](07-VLAN/) | Séparer un réseau | 3 |
+| [08-Trunk](08-Trunk/) | Plusieurs VLAN sur un câble | 4 |
+| [09-Inter-VLAN](09-Inter-VLAN/) | Faire communiquer les VLAN | 4 |
+| [10-EtherChannel](10-EtherChannel/) | Regrouper des câbles | 5 |
+| [11-STP](11-STP/) | Éviter les boucles | 6 |
+| [12-CDP-LLDP](12-CDP-LLDP/) | Découvrir ses voisins | 3 |
+| [13-Routage-statique](13-Routage-statique/) | Routes écrites à la main | 5 |
+| [14-OSPF](14-OSPF/) | Routage dynamique | 5 |
+| [15-HSRP-VRRP](15-HSRP-VRRP/) | Passerelle redondante | 4 |
+| [16-NAT-PAT](16-NAT-PAT/) | Sortir sur Internet | 4 |
+| [17-ACL](17-ACL/) | Filtrer le trafic | 5 |
+| [18-Securite-switch](18-Securite-switch/) | Protéger les ports | 5 |
+| [19-SSH-AAA](19-SSH-AAA/) | Administrer en sécurité | 4 |
+| [20-SFTP-SCP](20-SFTP-SCP/) | Copier des fichiers en sécurité | 2 |
+| [21-VPN-IPsec](21-VPN-IPsec/) | Relier deux sites | 2 |
+| [22-SNMP](22-SNMP/) | Superviser | 3 |
+| [23-Syslog-NTP](23-Syslog-NTP/) | Journaux et heure | 3 |
+| [24-WiFi](24-WiFi/) | Réseau sans fil | 2 |
+| [25-IPv6](25-IPv6/) | Adresses de nouvelle génération | 6 |
+| [26-Ansible](26-Ansible/) | Automatiser | 3 |
+| [27-IA-reseau](27-IA-reseau/) | S'aider d'une IA sans danger | 2 |
+| [28-Projets](28-Projets/) | Réseaux complets | 4 |
+| [29-Bonus](29-Bonus/) | VTP et QoS | 2 |
 
-## Parcours CCNA
+Voir aussi : [Programme-CCNA.md](Programme-CCNA.md) (lien avec les objectifs de l'examen) et [Progression.md](Progression.md) (cocher ce que tu as fait).
 
-1. [Fondamentaux et connectivité](./01-FONDAMENTAUX_ET_CONNECTIVITE/)
-2. [Commutation et accès réseau](./02-COMMUTATION_ET_ACCES_RESEAU/)
-3. [Routage IPv4](./03-ROUTAGE_IPV4/)
-4. [Services réseau](./04-SERVICES_RESEAU/)
-5. [Sécurité réseau](./05-SECURITE_RESEAU/)
-6. [Exploitation et supervision](./06-EXPLOITATION_ET_SUPERVISION/)
-7. [Wi-Fi et infrastructures modernes](./07-WIFI_ET_INFRASTRUCTURES_MODERNES/)
-8. [Automatisation et IA](./08-AUTOMATISATION_ET_IA/)
-9. [IPv6](./09-IPV6/)
+## Les trois niveaux
 
-### Premier lab conseillé
+Le niveau indique la **taille du scénario**, pas la difficulté des commandes.
 
-- [Premier ping local — commencez ici](./01-FONDAMENTAUX_ET_CONNECTIVITE/07-ARP_ET_ICMP/04-ping--01-ping-local.md)
+| Niveau | Ce que tu y trouves |
+|---|---|
+| Junior | Une notion, une maquette petite |
+| Intermédiaire | Plusieurs équipements autour de la notion, avec les bases déjà vues |
+| Avancé | Un scénario complet ou un dépannage : une panne à trouver sans l'aide |
 
-### Autres labs pour découvrir le parcours
+## Conventions
 
-- [Ping vers une passerelle](./01-FONDAMENTAUX_ET_CONNECTIVITE/06-PASSERELLE_ET_CONNECTIVITE/03-connectivite-distante--01-ping-passerelle.md)
-- [VLAN et trunk 802.1Q](./02-COMMUTATION_ET_ACCES_RESEAU/03-TRUNK_802_1Q/02-configuration-trunk--01-vlan-trunks.md)
-- [DHCP simple](./04-SERVICES_RESEAU/01-DHCPV4/01-pool-dhcp--01-dhcp-simple.md)
-- [ACL IPv4](./05-SECURITE_RESEAU/01-ACL_IPV4/02-acl-etendue--01-acl-ipv4.md)
+| Sujet | Convention |
+|---|---|
+| Adresses | Plages réservées à la documentation : `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24` et `2001:db8::/32` |
+| Équipements | `R1`, `R2` (routeurs), `SW1`, `SW2` (switches), `PC-A`, `PC-B` (PC VPCS) |
+| Interfaces | `GigabitEthernet0/x` |
+| Mots de passe | Exemples de laboratoire `Lab-...-2026` : ne les réutilise jamais ailleurs |
+| Commande refusée | Si ton image ne gère pas une commande, le lab l'indique : passe à la suite |
 
-## Niveaux de difficulté
+## Ce que ces labs ne peuvent pas faire
 
-Chaque lab affiche son niveau dès la première ligne et présente un scénario
-adapté à la difficulté.
+GNS3 simule des routeurs et des switches, pas la radio du Wi-Fi ni les erreurs physiques d'un câble. Ces points sont signalés dans les dossiers concernés.
 
-- **Junior** : premières configurations guidées et réseau local simple.
-- **Intermédiaire** : plusieurs équipements, VLAN, routage ou services; il faut
-  interpréter les résultats des commandes.
-- **Avancé** : scénarios intégrés, dépannage, sécurité ou automatisation; le
-  diagnostic et les validations sont à justifier.
+## Recommencer un lab
 
-## Apprendre surtout par la pratique
-
-Le parcours privilégie les manipulations : la théorie doit rester courte et
-servir directement à comprendre l'exercice. Pour chaque thème, choisis une
-fiche, prépare la maquette, suis les étapes, exécute les commandes, observe les
-résultats puis explique ce que tu as constaté. La correction sert à comparer
-après ton essai, pas à remplacer la pratique.
-
-Une fiche guidée devrait, selon le sujet, contenir :
-
-1. le niveau et le but de l'exercice;
-2. un rappel minimum pour savoir quoi faire;
-3. le scénario, le matériel, la topologie et les adresses;
-4. les étapes concrètes et les commandes à saisir;
-5. les résultats à vérifier et les preuves à relever;
-6. un dépannage de base et la remise à l'état initial.
-
-Si une manipulation ne peut pas être réalisée dans Packet Tracer ou GNS3,
-la fiche doit l'expliquer clairement et proposer une activité pratique
-pertinente dans l'environnement indiqué, plutôt qu'une longue explication
-théorique seule.
-
-## Environnements et sécurité
-
-Les travaux pratiques sont conçus pour Packet Tracer ou GNS3, selon les
-fonctionnalités disponibles dans les images utilisées. Les fiches décrivent
-les limites de simulation lorsqu'il y en a et proposent des vérifications
-adaptées. N'utilisez que des images Cisco obtenues et utilisées conformément à
-leurs conditions de licence.
-
-Réalisez les tests de sécurité uniquement dans une maquette isolée ou dans un
-environnement pour lequel vous avez une autorisation.
-
-## Ressources
-
-- [Topologie VTP](./image/05-lab.png)
-- [Dépôt GitHub](https://github.com/Harding10/CCNA-labs)
+Arrête les nœuds sans sauvegarder, ou sur chaque équipement : `erase startup-config` puis `reload`.
