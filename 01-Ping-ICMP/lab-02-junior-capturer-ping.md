@@ -41,6 +41,10 @@ Recopie la configuration du lab 01 (SW1, PC-A, PC-B).
 
 ## Ce que tu dois voir
 
+![Capture Wireshark des échanges ARP et ICMP, avec une trame STP au paquet 14.](../image/01-Ping-ICMP/lab-02-junior-capturer-ping/image.png)
+
+Le paquet 14 visible sur cette capture est une trame STP, indépendante du ping. Le filtre `arp || icmp` la masque lorsqu'il est appliqué.
+
 ### 1. Résolution ARP (paquets 8 et 9)
 
 Avant le premier ping, PC-A (`192.0.2.10`) connaît l'adresse IP de destination, mais pas encore son adresse MAC.
@@ -60,10 +64,6 @@ Une fois l'adresse MAC apprise, le trafic ICMP commence. Tu vois **4 allers-reto
 Dans les détails IP, `ttl=64` indique qu'aucun routeur n'a décrémenté le TTL. La taille de `98` octets correspond à la trame capturée.
 
 Les numéros de paquets peuvent varier selon les autres trames capturées. Repère aussi les paquets par leur protocole, leurs adresses et leur numéro de séquence (`seq`).
-
-![Capture Wireshark des échanges ARP et ICMP, avec une trame STP au paquet 14.](../image/01-Ping-ICMP/lab-02-junior-capturer-ping/image.png)
-
-Le paquet 14 visible sur cette capture est une trame STP, indépendante du ping. Le filtre `arp || icmp` la masque lorsqu'il est appliqué.
 
 ## Vérification
 
