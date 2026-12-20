@@ -2,15 +2,27 @@
 
 <div align="center">
   <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
-  <img src="https://img.shields.io/badge/TYPE-INDEX-7C3AED?style=for-the-badge" alt="Type index">
-  <img src="https://img.shields.io/badge/DOMAINE-CCNA-7C3AED?style=for-the-badge" alt="Domaine ccna">
+  <img src="https://img.shields.io/badge/LABS-111-059669?style=for-the-badge" alt="111 labs">
+  <img src="https://img.shields.io/badge/PLATEFORME-GNS3-0891B2?style=for-the-badge" alt="Plateforme GNS3">
 </div>
 
 Un dépôt de **labs réseau à recopier** pour préparer le CCNA (200-301, version 2.0). Chaque lab contient la configuration complète de **tous** les équipements, la liste des vérifications et, pour les plus avancés, des pannes à dépanner. Aucune théorie à lire : on configure, on teste, on comprend.
 
+Ces labs **complètent** une préparation, ils ne la remplacent pas : voir [Programme-CCNA.md](Programme-CCNA.md) pour ce qui est couvert et ce qui ne l'est pas.
+
+## Avant de commencer
+
+| Il te faut | Détail |
+|---|---|
+| **GNS3** | Le simulateur utilisé par presque tous les labs |
+| **Images Cisco IOSv et IOSvL2** | Routeurs et switches virtuels. Elles sont fournies par Cisco avec une licence (par exemple dans Cisco Modeling Labs) et ne sont **pas incluses** dans ce dépôt |
+| **VPCS** | Les PC virtuels, intégrés à GNS3 |
+| **Cisco Packet Tracer** | Seulement pour le lab Wi-Fi n° 1 (la radio n'est pas simulée dans GNS3) |
+| Quelques labs | Une machine Linux avec des outils réseau (SNMP, Syslog, Ansible), reliée par le nœud NAT de GNS3 : c'est précisé dans le lab |
+
 ## Par où commencer
 
-1. Installe **GNS3** avec les images **IOSv** (routeurs) et **IOSvL2** (switches), et utilise des **VPCS** pour les PC.
+1. Installe GNS3 et importe les images IOSv et IOSvL2.
 2. Ouvre [01-Ping-ICMP](01-Ping-ICMP/README.md) et suis les dossiers **dans l'ordre**.
 3. Dans chaque dossier, fais les labs dans l'ordre : Junior, puis Intermédiaire, puis Avancé.
 4. Quand tu es à l'aise, passe aux [projets](28-Projets/README.md) qui assemblent plusieurs notions.
@@ -53,13 +65,13 @@ Voir aussi : [Programme-CCNA.md](Programme-CCNA.md) (lien avec les objectifs de 
 
 ## Les trois niveaux
 
-Le niveau indique la **taille du scénario**, pas la difficulté des commandes.
+Le niveau indique la **taille du scénario**, pas la difficulté des commandes. Chaque lab l'affiche en badge :
 
 | Niveau | Ce que tu y trouves |
 |---|---|
-| Junior | Une notion, une maquette petite |
-| Intermédiaire | Plusieurs équipements autour de la notion, avec les bases déjà vues |
-| Avancé | Un scénario complet ou un dépannage : une panne à trouver sans l'aide |
+| ![Junior](https://img.shields.io/badge/NIVEAU-Junior-16A34A?style=flat-square) | Une notion, une maquette petite |
+| ![Intermédiaire](https://img.shields.io/badge/NIVEAU-Interm%C3%A9diaire-F59E0B?style=flat-square) | Plusieurs équipements autour de la notion, avec les bases déjà vues |
+| ![Avancé](https://img.shields.io/badge/NIVEAU-Avanc%C3%A9-DC2626?style=flat-square) | Un scénario complet ou un dépannage : une panne à trouver sans l'aide |
 
 ## Conventions
 
@@ -78,3 +90,7 @@ GNS3 simule des routeurs et des switches, pas la radio du Wi-Fi ni les erreurs p
 ## Recommencer un lab
 
 Arrête les nœuds sans sauvegarder, ou sur chaque équipement : `erase startup-config` puis `reload`.
+
+## Signaler une erreur
+
+Les labs ont été relus avec soin mais tous n'ont pas encore été exécutés (voir [Progression.md](Progression.md)). Si une commande échoue ou qu'un résultat diffère de celui annoncé, ouvre une *issue* en indiquant : le lab, la version de ton image (`show version`), la commande et ce que tu obtiens.
