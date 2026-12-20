@@ -1,5 +1,11 @@
 # Lab 02 — Capturer un ping avec Wireshark
 
+<div align="center">
+  <img src="https://img.shields.io/badge/LAB-02-2563EB?style=for-the-badge" alt="Lab 02">
+  <img src="https://img.shields.io/badge/NIVEAU-JUNIOR-059669?style=for-the-badge" alt="Niveau junior">
+  <img src="https://img.shields.io/badge/PROTOCOLES-ARP%20%26%20ICMP-7C3AED?style=for-the-badge" alt="Protocoles ARP et ICMP">
+</div>
+
 **Niveau : Junior**
 
 ## Objectif

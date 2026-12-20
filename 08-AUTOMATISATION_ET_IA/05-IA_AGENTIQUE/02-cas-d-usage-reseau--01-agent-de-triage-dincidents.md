@@ -2,6 +2,12 @@
 
 # TP — Cas d’usage réseau : agent de triage en lecture seule
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-AUTOMATION-7C3AED?style=for-the-badge" alt="Domaine automation">
+</div>
+
 ## Objectifs
 - Concevoir un agent qui classe des alertes fictives et explique son raisonnement.
 - Prioriser selon impact, étendue et confiance sans automatiser le dépannage.

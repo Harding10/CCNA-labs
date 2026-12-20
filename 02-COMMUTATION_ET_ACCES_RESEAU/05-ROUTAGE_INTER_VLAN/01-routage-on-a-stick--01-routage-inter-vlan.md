@@ -2,6 +2,12 @@
 
 # TP 02 — Routage inter-VLAN avec Router-on-a-Stick
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-SWITCHING-7C3AED?style=for-the-badge" alt="Domaine switching">
+</div>
+
 - **Niveau / durée :** intermédiaire, 60 min
 - **Outils :** Packet Tracer ou GNS3, routeur IOS et switch L2
 - **But :** faire communiquer deux VLAN par des sous-interfaces 802.1Q.

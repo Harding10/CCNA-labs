@@ -2,6 +2,12 @@
 
 # TP — Imposer un format de sortie structuré à un assistant
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-AUTOMATION-7C3AED?style=for-the-badge" alt="Domaine automation">
+</div>
+
 ## Objectifs
 - Définir un schéma de réponse exploitable pour un incident réseau.
 - Vérifier la syntaxe JSON et la présence des champs attendus.

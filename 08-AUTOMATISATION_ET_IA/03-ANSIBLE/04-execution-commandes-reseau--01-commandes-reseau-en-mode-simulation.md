@@ -2,6 +2,12 @@
 
 # TP — Commandes réseau avec Ansible : interroger une sortie fictive
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-AUTOMATION-7C3AED?style=for-the-badge" alt="Domaine automation">
+</div>
+
 ## Objectifs
 - Différencier collecte en lecture seule et configuration.
 - Parser une sortie IOS d’exemple sans envoyer de commandes à un routeur.

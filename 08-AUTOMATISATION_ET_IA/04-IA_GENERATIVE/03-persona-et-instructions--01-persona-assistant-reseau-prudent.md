@@ -2,6 +2,12 @@
 
 # TP — Définir un persona et des instructions pour un assistant réseau
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-AUTOMATION-7C3AED?style=for-the-badge" alt="Domaine automation">
+</div>
+
 ## Objectifs
 - Rédiger des instructions qui cadrent le rôle, le ton et le périmètre d’un assistant.
 - Imposer la distinction entre faits, hypothèses et recommandations.

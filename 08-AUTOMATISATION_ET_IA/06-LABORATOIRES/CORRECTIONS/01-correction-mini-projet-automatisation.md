@@ -2,6 +2,12 @@
 
 # TP — Correction : mini-projet d’automatisation réseau contrôlée
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-AUTOMATION-7C3AED?style=for-the-badge" alt="Domaine automation">
+</div>
+
 ## Objectifs
 - Comparer une solution à un état réseau souhaité sans toucher aux équipements.
 - Vérifier l’idempotence, les préconditions et la gestion du changement.

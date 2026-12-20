@@ -2,6 +2,12 @@
 
 # TP — Diagnostiquer un client Windows
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-WIFI-7C3AED?style=for-the-badge" alt="Domaine wifi">
+</div>
+
 > **Scénario :** Un client prétend être connecté mais ne joint pas sa passerelle; isoler DHCP, adresse et chemin sans utiliser d’ordinateur tiers.
 
 ## Objectifs

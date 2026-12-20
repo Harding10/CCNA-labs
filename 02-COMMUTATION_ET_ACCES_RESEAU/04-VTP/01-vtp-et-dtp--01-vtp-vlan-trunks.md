@@ -2,6 +2,12 @@
 
 # Corrigé de laboratoire : VLAN, VTP et trunks
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-SWITCHING-7C3AED?style=for-the-badge" alt="Domaine switching">
+</div>
+
 ![Topologie du laboratoire VLAN, VTP et trunks](../../image/05-lab.png)
 
 ## Objectif

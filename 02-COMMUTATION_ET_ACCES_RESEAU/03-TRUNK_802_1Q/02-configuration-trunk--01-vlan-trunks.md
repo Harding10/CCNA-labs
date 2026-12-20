@@ -2,6 +2,12 @@
 
 # TP 01 — VLAN et trunk 802.1Q
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-SWITCHING-7C3AED?style=for-the-badge" alt="Domaine switching">
+</div>
+
 - **Niveau / durée :** débutant, 45 min
 - **Outils :** Packet Tracer (2960) ou GNS3 (commutateur IOS L2)
 - **But :** isoler deux groupes au niveau 2, puis transporter leurs VLAN sur deux commutateurs.

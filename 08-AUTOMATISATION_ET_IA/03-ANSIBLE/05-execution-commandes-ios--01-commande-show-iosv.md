@@ -2,6 +2,12 @@
 
 # TP — Exécuter une commande de vérification IOS avec Ansible
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-AUTOMATION-7C3AED?style=for-the-badge" alt="Domaine automation">
+</div>
+
 ## Objectif
 
 Depuis un contrôleur Ansible placé dans la maquette GNS3, exécuter une commande

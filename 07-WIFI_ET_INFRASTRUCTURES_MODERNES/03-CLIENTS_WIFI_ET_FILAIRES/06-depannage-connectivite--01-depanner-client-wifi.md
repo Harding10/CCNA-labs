@@ -2,6 +2,12 @@
 
 # TP — Dépanner une connectivité Wi-Fi de bout en bout
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-WIFI-7C3AED?style=for-the-badge" alt="Domaine wifi">
+</div>
+
 > **Scénario :** Après une panne de connexion, déterminer si le défaut vient de l’association (hors GNS3) ou du chemin IP simulé.
 
 ## Objectifs

@@ -1,5 +1,11 @@
 # Labs CCNA — pratique, pas à pas
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-INDEX-7C3AED?style=for-the-badge" alt="Type index">
+  <img src="https://img.shields.io/badge/DOMAINE-CCNA-7C3AED?style=for-the-badge" alt="Domaine ccna">
+</div>
+
 Un dépôt de **labs réseau à recopier** pour préparer le CCNA (200-301, version 2.0). Chaque lab contient la configuration complète de **tous** les équipements, la liste des vérifications et, pour les plus avancés, des pannes à dépanner. Aucune théorie à lire : on configure, on teste, on comprend.
 
 ## Par où commencer

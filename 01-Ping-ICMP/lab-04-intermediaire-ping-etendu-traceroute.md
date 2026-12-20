@@ -1,5 +1,11 @@
 # Lab 04 — Ping étendu et traceroute
 
+<div align="center">
+  <img src="https://img.shields.io/badge/LAB-04-2563EB?style=for-the-badge" alt="Lab 04">
+  <img src="https://img.shields.io/badge/NIVEAU-INTERM%C3%89DIAIRE-D97706?style=for-the-badge" alt="Niveau intermédiaire">
+  <img src="https://img.shields.io/badge/OUTILS-PING%20%26%20TRACEROUTE-7C3AED?style=for-the-badge" alt="Outils ping et traceroute">
+</div>
+
 **Niveau : Intermédiaire**
 
 ## Objectif

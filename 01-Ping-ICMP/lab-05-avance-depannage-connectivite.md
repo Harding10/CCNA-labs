@@ -1,5 +1,11 @@
 # Lab 05 — Dépanner la connectivité de bout en bout
 
+<div align="center">
+  <img src="https://img.shields.io/badge/LAB-05-2563EB?style=for-the-badge" alt="Lab 05">
+  <img src="https://img.shields.io/badge/NIVEAU-AVANC%C3%89-DC2626?style=for-the-badge" alt="Niveau avancé">
+  <img src="https://img.shields.io/badge/TH%C3%88ME-D%C3%89PANNAGE%20IP-7C3AED?style=for-the-badge" alt="Dépannage IP">
+</div>
+
 **Niveau : Avancé**
 
 ## Objectif

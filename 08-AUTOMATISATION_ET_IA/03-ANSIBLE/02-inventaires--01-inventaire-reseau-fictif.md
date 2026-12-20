@@ -2,6 +2,12 @@
 
 # TP — Inventaires Ansible : structurer un parc fictif
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-AUTOMATION-7C3AED?style=for-the-badge" alt="Domaine automation">
+</div>
+
 ## Objectifs
 - Construire un inventaire groupé par rôle/site et utiliser des variables de groupe.
 - Repérer les informations qui ne doivent pas être stockées en clair dans l’inventaire.

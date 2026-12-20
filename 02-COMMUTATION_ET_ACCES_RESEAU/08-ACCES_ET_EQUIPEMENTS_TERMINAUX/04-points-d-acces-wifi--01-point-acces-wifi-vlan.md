@@ -2,6 +2,12 @@
 
 # Raccorder le port filaire d’un point d’accès à un VLAN de lab
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-SWITCHING-7C3AED?style=for-the-badge" alt="Domaine switching">
+</div>
+
 ## Scénario et objectif
 
 Un AP autonome à SSID unique doit être raccordé à un VLAN de laboratoire.

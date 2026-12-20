@@ -1,5 +1,11 @@
 # Ping et ICMP — 5 labs
 
+<div align="center">
+  <img src="https://img.shields.io/badge/PARCOURS-5%20LABS-2563EB?style=for-the-badge" alt="Parcours de 5 labs">
+  <img src="https://img.shields.io/badge/TH%C3%88ME-PING%20%26%20ICMP-7C3AED?style=for-the-badge" alt="Thème ping et ICMP">
+  <img src="https://img.shields.io/badge/ENVIRONNEMENT-GNS3-059669?style=for-the-badge" alt="Environnement GNS3">
+</div>
+
 Tu apprends à tester une connexion réseau, étape par étape : le ping local, la passerelle, un autre réseau, puis le dépannage. Tous les labs contiennent la configuration complète à recopier.
 
 ## Ordre conseillé

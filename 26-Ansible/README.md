@@ -1,5 +1,11 @@
 # Ansible — 3 labs
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-INDEX-7C3AED?style=for-the-badge" alt="Type index">
+  <img src="https://img.shields.io/badge/DOMAINE-CCNA-7C3AED?style=for-the-badge" alt="Domaine ccna">
+</div>
+
 Ansible pilote des dizaines d'équipements depuis un seul fichier, au lieu de se connecter à chacun. Ces labs t'amènent de la première commande lancée à distance jusqu'à la sauvegarde de plusieurs routeurs.
 
 ## Ordre conseillé

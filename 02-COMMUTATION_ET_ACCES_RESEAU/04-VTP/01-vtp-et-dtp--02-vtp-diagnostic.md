@@ -2,6 +2,12 @@
 
 # Lab 02 — Dépanner une propagation de VLAN VTP absente
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-LAB-059669?style=for-the-badge" alt="Type lab">
+  <img src="https://img.shields.io/badge/DOMAINE-SWITCHING-7C3AED?style=for-the-badge" alt="Domaine switching">
+</div>
+
 ## Prérequis et précaution
 
 Réalisez d'abord le [lab VTP, VLAN et trunks](./01-vtp-et-dtp--01-vtp-vlan-trunks.md), puis

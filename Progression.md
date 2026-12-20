@@ -1,5 +1,11 @@
 # Ma progression
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-CCNA-7C3AED?style=for-the-badge" alt="Domaine ccna">
+</div>
+
 Coche **Fait** quand tu as réalisé le lab et réussi toutes ses vérifications. **Testé** sert à l'auteur du dépôt : coche-le quand le lab a été exécuté dans GNS3 sur tes images (IOSv, IOSvL2, VPCS), et note la version de l'image.
 
 Images utilisées pour les tests : `_______________`

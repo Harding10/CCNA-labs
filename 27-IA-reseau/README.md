@@ -1,5 +1,11 @@
 # IA et réseau — 2 labs
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-INDEX-7C3AED?style=for-the-badge" alt="Type index">
+  <img src="https://img.shields.io/badge/DOMAINE-CCNA-7C3AED?style=for-the-badge" alt="Domaine ccna">
+</div>
+
 Un assistant d'IA peut aider à lire une configuration, expliquer une erreur ou proposer une piste de dépannage. Il peut aussi inventer une commande ou recevoir par erreur des données sensibles. Ces deux labs apprennent à s'en servir **sans danger** et à **vérifier** ce qu'il répond.
 
 ## Ordre conseillé

@@ -2,6 +2,12 @@
 
 # TP — Principes d’IA agentique : planifier sans agir sur le réseau
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-AUTOMATION-7C3AED?style=for-the-badge" alt="Domaine automation">
+</div>
+
 ## Objectifs
 - Différencier un assistant conversationnel d’un agent qui planifie et utilise des outils.
 - Définir outils autorisés, garde-fous, limites et point d’approbation humaine.

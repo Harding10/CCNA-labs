@@ -1,5 +1,11 @@
 # Programme CCNA 200-301 v2.0 — où s'entraîner dans ce dépôt
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-CCNA-7C3AED?style=for-the-badge" alt="Domaine ccna">
+</div>
+
 Cette carte relie les objectifs de l'examen **CCNA 200-301 v2.0** aux dossiers de labs. Elle indique aussi, honnêtement, ce que les labs **ne couvrent pas** : un dépôt de maquettes ne remplace pas la révision de tout le programme.
 
 La v2.0 commence le **3 février 2027** (la v1.1 se termine la veille), d'après les annonces de Cisco. Vérifie les dates et le détail des objectifs sur le site officiel de Cisco avant de t'inscrire.

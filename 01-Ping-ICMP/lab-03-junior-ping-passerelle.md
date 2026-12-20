@@ -1,5 +1,11 @@
 # Lab 03 — Ping vers la passerelle et vers un autre réseau
 
+<div align="center">
+  <img src="https://img.shields.io/badge/LAB-03-2563EB?style=for-the-badge" alt="Lab 03">
+  <img src="https://img.shields.io/badge/NIVEAU-JUNIOR-059669?style=for-the-badge" alt="Niveau junior">
+  <img src="https://img.shields.io/badge/TH%C3%88ME-PASSERELLE%20%26%20ROUTAGE-7C3AED?style=for-the-badge" alt="Passerelle et routage">
+</div>
+
 **Niveau : Junior**
 
 ## Objectif

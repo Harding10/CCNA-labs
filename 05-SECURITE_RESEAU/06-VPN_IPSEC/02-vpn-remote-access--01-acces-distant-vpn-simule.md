@@ -2,6 +2,12 @@
 
 # Accès distant VPN — client Linux vers une passerelle Cisco FlexVPN
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-SECURITY-7C3AED?style=for-the-badge" alt="Domaine security">
+</div>
+
 ## Scénario
 
 Dans une maquette GNS3 isolée, un IOS XE R1 fournit le service VPN d'accès distant. Une VM Linux cliente utilise strongSwan comme client IKEv2; une seconde VM Linux représente uniquement la ressource protégée derrière R1. Le client ne doit joindre qu'un hôte de test précis.

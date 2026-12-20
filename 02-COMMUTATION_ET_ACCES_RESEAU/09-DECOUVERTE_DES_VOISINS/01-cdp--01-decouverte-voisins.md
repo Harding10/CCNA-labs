@@ -2,6 +2,12 @@
 
 # TP 05 — Découverte de voisins CDP et LLDP
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-SWITCHING-7C3AED?style=for-the-badge" alt="Domaine switching">
+</div>
+
 - **Niveau / durée :** débutant, 40 min
 - **Outils :** Packet Tracer ou GNS3, trois équipements Cisco IOS
 - **But :** identifier les liaisons par CDP puis LLDP, désactiver les annonces

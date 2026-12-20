@@ -1,5 +1,11 @@
 # Projets — 4 réseaux complets
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-INDEX-7C3AED?style=for-the-badge" alt="Type index">
+  <img src="https://img.shields.io/badge/DOMAINE-CCNA-7C3AED?style=for-the-badge" alt="Domaine ccna">
+</div>
+
 Ici, plus de notion isolée : tu construis un réseau d'agence de A à Z en réutilisant ce que tu as appris dans les autres dossiers. Chaque projet donne le cahier des charges, la configuration complète à recopier, puis une liste de tests pour prouver que tout fonctionne.
 
 ## Ordre conseillé

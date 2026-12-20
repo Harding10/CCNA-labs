@@ -2,6 +2,12 @@
 
 # TP 04 — EtherChannel LACP avec redondance vérifiable
 
+<div align="center">
+  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
+  <img src="https://img.shields.io/badge/TYPE-GUIDE-059669?style=for-the-badge" alt="Type guide">
+  <img src="https://img.shields.io/badge/DOMAINE-SWITCHING-7C3AED?style=for-the-badge" alt="Domaine switching">
+</div>
+
 - **Niveau / durée :** intermédiaire, 60 min
 - **Outils :** Packet Tracer (2960) ou GNS3 (IOSvL2)
 - **But :** agréger deux liens en un Port-channel LACP, puis vérifier le service
