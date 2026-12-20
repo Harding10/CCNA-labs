@@ -6,7 +6,6 @@
   <img src="https://img.shields.io/badge/R%C3%89SEAU-LAN-7C3AED?style=for-the-badge" alt="Réseau local">
 </div>
 
-![alt text](../image/01-Ping-ICMP/lab-01-junior-premier-ping/image.png)
 
 **Niveau : Junior**
 
@@ -16,9 +15,8 @@ Configurer deux PC et un switch dans le même réseau, vérifier qu'ils se joign
 
 ## Topologie
 
-```text
-PC-A ──(Gi0/1)── SW1 ──(Gi0/2)── PC-B
-```
+![alt text](../image/01-Ping-ICMP/lab-01-junior-premier-ping/image.png)
+
 
 | Équipement | Interface | Adresse |
 |---|---|---|
