@@ -15,14 +15,14 @@ Accélérer la mise en service des ports de PC avec PortFast, et protéger le r�
 ## Topologie
 
 ```text
-PC-A ──(Gi0/2)── SW1 ──(Gi0/3)── SW4  (switch « intrus »)
+PC-A ──(e0/2)── SW1 ──(e0/3)── SW4  (switch « intrus »)
                   │
-               (Gi0/0)
+               (e0/0)
                   │
                  PC-B
 ```
 
-Détail : PC-A sur `SW1 Gi0/2`, PC-B sur `SW1 Gi0/0`, SW4 relié plus tard à `SW1 Gi0/3`.
+Détail : PC-A sur `SW1 e0/2`, PC-B sur `SW1 e0/0`, SW4 relié plus tard à `SW1 e0/3`.
 
 | Équipement | Adresse |
 |---|---|
@@ -44,13 +44,13 @@ hostname SW1
 vlan 10
  name BUREAU
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description PC-B
  switchport mode access
  switchport access vlan 10
  no shutdown
 exit
-interface range GigabitEthernet0/2 - 3
+interface range Ethernet0/2 - 3
  description PORTS-UTILISATEURS
  switchport mode access
  switchport access vlan 10
@@ -83,22 +83,22 @@ PC-B> ip 192.0.2.11/24
 
 ### Partie 1 — PortFast
 
-1. Sur SW1 : `show spanning-tree interface GigabitEthernet0/2 portfast` : `Portfast is enabled`.
-2. Lance `PC-B> ping 192.0.2.10 -t`. Sur SW1, `Gi0/2` : `shutdown` puis `no shutdown`. Le ping reprend presque tout de suite.
-3. Retire PortFast : `interface GigabitEthernet0/2` puis `no spanning-tree portfast`. Refais le `shutdown` / `no shutdown` : le port passe par les états d'écoute et d'apprentissage, et le ping reste coupé plusieurs secondes (jusqu'à environ 30 s avec le STP classique).
+1. Sur SW1 : `show spanning-tree interface Ethernet0/2 portfast` : `Portfast is enabled`.
+2. Lance `PC-B> ping 192.0.2.10 -t`. Sur SW1, `e0/2` : `shutdown` puis `no shutdown`. Le ping reprend presque tout de suite.
+3. Retire PortFast : `interface Ethernet0/2` puis `no spanning-tree portfast`. Refais le `shutdown` / `no shutdown` : le port passe par les états d'écoute et d'apprentissage, et le ping reste coupé plusieurs secondes (jusqu'à environ 30 s avec le STP classique).
 4. Remets `spanning-tree portfast`.
 
 ### Partie 2 — BPDU Guard
 
-1. Branche SW4 sur `SW1 Gi0/3`.
+1. Branche SW4 sur `SW1 e0/3`.
 2. SW4 émet des BPDU. Sur la console de SW1, un message apparaît : `%SPANTREE-2-BLOCK_BPDUGUARD`, puis le port passe en `err-disabled`.
-3. Sur SW1 : `show interfaces status err-disabled` : `Gi0/3` est listé, avec la cause `bpduguard`.
+3. Sur SW1 : `show interfaces status err-disabled` : `e0/3` est listé, avec la cause `bpduguard`.
 4. `PC-A` et `PC-B` ne sont pas affectés.
 
 ### Récupérer le port
 
 1. Débranche SW4.
-2. Sur SW1 : `interface GigabitEthernet0/3` puis `shutdown` et `no shutdown`.
+2. Sur SW1 : `interface Ethernet0/3` puis `shutdown` et `no shutdown`.
 
 ### Récupération automatique (facultatif)
 
@@ -120,7 +120,7 @@ end
 
 | Symptôme | À vérifier |
 |---|---|
-| Le port de SW4 n'est pas coupé | `show spanning-tree interface GigabitEthernet0/3 detail` : `Bpdu guard is enabled` apparaît-il ? |
+| Le port de SW4 n'est pas coupé | `show spanning-tree interface Ethernet0/3 detail` : `Bpdu guard is enabled` apparaît-il ? |
 | Le port reste `err-disabled` | Un simple `no shutdown` ne suffit pas : fais d'abord `shutdown`. |
 
 **Suite : [lab 05](lab-05-avance-root-guard.md).**

@@ -15,10 +15,10 @@ Créer deux VLAN sur un switch, y affecter des ports en access, et vérifier que
 ## Topologie
 
 ```text
-PC-A (VLAN 10) ──(Gi0/1)┐
-PC-B (VLAN 10) ──(Gi0/2)┤ SW1
-PC-C (VLAN 20) ──(Gi0/3)┤
-PC-D (VLAN 20) ──(Gi0/4)┘
+PC-A (VLAN 10) ──(e0/1)┐
+PC-B (VLAN 10) ──(e0/2)┤ SW1
+PC-C (VLAN 20) ──(e0/3)┤
+PC-D (VLAN 20) ──(e0/4)┘
 ```
 
 | Équipement | Adresse | VLAN |
@@ -47,14 +47,14 @@ vlan 10
 vlan 20
  name INVITES
 exit
-interface range GigabitEthernet0/1 - 2
+interface range Ethernet0/1 - 2
  description BUREAU
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
-interface range GigabitEthernet0/3 - 4
+interface range Ethernet0/3 - 4
  description INVITES
  switchport mode access
  switchport access vlan 20
@@ -75,12 +75,12 @@ PC-D> ip 192.0.2.13/24
 
 ## Vérification
 
-1. Sur SW1 : `show vlan brief`. Les VLAN 10 et 20 existent, avec `Gi0/1-2` dans le premier et `Gi0/3-4` dans le second. Le VLAN 1 contient les autres ports.
+1. Sur SW1 : `show vlan brief`. Les VLAN 10 et 20 existent, avec `e0/1-2` dans le premier et `e0/3-4` dans le second. Le VLAN 1 contient les autres ports.
 2. `PC-A> ping 192.0.2.11 -c 2` : **succès**, même VLAN.
 3. `PC-C> ping 192.0.2.13 -c 2` : **succès**, même VLAN.
 4. `PC-A> ping 192.0.2.12 -c 2` : **échec**. PC-C a une adresse du même réseau, mais le switch ne laisse pas la demande ARP de PC-A traverser vers le VLAN 20.
 5. Sur SW1 : `show mac address-table vlan 20`. Seules les MAC de PC-C et PC-D apparaissent.
-6. Sur SW1 : `show interfaces GigabitEthernet0/1 switchport`. Lis `Administrative Mode: static access` et `Access Mode VLAN: 10 (BUREAU)`.
+6. Sur SW1 : `show interfaces Ethernet0/1 switchport`. Lis `Administrative Mode: static access` et `Access Mode VLAN: 10 (BUREAU)`.
 
 ## À retenir
 

@@ -15,8 +15,8 @@ Regrouper deux câbles en un lien **routé** : le `Port-channel` porte directeme
 ## Topologie
 
 ```text
-SW1 ──(Gi0/0)────(Gi0/0)── SW2
-    ──(Gi0/1)────(Gi0/1)──
+SW1 ──(e0/0)────(e0/0)── SW2
+    ──(e0/1)────(e0/1)──
 ```
 
 | Équipement | Interface | Adresse |
@@ -46,7 +46,7 @@ interface Port-channel2
  no switchport
  ip address 10.0.0.1 255.255.255.252
 exit
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  description MEMBRE-PO2
  no switchport
  channel-group 2 mode active
@@ -72,7 +72,7 @@ interface Port-channel2
  no switchport
  ip address 10.0.0.2 255.255.255.252
 exit
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  description MEMBRE-PO2
  no switchport
  channel-group 2 mode active
@@ -94,7 +94,7 @@ On crée l'interface `Port-channel` en couche 3 **avant** d'y rattacher les port
 2. Sur SW1 : `ping 10.0.0.2`. Succès.
 3. Sur SW1 : `ping 198.51.100.1 source Loopback1`. Succès : le trafic traverse le canal routé.
 4. Sur SW1 : `show ip route`. Le réseau `10.0.0.0/30` est connecté via `Port-channel2`, et `198.51.100.0/24` est une route statique.
-5. Coupe un câble (`shutdown` sur `Gi0/1` de SW1) : les pings continuent.
+5. Coupe un câble (`shutdown` sur `e0/1` de SW1) : les pings continuent.
 
 ## Si ça ne marche pas
 

@@ -17,7 +17,7 @@ Activer LLDP, lire ses voisins, et comprendre ses différences avec CDP : LLDP f
 Celle du [lab 01](lab-01-junior-cdp.md).
 
 ```text
-R1 ──(Gi0/0)────(Gi0/0)── SW1 ──(Gi0/1)────(Gi0/0)── SW2
+R1 ──(Gi0/0)────(e0/0)── SW1 ──(e0/1)────(e0/0)── SW2
 ```
 
 | Équipement | Interface | Adresse |
@@ -55,7 +55,7 @@ end
 2. Sur SW1 : `show lldp neighbors detail`. Pour chaque voisin : `System Name`, description du système, adresse de gestion si elle est annoncée, et les capacités.
 3. Sur SW1 : `show lldp`. Les minuteurs globaux : envoi toutes les 30 secondes, durée de validité de 120 secondes.
 4. Sur SW1 : `show lldp traffic`. Les compteurs d'annonces envoyées et reçues.
-5. Contrôler par interface : sur `SW1 Gi0/1`, `no lldp transmit` puis `no lldp receive`. SW2 disparaît de la table de SW1 une fois le délai de validité écoulé.
+5. Contrôler par interface : sur `SW1 e0/1`, `no lldp transmit` puis `no lldp receive`. SW2 disparaît de la table de SW1 une fois le délai de validité écoulé.
 
 ### CDP et LLDP côte à côte
 

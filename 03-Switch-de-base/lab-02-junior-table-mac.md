@@ -15,9 +15,9 @@ Voir comment un switch apprend les adresses MAC, comment elles vieillissent, et 
 ## Topologie
 
 ```text
-PC-A ──(Gi0/1)── SW1 ──(Gi0/2)── PC-B
+PC-A ──(e0/1)── SW1 ──(e0/2)── PC-B
                   │
-               (Gi0/3)
+               (e0/3)
                   │
                  PC-C
 ```
@@ -40,7 +40,7 @@ PC-A ──(Gi0/1)── SW1 ──(Gi0/2)── PC-B
 enable
 configure terminal
 hostname SW1
-interface range GigabitEthernet0/1 - 3
+interface range Ethernet0/1 - 3
  switchport mode access
  spanning-tree portfast
  no shutdown
@@ -59,8 +59,8 @@ PC-C> ip 192.0.2.12/24
 ## Vérification
 
 1. Sur SW1 : `clear mac address-table dynamic`, puis `show mac address-table dynamic`. La table est vide.
-2. `PC-A> ping 192.0.2.11 -c 2`. Sur SW1 : `show mac address-table dynamic`. Deux lignes : la MAC de PC-A sur `Gi0/1` et celle de PC-B sur `Gi0/2`. PC-C n'y est pas : il n'a rien envoyé.
-3. `PC-C> ping 192.0.2.10 -c 2`. La MAC de PC-C apparaît sur `Gi0/3`.
+2. `PC-A> ping 192.0.2.11 -c 2`. Sur SW1 : `show mac address-table dynamic`. Deux lignes : la MAC de PC-A sur `e0/1` et celle de PC-B sur `e0/2`. PC-C n'y est pas : il n'a rien envoyé.
+3. `PC-C> ping 192.0.2.10 -c 2`. La MAC de PC-C apparaît sur `e0/3`.
 4. Sur SW1 : `show mac address-table count` : nombre d'entrées dynamiques.
 5. Sur SW1 : `show mac address-table aging-time`. Valeur par défaut : 300 secondes. Une entrée disparaît si son équipement reste silencieux plus longtemps.
 
@@ -71,12 +71,12 @@ PC-C> ip 192.0.2.12/24
 
 ```text
 configure terminal
-mac address-table static 0050.7966.6802 vlan 1 interface GigabitEthernet0/3
+mac address-table static 0050.7966.6802 vlan 1 interface Ethernet0/3
 end
 ```
 
 3. `show mac address-table static` liste l'entrée. Elle ne vieillit jamais, et `clear mac address-table dynamic` ne la supprime pas.
-4. Retire-la : `no mac address-table static 0050.7966.6802 vlan 1 interface GigabitEthernet0/3`.
+4. Retire-la : `no mac address-table static 0050.7966.6802 vlan 1 interface Ethernet0/3`.
 
 ## À retenir
 

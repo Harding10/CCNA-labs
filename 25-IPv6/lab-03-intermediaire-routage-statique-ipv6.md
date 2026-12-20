@@ -17,7 +17,7 @@ Relier deux LAN IPv6 avec des routes statiques : route vers un réseau, route pa
 La maquette commune du [README](README.md).
 
 ```text
-PC-A ─ SW-A ─(Gi0/0) R1 (Gi0/1)────(Gi0/0) R2 (Gi0/1) ─ SW-B ─ PC-B
+PC-A ─ SW-A ─(e0/0) R1 (Gi0/1)────(Gi0/0) R2 (Gi0/1) ─ SW-B ─ PC-B
 ```
 
 | Équipement | Interface | Adresse |
@@ -41,11 +41,11 @@ PC-A ─ SW-A ─(Gi0/0) R1 (Gi0/1)────(Gi0/0) R2 (Gi0/1) ─ SW-B ─ P
 enable
 configure terminal
 hostname SW-A
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  switchport mode access
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface Ethernet0/1
  spanning-tree portfast
 end
 write memory

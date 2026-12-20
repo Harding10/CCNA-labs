@@ -14,10 +14,10 @@ Comprendre comment deux ports négocient automatiquement un trunk avec DTP, test
 
 ## Topologie
 
-Deux switches reliés par `Gi0/0`. Pas de PC nécessaire : on lit l'état du port.
+Deux switches reliés par `e0/0`. Pas de PC nécessaire : on lit l'état du port.
 
 ```text
-SW1 ──(Gi0/0)────(Gi0/0)── SW2
+SW1 ──(e0/0)────(e0/0)── SW2
 ```
 
 ## Prérequis
@@ -37,7 +37,7 @@ vlan 10
 vlan 20
  name INVITES
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  switchport trunk encapsulation dot1q
  switchport mode dynamic desirable
  no shutdown
@@ -55,7 +55,7 @@ vlan 10
 vlan 20
  name INVITES
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  switchport trunk encapsulation dot1q
  switchport mode dynamic auto
  no shutdown
@@ -79,7 +79,7 @@ Si ton image refuse `switchport trunk encapsulation dot1q`, ignore l'erreur et c
 Après chaque changement, attends quelques secondes, puis lis sur SW1 et SW2 :
 
 ```text
-show interfaces GigabitEthernet0/0 switchport
+show interfaces Ethernet0/0 switchport
 ```
 
 Relève `Administrative Mode`, `Operational Mode` et `Negotiation of Trunking`.
@@ -94,7 +94,7 @@ Relève `Administrative Mode`, `Operational Mode` et `Negotiation of Trunking`.
 | `trunk` | `dynamic auto` | Trunk |
 | `trunk` | `access` | **Pas de trunk** : les deux extrémités ne sont pas d'accord |
 
-Pour changer un mode : `interface GigabitEthernet0/0` puis `switchport mode <mode>`.
+Pour changer un mode : `interface Ethernet0/0` puis `switchport mode <mode>`.
 
 ### Figer le trunk
 
@@ -102,13 +102,13 @@ La bonne pratique est de ne pas laisser un port négocier. Sur SW1 **et** SW2 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface Ethernet0/0
  switchport mode trunk
  switchport nonegotiate
 end
 ```
 
-`show interfaces GigabitEthernet0/0 switchport` affiche alors `Negotiation of Trunking: Off`.
+`show interfaces Ethernet0/0 switchport` affiche alors `Negotiation of Trunking: Off`.
 
 ## Si ça ne marche pas
 

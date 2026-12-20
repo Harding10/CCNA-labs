@@ -17,7 +17,7 @@ Envoyer la configuration de R1 vers R2 par SCP, un transfert chiffré qui s'appu
 La maquette commune du [README](README.md).
 
 ```text
-R1 ──(Gi0/0)── SW1 ──(Gi0/1)── R2
+R1 ──(Gi0/0)── SW1 ──(e0/1)── R2
 ```
 
 | Équipement | Interface | Adresse |
@@ -37,7 +37,7 @@ R1 ──(Gi0/0)── SW1 ──(Gi0/1)── R2
 enable
 configure terminal
 hostname SW1
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  switchport mode access
  no shutdown
 end

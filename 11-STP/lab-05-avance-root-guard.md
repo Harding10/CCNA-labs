@@ -15,7 +15,7 @@ Un switch branché par erreur (ou par malveillance) avec une priorité très bas
 ## Topologie
 
 ```text
-PC-A ──(Gi0/2)── SW1 ──(Gi0/0)────(Gi0/0)── SW2 ──(Gi0/3)────(Gi0/0)── SW4 (intrus)
+PC-A ──(e0/2)── SW1 ──(e0/0)────(e0/0)── SW2 ──(e0/3)────(e0/0)── SW4 (intrus)
 ```
 
 | Équipement | Rôle | Priorité VLAN 10 |
@@ -44,14 +44,14 @@ vlan 10
  name BUREAU
 exit
 spanning-tree vlan 10 priority 4096
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description TRUNK-VERS-SW2
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description PC-A
  switchport mode access
  switchport access vlan 10
@@ -70,14 +70,14 @@ hostname SW2
 vlan 10
  name BUREAU
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description TRUNK-VERS-SW1
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10
  no shutdown
 exit
-interface GigabitEthernet0/3
+interface Ethernet0/3
  description VERS-SW4
  switchport trunk encapsulation dot1q
  switchport mode trunk
@@ -97,7 +97,7 @@ vlan 10
  name BUREAU
 exit
 spanning-tree vlan 10 priority 0
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description VERS-SW2
  switchport trunk encapsulation dot1q
  switchport mode trunk
@@ -122,7 +122,7 @@ Sur SW2 : `show spanning-tree vlan 10`. Le root est SW1 (`Root ID` avec priorit�
 
 ### Étape 2 — L'intrus devient racine
 
-Branche SW4 sur `SW2 Gi0/3`. Attends la convergence, puis `show spanning-tree vlan 10` sur SW1 et SW2 : le root est maintenant SW4 (priorité `10`). Le trafic de SW1 vers SW2 passe par un réseau dont le centre est un équipement non maîtrisé.
+Branche SW4 sur `SW2 e0/3`. Attends la convergence, puis `show spanning-tree vlan 10` sur SW1 et SW2 : le root est maintenant SW4 (priorité `10`). Le trafic de SW1 vers SW2 passe par un réseau dont le centre est un équipement non maîtrisé.
 
 ### Étape 3 — Root Guard
 
@@ -130,7 +130,7 @@ Sur **SW2** :
 
 ```text
 configure terminal
-interface GigabitEthernet0/3
+interface Ethernet0/3
  spanning-tree guard root
 end
 write memory
@@ -138,9 +138,9 @@ write memory
 
 ## Vérification
 
-1. La console de SW2 affiche `%SPANTREE-2-ROOTGUARD_BLOCK: Root guard blocking port GigabitEthernet0/3 on VLAN0010.`
-2. Sur SW2 : `show spanning-tree inconsistentports` : `Gi0/3` est listé, `Root Inconsistent`.
-3. Sur SW2 : `show spanning-tree vlan 10`. Le root redevient SW1. Le port `Gi0/3` est bloqué (`BKN*`).
+1. La console de SW2 affiche `%SPANTREE-2-ROOTGUARD_BLOCK: Root guard blocking port Ethernet0/3 on VLAN0010.`
+2. Sur SW2 : `show spanning-tree inconsistentports` : `e0/3` est listé, `Root Inconsistent`.
+3. Sur SW2 : `show spanning-tree vlan 10`. Le root redevient SW1. Le port `e0/3` est bloqué (`BKN*`).
 4. `PC-A` continue de fonctionner : le réseau légitime n'est pas affecté.
 5. Pour libérer le port : retire la priorité de SW4 (`no spanning-tree vlan 10 priority 0`). SW2 affiche `%SPANTREE-2-ROOTGUARD_UNBLOCK` et le port revient tout seul.
 

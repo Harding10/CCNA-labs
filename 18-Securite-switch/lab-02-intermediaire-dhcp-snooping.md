@@ -17,9 +17,9 @@ Un employé branche un routeur qui distribue de fausses adresses et de fausses p
 La maquette commune du [README](README.md).
 
 ```text
-PC-A ──(Gi0/1)┐
-PC-B ──(Gi0/2)┤ SW1 ──(Gi0/0)──── (Gi0/0) R1  (vrai serveur DHCP)
-R2   ──(Gi0/3)┘                   R2 = faux serveur DHCP
+PC-A ──(e0/1)┐
+PC-B ──(e0/2)┤ SW1 ──(e0/0)──── (Gi0/0) R1  (vrai serveur DHCP)
+R2   ──(e0/3)┘                    R2 = faux serveur DHCP
 ```
 
 | Équipement | Interface | Adresse | Rôle |
@@ -42,12 +42,12 @@ hostname SW1
 vlan 10
  name BUREAU
 exit
-interface range GigabitEthernet0/0 - 3
+interface range Ethernet0/0 - 3
  switchport mode access
  switchport access vlan 10
  no shutdown
 exit
-interface range GigabitEthernet0/1 - 3
+interface range Ethernet0/1 - 3
  spanning-tree portfast
 end
 write memory
@@ -116,7 +116,7 @@ configure terminal
 ip dhcp snooping
 ip dhcp snooping vlan 10
 no ip dhcp snooping information option
-interface GigabitEthernet0/0
+interface Ethernet0/0
  ip dhcp snooping trust
 end
 write memory
@@ -131,7 +131,7 @@ Sur PC-A et PC-B : recommence `ip dhcp -x` puis `ip dhcp` une dizaine de fois.
 ## Vérification
 
 1. À chaque essai, `show ip` donne une adresse en `192.0.2.100` à `.149`, avec `DHCP SERVER 192.0.2.1` et la passerelle `192.0.2.1`. Les offres de R2 sont jetées.
-2. Sur SW1 : `show ip dhcp snooping`. Le snooping est activé pour le VLAN 10 ; `Gi0/0` figure comme `trusted`.
+2. Sur SW1 : `show ip dhcp snooping`. Le snooping est activé pour le VLAN 10 ; `e0/0` figure comme `trusted`.
 3. Sur SW1 : `show ip dhcp snooping binding`. Une ligne par PC : adresse MAC, adresse IP reçue, bail, VLAN 10, port. Cette table sert de base à la protection DAI (lab suivant).
 4. Sur SW1 : `show ip dhcp snooping statistics` (selon l'image) : le nombre de paquets jetés augmente à chaque tentative du faux serveur.
 

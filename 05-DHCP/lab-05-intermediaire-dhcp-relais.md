@@ -15,8 +15,8 @@ Le serveur DHCP n'est plus sur le même réseau que les clients : il est sur R2.
 ## Topologie
 
 ```text
-PC-A ──(Gi0/1)── SW1 ──(Gi0/0)── (Gi0/0) R1 (Gi0/1) ──── (Gi0/0) R2
-PC-B ──(Gi0/2)──┘                                        serveur DHCP
+PC-A ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1 (Gi0/1) ──── (Gi0/0) R2
+PC-B ──(e0/2)──┘                                        serveur DHCP
 ```
 
 | Équipement | Interface | Adresse |
@@ -43,13 +43,13 @@ hostname SW1
 vlan 10
  name BUREAU
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description VERS-R1
  switchport mode access
  switchport access vlan 10
  no shutdown
 exit
-interface range GigabitEthernet0/1 - 2
+interface range Ethernet0/1 - 2
  description PC
  switchport mode access
  switchport access vlan 10

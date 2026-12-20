@@ -17,7 +17,7 @@ Voir avec Wireshark ce qui passe réellement sur le câble quand un PC en pingue
 Celle du [lab 01](lab-01-junior-premier-ping.md).
 
 ```text
-PC-A ──(Gi0/1)── SW1 ──(Gi0/2)── PC-B
+PC-A ──(e0/1)── SW1 ──(e0/2)── PC-B
 ```
 
 | Équipement | Adresse |

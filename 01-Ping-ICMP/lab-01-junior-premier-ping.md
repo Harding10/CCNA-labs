@@ -37,7 +37,7 @@ Aucun.
 enable
 configure terminal
 hostname SW1
-interface range GigabitEthernet0/1 - 2
+interface range Ethernet0/1 - 2
  description PC
  switchport mode access
  spanning-tree portfast
@@ -64,7 +64,7 @@ PC-B> save
 
 1. Sur PC-A : `ping 192.0.2.11 -c 4`. Quatre réponses. Le premier paquet peut être perdu ou plus lent : le PC doit d'abord demander l'adresse MAC de PC-B (ARP).
 2. Sur PC-A : `arp`. Une ligne associe `192.0.2.11` à l'adresse MAC de PC-B.
-3. Sur SW1 : `show mac address-table dynamic`. Deux lignes, une par PC, avec le port où chaque MAC a été apprise (`Gi0/1`, `Gi0/2`).
+3. Sur SW1 : `show mac address-table dynamic`. Deux lignes, une par PC, avec le port où chaque MAC a été apprise (`e0/1`, `e0/2`).
 4. Sur PC-A : `ping 192.0.2.99 -c 2`. Pas de réponse : personne n'a cette adresse.
 
 ## Si ça ne marche pas

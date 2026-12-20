@@ -15,9 +15,9 @@ Transporter les VLAN 10 et 20 sur un seul lien logique composé de deux câbles,
 ## Topologie
 
 ```text
-PC-A (V10) ─(Gi0/2)┐       ┌───(Gi0/0)────(Gi0/0)───┐       ┌(Gi0/2)─ PC-B (V10)
+PC-A (V10) ─(e0/2)┐       ┌───(e0/0)────(e0/0)───┐       ┌(e0/2)─ PC-B (V10)
                    SW1 ────┤                         ├──── SW2
-PC-C (V20) ─(Gi0/3)┘       └───(Gi0/1)────(Gi0/1)───┘       └(Gi0/3)─ PC-D (V20)
+PC-C (V20) ─(e0/3)┘       └───(e0/1)────(e0/1)───┘       └(e0/3)─ PC-D (V20)
 ```
 
 | Équipement | Adresse | VLAN |
@@ -44,7 +44,7 @@ vlan 10
 vlan 20
  name INVITES
 exit
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  description MEMBRE-PO1
  channel-group 1 mode active
  no shutdown
@@ -55,14 +55,14 @@ interface Port-channel1
  switchport mode trunk
  switchport trunk allowed vlan 10,20
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description PC-A
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
-interface GigabitEthernet0/3
+interface Ethernet0/3
  description PC-C
  switchport mode access
  switchport access vlan 20
@@ -83,7 +83,7 @@ vlan 10
 vlan 20
  name INVITES
 exit
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  description MEMBRE-PO1
  channel-group 1 mode active
  no shutdown
@@ -94,14 +94,14 @@ interface Port-channel1
  switchport mode trunk
  switchport trunk allowed vlan 10,20
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description PC-B
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
-interface GigabitEthernet0/3
+interface Ethernet0/3
  description PC-D
  switchport mode access
  switchport access vlan 20
@@ -124,12 +124,12 @@ PC-D> ip 198.51.100.11/24
 
 ## Vérification
 
-1. `show etherchannel summary` sur SW1 : `Po1(SU)` avec `Gi0/0(P)` et `Gi0/1(P)`, protocole `LACP`.
+1. `show etherchannel summary` sur SW1 : `Po1(SU)` avec `e0/0(P)` et `e0/1(P)`, protocole `LACP`.
 2. `show interfaces trunk` sur SW1 : `Po1`, VLAN `10,20` autorisés et actifs.
 3. `PC-A> ping 192.0.2.11 -c 2` et `PC-C> ping 198.51.100.11 -c 2` : succès.
 4. Sur SW1 : `show etherchannel 1 port-channel` : état du canal, ports membres, et mode de répartition.
 5. Sur SW1 : `show etherchannel load-balance` : la méthode de répartition du trafic entre les câbles (par défaut : adresses source et destination).
-6. Coupe un câble (`shutdown` sur `Gi0/1` de SW1) : les deux pings continuent. Remets `no shutdown`.
+6. Coupe un câble (`shutdown` sur `e0/1` de SW1) : les deux pings continuent. Remets `no shutdown`.
 
 ## Si ça ne marche pas
 

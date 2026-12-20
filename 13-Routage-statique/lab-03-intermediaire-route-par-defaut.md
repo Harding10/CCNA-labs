@@ -15,7 +15,7 @@ Configurer un routeur d'extrémité (stub) avec une seule route par défaut, pui
 ## Topologie
 
 ```text
-PC-A ──(Gi0/1)── SW-A ──(Gi0/0)── (Gi0/0) R1 (Gi0/1) ──────── (Gi0/0) R2 ── Loopback0, Loopback1
+PC-A ──(e0/1)── SW-A ──(e0/0)── (Gi0/0) R1 (Gi0/1) ──────── (Gi0/0) R2 ── Loopback0, Loopback1
 ```
 
 | Équipement | Interface | Adresse |
@@ -39,11 +39,11 @@ PC-A ──(Gi0/1)── SW-A ──(Gi0/0)── (Gi0/0) R1 (Gi0/1) ───�
 enable
 configure terminal
 hostname SW-A
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  switchport mode access
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface Ethernet0/1
  spanning-tree portfast
 end
 write memory

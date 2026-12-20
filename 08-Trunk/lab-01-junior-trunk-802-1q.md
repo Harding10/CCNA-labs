@@ -15,9 +15,9 @@ Relier deux switches par un trunk pour que les VLAN 10 et 20 existent des deux c
 ## Topologie
 
 ```text
-PC-A (VLAN 10) ─(Gi0/2)┐                       ┌(Gi0/2)─ PC-B (VLAN 10)
-                       SW1 ──(Gi0/0)──(Gi0/0)── SW2
-PC-C (VLAN 20) ─(Gi0/3)┘                       └(Gi0/3)─ PC-D (VLAN 20)
+PC-A (VLAN 10) ─(e0/2)┐                       ┌(e0/2)─ PC-B (VLAN 10)
+                       SW1 ──(e0/0)──(e0/0)── SW2
+PC-C (VLAN 20) ─(e0/3)┘                       └(e0/3)─ PC-D (VLAN 20)
 ```
 
 | Équipement | Adresse | VLAN |
@@ -44,21 +44,21 @@ vlan 10
 vlan 20
  name INVITES
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description TRUNK-VERS-SW2
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10,20
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description PC-A
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
-interface GigabitEthernet0/3
+interface Ethernet0/3
  description PC-C
  switchport mode access
  switchport access vlan 20
@@ -79,21 +79,21 @@ vlan 10
 vlan 20
  name INVITES
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description TRUNK-VERS-SW1
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10,20
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description PC-B
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
-interface GigabitEthernet0/3
+interface Ethernet0/3
  description PC-D
  switchport mode access
  switchport access vlan 20
@@ -116,12 +116,12 @@ PC-D> ip 198.51.100.11/24
 
 ## Vérification
 
-1. Sur SW1 : `show interfaces trunk`. `Gi0/0` est en mode `on`, encapsulation `802.1q`, statut `trunking`, VLAN natif `1`. Les VLAN autorisés et actifs sont `10,20`.
-2. Sur SW1 : `show interfaces GigabitEthernet0/0 switchport`. Cherche `Operational Mode: trunk`.
+1. Sur SW1 : `show interfaces trunk`. `e0/0` est en mode `on`, encapsulation `802.1q`, statut `trunking`, VLAN natif `1`. Les VLAN autorisés et actifs sont `10,20`.
+2. Sur SW1 : `show interfaces Ethernet0/0 switchport`. Cherche `Operational Mode: trunk`.
 3. `PC-A> ping 192.0.2.11 -c 2` : succès, le VLAN 10 traverse le trunk.
 4. `PC-C> ping 198.51.100.11 -c 2` : succès, le VLAN 20 aussi.
 5. `PC-A> ping 198.51.100.11 -c 2` : échec. Il n'y a pas de routage entre les VLAN.
-6. Sur SW2 : `show mac address-table dynamic`. Les MAC de PC-A et PC-C apparaissent sur `Gi0/0` : elles sont apprises à travers le trunk.
+6. Sur SW2 : `show mac address-table dynamic`. Les MAC de PC-A et PC-C apparaissent sur `e0/0` : elles sont apprises à travers le trunk.
 
 ## À retenir
 

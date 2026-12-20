@@ -15,8 +15,8 @@ Laisser IPv6 fabriquer l'adresse tout seul : le routeur annonce le préfixe, le 
 ## Topologie
 
 ```text
-PC-A ──(Gi0/1)── SW1 ──(Gi0/0)── (Gi0/0) R1
-PC-B ──(Gi0/2)──┘
+PC-A ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1
+PC-B ──(e0/2)──┘
 ```
 
 | Équipement | Interface | Adresse |
@@ -36,11 +36,11 @@ PC-B ──(Gi0/2)──┘
 enable
 configure terminal
 hostname SW1
-interface range GigabitEthernet0/0 - 2
+interface range Ethernet0/0 - 2
  switchport mode access
  no shutdown
 exit
-interface range GigabitEthernet0/1 - 2
+interface range Ethernet0/1 - 2
  spanning-tree portfast
 end
 write memory

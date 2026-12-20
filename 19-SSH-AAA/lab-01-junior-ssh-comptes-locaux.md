@@ -28,7 +28,7 @@ La maquette commune du [README](README.md).
 enable
 configure terminal
 hostname SW1
-interface range GigabitEthernet0/0 - 2
+interface range Ethernet0/0 - 2
  switchport mode access
  no shutdown
 end

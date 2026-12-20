@@ -18,9 +18,9 @@ R1 sert deux réseaux depuis une seule interface (router-on-a-stick) : un pool B
                       R1
                     (Gi0/0)
                        │
-                    (Gi0/1)
-PC-A (VLAN 10) ─(Gi0/2)  SW1  (Gi0/0) ─── (Gi0/0)  SW2 ─(Gi0/2)─ PC-B (VLAN 10)
-PC-C (VLAN 20) ─(Gi0/3)                              (Gi0/3)─ PC-D (VLAN 20)
+                    (e0/1)
+PC-A (VLAN 10) ─(e0/2)  SW1  (e0/0) ─── (e0/0)  SW2 ─(e0/2)─ PC-B (VLAN 10)
+PC-C (VLAN 20) ─(e0/3)                              (e0/3)─ PC-D (VLAN 20)
 ```
 
 | Équipement | Interface | Adresse |
@@ -49,28 +49,28 @@ vlan 10
 vlan 20
  name INVITES
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description TRUNK-VERS-SW2
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10,20
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface Ethernet0/1
  description TRUNK-VERS-R1
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10,20
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description PC-A-BUREAU
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
-interface GigabitEthernet0/3
+interface Ethernet0/3
  description PC-C-INVITES
  switchport mode access
  switchport access vlan 20
@@ -93,21 +93,21 @@ vlan 10
 vlan 20
  name INVITES
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description TRUNK-VERS-SW1
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10,20
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description PC-B-BUREAU
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
-interface GigabitEthernet0/3
+interface Ethernet0/3
  description PC-D-INVITES
  switchport mode access
  switchport access vlan 20

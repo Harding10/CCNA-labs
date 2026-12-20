@@ -35,7 +35,7 @@ Sur SW1 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/2
+interface Ethernet0/2
  switchport access vlan 20
 end
 ```
@@ -54,7 +54,7 @@ end
 ```
 
 **Symptôme.** PC-C ne pingue plus PC-D. PC-A et PC-B fonctionnent toujours.
-**À trouver :** l'état des ports `Gi0/3` et `Gi0/4` dans `show interfaces status`, et ce qui a changé dans `show vlan brief`.
+**À trouver :** l'état des ports `e0/3` et `e0/4` dans `show interfaces status`, et ce qui a changé dans `show vlan brief`.
 
 ## Panne 3
 
@@ -73,20 +73,20 @@ PC-D> ip 192.0.3.13/24
 
 ### Panne 1
 
-**Cause.** Le port `Gi0/2` de PC-B est passé dans le VLAN 20. PC-B se retrouve avec PC-C et PC-D, et sa demande ARP vers PC-A n'atteint plus le VLAN 10.
-**Preuve.** `show vlan brief` place `Gi0/2` dans le VLAN 20.
+**Cause.** Le port `e0/2` de PC-B est passé dans le VLAN 20. PC-B se retrouve avec PC-C et PC-D, et sa demande ARP vers PC-A n'atteint plus le VLAN 10.
+**Preuve.** `show vlan brief` place `e0/2` dans le VLAN 20.
 **Correction.**
 
 ```text
 configure terminal
-interface GigabitEthernet0/2
+interface Ethernet0/2
  switchport access vlan 10
 end
 ```
 
 ### Panne 2
 
-**Cause.** Le VLAN 20 est supprimé, mais les ports `Gi0/3` et `Gi0/4` gardent la commande `switchport access vlan 20` : ils pointent vers un VLAN qui n'existe plus.
+**Cause.** Le VLAN 20 est supprimé, mais les ports `e0/3` et `e0/4` gardent la commande `switchport access vlan 20` : ils pointent vers un VLAN qui n'existe plus.
 **Preuve.** `show interfaces status` : ces ports sont `inactive`. `show vlan brief` ne liste plus le VLAN 20.
 **Correction.**
 

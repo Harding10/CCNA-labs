@@ -73,7 +73,7 @@ Sur SW1 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface Ethernet0/0
  switchport trunk allowed vlan 10
 end
 ```
@@ -125,7 +125,7 @@ end
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface Ethernet0/0
  switchport trunk allowed vlan add 20
 end
 ```

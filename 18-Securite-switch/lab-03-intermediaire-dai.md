@@ -17,8 +17,8 @@ Empêcher l'usurpation ARP : le switch compare chaque message ARP avec la table 
 La maquette commune du [README](README.md), sans R2.
 
 ```text
-PC-A ──(Gi0/1)┐
-PC-B ──(Gi0/2)┘ SW1 ──(Gi0/0)──── (Gi0/0) R1
+PC-A ──(e0/1)┐
+PC-B ──(e0/2)┘ SW1 ──(e0/0)──── (Gi0/0) R1
 ```
 
 | Équipement | Adresse |
@@ -39,12 +39,12 @@ Identique au lab 02 (pool `BUREAU`, `.100` à `.149`).
 
 ### SW1
 
-Reprends la configuration du lab 02 avec le snooping (VLAN 10, `trust` sur `Gi0/0`, `no ip dhcp snooping information option`), puis ajoute :
+Reprends la configuration du lab 02 avec le snooping (VLAN 10, `trust` sur `e0/0`, `no ip dhcp snooping information option`), puis ajoute :
 
 ```text
 configure terminal
 ip arp inspection vlan 10
-interface GigabitEthernet0/0
+interface Ethernet0/0
  ip arp inspection trust
 end
 write memory
@@ -61,7 +61,7 @@ PC-B> ip 192.0.2.50/24 192.0.2.1
 
 1. `PC-A> ping 192.0.2.1 -c 3` : succès. PC-A a une entrée dans la table de snooping : ses ARP sont acceptés.
 2. `PC-B> ping 192.0.2.1 -c 3` : **échec**. PC-B n'a pas de bail DHCP, donc aucune entrée : ses ARP sont jetés.
-3. Console de SW1 : un message `%SW_DAI-4-DHCP_SNOOPING_DENY` indique des ARP invalides sur `Gi0/2`.
+3. Console de SW1 : un message `%SW_DAI-4-DHCP_SNOOPING_DENY` indique des ARP invalides sur `e0/2`.
 4. Sur SW1 : `show ip arp inspection vlan 10`. DAI est actif pour le VLAN 10.
 5. Sur SW1 : `show ip arp inspection statistics vlan 10`. Colonne `DHCP Drops` en hausse.
 6. Sur SW1 : `show ip dhcp snooping binding`. Seul PC-A est listé.

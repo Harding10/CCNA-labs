@@ -15,12 +15,12 @@ R1 distribue les adresses **et** annonce son propre DNS : les PC reçoivent tout
 ## Topologie
 
 ```text
-PC-B ──(Gi0/2)── SW1 ──(Gi0/0)── (Gi0/0) R1
+PC-B ──(e0/2)── SW1 ──(e0/0)── (Gi0/0) R1
                  (Gi0/1)
                     │
-                 (Gi0/0)
-                   SW2 ──(Gi0/1)── PC-A
-                    └────(Gi0/2)── SRV
+                 (e0/0)
+                   SW2 ──(e0/1)── PC-A
+                    └────(e0/2)── SRV
 ```
 
 | Équipement | Interface | Adresse |
@@ -46,13 +46,13 @@ hostname SW1
 vlan 10
  name BUREAU
 exit
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description PC-B
  switchport mode access
  switchport access vlan 10
@@ -73,14 +73,14 @@ hostname SW2
 vlan 10
  name BUREAU
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description TRUNK-VERS-SW1
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10
  no shutdown
 exit
-interface range GigabitEthernet0/1 - 2
+interface range Ethernet0/1 - 2
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast

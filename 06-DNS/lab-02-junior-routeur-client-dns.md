@@ -15,14 +15,14 @@ Configurer R2 pour utiliser le serveur DNS de R1, comprendre `ip domain-name`, l
 ## Topologie
 
 ```text
-R1 ──(Gi0/0)── SW1 ──(Gi0/1)── SRV
+R1 ──(Gi0/0)── SW1 ──(e0/1)── SRV
                  │
-              (Gi0/2)
+              (e0/2)
                  │
                 R2 (Gi0/0)
 ```
 
-Détail : `SW1 Gi0/0` vers `R1 Gi0/0`, `SW1 Gi0/1` vers SRV, `SW1 Gi0/2` vers `R2 Gi0/0`.
+Détail : `SW1 e0/0` vers `R1 Gi0/0`, `SW1 e0/1` vers SRV, `SW1 e0/2` vers `R2 Gi0/0`.
 
 | Équipement | Interface | Adresse |
 |---|---|---|
@@ -42,11 +42,11 @@ Détail : `SW1 Gi0/0` vers `R1 Gi0/0`, `SW1 Gi0/1` vers SRV, `SW1 Gi0/2` vers `R
 enable
 configure terminal
 hostname SW1
-interface range GigabitEthernet0/0 - 2
+interface range Ethernet0/0 - 2
  switchport mode access
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface Ethernet0/1
  spanning-tree portfast
 end
 write memory

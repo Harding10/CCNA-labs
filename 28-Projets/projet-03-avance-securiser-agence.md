@@ -76,10 +76,10 @@ configure terminal
 ip dhcp snooping
 ip dhcp snooping vlan 10,20
 no ip dhcp snooping information option
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  ip dhcp snooping trust
 exit
-interface range GigabitEthernet0/2 - 3
+interface range Ethernet0/2 - 3
  switchport port-security
  switchport port-security maximum 1
  switchport port-security mac-address sticky
@@ -96,10 +96,10 @@ configure terminal
 ip dhcp snooping
 ip dhcp snooping vlan 10,20
 no ip dhcp snooping information option
-interface GigabitEthernet0/0
+interface Ethernet0/0
  ip dhcp snooping trust
 exit
-interface range GigabitEthernet0/2 - 3
+interface range Ethernet0/2 - 3
  switchport port-security
  switchport port-security maximum 1
  switchport port-security mac-address sticky
@@ -126,9 +126,9 @@ Après ces ajouts, redemande une adresse aux PC (`ip dhcp -x` puis `ip dhcp`) : 
 | 9 | R1 : `show access-lists INVITES-IN` | Les compteurs des lignes `permit` et `deny` ont augmenté |
 | 10 | R1 : `show ip ssh` | SSH 2.0 activé |
 | 11 | R1 : `show running-config | section line vty` | `access-class VTY-ADMIN in`, `transport input ssh` |
-| 12 | SW1 : `show port-security interface GigabitEthernet0/2` | `Secure-up`, une MAC apprise |
+| 12 | SW1 : `show port-security interface Ethernet0/2` | `Secure-up`, une MAC apprise |
 | 13 | SW1 : `show ip dhcp snooping binding` | Les liaisons des PC de SW1 |
-| 14 | Branche un autre PC à la place de PC-A sur `SW1 Gi0/2` | Le port passe en `err-disabled` (`show interfaces status err-disabled`) |
+| 14 | Branche un autre PC à la place de PC-A sur `SW1 e0/2` | Le port passe en `err-disabled` (`show interfaces status err-disabled`) |
 
 ## À retenir
 
@@ -138,10 +138,10 @@ Après ces ajouts, redemande une adresse aux PC (`ip dhcp -x` puis `ip dhcp`) : 
 
 ## Défis de dépannage
 
-1. Sur SW2 : `interface GigabitEthernet0/0` puis `no ip dhcp snooping trust`. Que se passe-t-il pour les PC de SW2 ?
+1. Sur SW2 : `interface Ethernet0/0` puis `no ip dhcp snooping trust`. Que se passe-t-il pour les PC de SW2 ?
 2. Sur R1 : retire la première ligne `permit udp any eq bootpc any eq bootps` de `INVITES-IN`. Que perdent les invités ?
 
 ### Solutions
 
-1. Les PC de SW2 n'obtiennent plus d'adresse : les offres de R1 arrivent sur un trunk non fiable et sont jetées. `show ip dhcp snooping` ne liste plus `Gi0/0` comme fiable. Correction : `ip dhcp snooping trust`.
+1. Les PC de SW2 n'obtiennent plus d'adresse : les offres de R1 arrivent sur un trunk non fiable et sont jetées. `show ip dhcp snooping` ne liste plus `e0/0` comme fiable. Correction : `ip dhcp snooping trust`.
 2. Les invités ne peuvent plus obtenir d'adresse DHCP : leur demande (diffusion, source `0.0.0.0`) ne correspond à aucune autre ligne et tombe dans les `deny`. Correction : remettre la ligne `permit udp any eq bootpc any eq bootps`.

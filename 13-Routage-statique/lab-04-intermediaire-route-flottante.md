@@ -15,8 +15,8 @@ Configurer deux routes vers le même réseau : une principale, et une de secours
 ## Topologie
 
 ```text
-                      ┌──(Gi0/1)── lien principal ──(Gi0/0)──┐
-PC-A ─ SW-A ─(Gi0/0) R1                                        R2 ── Loopback0
+                      ┌──(e0/1)── lien principal ──(e0/0)──┐
+PC-A ─ SW-A ─(e0/0) R1                                        R2 ── Loopback0
                       └──(Gi0/2)── lien de secours ─(Gi0/1)──┘
 ```
 
@@ -42,11 +42,11 @@ PC-A ─ SW-A ─(Gi0/0) R1                                        R2 ── Loo
 enable
 configure terminal
 hostname SW-A
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  switchport mode access
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface Ethernet0/1
  spanning-tree portfast
 end
 write memory

@@ -18,13 +18,13 @@ Sur un LAN à 3 switches, protéger les adresses fixes d'un serveur et d'une imp
                          R1 (Gi0/0.10)
                               │ (Gi0/0)
                               │
-                         (Gi0/0)
+                         (e0/0)
                          SW-CORE
-                  (Gi0/1)        (Gi0/2)
+                  (e0/1)        (e0/2)
                      │              │
-                  (Gi0/0)        (Gi0/0)
+                  (e0/0)        (e0/0)
                    SW-A            SW-B
-              (Gi0/1) (Gi0/2)  (Gi0/1) (Gi0/2) (Gi0/3)
+              (e0/1) (e0/2)  (e0/1) (e0/2) (e0/3)
                PC-A   SRV-FIC   PC-B  IMPRIM.  PC-C
 ```
 
@@ -52,7 +52,7 @@ hostname SW-CORE
 vlan 10
  name BUREAU
 exit
-interface range GigabitEthernet0/0 - 2
+interface range Ethernet0/0 - 2
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10
@@ -72,14 +72,14 @@ hostname SW-A
 vlan 10
  name BUREAU
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description TRUNK-VERS-SW-CORE
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10
  no shutdown
 exit
-interface range GigabitEthernet0/1 - 2
+interface range Ethernet0/1 - 2
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
@@ -97,14 +97,14 @@ hostname SW-B
 vlan 10
  name BUREAU
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description TRUNK-VERS-SW-CORE
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10
  no shutdown
 exit
-interface range GigabitEthernet0/1 - 3
+interface range Ethernet0/1 - 3
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast

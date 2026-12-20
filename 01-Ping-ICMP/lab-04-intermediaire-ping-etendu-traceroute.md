@@ -15,11 +15,15 @@ Sur une chaîne de 3 routeurs, utiliser `ping ... source` et `traceroute`, et co
 ## Topologie
 
 ```text
-PC-A ─ SW-A ─ R1 ──── R2 ──── R3 ─ SW-C ─ PC-C
-              (Gi0/1)(Gi0/0)(Gi0/1)(Gi0/0)
+PC-A ── SW-A (e0/1)
+SW-A (e0/0) ── R1 (Gi0/0)
+R1 (Gi0/1) ── R2 (Gi0/0)
+R2 (Gi0/1) ── R3 (Gi0/0)
+R3 (Gi0/1) ── SW-C (e0/0)
+SW-C (e0/1) ── PC-C
 ```
 
-Détail des ports : PC-A sur `SW-A Gi0/1`, `SW-A Gi0/0` vers `R1 Gi0/0`. `R1 Gi0/1` vers `R2 Gi0/0`. `R2 Gi0/1` vers `R3 Gi0/0`. `R3 Gi0/1` vers `SW-C Gi0/0`, PC-C sur `SW-C Gi0/1`.
+Détail des ports : PC-A sur `SW-A e0/1`, `SW-A e0/0` vers `R1 Gi0/0`. `R1 Gi0/1` vers `R2 Gi0/0`. `R2 Gi0/1` vers `R3 Gi0/0`. `R3 Gi0/1` vers `SW-C e0/0`, PC-C sur `SW-C e0/1`.
 
 | Équipement | Interface | Adresse |
 |---|---|---|
@@ -44,11 +48,11 @@ Détail des ports : PC-A sur `SW-A Gi0/1`, `SW-A Gi0/0` vers `R1 Gi0/0`. `R1 Gi0
 enable
 configure terminal
 hostname SW-A
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  switchport mode access
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface Ethernet0/1
  spanning-tree portfast
 end
 write memory

@@ -34,7 +34,7 @@ Sur SW2 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface Ethernet0/0
  switchport mode access
 end
 ```
@@ -48,7 +48,7 @@ Sur SW2 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface Ethernet0/0
  switchport mode trunk
  switchport trunk allowed vlan 10
 end
@@ -63,7 +63,7 @@ Sur SW2 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface Ethernet0/0
  switchport trunk allowed vlan 10,20
 exit
 no vlan 20
@@ -79,13 +79,13 @@ end
 
 ### Panne 1
 
-**Cause.** `Gi0/0` de SW2 est en mode `access` : SW1 envoie des trames étiquetées, que SW2 n'interprète pas comme un trunk.
-**Preuve.** Sur SW2, `show interfaces trunk` ne liste pas `Gi0/0`. Sur SW1, le port est en trunk mais sans voisin cohérent.
+**Cause.** `e0/0` de SW2 est en mode `access` : SW1 envoie des trames étiquetées, que SW2 n'interprète pas comme un trunk.
+**Preuve.** Sur SW2, `show interfaces trunk` ne liste pas `e0/0`. Sur SW1, le port est en trunk mais sans voisin cohérent.
 **Correction.**
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface Ethernet0/0
  switchport mode trunk
  switchport trunk allowed vlan 10,20
 end
@@ -99,7 +99,7 @@ end
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface Ethernet0/0
  switchport trunk allowed vlan add 20
 end
 ```

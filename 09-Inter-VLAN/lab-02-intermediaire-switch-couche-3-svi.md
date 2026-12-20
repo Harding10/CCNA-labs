@@ -15,9 +15,9 @@ Remplacer le routeur par un switch de couche 3 : chaque VLAN reçoit une interfa
 ## Topologie
 
 ```text
-PC-A (VLAN 10) ──(Gi0/1)┐
+PC-A (VLAN 10) ──(e0/1)┐
                         SW1 (switch de couche 3)
-PC-C (VLAN 20) ──(Gi0/2)┘
+PC-C (VLAN 20) ──(e0/2)┘
 ```
 
 | Équipement | Interface | Adresse |
@@ -55,14 +55,14 @@ interface Vlan20
  ip address 198.51.100.1 255.255.255.0
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface Ethernet0/1
  description PC-A
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description PC-C
  switchport mode access
  switchport access vlan 20

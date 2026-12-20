@@ -15,8 +15,8 @@ Lire les tables ARP d'un PC et d'un routeur, provoquer une entrée `Incomplete`,
 ## Topologie
 
 ```text
-PC-A ──(Gi0/1)── SW1 ──(Gi0/0)── (Gi0/0) R1
-PC-B ──(Gi0/2)──┘
+PC-A ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1
+PC-B ──(e0/2)──┘
 ```
 
 | Équipement | Interface | Adresse |
@@ -37,12 +37,12 @@ PC-B ──(Gi0/2)──┘
 enable
 configure terminal
 hostname SW1
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description VERS-R1
  switchport mode access
  no shutdown
 exit
-interface range GigabitEthernet0/1 - 2
+interface range Ethernet0/1 - 2
  description PC
  switchport mode access
  spanning-tree portfast

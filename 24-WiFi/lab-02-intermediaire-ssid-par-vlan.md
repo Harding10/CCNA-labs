@@ -17,9 +17,9 @@ Un point d'accès diffuse deux réseaux sans fil : `BUREAU` (employés) et `INVI
 Un switch `AP-SIM` remplace le point d'accès : son trunk vers le réseau est le même que celui d'un vrai AP, et ses ports d'accès représentent les clients de chaque SSID.
 
 ```text
-Client BUREAU  ─(Gi0/2)┐
-                       AP-SIM ──(Gi0/0)── (Gi0/1) SW1 ──(Gi0/0)── (Gi0/0) R1
-Client INVITES ─(Gi0/3)┘
+Client BUREAU  ─(e0/2)┐
+                       AP-SIM ──(e0/0)── (e0/1) SW1 ──(e0/0)── (Gi0/0) R1
+Client INVITES ─(e0/3)┘
 ```
 
 | SSID | VLAN | Réseau | Passerelle | Pool DHCP |
@@ -79,14 +79,14 @@ vlan 10
 vlan 20
  name INVITES
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description TRUNK-VERS-R1
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10,20
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface Ethernet0/1
  description PORT-VERS-AP
  switchport trunk encapsulation dot1q
  switchport mode trunk
@@ -150,7 +150,7 @@ Client-INVITES> ip dhcp
 
 1. `Client-BUREAU> show ip` : adresse `192.0.2.100`, passerelle `192.0.2.1`.
 2. `Client-INVITES> show ip` : adresse `198.51.100.100`, passerelle `198.51.100.1`. Chaque SSID reçoit le réseau de son VLAN.
-3. Sur SW1 : `show interfaces trunk`. `Gi0/0` (vers R1) **et** `Gi0/1` (vers l'AP) sont en trunk avec les VLAN `10,20`.
+3. Sur SW1 : `show interfaces trunk`. `e0/0` (vers R1) **et** `e0/1` (vers l'AP) sont en trunk avec les VLAN `10,20`.
 4. `Client-BUREAU> ping 192.0.2.1 -c 2` et `Client-INVITES> ping 198.51.100.1 -c 2` : succès.
 5. **Isolation des invités.** `Client-INVITES> ping 192.0.2.100 -c 2` : **échec** (refusé par l'ACL). Sur R1 : `show access-lists INVITES-ISOLES` : le compteur de la ligne `deny` a augmenté.
 6. Les invités gardent l'accès au reste : leur trafic vers un autre réseau (par exemple une route par défaut vers Internet, non configurée ici) passerait par la ligne `permit ip any any`.

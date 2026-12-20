@@ -15,9 +15,9 @@ Faire communiquer le VLAN 10 et le VLAN 20 grâce à un seul lien entre le switc
 ## Topologie
 
 ```text
-PC-A (VLAN 10) ──(Gi0/1)┐
-                        SW1 ──(Gi0/0)──── (Gi0/0) R1
-PC-C (VLAN 20) ──(Gi0/2)┘
+PC-A (VLAN 10) ──(e0/1)┐
+                        SW1 ──(e0/0)──── (Gi0/0) R1
+PC-C (VLAN 20) ──(e0/2)┘
 ```
 
 | Équipement | Interface | Adresse |
@@ -44,21 +44,21 @@ vlan 10
 vlan 20
  name INVITES
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description TRUNK-VERS-R1
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10,20
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface Ethernet0/1
  description PC-A
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description PC-C
  switchport mode access
  switchport access vlan 20
@@ -109,7 +109,7 @@ PC-C> ip 198.51.100.10/24 198.51.100.1
 3. `PC-A> ping 192.0.2.1 -c 2` et `PC-C> ping 198.51.100.1 -c 2` : chaque passerelle répond.
 4. `PC-A> ping 198.51.100.10 -c 2` : succès, de VLAN en VLAN.
 5. `PC-A> trace 198.51.100.10` : deux sauts, `192.0.2.1` puis `198.51.100.10`. Le paquet est passé par R1.
-6. Sur SW1 : `show interfaces trunk`. `Gi0/0` est en trunk, VLAN `10,20`.
+6. Sur SW1 : `show interfaces trunk`. `e0/0` est en trunk, VLAN `10,20`.
 
 ## À retenir
 

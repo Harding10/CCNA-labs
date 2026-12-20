@@ -15,9 +15,9 @@ Configurer un port d'accès qui sert un PC (VLAN de données) et un téléphone 
 ## Topologie
 
 ```text
-PC-A ──(Gi0/1)┐                              ┌(Gi0/1)── SRV-VOIX
-              SW1 ──(Gi0/0)──── (Gi0/0) SW2  │
-TEL-TEST (Gi0/2)┘                            └(Gi0/2)── PC-B
+PC-A ──(e0/1)┐                              ┌(e0/1)── SRV-VOIX
+              SW1 ──(e0/0)──── (e0/0) SW2  │
+TEL-TEST (e0/2)┘                            └(e0/2)── PC-B
 ```
 
 | Équipement | Adresse | VLAN |
@@ -46,14 +46,14 @@ vlan 10
 vlan 150
  name VOIX
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description TRUNK-VERS-SW2
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10,150
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface Ethernet0/1
  description POSTE-A (PC + telephone)
  switchport mode access
  switchport access vlan 10
@@ -61,7 +61,7 @@ interface GigabitEthernet0/1
  spanning-tree portfast
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description TEL-TEST
  switchport mode access
  switchport access vlan 150
@@ -82,21 +82,21 @@ vlan 10
 vlan 150
  name VOIX
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description TRUNK-VERS-SW1
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10,150
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface Ethernet0/1
  description SRV-VOIX
  switchport mode access
  switchport access vlan 150
  spanning-tree portfast
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description POSTE-B (PC + telephone)
  switchport mode access
  switchport access vlan 10
@@ -120,12 +120,12 @@ SRV-VOIX> ip 198.51.100.20/24
 
 ## Vérification
 
-1. Sur SW1 : `show interfaces GigabitEthernet0/1 switchport`. Cherche `Access Mode VLAN: 10 (BUREAU)` et `Voice VLAN: 150 (VOIX)`.
-2. Sur SW1 : `show interfaces trunk`. Les VLAN 10 et 150 sont autorisés et actifs sur `Gi0/0`.
+1. Sur SW1 : `show interfaces Ethernet0/1 switchport`. Cherche `Access Mode VLAN: 10 (BUREAU)` et `Voice VLAN: 150 (VOIX)`.
+2. Sur SW1 : `show interfaces trunk`. Les VLAN 10 et 150 sont autorisés et actifs sur `e0/0`.
 3. `PC-A> ping 192.0.2.11 -c 2` : succès à travers le trunk (VLAN 10).
 4. `TEL-TEST> ping 198.51.100.20 -c 2` : succès à travers le trunk (VLAN 150).
 5. `PC-A> ping 198.51.100.20 -c 2` : échec. Données et voix sont deux réseaux séparés, sans routeur entre eux.
-6. Sur SW1 : `show vlan brief`. `Gi0/1` est listé dans le VLAN 10 (le VLAN voix est géré à part et n'apparaît pas à cet endroit).
+6. Sur SW1 : `show vlan brief`. `e0/1` est listé dans le VLAN 10 (le VLAN voix est géré à part et n'apparaît pas à cet endroit).
 
 ## À retenir
 

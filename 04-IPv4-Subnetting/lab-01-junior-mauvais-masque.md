@@ -15,7 +15,7 @@ Voir ce que produit un masque différent sur deux PC du même switch : un PC peu
 ## Topologie
 
 ```text
-PC-A ──(Gi0/1)── SW1 ──(Gi0/2)── PC-B
+PC-A ──(e0/1)── SW1 ──(e0/2)── PC-B
 ```
 
 | Équipement | Adresse |
@@ -37,7 +37,7 @@ Le réseau de PC-A est `192.0.2.0` à `192.0.2.255`. Celui de PC-B est `192.0.2.
 enable
 configure terminal
 hostname SW1
-interface range GigabitEthernet0/1 - 2
+interface range Ethernet0/1 - 2
  description PC
  switchport mode access
  spanning-tree portfast

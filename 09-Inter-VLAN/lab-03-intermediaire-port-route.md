@@ -15,16 +15,16 @@ Relier le switch de couche 3 à un routeur par un **port routé** (`no switchpor
 ## Topologie
 
 ```text
-PC-A (VLAN 10) ──(Gi0/1)┐
-                        SW1 ──(Gi0/0)──── (Gi0/0) R1 ── Loopback0 (réseau extérieur)
-PC-C (VLAN 20) ──(Gi0/2)┘
+PC-A (VLAN 10) ──(e0/1)┐
+                        SW1 ──(e0/0)──── (Gi0/0) R1 ── Loopback0 (réseau extérieur)
+PC-C (VLAN 20) ──(e0/2)┘
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
 | SW1 | Vlan10 | `192.0.2.1/24` |
 | SW1 | Vlan20 | `198.51.100.1/24` |
-| SW1 | Gi0/0 (port routé) | `10.0.0.2/30` |
+| SW1 | e0/0 (port routé) | `10.0.0.2/30` |
 | R1 | Gi0/0 | `10.0.0.1/30` |
 | R1 | Loopback0 | `203.0.113.1/24` (représente Internet) |
 | PC-A | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
@@ -56,20 +56,20 @@ interface Vlan20
  ip address 198.51.100.1 255.255.255.0
  no shutdown
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description LIEN-ROUTE-VERS-R1
  no switchport
  ip address 10.0.0.2 255.255.255.252
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface Ethernet0/1
  description PC-A
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description PC-C
  switchport mode access
  switchport access vlan 20
@@ -111,7 +111,7 @@ PC-C> ip 198.51.100.10/24 198.51.100.1
 
 ## Vérification
 
-1. Sur SW1 : `show interfaces GigabitEthernet0/0 switchport`. La première ligne indique `Switchport: Disabled` : le port n'est plus un port de commutation, c'est un port routé.
+1. Sur SW1 : `show interfaces Ethernet0/0 switchport`. La première ligne indique `Switchport: Disabled` : le port n'est plus un port de commutation, c'est un port routé.
 2. Sur SW1 : `ping 10.0.0.1` répond.
 3. Sur SW1 : `show ip route`. Les deux réseaux de VLAN, le réseau `10.0.0.0/30`, et une route par défaut `S*` vers `10.0.0.1`.
 4. `PC-A> ping 203.0.113.1 -c 2` : succès. Le paquet traverse SW1, puis R1.

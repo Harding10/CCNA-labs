@@ -15,7 +15,7 @@ Depuis la console d'un seul routeur, découvrir tout le réseau en suivant les v
 ## Topologie
 
 ```text
-R1 ──(Gi0/0)────(Gi0/0)── SW1 ──(Gi0/1)────(Gi0/0)── SW2 ──(Gi0/1)────(Gi0/0)── R2 ──(Gi0/1)────(Gi0/0)── R3
+R1 ──(Gi0/0)────(e0/0)── SW1 ──(e0/1)────(e0/0)── SW2 ──(e0/1)────(Gi0/0)── R2 ──(Gi0/1)────(Gi0/0)── R3
 ```
 
 | Équipement | Interface | Adresse |
@@ -64,7 +64,7 @@ end
 enable
 configure terminal
 hostname SW1
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  switchport mode access
  no shutdown
 exit
@@ -80,7 +80,7 @@ end
 enable
 configure terminal
 hostname SW2
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  switchport mode access
  no shutdown
 exit
@@ -140,7 +140,7 @@ Complète ce tableau **uniquement avec ce que CDP t'a appris** :
 
 | Équipement | Voisins | Ports utilisés |
 |---|---|---|
-| R1 | SW1 | `Gi0/0` ↔ `SW1 Gi0/0` |
+| R1 | SW1 | `e0/0` ↔ `SW1 e0/0` |
 | SW1 | R1, SW2 | |
 | SW2 | SW1, R2 | |
 | R2 | SW2, R3 | |

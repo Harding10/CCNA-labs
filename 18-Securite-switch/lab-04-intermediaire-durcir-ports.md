@@ -15,9 +15,9 @@ Appliquer les bonnes pratiques de base d'un switch d'accès : fermer les ports i
 ## Topologie
 
 ```text
-PC-A ──(Gi0/1)── SW1 ──(Gi0/0, trunk)── (Gi0/0) R1
+PC-A ──(e0/1)── SW1 ──(e0/0, trunk)── (Gi0/0) R1
                   │
-          (Gi0/2) (Gi0/3)  ports inutilisés
+          (e0/2) (e0/3)  ports inutilisés
 ```
 
 | Équipement | Interface | Adresse |
@@ -42,7 +42,7 @@ vlan 10
 vlan 999
  name PARKING
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description TRUNK-VERS-R1
  switchport trunk encapsulation dot1q
  switchport mode trunk
@@ -51,7 +51,7 @@ interface GigabitEthernet0/0
  switchport nonegotiate
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface Ethernet0/1
  description PC-A
  switchport mode access
  switchport access vlan 10
@@ -63,7 +63,7 @@ interface GigabitEthernet0/1
  no cdp enable
  no shutdown
 exit
-interface range GigabitEthernet0/2 - 3
+interface range Ethernet0/2 - 3
  description INUTILISE
  switchport mode access
  switchport access vlan 999
@@ -102,11 +102,11 @@ PC-A> ip 192.0.2.10/24 192.0.2.1
 ## Vérification
 
 1. `PC-A> ping 192.0.2.1 -c 2` : succès. Le durcissement n'a rien cassé.
-2. Sur SW1 : `show interfaces status`. `Gi0/2` et `Gi0/3` sont `disabled`, dans le VLAN `999`. Branche un PC dessus : aucun lien ne monte.
-3. Sur SW1 : `show vlan brief`. Le VLAN 999 `PARKING` contient `Gi0/2` et `Gi0/3`. Personne de légitime n'est dans ce VLAN.
-4. Sur SW1 : `show interfaces trunk`. `Gi0/0` : `Native vlan 999`, VLAN autorisés `10`.
-5. Sur SW1 : `show interfaces GigabitEthernet0/1 switchport`. `Negotiation of Trunking: Off` : le port ne peut pas être transformé en trunk par un attaquant.
-6. Sur SW1 : `show storm-control broadcast`. Niveau de déclenchement `20.00%` et action `Shutdown` sur `Gi0/1`.
+2. Sur SW1 : `show interfaces status`. `e0/2` et `e0/3` sont `disabled`, dans le VLAN `999`. Branche un PC dessus : aucun lien ne monte.
+3. Sur SW1 : `show vlan brief`. Le VLAN 999 `PARKING` contient `e0/2` et `e0/3`. Personne de légitime n'est dans ce VLAN.
+4. Sur SW1 : `show interfaces trunk`. `e0/0` : `Native vlan 999`, VLAN autorisés `10`.
+5. Sur SW1 : `show interfaces Ethernet0/1 switchport`. `Negotiation of Trunking: Off` : le port ne peut pas être transformé en trunk par un attaquant.
+6. Sur SW1 : `show storm-control broadcast`. Niveau de déclenchement `20.00%` et action `Shutdown` sur `e0/1`.
 7. Sur SW1 : `show cdp neighbors`. Le port de PC-A n'y envoie plus de CDP (il n'y a rien à révéler à un poste).
 8. Sur SW1 : `show errdisable recovery`. La récupération automatique de `bpduguard` est active au bout de 300 s.
 

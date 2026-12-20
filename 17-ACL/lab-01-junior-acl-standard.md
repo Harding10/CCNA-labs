@@ -28,11 +28,11 @@ La maquette commune du [README](README.md).
 enable
 configure terminal
 hostname SW-A
-interface range GigabitEthernet0/0 - 3
+interface range Ethernet0/0 - 3
  switchport mode access
  no shutdown
 exit
-interface range GigabitEthernet0/1 - 3
+interface range Ethernet0/1 - 3
  spanning-tree portfast
 end
 write memory
@@ -44,11 +44,11 @@ write memory
 enable
 configure terminal
 hostname SW-B
-interface range GigabitEthernet0/0 - 2
+interface range Ethernet0/0 - 2
  switchport mode access
  no shutdown
 exit
-interface range GigabitEthernet0/1 - 2
+interface range Ethernet0/1 - 2
  spanning-tree portfast
 end
 write memory

@@ -47,15 +47,15 @@ Sur SW1 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/2
+interface Ethernet0/2
  no spanning-tree portfast
 end
 ```
 
-Puis sur SW1 : `interface GigabitEthernet0/2`, `shutdown`, `no shutdown`.
+Puis sur SW1 : `interface Ethernet0/2`, `shutdown`, `no shutdown`.
 
 **Symptôme.** Après chaque rebranchement, PC-A met environ trente secondes avant de pouvoir joindre le réseau.
-**À trouver :** l'état du port `Gi0/2` juste après `no shutdown`.
+**À trouver :** l'état du port `e0/2` juste après `no shutdown`.
 
 ## Panne 3
 
@@ -63,15 +63,15 @@ Sur SW3 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface Ethernet0/0
  spanning-tree bpduguard enable
 end
 ```
 
-Puis, pour déclencher la protection : sur SW3, `interface GigabitEthernet0/0`, `shutdown`, `no shutdown`.
+Puis, pour déclencher la protection : sur SW3, `interface Ethernet0/0`, `shutdown`, `no shutdown`.
 
 **Symptôme.** Le lien SW3–SW1 tombe et ne revient pas. Le trafic passe désormais par SW2, et le port bloqué ailleurs est devenu actif.
-**À trouver :** l'état de `Gi0/0` sur SW3, et pourquoi une protection pour les PC coupe un lien entre switches.
+**À trouver :** l'état de `e0/0` sur SW3, et pourquoi une protection pour les PC coupe un lien entre switches.
 
 ---
 
@@ -94,12 +94,12 @@ SW1 (priorité 4096) redevient racine. Pour que cela ne se reproduise pas, on ac
 ### Panne 2
 
 **Cause.** Sans PortFast, un port qui monte passe par les états d'écoute et d'apprentissage avant de transmettre (environ 30 secondes en STP classique).
-**Preuve.** `show spanning-tree interface GigabitEthernet0/2` juste après `no shutdown` : le port est en `LIS` puis `LRN`, pas encore `FWD`.
+**Preuve.** `show spanning-tree interface Ethernet0/2` juste après `no shutdown` : le port est en `LIS` puis `LRN`, pas encore `FWD`.
 **Correction.**
 
 ```text
 configure terminal
-interface GigabitEthernet0/2
+interface Ethernet0/2
  spanning-tree portfast
 end
 ```
@@ -107,12 +107,12 @@ end
 ### Panne 3
 
 **Cause.** BPDU Guard est conçu pour les ports des PC, qui ne doivent jamais recevoir de BPDU. Sur un lien entre switches, les BPDU sont normaux : la protection coupe le port (`err-disabled`) au premier BPDU reçu.
-**Preuve.** `show interfaces status err-disabled` sur SW3 : `Gi0/0` avec la cause `bpduguard`. Le message `%SPANTREE-2-BLOCK_BPDUGUARD` apparaît sur la console.
+**Preuve.** `show interfaces status err-disabled` sur SW3 : `e0/0` avec la cause `bpduguard`. Le message `%SPANTREE-2-BLOCK_BPDUGUARD` apparaît sur la console.
 **Correction.**
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface Ethernet0/0
  no spanning-tree bpduguard enable
  shutdown
  no shutdown

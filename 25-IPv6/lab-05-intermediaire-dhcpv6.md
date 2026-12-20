@@ -17,7 +17,7 @@ Distribuer des paramètres IPv6 de deux façons : **sans état** (le client fabr
 R1 est le routeur et le serveur DHCPv6. R2 joue un simple poste du LAN, car le VPCS ne sait pas faire de DHCPv6.
 
 ```text
-R1 ──(Gi0/0)── SW1 ──(Gi0/1)── R2 (poste)
+R1 ──(Gi0/0)── SW1 ──(e0/1)── R2 (poste)
 ```
 
 | Équipement | Interface | Adresse |
@@ -37,7 +37,7 @@ R1 ──(Gi0/0)── SW1 ──(Gi0/1)── R2 (poste)
 enable
 configure terminal
 hostname SW1
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  switchport mode access
  no shutdown
 end

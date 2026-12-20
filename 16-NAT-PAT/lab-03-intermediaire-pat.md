@@ -28,11 +28,11 @@ La maquette commune du [README](README.md) : PC-A, PC-B, PC-C, SW1, R1, R2, SRV.
 enable
 configure terminal
 hostname SW1
-interface range GigabitEthernet0/0 - 3
+interface range Ethernet0/0 - 3
  switchport mode access
  no shutdown
 exit
-interface range GigabitEthernet0/1 - 3
+interface range Ethernet0/1 - 3
  spanning-tree portfast
 end
 write memory

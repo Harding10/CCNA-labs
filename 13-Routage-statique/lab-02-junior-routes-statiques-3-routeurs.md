@@ -15,10 +15,10 @@ Relier deux LAN séparés par trois routeurs avec des routes statiques, comprend
 ## Topologie
 
 ```text
-PC-A ─(Gi0/1) SW-A (Gi0/0)─(Gi0/0) R1 (Gi0/1)─(Gi0/0) R2 (Gi0/1)─(Gi0/0) R3 (Gi0/1)─(Gi0/0) SW-C ─(Gi0/1) PC-C
+PC-A ─(e0/1) SW-A (e0/0)─(Gi0/0) R1 (Gi0/1)─(Gi0/0) R2 (Gi0/1)─(Gi0/0) R3 (Gi0/1)─(e0/0) SW-C ─(e0/1) PC-C
 ```
 
-Le détail des adresses est dans le [README](README.md). PC-D (`203.0.113.200`) se branche sur `SW-C Gi0/2` ; il sert au lab 05.
+Le détail des adresses est dans le [README](README.md). PC-D (`203.0.113.200`) se branche sur `SW-C e0/2` ; il sert au lab 05.
 
 ## Prérequis
 
@@ -32,11 +32,11 @@ Le détail des adresses est dans le [README](README.md). PC-D (`203.0.113.200`) 
 enable
 configure terminal
 hostname SW-A
-interface range GigabitEthernet0/0 - 2
+interface range Ethernet0/0 - 2
  switchport mode access
  no shutdown
 exit
-interface range GigabitEthernet0/1 - 2
+interface range Ethernet0/1 - 2
  spanning-tree portfast
 end
 write memory

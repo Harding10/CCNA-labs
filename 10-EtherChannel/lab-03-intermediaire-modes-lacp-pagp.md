@@ -17,8 +17,8 @@ Savoir quelles combinaisons de modes forment un EtherChannel, en les testant une
 Deux switches, deux câbles. Pas de PC : on lit l'état du canal.
 
 ```text
-SW1 ──(Gi0/0)────(Gi0/0)── SW2
-    ──(Gi0/1)────(Gi0/1)──
+SW1 ──(e0/0)────(e0/0)── SW2
+    ──(e0/1)────(e0/1)──
 ```
 
 ## Prérequis
@@ -41,7 +41,7 @@ SW1 ──(Gi0/0)────(Gi0/0)── SW2
 enable
 configure terminal
 hostname SW1
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  switchport trunk encapsulation dot1q
  switchport mode trunk
  no shutdown
@@ -58,7 +58,7 @@ Pour changer de mode proprement, sur chaque switch :
 
 ```text
 configure terminal
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  no channel-group 1
  channel-group 1 mode <mode>
 end

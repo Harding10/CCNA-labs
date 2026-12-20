@@ -28,7 +28,7 @@ Sur SW-A :
 
 ```text
 configure terminal
-interface GigabitEthernet0/1
+interface Ethernet0/1
  switchport access vlan 99
 end
 ```
@@ -67,12 +67,12 @@ PC-A> ip 192.0.2.10/1 192.0.2.1
 ### Panne 1
 
 **Cause.** Le port de PC-A est dans le VLAN 99, R1 est dans le VLAN 1. Les deux ne partagent plus de domaine de diffusion : la requête ARP de R1 n'atteint jamais PC-A.
-**Preuve.** Sur R1, `show ip arp` montre `192.0.2.10` en `Incomplete`. Sur SW-A, `show vlan brief` place `Gi0/1` dans le VLAN 99.
+**Preuve.** Sur R1, `show ip arp` montre `192.0.2.10` en `Incomplete`. Sur SW-A, `show vlan brief` place `e0/1` dans le VLAN 99.
 **Correction.**
 
 ```text
 configure terminal
-interface GigabitEthernet0/1
+interface Ethernet0/1
  switchport access vlan 1
 exit
 no vlan 99

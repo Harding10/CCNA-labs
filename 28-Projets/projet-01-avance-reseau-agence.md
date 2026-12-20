@@ -23,10 +23,10 @@ Une petite agence a deux services : le **bureau** (VLAN 10) et les **invités** 
 ## Topologie
 
 ```text
-PC-A (V10) ─(Gi0/2)┐                                   ┌(Gi0/2)─ PC-B (V10)
-PC-C (V20) ─(Gi0/3)┤ SW1 ──(Gi0/1)────────(Gi0/0)── SW2 ┤
-                   │                                   └(Gi0/3)─ PC-D (V20)
-                (Gi0/0)
+PC-A (V10) ─(e0/2)┐                                   ┌(e0/2)─ PC-B (V10)
+PC-C (V20) ─(e0/3)┤ SW1 ──(e0/1)────────(e0/0)── SW2 ┤
+                   │                                   └(e0/3)─ PC-D (V20)
+                (e0/0)
                    │
                 (Gi0/0)
                    R1
@@ -59,7 +59,7 @@ vlan 20
 vlan 99
  name NATIF
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description TRUNK-VERS-R1
  switchport trunk encapsulation dot1q
  switchport mode trunk
@@ -68,7 +68,7 @@ interface GigabitEthernet0/0
  switchport nonegotiate
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface Ethernet0/1
  description TRUNK-VERS-SW2
  switchport trunk encapsulation dot1q
  switchport mode trunk
@@ -77,14 +77,14 @@ interface GigabitEthernet0/1
  switchport nonegotiate
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description PC-A
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
-interface GigabitEthernet0/3
+interface Ethernet0/3
  description PC-C
  switchport mode access
  switchport access vlan 20
@@ -107,7 +107,7 @@ vlan 20
 vlan 99
  name NATIF
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description TRUNK-VERS-SW1
  switchport trunk encapsulation dot1q
  switchport mode trunk
@@ -116,14 +116,14 @@ interface GigabitEthernet0/0
  switchport nonegotiate
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description PC-B
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
-interface GigabitEthernet0/3
+interface Ethernet0/3
  description PC-D
  switchport mode access
  switchport access vlan 20
@@ -210,7 +210,7 @@ PC-D> ip dhcp
 
 Applique chaque panne seule, trouve la cause, corrige. Les solutions sont à la suite.
 
-1. Sur SW2 : `interface GigabitEthernet0/0` puis `switchport trunk allowed vlan 10`. Quels PC perdent leur adresse, et lesquels non ?
+1. Sur SW2 : `interface Ethernet0/0` puis `switchport trunk allowed vlan 10`. Quels PC perdent leur adresse, et lesquels non ?
 2. Sur R1 : `no ip dns server`. Qu'est-ce qui échoue encore, qu'est-ce qui marche ?
 
 ### Solutions

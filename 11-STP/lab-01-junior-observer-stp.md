@@ -33,13 +33,13 @@ vlan 10
 vlan 20
  name INVITES
 exit
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10,20
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description PC-A
  switchport mode access
  switchport access vlan 10
@@ -60,13 +60,13 @@ vlan 10
 vlan 20
  name INVITES
 exit
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10,20
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description PC-C
  switchport mode access
  switchport access vlan 20
@@ -87,20 +87,20 @@ vlan 10
 vlan 20
  name INVITES
 exit
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10,20
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface Ethernet0/2
  description PC-B
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
-interface GigabitEthernet0/3
+interface Ethernet0/3
  description PC-D
  switchport mode access
  switchport access vlan 20
@@ -132,7 +132,7 @@ Attends environ 50 secondes après le démarrage : STP doit converger.
    - Sur les liens restants, un côté est `Desg FWD`. Le côté opposé du lien le moins prioritaire est **`Altn BLK`** : c'est le port bloqué qui casse la boucle.
 3. Remplis ce tableau pour le VLAN 10 :
 
-| Switch | `Gi0/0` | `Gi0/1` |
+| Switch | `e0/0` | `e0/1` |
 |---|---|---|
 | SW1 | | |
 | SW2 | | |

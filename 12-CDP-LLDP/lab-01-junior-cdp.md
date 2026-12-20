@@ -15,7 +15,7 @@ Lire la table des voisins CDP d'un routeur et d'un switch, obtenir le détail d'
 ## Topologie
 
 ```text
-R1 ──(Gi0/0)────(Gi0/0)── SW1 ──(Gi0/1)────(Gi0/0)── SW2
+R1 ──(Gi0/0)────(e0/0)── SW1 ──(e0/1)────(e0/0)── SW2
 ```
 
 | Équipement | Interface | Adresse |
@@ -49,7 +49,7 @@ write memory
 enable
 configure terminal
 hostname SW1
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  switchport mode access
  no shutdown
 exit
@@ -66,7 +66,7 @@ write memory
 enable
 configure terminal
 hostname SW2
-interface GigabitEthernet0/0
+interface Ethernet0/0
  switchport mode access
  no shutdown
 exit
@@ -81,7 +81,7 @@ CDP est actif par défaut : il n'y a rien à activer.
 
 ## Vérification
 
-1. Sur SW1 : `show cdp neighbors`. Deux lignes : `R1` vu par `Gi0/0`, `SW2` vu par `Gi0/1`. Colonnes utiles : `Local Intrfce` (ton port), `Port ID` (le port de l'autre côté), `Platform`.
+1. Sur SW1 : `show cdp neighbors`. Deux lignes : `R1` vu par `e0/0`, `SW2` vu par `e0/1`. Colonnes utiles : `Local Intrfce` (ton port), `Port ID` (le port de l'autre côté), `Platform`.
 2. Sur SW1 : `show cdp neighbors detail`. Pour chaque voisin : `Device ID`, `IP address`, `Platform`, version d'IOS, et les deux ports.
 3. Sur R1 : `show cdp neighbors`. Un seul voisin direct : SW1. R1 ne voit pas SW2 : CDP ne dépasse jamais le voisin direct.
 4. Sur R1 : `show cdp interface`. CDP est actif sur `Gi0/0`, avec ses minuteurs (envoi toutes les 60 s).
@@ -91,7 +91,7 @@ CDP est actif par défaut : il n'y a rien à activer.
 
 Sur un lien vers un réseau extérieur, CDP n'a pas sa place (il révèle le modèle et la version d'IOS).
 
-1. Sur SW1, désactive-le sur un port : `interface GigabitEthernet0/1` puis `no cdp enable`. Sur SW1, `SW2` disparaît de `show cdp neighbors` après quelques minutes (ou immédiatement après `clear cdp table`).
+1. Sur SW1, désactive-le sur un port : `interface Ethernet0/1` puis `no cdp enable`. Sur SW1, `SW2` disparaît de `show cdp neighbors` après quelques minutes (ou immédiatement après `clear cdp table`).
 2. Remets `cdp enable`.
 3. Pour tout désactiver sur l'équipement : `no cdp run` (global), et `cdp run` pour le réactiver.
 

@@ -20,7 +20,7 @@ R2 ──(Gi0/0)──┤ SW1
 R3 ──(Gi0/0)──┘
 ```
 
-Détail : `R1 Gi0/0` sur `SW1 Gi0/0`, `R2 Gi0/0` sur `SW1 Gi0/1`, `R3 Gi0/0` sur `SW1 Gi0/2`.
+Détail : `R1 Gi0/0` sur `SW1 e0/0`, `R2 Gi0/0` sur `SW1 e0/1`, `R3 Gi0/0` sur `SW1 e0/2`.
 
 | Équipement | Interface | Adresse | Priorité OSPF |
 |---|---|---|---|
@@ -40,7 +40,7 @@ Détail : `R1 Gi0/0` sur `SW1 Gi0/0`, `R2 Gi0/0` sur `SW1 Gi0/1`, `R3 Gi0/0` sur
 enable
 configure terminal
 hostname SW1
-interface range GigabitEthernet0/0 - 2
+interface range Ethernet0/0 - 2
  switchport mode access
  spanning-tree portfast
  no shutdown

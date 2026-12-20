@@ -34,7 +34,7 @@ Sur SW2 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface Ethernet0/0
  switchport trunk allowed vlan remove 20
 end
 ```
@@ -107,7 +107,7 @@ Sur PC-A et PC-B : `ip dhcp -x` puis `ip dhcp`.
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface Ethernet0/0
  switchport trunk allowed vlan add 20
 end
 ```

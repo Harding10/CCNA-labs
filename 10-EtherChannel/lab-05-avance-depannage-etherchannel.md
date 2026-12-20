@@ -14,7 +14,7 @@ Sur la maquette du lab 02, trois pannes touchent l'EtherChannel. Pour chacune : 
 
 ## Topologie
 
-Celle du [lab 02](lab-02-intermediaire-etherchannel-trunk.md) : SW1 et SW2 reliés par `Po1` (`Gi0/0` et `Gi0/1`), quatre PC sur les VLAN 10 et 20.
+Celle du [lab 02](lab-02-intermediaire-etherchannel-trunk.md) : SW1 et SW2 reliés par `Po1` (`e0/0` et `e0/1`), quatre PC sur les VLAN 10 et 20.
 
 ## Prérequis
 
@@ -28,7 +28,7 @@ Sur SW2 :
 
 ```text
 configure terminal
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  no channel-group 1
  channel-group 1 mode on
 end
@@ -43,7 +43,7 @@ Sur SW2 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/1
+interface Ethernet0/1
  switchport trunk allowed vlan 10
 end
 ```
@@ -57,7 +57,7 @@ Sur SW1 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/1
+interface Ethernet0/1
  shutdown
 end
 ```
@@ -77,7 +77,7 @@ end
 
 ```text
 configure terminal
-interface range GigabitEthernet0/0 - 1
+interface range Ethernet0/0 - 1
  no channel-group 1
  channel-group 1 mode active
 end
@@ -85,13 +85,13 @@ end
 
 ### Panne 2
 
-**Cause.** `Gi0/1` de SW2 n'a plus les mêmes VLAN autorisés que le canal : les ports membres doivent avoir une configuration identique, sinon le port incompatible est suspendu.
-**Preuve.** `show etherchannel summary` : `Gi0/1(s)`. `show running-config interface GigabitEthernet0/1` montre `allowed vlan 10` alors que `Po1` autorise `10,20`.
+**Cause.** `e0/1` de SW2 n'a plus les mêmes VLAN autorisés que le canal : les ports membres doivent avoir une configuration identique, sinon le port incompatible est suspendu.
+**Preuve.** `show etherchannel summary` : `e0/1(s)`. `show running-config interface Ethernet0/1` montre `allowed vlan 10` alors que `Po1` autorise `10,20`.
 **Correction.**
 
 ```text
 configure terminal
-interface GigabitEthernet0/1
+interface Ethernet0/1
  no switchport trunk allowed vlan
 end
 ```
@@ -101,12 +101,12 @@ Cette commande supprime la restriction du port, qui reprend alors la configurati
 ### Panne 3
 
 **Cause.** Un câble est arrêté. L'autre porte tout le trafic : c'est exactement ce que l'EtherChannel doit permettre, mais le canal n'a plus de redondance.
-**Preuve.** `show etherchannel summary` : `Gi0/1(D)` et `Po1(SU)` avec un seul port `P`.
+**Preuve.** `show etherchannel summary` : `e0/1(D)` et `Po1(SU)` avec un seul port `P`.
 **Correction.**
 
 ```text
 configure terminal
-interface GigabitEthernet0/1
+interface Ethernet0/1
  no shutdown
 end
 ```

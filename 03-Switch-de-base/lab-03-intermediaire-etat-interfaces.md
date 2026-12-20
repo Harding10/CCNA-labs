@@ -15,9 +15,9 @@ Savoir lire `show interfaces status` et `show ip interface brief`, et retrouver 
 ## Topologie
 
 ```text
-PC-A ──(Gi0/1)── SW1 ──(Gi0/2)── PC-B
+PC-A ──(e0/1)── SW1 ──(e0/2)── PC-B
                   │
-               (Gi0/0)
+               (e0/0)
                   │
                   R1 (Gi0/0)
 ```
@@ -43,13 +43,13 @@ hostname SW1
 vlan 10
  name BUREAU
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description VERS-R1
  switchport mode access
  switchport access vlan 10
  no shutdown
 exit
-interface range GigabitEthernet0/1 - 2
+interface range Ethernet0/1 - 2
  description PC
  switchport mode access
  switchport access vlan 10
@@ -83,7 +83,7 @@ PC-B> ip 192.0.2.11/24 192.0.2.1
 
 1. Sur SW1 : `show interfaces status`. Les trois ports sont `connected`, VLAN `10`.
 2. Sur SW1 : `show ip interface brief`. `Status` et `Protocol` valent `up` pour les trois ports.
-3. Sur SW1 : `show interfaces GigabitEthernet0/1`. Lis la première ligne : `GigabitEthernet0/1 is up, line protocol is up`.
+3. Sur SW1 : `show interfaces Ethernet0/1`. Lis la première ligne : `Ethernet0/1 is up, line protocol is up`.
 
 ## Les états à connaître
 
@@ -101,7 +101,7 @@ Fais-les une par une, puis remets l'état normal.
 
 ### Panne 1
 
-Sur SW1 : `interface GigabitEthernet0/2` puis `shutdown`. PC-B ne répond plus.
+Sur SW1 : `interface Ethernet0/2` puis `shutdown`. PC-B ne répond plus.
 **À relever :** l'état dans `show ip interface brief` et dans `show interfaces status`.
 
 ### Panne 2
@@ -137,7 +137,7 @@ end
 
 ## Sur du matériel réel
 
-GNS3 ne peut pas produire d'erreurs physiques. Sur un vrai switch, `show interfaces GigabitEthernet0/1` contient en plus des compteurs :
+GNS3 ne peut pas produire d'erreurs physiques. Sur un vrai switch, `show interfaces Ethernet0/1` contient en plus des compteurs :
 
 | Compteur | Signification probable |
 |---|---|

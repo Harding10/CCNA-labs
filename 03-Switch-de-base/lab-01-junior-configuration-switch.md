@@ -15,7 +15,7 @@ Donner un nom au switch, protéger l'accès, lui donner une adresse de gestion e
 ## Topologie
 
 ```text
-PC-A ──(Gi0/1)── SW1
+PC-A ──(e0/1)── SW1
 ```
 
 | Équipement | Interface | Adresse |
@@ -52,7 +52,7 @@ interface Vlan1
  no shutdown
 exit
 ip default-gateway 192.0.2.1
-interface GigabitEthernet0/1
+interface Ethernet0/1
  description PC-A
  switchport mode access
  spanning-tree portfast
@@ -73,7 +73,7 @@ Le mot de passe `Lab-Enable-2026` est un exemple de laboratoire : n'utilise jama
 
 1. Sur PC-A : `ping 192.0.2.2 -c 3`. Le switch répond : il est joignable pour sa gestion.
 2. Sur SW1 : `show ip interface brief`. `Vlan1` porte `192.0.2.2` et est `up up` (si le port de PC-A est branché).
-3. Sur SW1 : `show interfaces status`. `Gi0/1` est `connected`.
+3. Sur SW1 : `show interfaces status`. `e0/1` est `connected`.
 4. Ferme la session (`exit`) puis ouvre-la de nouveau : la bannière s'affiche. `enable` demande le mot de passe.
 5. `show running-config | include secret` : le mot de passe n'apparaît **pas** en clair, seulement son empreinte.
 

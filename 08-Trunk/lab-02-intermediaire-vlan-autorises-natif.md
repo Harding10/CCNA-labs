@@ -31,7 +31,7 @@ configure terminal
 vlan 99
  name NATIF
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  switchport trunk native vlan 99
  switchport trunk allowed vlan 10,20,99
 end
@@ -45,7 +45,7 @@ configure terminal
 vlan 99
  name NATIF
 exit
-interface GigabitEthernet0/0
+interface Ethernet0/0
  switchport trunk native vlan 99
  switchport trunk allowed vlan 10,20,99
 end
@@ -56,19 +56,19 @@ write memory
 
 ### Partie 1 — VLAN natif
 
-1. Sur SW1 : `show interfaces trunk`. Le VLAN natif de `Gi0/0` est `99`.
+1. Sur SW1 : `show interfaces trunk`. Le VLAN natif de `e0/0` est `99`.
 2. `PC-A> ping 192.0.2.11 -c 2` et `PC-C> ping 198.51.100.11 -c 2` : toujours des succès.
 
 ### Partie 2 — Limiter les VLAN
 
-1. Sur SW1 : `interface GigabitEthernet0/0` puis `switchport trunk allowed vlan remove 20`.
+1. Sur SW1 : `interface Ethernet0/0` puis `switchport trunk allowed vlan remove 20`.
 2. `show interfaces trunk` : la liste des VLAN autorisés ne contient plus le 20.
 3. `PC-C> ping 198.51.100.11 -c 2` : **échec**. `PC-A> ping 192.0.2.11 -c 2` : succès, le VLAN 10 n'est pas touché.
 4. Remets le VLAN : `switchport trunk allowed vlan add 20`.
 
 ### Partie 3 — Désaccord de VLAN natif
 
-1. Sur SW2 : `interface GigabitEthernet0/0` puis `switchport trunk native vlan 1`.
+1. Sur SW2 : `interface Ethernet0/0` puis `switchport trunk native vlan 1`.
 2. Observe la console des deux switches : un message CDP signale un **VLAN natif différent** (`%CDP-4-NATIVE_VLAN_MISMATCH`). Selon l'image, un message de Spanning Tree (`%SPANTREE-2-RECV_PVID_ERR`) peut apparaître aussi.
 3. Les pings des VLAN 10 et 20 réussissent peut-être encore : seul le trafic du VLAN natif est mal interprété. C'est ce qui rend cette erreur trompeuse.
 4. Remets l'accord : sur SW2, `switchport trunk native vlan 99`.

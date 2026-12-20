@@ -36,11 +36,11 @@ Traduction voulue : `10.0.10.10` (privée) ↔ `203.0.113.10` (publique).
 enable
 configure terminal
 hostname SW1
-interface range GigabitEthernet0/0 - 3
+interface range Ethernet0/0 - 3
  switchport mode access
  no shutdown
 exit
-interface range GigabitEthernet0/1 - 3
+interface range Ethernet0/1 - 3
  spanning-tree portfast
 end
 write memory

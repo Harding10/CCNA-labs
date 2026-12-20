@@ -15,7 +15,7 @@ Un switch d'accès est protégé par Port Security, DHCP Snooping et DAI. Trois 
 ## Topologie
 
 ```text
-PC-A ──(Gi0/1)── SW1 ──(Gi0/0)──── (Gi0/0) R1
+PC-A ──(e0/1)── SW1 ──(e0/0)──── (Gi0/0) R1
 PC-B (sert à la panne 2)
 ```
 
@@ -44,7 +44,7 @@ ip dhcp snooping
 ip dhcp snooping vlan 10
 no ip dhcp snooping information option
 ip arp inspection vlan 10
-interface GigabitEthernet0/0
+interface Ethernet0/0
  description VERS-R1
  switchport mode access
  switchport access vlan 10
@@ -52,7 +52,7 @@ interface GigabitEthernet0/0
  ip arp inspection trust
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface Ethernet0/1
  description PC-A
  switchport mode access
  switchport access vlan 10
@@ -98,7 +98,7 @@ Sur SW1 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface Ethernet0/0
  no ip dhcp snooping trust
 end
 ```
@@ -110,7 +110,7 @@ Sur PC-A : `ip dhcp -x` puis `ip dhcp`.
 
 ## Panne 2
 
-Dans GNS3, débranche PC-A de `SW1 Gi0/1` et branche **PC-B** à sa place. Sur PC-B : `ip dhcp`.
+Dans GNS3, débranche PC-A de `SW1 e0/1` et branche **PC-B** à sa place. Sur PC-B : `ip dhcp`.
 
 **Symptôme.** PC-B n'obtient rien, alors que le câble est bon. Un message d'erreur apparaît sur la console de SW1.
 **À trouver :** l'état du port dans `show interfaces status err-disabled`, et la MAC mémorisée dans la configuration.
@@ -121,7 +121,7 @@ Sur SW1 (après avoir remis l'état normal) :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface Ethernet0/0
  no ip arp inspection trust
 end
 ```
@@ -138,12 +138,12 @@ Sur PC-A : `ping 192.0.2.1 -c 2` (PC-A garde son bail).
 ### Panne 1
 
 **Cause.** Le port vers R1 n'est plus de confiance : SW1 reçoit l'offre DHCP de R1 sur un port non fiable, et la jette (seuls les ports de confiance peuvent émettre des réponses de serveur).
-**Preuve.** `show ip dhcp snooping` : `Gi0/0` n'est pas listé dans les interfaces `Trusted`.
+**Preuve.** `show ip dhcp snooping` : `e0/0` n'est pas listé dans les interfaces `Trusted`.
 **Correction.**
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface Ethernet0/0
  ip dhcp snooping trust
 end
 ```
@@ -151,13 +151,13 @@ end
 ### Panne 2
 
 **Cause.** Port Security a mémorisé (`sticky`) la MAC de PC-A. PC-B a une autre MAC : c'est une violation, le port est coupé.
-**Preuve.** `show interfaces status err-disabled` : `Gi0/1`, cause `psecure-violation`. `show running-config interface GigabitEthernet0/1` : une ligne `mac-address sticky` avec l'ancienne MAC.
+**Preuve.** `show interfaces status err-disabled` : `e0/1`, cause `psecure-violation`. `show running-config interface Ethernet0/1` : une ligne `mac-address sticky` avec l'ancienne MAC.
 **Correction.** Efface l'ancienne MAC et réactive le port :
 
 ```text
-clear port-security sticky interface GigabitEthernet0/1
+clear port-security sticky interface Ethernet0/1
 configure terminal
-interface GigabitEthernet0/1
+interface Ethernet0/1
  shutdown
  no shutdown
 end
@@ -168,12 +168,12 @@ PC-B apprend sa propre MAC à son premier trafic. Pour revenir à PC-A, refais l
 ### Panne 3
 
 **Cause.** R1 a une adresse fixe : il n'a **aucune** entrée dans la table de snooping. Quand son port n'est plus de confiance, DAI vérifie ses réponses ARP contre cette table, ne trouve rien, et les jette. PC-A ne peut plus résoudre `192.0.2.1`.
-**Preuve.** `show ip arp inspection interfaces` : `Gi0/0` en `Untrusted`. `show ip arp inspection statistics vlan 10` : `DHCP Drops` en hausse. `PC-A> arp` : pas d'entrée pour `192.0.2.1`.
+**Preuve.** `show ip arp inspection interfaces` : `e0/0` en `Untrusted`. `show ip arp inspection statistics vlan 10` : `DHCP Drops` en hausse. `PC-A> arp` : pas d'entrée pour `192.0.2.1`.
 **Correction.**
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface Ethernet0/0
  ip arp inspection trust
 end
 ```

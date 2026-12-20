@@ -15,7 +15,7 @@ Créer un VLAN **une seule fois** sur un switch pour qu'il apparaisse sur les au
 ## Topologie
 
 ```text
-SW1 (serveur VTP) ──(Gi0/0)────(Gi0/0)── SW2 (client VTP)
+SW1 (serveur VTP) ──(e0/0)────(e0/0)── SW2 (client VTP)
 ```
 
 | Équipement | Rôle VTP |
@@ -38,7 +38,7 @@ hostname SW1
 vtp domain LAB
 vtp mode server
 vtp password Lab-Vtp-2026
-interface GigabitEthernet0/0
+interface Ethernet0/0
  switchport trunk encapsulation dot1q
  switchport mode trunk
  no shutdown
@@ -55,7 +55,7 @@ hostname SW2
 vtp domain LAB
 vtp mode client
 vtp password Lab-Vtp-2026
-interface GigabitEthernet0/0
+interface Ethernet0/0
  switchport trunk encapsulation dot1q
  switchport mode trunk
  no shutdown

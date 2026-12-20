@@ -28,11 +28,11 @@ La maquette commune du [README](README.md) : R1 et R2 sur SW1, relié au nœud N
 enable
 configure terminal
 hostname SW1
-interface range GigabitEthernet0/0 - 2
+interface range Ethernet0/0 - 2
  switchport mode access
  no shutdown
 exit
-interface range GigabitEthernet0/1 - 2
+interface range Ethernet0/1 - 2
  spanning-tree portfast
 end
 write memory
