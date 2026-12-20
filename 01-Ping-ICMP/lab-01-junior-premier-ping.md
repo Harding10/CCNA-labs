@@ -5,6 +5,7 @@
   <img src="https://img.shields.io/badge/NIVEAU-JUNIOR-059669?style=for-the-badge" alt="Niveau junior">
   <img src="https://img.shields.io/badge/R%C3%89SEAU-LAN-7C3AED?style=for-the-badge" alt="Réseau local">
 </div>
+
 ![alt text](../image/01-Ping-ICMP/lab-01-junior-premier-ping/image.png)
 
 **Niveau : Junior**
