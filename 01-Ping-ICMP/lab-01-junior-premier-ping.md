@@ -1,5 +1,11 @@
 # Lab 01 — Premier ping sur un réseau local
 
+<div align="center">
+  <img src="https://img.shields.io/badge/LAB-01-2563EB?style=for-the-badge" alt="Lab 01">
+  <img src="https://img.shields.io/badge/NIVEAU-JUNIOR-059669?style=for-the-badge" alt="Niveau junior">
+  <img src="https://img.shields.io/badge/R%C3%89SEAU-LAN-7C3AED?style=for-the-badge" alt="Réseau local">
+</div>
+
 **Niveau : Junior**
 
 ## Objectif
