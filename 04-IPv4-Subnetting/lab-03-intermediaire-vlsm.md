@@ -31,17 +31,17 @@ Total utilisé : 232 adresses sur 256. Avec des `/26` partout, il aurait fallu 5
 Les LAN sont représentés par des interfaces loopback.
 
 ```text
-R1 (Lo10) ──(Fa0/0)──── (Fa0/0) R2 (Lo20) (Gi1/0) ──── (Fa0/0) R3 (Lo30)
+R1 (Lo10) ──(fa0/0)──── (fa0/0) R2 (Lo20) (gi1/0) ──── (fa0/0) R3 (Lo30)
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
 | R1 | Loopback10 | `198.51.100.1/25` |
-| R1 | Fa0/0 | `198.51.100.225/30` |
-| R2 | Fa0/0 | `198.51.100.226/30` |
-| R2 | Gi1/0 | `198.51.100.229/30` |
+| R1 | fa0/0 | `198.51.100.225/30` |
+| R2 | fa0/0 | `198.51.100.226/30` |
+| R2 | gi1/0 | `198.51.100.229/30` |
 | R2 | Loopback20 | `198.51.100.129/26` |
-| R3 | Fa0/0 | `198.51.100.230/30` |
+| R3 | fa0/0 | `198.51.100.230/30` |
 | R3 | Loopback30 | `198.51.100.193/27` |
 
 ## Prérequis

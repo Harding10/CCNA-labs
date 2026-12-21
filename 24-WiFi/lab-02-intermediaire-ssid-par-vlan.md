@@ -18,7 +18,7 @@ Un switch `AP-SIM` remplace le point d'accès : son trunk vers le réseau est le
 
 ```text
 Client BUREAU  ─(e0/2)┐
-                       AP-SIM ──(e0/0)── (e0/1) SW1 ──(e0/0)── (Fa0/0) R1
+                       AP-SIM ──(e0/0)── (e0/1) SW1 ──(e0/0)── (fa0/0) R1
 Client INVITES ─(e0/3)┘
 ```
 
@@ -173,4 +173,4 @@ Le Wi-Fi à plusieurs SSID est du VLAN : un SSID = un VLAN = un réseau IP = un 
 | Symptôme | À vérifier |
 |---|---|
 | Un client n'obtient pas d'adresse | `show interfaces trunk` sur SW1 et AP-SIM : le VLAN est-il autorisé ? `show ip dhcp pool` sur R1. |
-| Les invités atteignent le réseau interne | L'ACL est-elle appliquée en `in` sur `Fa0/0.20` ? |
+| Les invités atteignent le réseau interne | L'ACL est-elle appliquée en `in` sur `fa0/0.20` ? |

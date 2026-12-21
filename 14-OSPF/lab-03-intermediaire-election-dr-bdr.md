@@ -15,18 +15,18 @@ Sur un réseau Ethernet partagé par trois routeurs, voir comment OSPF élit un 
 ## Topologie
 
 ```text
-R1 ──(Fa0/0)──┐
-R2 ──(Fa0/0)──┤ SW1
-R3 ──(Fa0/0)──┘
+R1 ──(fa0/0)──┐
+R2 ──(fa0/0)──┤ SW1
+R3 ──(fa0/0)──┘
 ```
 
-Détail : `R1 Fa0/0` sur `SW1 e0/0`, `R2 Fa0/0` sur `SW1 e0/1`, `R3 Fa0/0` sur `SW1 e0/2`.
+Détail : `R1 fa0/0` sur `SW1 e0/0`, `R2 fa0/0` sur `SW1 e0/1`, `R3 fa0/0` sur `SW1 e0/2`.
 
 | Équipement | Interface | Adresse | Priorité OSPF |
 |---|---|---|---|
-| R1 | Fa0/0 | `192.0.2.1/24` | 100 |
-| R2 | Fa0/0 | `192.0.2.2/24` | 50 |
-| R3 | Fa0/0 | `192.0.2.3/24` | 0 |
+| R1 | fa0/0 | `192.0.2.1/24` | 100 |
+| R2 | fa0/0 | `192.0.2.2/24` | 50 |
+| R3 | fa0/0 | `192.0.2.3/24` | 0 |
 
 ## Prérequis
 

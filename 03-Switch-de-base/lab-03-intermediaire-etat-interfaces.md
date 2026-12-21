@@ -19,12 +19,12 @@ PC-1 ──(e0/1)── SW1 ──(e0/2)── PC-2
                   │
                (e0/0)
                   │
-                  R1 (Fa0/0)
+                  R1 (fa0/0)
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Fa0/0 | `192.0.2.1/24` |
+| R1 | fa0/0 | `192.0.2.1/24` |
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 | PC-2 | e0 | `192.0.2.11/24`, passerelle `192.0.2.1` |
 
@@ -107,22 +107,22 @@ Sur SW1 : `interface Ethernet0/2` puis `shutdown`. PC-2 ne répond plus.
 ### Panne 2
 
 Dans GNS3, supprime le lien entre PC-1 et SW1. PC-1 ne répond plus.
-**À relever :** l'état de `Gi1/0`. Compare avec la panne 1 : quelle différence ?
+**À relever :** l'état de `gi1/0`. Compare avec la panne 1 : quelle différence ?
 
 ### Panne 3
 
 Sur SW1 : `no vlan 10`. Le VLAN disparaît, mais les ports gardent leur configuration.
-**À relever :** `show interfaces status` pour `Gi1/0` et `Gi2/0`, puis `show vlan brief`.
+**À relever :** `show interfaces status` pour `gi1/0` et `gi2/0`, puis `show vlan brief`.
 
 ## Solutions
 
 ### Panne 1
 
-`Gi2/0` est `administratively down` / `disabled` : un administrateur l'a arrêté. Correction : `no shutdown` sur l'interface.
+`gi2/0` est `administratively down` / `disabled` : un administrateur l'a arrêté. Correction : `no shutdown` sur l'interface.
 
 ### Panne 2
 
-`Gi1/0` est `down` / `notconnect` : pas de signal physique. Aucune ligne de configuration n'est en cause. Correction : recréer le lien dans GNS3.
+`gi1/0` est `down` / `notconnect` : pas de signal physique. Aucune ligne de configuration n'est en cause. Correction : recréer le lien dans GNS3.
 
 ### Panne 3
 

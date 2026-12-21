@@ -18,7 +18,7 @@ La maquette commune du [README](README.md).
 
 ## Prérequis
 
-[Lab 02](lab-02-intermediaire-acl-etendue.md). Garde sa configuration complète, avec l'ACL `LAN-A-VERS-B` appliquée en `in` sur `Fa0/0` de R1.
+[Lab 02](lab-02-intermediaire-acl-etendue.md). Garde sa configuration complète, avec l'ACL `LAN-A-VERS-B` appliquée en `in` sur `fa0/0` de R1.
 
 ## Manipulation
 

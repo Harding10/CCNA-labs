@@ -15,13 +15,13 @@ Limiter un port à un seul appareil connu. Si un autre appareil est branché à 
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW1 ──(e0/0)── (Fa0/0) R1
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (fa0/0) R1
 PC-2 (à brancher à la place de PC-1 sur e0/1 pendant le test)
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Fa0/0 | `192.0.2.1/24` |
+| R1 | fa0/0 | `192.0.2.1/24` |
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 | PC-2 | e0 | `192.0.2.11/24`, passerelle `192.0.2.1` |
 

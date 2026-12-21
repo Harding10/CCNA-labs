@@ -15,14 +15,14 @@ Appliquer les bonnes pratiques de base d'un switch d'accès : fermer les ports i
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW1 ──(e0/0, trunk)── (Fa0/0) R1
+PC-1 ──(e0/1)── SW1 ──(e0/0, trunk)── (fa0/0) R1
                   │
           (e0/2) (e0/3)  ports inutilisés
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Fa0/0.10 | `192.0.2.1/24` (VLAN 10) |
+| R1 | fa0/0.10 | `192.0.2.1/24` (VLAN 10) |
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 
 ## Prérequis
@@ -129,7 +129,7 @@ La sécurité d'un switch commence par fermer ce qui ne sert pas. La partie nég
 
 | Symptôme | À vérifier |
 |---|---|
-| PC-1 ne joint plus R1 | `show interfaces trunk` : le VLAN 10 est-il autorisé ? R1 est-il bien en `Fa0/0.10` sans VLAN natif ? |
+| PC-1 ne joint plus R1 | `show interfaces trunk` : le VLAN 10 est-il autorisé ? R1 est-il bien en `fa0/0.10` sans VLAN natif ? |
 | `storm-control` refusé | Ton image ne le gère pas : saute cette ligne. |
 
 **Suite : [lab 05](lab-05-avance-depannage-securite-switch.md).**

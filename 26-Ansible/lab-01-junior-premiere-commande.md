@@ -59,7 +59,7 @@ end
 write memory
 ```
 
-Relève l'adresse de `Fa0/0` (`show ip interface brief`) : c'est `<IP-R1>`.
+Relève l'adresse de `fa0/0` (`show ip interface brief`) : c'est `<IP-R1>`.
 
 ### Sur ta machine : l'inventaire
 

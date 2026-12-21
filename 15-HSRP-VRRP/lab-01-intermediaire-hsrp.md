@@ -130,7 +130,7 @@ PC-1> save
 
 ## Vérification
 
-1. Sur R1 : `show standby brief`. Une ligne : `Fa0/0`, groupe `1`, priorité `110`, `P` (preempt), état **`Active`**, adresse virtuelle `192.0.2.1`.
+1. Sur R1 : `show standby brief`. Une ligne : `fa0/0`, groupe `1`, priorité `110`, `P` (preempt), état **`Active`**, adresse virtuelle `192.0.2.1`.
 2. Sur R2 : `show standby brief` : état **`Standby`**.
 3. Sur R1 : `show standby`. Lis `Virtual MAC address is 0000.0c07.ac01` : l'adresse MAC virtuelle d'un groupe HSRP 1 (`ac` suivi du numéro de groupe).
 4. `PC-1> ping 192.0.2.1 -c 2` : la passerelle virtuelle répond.

@@ -15,15 +15,15 @@ Le serveur DHCP n'est plus sur le même réseau que les clients : il est sur R2.
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW1 ──(e0/0)── (Fa0/0) R1 (Gi1/0) ──── (Fa0/0) R2
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (fa0/0) R1 (gi1/0) ──── (fa0/0) R2
 PC-2 ──(e0/2)──┘                                        serveur DHCP
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Fa0/0 | `192.0.2.1/24` (côté clients, relais) |
-| R1 | Gi1/0 | `203.0.113.1/24` |
-| R2 | Fa0/0 | `203.0.113.10/24` (serveur DHCP) |
+| R1 | fa0/0 | `192.0.2.1/24` (côté clients, relais) |
+| R1 | gi1/0 | `203.0.113.1/24` |
+| R2 | fa0/0 | `203.0.113.10/24` (serveur DHCP) |
 | PC-1, PC-2 | e0 | DHCP |
 
 R2 distribue `192.0.2.100` à `192.0.2.149`.

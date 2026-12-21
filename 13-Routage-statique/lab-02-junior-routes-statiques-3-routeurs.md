@@ -15,7 +15,7 @@ Relier deux LAN séparés par trois routeurs avec des routes statiques, comprend
 ## Topologie
 
 ```text
-PC-1 ─(e0/1) SW-1 (e0/0)─(Fa0/0) R1 (Gi1/0)─(Fa0/0) R2 (Gi1/0)─(Fa0/0) R3 (Gi1/0)─(e0/0) SW-3 ─(e0/1) PC-3
+PC-1 ─(e0/1) SW-1 (e0/0)─(fa0/0) R1 (gi1/0)─(fa0/0) R2 (gi1/0)─(fa0/0) R3 (gi1/0)─(e0/0) SW-3 ─(e0/1) PC-3
 ```
 
 Le détail des adresses est dans le [README](README.md). PC-4 (`203.0.113.200`) se branche sur `SW-3 e0/2` ; il sert au lab 05.

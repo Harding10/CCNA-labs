@@ -139,7 +139,7 @@ SRV> ip 198.51.100.10/24 198.51.100.1
 
 | Symptôme | À vérifier |
 |---|---|
-| PC-2 passe encore | L'ACL est-elle appliquée : `show ip interface Gi1/0` ? Dans le bon sens (`out`) ? |
+| PC-2 passe encore | L'ACL est-elle appliquée : `show ip interface gi1/0` ? Dans le bon sens (`out`) ? |
 | Plus personne ne passe | Le `permit any` est-il présent ? |
 
 **Suite : [lab 02](lab-02-intermediaire-acl-etendue.md).**

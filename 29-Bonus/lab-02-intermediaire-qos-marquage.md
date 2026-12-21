@@ -15,15 +15,15 @@ Reconnaître un type de trafic sur un routeur (classification), lui apposer une 
 ## Topologie
 
 ```text
-PC-1 ──(Fa0/0)── R1 ──(Gi1/0)────(Fa0/0)── R2 ── Loopback0
+PC-1 ──(fa0/0)── R1 ──(gi1/0)────(fa0/0)── R2 ── Loopback0
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
-| R1 | Fa0/0 | `192.0.2.1/24` |
-| R1 | Gi1/0 | `10.0.12.1/30` |
-| R2 | Fa0/0 | `10.0.12.2/30` |
+| R1 | fa0/0 | `192.0.2.1/24` |
+| R1 | gi1/0 | `10.0.12.1/30` |
+| R2 | fa0/0 | `10.0.12.2/30` |
 | R2 | Loopback0 | `203.0.113.1/24` |
 
 ## Prérequis
@@ -130,6 +130,6 @@ La QoS ne crée pas de bande passante : elle décide **qui passe en premier** qu
 
 | Symptôme | À vérifier |
 |---|---|
-| Compteurs à zéro sur R1 | La politique est-elle appliquée en `output` sur `Gi1/0` ? Le ping a-t-il été lancé après ? |
-| Compteurs à zéro sur R2 | La marque `af21` est-elle présente (capture) ? `service-policy input COMPTE` est-il sur `Fa0/0` ? |
+| Compteurs à zéro sur R1 | La politique est-elle appliquée en `output` sur `gi1/0` ? Le ping a-t-il été lancé après ? |
+| Compteurs à zéro sur R2 | La marque `af21` est-elle présente (capture) ? `service-policy input COMPTE` est-il sur `fa0/0` ? |
 | `service-policy` refusée | Ton image ne gère pas le MQC sur cette interface virtuelle. |

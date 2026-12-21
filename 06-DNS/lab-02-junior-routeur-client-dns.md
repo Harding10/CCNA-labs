@@ -15,19 +15,19 @@ Configurer R2 pour utiliser le serveur DNS de R1, comprendre `ip domain-name`, l
 ## Topologie
 
 ```text
-R1 ──(Fa0/0)── SW1 ──(e0/1)── SRV
+R1 ──(fa0/0)── SW1 ──(e0/1)── SRV
                  │
               (e0/2)
                  │
-                R2 (Fa0/0)
+                R2 (fa0/0)
 ```
 
-Détail : `SW1 e0/0` vers `R1 Fa0/0`, `SW1 e0/1` vers SRV, `SW1 e0/2` vers `R2 Fa0/0`.
+Détail : `SW1 e0/0` vers `R1 fa0/0`, `SW1 e0/1` vers SRV, `SW1 e0/2` vers `R2 fa0/0`.
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Fa0/0 | `192.0.2.1/24` (serveur DNS) |
-| R2 | Fa0/0 | `192.0.2.2/24` (client DNS) |
+| R1 | fa0/0 | `192.0.2.1/24` (serveur DNS) |
+| R2 | fa0/0 | `192.0.2.2/24` (client DNS) |
 | SRV | e0 | `192.0.2.10/24` |
 
 ## Prérequis

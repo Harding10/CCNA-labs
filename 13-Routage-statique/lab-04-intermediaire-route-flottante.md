@@ -17,16 +17,16 @@ Configurer deux routes vers le même réseau : une principale, et une de secours
 ```text
                       ┌──(e0/1)── lien principal ──(e0/0)──┐
 PC-1 ─ SW-1 ─(e0/0) R1                                        R2 ── Loopback0
-                      └──(Gi2/0)── lien de secours ─(Gi1/0)──┘
+                      └──(gi2/0)── lien de secours ─(gi1/0)──┘
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Fa0/0 | `192.0.2.1/24` (LAN A) |
-| R1 | Gi1/0 | `10.0.12.1/30` (principal) |
-| R1 | Gi2/0 | `10.0.13.1/30` (secours) |
-| R2 | Fa0/0 | `10.0.12.2/30` (principal) |
-| R2 | Gi1/0 | `10.0.13.2/30` (secours) |
+| R1 | fa0/0 | `192.0.2.1/24` (LAN A) |
+| R1 | gi1/0 | `10.0.12.1/30` (principal) |
+| R1 | gi2/0 | `10.0.13.1/30` (secours) |
+| R2 | fa0/0 | `10.0.12.2/30` (principal) |
+| R2 | gi1/0 | `10.0.13.2/30` (secours) |
 | R2 | Loopback0 | `203.0.113.1/24` (réseau distant) |
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 

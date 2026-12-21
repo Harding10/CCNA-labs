@@ -15,13 +15,13 @@ Un switch d'accès est protégé par Port Security, DHCP Snooping et DAI. Trois 
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW1 ──(e0/0)──── (Fa0/0) R1
+PC-1 ──(e0/1)── SW1 ──(e0/0)──── (fa0/0) R1
 PC-2 (sert à la panne 2)
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Fa0/0 | `192.0.2.1/24`, serveur DHCP (`.100` à `.149`) |
+| R1 | fa0/0 | `192.0.2.1/24`, serveur DHCP (`.100` à `.149`) |
 | PC-1 | e0 | DHCP |
 | PC-2 | e0 | DHCP |
 

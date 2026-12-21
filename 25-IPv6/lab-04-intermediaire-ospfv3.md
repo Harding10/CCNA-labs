@@ -15,14 +15,14 @@ Faire apprendre aux routeurs leurs réseaux IPv6 avec OSPFv3, sans route statiqu
 ## Topologie
 
 ```text
-R1 (Loopback1) ──(Fa0/0)────(Fa0/0)── R2 (Loopback1)
+R1 (Loopback1) ──(fa0/0)────(fa0/0)── R2 (Loopback1)
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
 | R1 | Loopback1 | `2001:db8:10:1::1/64` (LAN A) |
-| R1 | Fa0/0 | `2001:db8:12::1/64` |
-| R2 | Fa0/0 | `2001:db8:12::2/64` |
+| R1 | fa0/0 | `2001:db8:12::1/64` |
+| R2 | fa0/0 | `2001:db8:12::2/64` |
 | R2 | Loopback1 | `2001:db8:10:2::1/64` (LAN B) |
 
 ## Prérequis
@@ -86,7 +86,7 @@ Deux différences avec OSPFv2 :
 
 1. Sur R1 : `show ipv6 ospf neighbor`. Un voisin `2.2.2.2`, état `FULL/DR` ou `FULL/BDR`, via `FastEthernet0/0`.
 2. Sur R1 : `show ipv6 route ospf`. Une ligne `O  2001:DB8:10:2::/64 [110/2]`, avec comme prochain saut l'adresse **locale au lien** de R2 (`FE80::...`). OSPFv3 utilise toujours `FE80::` pour ses prochains sauts.
-3. Sur R1 : `show ipv6 ospf interface brief`. `Fa0/0` et `Lo1` en `Area 0`, avec leur coût.
+3. Sur R1 : `show ipv6 ospf interface brief`. `fa0/0` et `Lo1` en `Area 0`, avec leur coût.
 4. Sur R1 : `ping 2001:db8:10:2::1 source Loopback1`. Succès : le retour est connu par OSPFv3.
 5. Sur R1 : `show ipv6 protocols`. Le processus OSPFv3 1 et son router-id.
 

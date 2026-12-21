@@ -19,8 +19,8 @@ Relier deux réseaux avec un routeur, comprendre le rôle de la passerelle par d
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Fa0/0 | `192.0.2.1/24` (LAN A) |
-| R1 | Gi1/0 | `198.51.100.1/24` (LAN B) |
+| R1 | fa0/0 | `192.0.2.1/24` (LAN A) |
+| R1 | gi1/0 | `198.51.100.1/24` (LAN B) |
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 | PC-2 | e0 | `198.51.100.10/24`, passerelle `198.51.100.1` |
 
@@ -130,7 +130,7 @@ Cette fois, PC-1 remet à R1 les paquets destinés au réseau distant, et le pin
 
 | Symptôme | À vérifier |
 |---|---|
-| Le ping vers la passerelle échoue | `show ip interface brief` sur R1 : Fa0/0 doit être `up up`. L'adresse du PC est-elle dans `192.0.2.0/24` ? |
+| Le ping vers la passerelle échoue | `show ip interface brief` sur R1 : fa0/0 doit être `up up`. L'adresse du PC est-elle dans `192.0.2.0/24` ? |
 | Le ping vers la passerelle marche, pas celui vers l'autre réseau | Passerelle du PC (`show ip`) puis passerelle de PC-2. |
 
 **Suite : [lab 04](lab-04-intermediaire-ping-etendu-traceroute.md).**

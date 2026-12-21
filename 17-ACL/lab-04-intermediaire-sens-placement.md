@@ -43,7 +43,7 @@ end
 Teste depuis PC-2 :
 
 1. `PC-2> ping 198.51.100.10 -c 2` : échec (attendu).
-2. `PC-2> ping 192.0.2.1 -c 2` : **échec aussi**. L'ACL est lue dès l'arrivée sur `Fa0/0`, et elle refuse **tout** paquet venant de PC-2, même à destination de R1.
+2. `PC-2> ping 192.0.2.1 -c 2` : **échec aussi**. L'ACL est lue dès l'arrivée sur `fa0/0`, et elle refuse **tout** paquet venant de PC-2, même à destination de R1.
 3. `PC-1> ping 198.51.100.10 -c 2` : succès.
 
 **Conclusion :** une ACL standard ne connaît que la source : près de la source, elle coupe PC-2 de tout, pas seulement du réseau B.

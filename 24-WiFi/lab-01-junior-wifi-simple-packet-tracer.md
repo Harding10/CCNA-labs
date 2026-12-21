@@ -70,7 +70,7 @@ end
 write memory
 ```
 
-Relie `R1 Gi0/0` à `SW1 Fa0/1`, et `AP1 Port 0` à `SW1 Fa0/2`.
+Relie `R1 gi0/0` à `SW1 fa0/1`, et `AP1 Port 0` à `SW1 fa0/2`.
 
 ### Le point d'accès (interface graphique)
 

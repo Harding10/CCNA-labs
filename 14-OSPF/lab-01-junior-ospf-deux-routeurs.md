@@ -15,14 +15,14 @@ Activer OSPF sur deux routeurs, vérifier qu'ils deviennent voisins, et que chac
 ## Topologie
 
 ```text
-R1 (Loopback0) ──(Fa0/0)────(Fa0/0)── R2 (Loopback0)
+R1 (Loopback0) ──(fa0/0)────(fa0/0)── R2 (Loopback0)
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
 | R1 | Loopback0 | `192.0.2.1/24` |
-| R1 | Fa0/0 | `10.0.12.1/30` |
-| R2 | Fa0/0 | `10.0.12.2/30` |
+| R1 | fa0/0 | `10.0.12.1/30` |
+| R2 | fa0/0 | `10.0.12.2/30` |
 | R2 | Loopback0 | `203.0.113.1/24` |
 
 ## Prérequis
@@ -80,7 +80,7 @@ write memory
 1. Sur R1 : `show ip ospf neighbor`. Un voisin, dont l'identifiant est le router-id de R2 (ici `203.0.113.1`, l'adresse de sa loopback), état **`FULL/DR`** ou **`FULL/BDR`** : sur un lien Ethernet, OSPF élit un routeur désigné (DR) et un suppléant (BDR), même à deux. C'est l'objet du lab 03. `FULL` signifie que les deux routeurs ont échangé toute leur base.
 2. Sur R1 : `show ip route ospf`. Une ligne `O  203.0.113.0/24 [110/2] via 10.0.12.2`. `110` est la distance administrative d'OSPF, `2` le coût.
 3. Sur R1 : `ping 203.0.113.1 source Loopback0`. Succès : le retour est connu grâce à OSPF.
-4. Sur R1 : `show ip ospf interface brief`. Les interfaces `Fa0/0` et `Lo0` en `Area 0`, avec leur coût.
+4. Sur R1 : `show ip ospf interface brief`. Les interfaces `fa0/0` et `Lo0` en `Area 0`, avec leur coût.
 5. Sur R1 : `show ip protocols`. Le processus OSPF 1, le router-id, les réseaux annoncés.
 
 ## À retenir

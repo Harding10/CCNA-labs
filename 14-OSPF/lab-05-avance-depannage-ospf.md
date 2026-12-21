@@ -55,7 +55,7 @@ end
 ```
 
 **Symptôme.** R1 perd son voisin R2 après un délai, et ne le retrouve pas.
-**À trouver :** les minuteurs `Hello` et `Dead` de R1 comparés à ceux de R2, sur `Fa0/0`.
+**À trouver :** les minuteurs `Hello` et `Dead` de R1 comparés à ceux de R2, sur `fa0/0`.
 
 ## Panne 3
 
@@ -118,8 +118,8 @@ end
 
 ### Panne 3
 
-**Cause.** `Gi1/0` de R2 est passive : OSPF n'y envoie plus de Hello, donc plus de voisin R3. Les réseaux de R3 disparaissent.
-**Preuve.** `show ip protocols` sur R2 : `Gi1/0` dans la liste des interfaces passives.
+**Cause.** `gi1/0` de R2 est passive : OSPF n'y envoie plus de Hello, donc plus de voisin R3. Les réseaux de R3 disparaissent.
+**Preuve.** `show ip protocols` sur R2 : `gi1/0` dans la liste des interfaces passives.
 **Correction.**
 
 ```text

@@ -15,8 +15,8 @@ R1 distribue les adresses **et** annonce son propre DNS : les PC reçoivent tout
 ## Topologie
 
 ```text
-PC-2 ──(e0/2)── SW1 ──(e0/0)── (Fa0/0) R1
-                 (Gi1/0)
+PC-2 ──(e0/2)── SW1 ──(e0/0)── (fa0/0) R1
+                 (gi1/0)
                     │
                  (e0/0)
                    SW2 ──(e0/1)── PC-1
@@ -25,7 +25,7 @@ PC-2 ──(e0/2)── SW1 ──(e0/0)── (Fa0/0) R1
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Fa0/0.10 | `192.0.2.1/24` (passerelle, DHCP et DNS) |
+| R1 | fa0/0.10 | `192.0.2.1/24` (passerelle, DHCP et DNS) |
 | SRV | e0 | `192.0.2.10/24` (fixe) |
 | PC-1, PC-2 | e0 | DHCP |
 

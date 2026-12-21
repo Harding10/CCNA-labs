@@ -16,14 +16,14 @@ Faire communiquer le VLAN 10 et le VLAN 20 grâce à un seul lien entre le switc
 
 ```text
 PC-1 (VLAN 10) ──(e0/1)┐
-                        SW1 ──(e0/0)──── (Fa0/0) R1
+                        SW1 ──(e0/0)──── (fa0/0) R1
 PC-3 (VLAN 20) ──(e0/2)┘
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Fa0/0.10 | `192.0.2.1/24` |
-| R1 | Fa0/0.20 | `198.51.100.1/24` |
+| R1 | fa0/0.10 | `192.0.2.1/24` |
+| R1 | fa0/0.20 | `198.51.100.1/24` |
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 | PC-3 | e0 | `198.51.100.10/24`, passerelle `198.51.100.1` |
 
@@ -93,7 +93,7 @@ end
 write memory
 ```
 
-L'interface physique `Fa0/0` n'a pas d'adresse : seules les sous-interfaces en ont.
+L'interface physique `fa0/0` n'a pas d'adresse : seules les sous-interfaces en ont.
 
 ### PC
 
@@ -104,8 +104,8 @@ PC-3> ip 198.51.100.10/24 198.51.100.1
 
 ## Vérification
 
-1. Sur R1 : `show ip interface brief`. `Fa0/0` est `up up`, `Fa0/0.10` et `Fa0/0.20` aussi, avec leurs adresses.
-2. Sur R1 : `show ip route connected`. Les deux réseaux, `192.0.2.0/24` via `Fa0/0.10` et `198.51.100.0/24` via `Fa0/0.20`.
+1. Sur R1 : `show ip interface brief`. `fa0/0` est `up up`, `fa0/0.10` et `fa0/0.20` aussi, avec leurs adresses.
+2. Sur R1 : `show ip route connected`. Les deux réseaux, `192.0.2.0/24` via `fa0/0.10` et `198.51.100.0/24` via `fa0/0.20`.
 3. `PC-1> ping 192.0.2.1 -c 2` et `PC-3> ping 198.51.100.1 -c 2` : chaque passerelle répond.
 4. `PC-1> ping 198.51.100.10 -c 2` : succès, de VLAN en VLAN.
 5. `PC-1> trace 198.51.100.10` : deux sauts, `192.0.2.1` puis `198.51.100.10`. Le paquet est passé par R1.
