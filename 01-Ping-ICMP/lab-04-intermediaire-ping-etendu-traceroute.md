@@ -14,14 +14,7 @@ Sur une chaîne de 3 routeurs, utiliser `ping ... source` et `traceroute`, et co
 
 ## Topologie
 
-```text
-PC-1 ── SW-1 (e0/1)
-SW-1 (e0/0) ── R1 (f0/0)
-R1 (g1/0) ── R2 (f0/0)
-R2 (g1/0) ── R3 (f0/0)
-R3 (g1/0) ── SW-3 (e0/0)
-SW-3 (e0/1) ── PC-3
-```
+![alt text](../image/01-Ping-ICMP/lab-04-intermediaire-ping-etendu-traceroute/image.png)
 
 Détail des ports : PC-1 sur `SW-1 e0/1`, `SW-1 e0/0` vers `R1 f0/0`. `R1 g1/0` vers `R2 f0/0`. `R2 g1/0` vers `R3 f0/0`. `R3 g1/0` vers `SW-3 e0/0`, PC-3 sur `SW-3 e0/1`.
 
@@ -132,24 +125,42 @@ PC-3> save
 ## Vérification
 
 1. `PC-1> ping 203.0.113.10 -c 3` répond.
+![alt text](../image/01-Ping-ICMP/lab-04-intermediaire-ping-etendu-traceroute/2-image.png)
 2. `PC-1> trace 203.0.113.10` : quatre sauts, `192.0.2.1`, `10.0.12.2`, `10.0.23.2`, puis `203.0.113.10`.
+![alt text](../image/01-Ping-ICMP/lab-04-intermediaire-ping-etendu-traceroute/3-image.png)
 3. Sur R1 : `traceroute 203.0.113.10 source FastEthernet0/0` : trois sauts, `10.0.12.2`, `10.0.23.2`, puis `203.0.113.10` (R1 ne s'affiche pas lui-même).
+![alt text](../image/01-Ping-ICMP/lab-04-intermediaire-ping-etendu-traceroute/4-image.png)
 
-### Pourquoi un ping de R1 peut échouer
 
-1. Sur R1 : `ping 203.0.113.1`. **Échec.** Sans source indiquée, R1 utilise l'adresse de l'interface de sortie, `10.0.12.1`. R3 reçoit le ping mais ne sait pas répondre vers `10.0.12.0/30`.
-2. Sur R1 : `ping 203.0.113.1 source FastEthernet0/0 repeat 5`. **Succès.** La source est `192.0.2.1`, et R3 connaît ce réseau.
-3. Sur R1 : `ping 203.0.113.1 source FastEthernet0/0 size 1400 repeat 5`. Même résultat avec des paquets plus gros.
+## Pourquoi un ping de R1 peut échouer
 
-### Corriger
+### Pourquoi pinger depuis un routeur ?
+Un `ping` depuis un PC te dit seulement si l'utilisateur final a du réseau. Un `ping` depuis un routeur (comme `R1`) sert à **diagnostiquer l'infrastructure elle-même** :
+- **Isoler le tronçon en panne** : vérifier séparément `R1 → R2`, `R2 → R3` ou l'accès à un LAN distant sans dépendre d'un PC.
+- **Contrôler la symétrie des routes** : un routeur possède plusieurs interfaces (LAN et WAN) ; l'option `source` permet de vérifier si la destination sait renvoyer la réponse vers chaque sous-réseau.
+- **Tester la taille de paquet (MTU)** : avec `size 1400`, tu vérifies qu'un paquet plus gros traverse les liens sans être jeté.
 
-Sur R3 :
+### Comprendre l'adresse source
+Quand un routeur envoie un `ping`, il doit mettre une **adresse IP source** (l'expéditeur) dans le paquet. La cible répond **toujours** à cette adresse source.
+- **Sans `source`** : tu ne précises pas l'interface d'envoi. Par défaut, `R1` utilise l'adresse de sa patte de sortie (`GigabitEthernet1/0` → `10.0.12.1`).
+- **Avec `source`** : tu forces `R1` à utiliser l'adresse d'une autre interface (par exemple `FastEthernet0/0` → `192.0.2.1`).
 
-```text
+### Tests sur R1 (avant correction)
+1. **`ping 203.0.113.1` (sans `source`) → Échec**  
+   `R1` part avec la source `10.0.12.1`. `R3` reçoit bien le ping, mais ne sait pas renvoyer la réponse car `10.0.12.0/30` est absent de sa table de routage (sa route `192.0.2.0/24` ne couvre pas ce lien).
+2. **`ping 203.0.113.1 source FastEthernet0/0 repeat 5` → Succès**  
+   `R1` force la source `192.0.2.1`. `R3` connaît `192.0.2.0/24` via `10.0.23.1`, donc la réponse revient.
+3. **`ping 203.0.113.1 source FastEthernet0/0 size 1400 repeat 5` → Succès**  
+   Même test avec des paquets de `1400` octets pour vérifier qu'un datagramme plus grand passe aussi sans blocage lié à la taille/MTU.
+
+### Correction sur R3
+```cisco
 configure terminal
 ip route 10.0.12.0 255.255.255.252 10.0.23.1
 end
-```
+write memory
+
+
 
 Sur R1 : `ping 203.0.113.1`. Cette fois il répond. Un `traceroute 203.0.113.10` sans `source` va maintenant jusqu'au bout lui aussi : avant la correction, il affichait des `*` à partir du saut de R3, pour la même raison que le ping.
 
