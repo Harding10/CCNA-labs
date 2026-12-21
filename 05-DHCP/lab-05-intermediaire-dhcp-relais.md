@@ -1,8 +1,8 @@
 # Lab 05 — Relais DHCP (`ip helper-address`)
 
 <div align="center">
-  <img src="https://img.shields.io/badge/CCNA-200--301-2563EB?style=for-the-badge" alt="CCNA 200-301">
-  <img src="https://img.shields.io/badge/TYPE-LAB-059669?style=for-the-badge" alt="Type lab">
+  <img src="https://img.shields.io/badge/LAB-05-2563EB?style=for-the-badge" alt="Lab 05">
+  <img src="https://img.shields.io/badge/NIVEAU-INTERM%C3%89DIAIRE-D97706?style=for-the-badge" alt="Niveau intermédiaire">
   <img src="https://img.shields.io/badge/DOMAINE-DHCP-7C3AED?style=for-the-badge" alt="Domaine dhcp">
 </div>
 

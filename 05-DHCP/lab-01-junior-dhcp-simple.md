@@ -1,8 +1,8 @@
 # Lab 01 — DHCP simple : R1 distribue les adresses
 
 <div align="center">
-  <img src="https://img.shields.io/badge/NIVEAU-Junior-16A34A?style=for-the-badge" alt="Niveau Junior">
-  <img src="https://img.shields.io/badge/PLATEFORME-GNS3-0891B2?style=for-the-badge" alt="Plateforme GNS3">
+  <img src="https://img.shields.io/badge/LAB-01-2563EB?style=for-the-badge" alt="Lab 01">
+  <img src="https://img.shields.io/badge/NIVEAU-JUNIOR-059669?style=for-the-badge" alt="Niveau junior">
   <img src="https://img.shields.io/badge/DOMAINE-DHCP-7C3AED?style=for-the-badge" alt="Domaine dhcp">
 </div>
 
