@@ -54,7 +54,7 @@ end
 
 Puis sur SW1 : `interface Ethernet0/2`, `shutdown`, `no shutdown`.
 
-**Symptôme.** Après chaque rebranchement, PC-A met environ trente secondes avant de pouvoir joindre le réseau.
+**Symptôme.** Après chaque rebranchement, PC-1 met environ trente secondes avant de pouvoir joindre le réseau.
 **À trouver :** l'état du port `e0/2` juste après `no shutdown`.
 
 ## Panne 3

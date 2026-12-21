@@ -14,7 +14,7 @@ Faire sortir tous les PC privés avec **une seule** adresse publique, celle de l
 
 ## Topologie
 
-La maquette commune du [README](README.md) : PC-A, PC-B, PC-C, SW1, R1, R2, SRV.
+La maquette commune du [README](README.md) : PC-1, PC-2, PC-3, SW1, R1, R2, SRV.
 
 ## Prérequis
 
@@ -85,18 +85,18 @@ write memory
 ### PC et serveur
 
 ```text
-PC-A> ip 10.0.10.10/24 10.0.10.1
-PC-B> ip 10.0.10.11/24 10.0.10.1
-PC-C> ip 10.0.10.12/24 10.0.10.1
+PC-1> ip 10.0.10.10/24 10.0.10.1
+PC-2> ip 10.0.10.11/24 10.0.10.1
+PC-3> ip 10.0.10.12/24 10.0.10.1
 SRV> ip 198.51.100.10/24 198.51.100.1
 ```
 
 ## Vérification
 
-1. `PC-A`, `PC-B` et `PC-C` : `ping 198.51.100.10 -c 2`. **Tous réussissent**, en même temps.
+1. `PC-1`, `PC-2` et `PC-3` : `ping 198.51.100.10 -c 2`. **Tous réussissent**, en même temps.
 2. Sur R1 : `show ip nat translations`. Trois lignes `icmp` : l'adresse publique est **toujours** `203.0.113.2`, avec un identifiant différent pour chaque PC, face à trois `Inside local` différents.
 3. Sur R1 : `show ip nat statistics`. Le nombre total de traductions et la ligne `interface GigabitEthernet0/1 overload`.
-4. Sur R1 : `debug ip nat` puis un ping depuis PC-A : tu vois `NAT*: s=10.0.10.10->203.0.113.2` à l'aller et `NAT*: s=198.51.100.10, d=203.0.113.2->10.0.10.10` au retour. Arrête avec `undebug all`.
+4. Sur R1 : `debug ip nat` puis un ping depuis PC-1 : tu vois `NAT*: s=10.0.10.10->203.0.113.2` à l'aller et `NAT*: s=198.51.100.10, d=203.0.113.2->10.0.10.10` au retour. Arrête avec `undebug all`.
 5. `SRV> ping 203.0.113.2 -c 2` : R1 répond (c'est sa propre adresse), mais SRV ne peut atteindre aucun PC privé : le PAT n'ouvre que le sens sortant.
 
 ## À retenir

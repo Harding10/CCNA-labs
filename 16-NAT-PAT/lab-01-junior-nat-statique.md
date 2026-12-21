@@ -14,12 +14,12 @@ Associer une adresse privée à une adresse publique fixe, voir que le serveur �
 
 ## Topologie
 
-La maquette commune du [README](README.md). Seuls PC-A et PC-B servent ici.
+La maquette commune du [README](README.md). Seuls PC-1 et PC-2 servent ici.
 
 | Équipement | Adresse |
 |---|---|
-| PC-A | `10.0.10.10/24`, passerelle `10.0.10.1` |
-| PC-B | `10.0.10.11/24`, passerelle `10.0.10.1` |
+| PC-1 | `10.0.10.10/24`, passerelle `10.0.10.1` |
+| PC-2 | `10.0.10.11/24`, passerelle `10.0.10.1` |
 | SRV | `198.51.100.10/24`, passerelle `198.51.100.1` |
 
 Traduction voulue : `10.0.10.10` (privée) ↔ `203.0.113.10` (publique).
@@ -90,18 +90,18 @@ write memory
 ### PC et serveur
 
 ```text
-PC-A> ip 10.0.10.10/24 10.0.10.1
-PC-B> ip 10.0.10.11/24 10.0.10.1
+PC-1> ip 10.0.10.10/24 10.0.10.1
+PC-2> ip 10.0.10.11/24 10.0.10.1
 SRV> ip 198.51.100.10/24 198.51.100.1
 ```
 
 ## Vérification
 
-1. `PC-A> ping 198.51.100.10 -c 3` : succès. Le serveur répond à une adresse publique.
+1. `PC-1> ping 198.51.100.10 -c 3` : succès. Le serveur répond à une adresse publique.
 2. Sur R1 : `show ip nat translations`. Une entrée statique : `Inside global 203.0.113.10`, `Inside local 10.0.10.10`. Pendant le ping, des lignes `icmp` s'y ajoutent.
 3. Sur R1 : `show ip nat statistics`. Les interfaces `inside` et `outside`, le nombre de traductions et de paquets traduits (`Hits`).
-4. `PC-B> ping 198.51.100.10 -c 3` : **échec**. PC-B n'a pas de traduction : sa source `10.0.10.11` quitte R1 telle quelle, et R2 ne sait pas y répondre.
-5. Depuis l'extérieur : `SRV> ping 203.0.113.10 -c 3` : succès. Le trafic entre par l'adresse publique, R1 le traduit en `10.0.10.10` et le remet à PC-A. R1 répond lui-même aux demandes ARP pour `203.0.113.10`.
+4. `PC-2> ping 198.51.100.10 -c 3` : **échec**. PC-2 n'a pas de traduction : sa source `10.0.10.11` quitte R1 telle quelle, et R2 ne sait pas y répondre.
+5. Depuis l'extérieur : `SRV> ping 203.0.113.10 -c 3` : succès. Le trafic entre par l'adresse publique, R1 le traduit en `10.0.10.10` et le remet à PC-1. R1 répond lui-même aux demandes ARP pour `203.0.113.10`.
 
 ## À retenir
 

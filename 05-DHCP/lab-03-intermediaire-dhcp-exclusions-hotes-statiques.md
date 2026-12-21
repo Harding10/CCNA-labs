@@ -25,7 +25,7 @@ Sur un LAN à 3 switches, protéger les adresses fixes d'un serveur et d'une imp
                   (e0/0)        (e0/0)
                    SW-A            SW-B
               (e0/1) (e0/2)  (e0/1) (e0/2) (e0/3)
-               PC-A   SRV-FIC   PC-B  IMPRIM.  PC-C
+               PC-1   SRV-FIC   PC-2  IMPRIM.  PC-3
 ```
 
 | Équipement | Interface | Adresse |
@@ -33,7 +33,7 @@ Sur un LAN à 3 switches, protéger les adresses fixes d'un serveur et d'une imp
 | R1 | Gi0/0.10 | `192.0.2.1/24` (VLAN 10) |
 | SRV-FICHIERS | e0 | `192.0.2.10/24` (fixe) |
 | IMPRIMANTE | e0 | `192.0.2.20/24` (fixe) |
-| PC-A, PC-B, PC-C | e0 | DHCP |
+| PC-1, PC-2, PC-3 | e0 | DHCP |
 
 Pool : `192.0.2.100` à `192.0.2.149`. Exclusions : `.1` à `.99` (R1 et adresses fixes) et `.150` à `.254`.
 
@@ -146,12 +146,12 @@ IMPRIMANTE> ip 192.0.2.20/24 192.0.2.1
 IMPRIMANTE> save
 ```
 
-### PC-A, PC-B, PC-C
+### PC-1, PC-2, PC-3
 
 ```text
-PC-A> ip dhcp
-PC-B> ip dhcp
-PC-C> ip dhcp
+PC-1> ip dhcp
+PC-2> ip dhcp
+PC-3> ip dhcp
 ```
 
 ## Vérification
@@ -159,12 +159,12 @@ PC-C> ip dhcp
 1. `show ip` sur chaque PC : adresses `192.0.2.100`, `.101`, `.102` (l'ordre dépend de qui demande en premier), passerelle `192.0.2.1`.
 2. Sur R1 : `show ip dhcp binding` : trois baux, aucun ne vaut `.10` ni `.20`.
 3. Sur R1 : `show ip dhcp pool` : `Leased addresses` vaut 3.
-4. Depuis PC-A : `ping 192.0.2.10`, `ping 192.0.2.20` et `ping 192.0.2.1` répondent (les trames traversent SW-A, SW-CORE puis SW-B).
+4. Depuis PC-1 : `ping 192.0.2.10`, `ping 192.0.2.20` et `ping 192.0.2.1` répondent (les trames traversent SW-A, SW-CORE puis SW-B).
 
 ### Pour aller plus loin (facultatif) : le conflit d'adresse
 
 1. Sur IMPRIMANTE, prends temporairement une adresse du pool : `ip 192.0.2.100/24 192.0.2.1`.
-2. Sur PC-A : `ip dhcp -x` puis `ip dhcp`. R1 teste l'adresse avant de l'offrir : PC-A reçoit `192.0.2.101`.
+2. Sur PC-1 : `ip dhcp -x` puis `ip dhcp`. R1 teste l'adresse avant de l'offrir : PC-1 reçoit `192.0.2.101`.
 3. Sur R1 : `show ip dhcp conflict` liste `192.0.2.100`.
 4. Remets IMPRIMANTE à `192.0.2.20/24` et vide la liste avec `clear ip dhcp conflict *`.
 

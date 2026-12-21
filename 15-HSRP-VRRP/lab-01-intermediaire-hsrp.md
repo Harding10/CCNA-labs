@@ -10,7 +10,7 @@
 
 ## Objectif
 
-Faire partager l'adresse `192.0.2.1` à deux routeurs : R1 est actif, R2 en secours. PC-A utilise cette adresse virtuelle comme passerelle.
+Faire partager l'adresse `192.0.2.1` à deux routeurs : R1 est actif, R2 en secours. PC-1 utilise cette adresse virtuelle comme passerelle.
 
 ## Topologie
 
@@ -121,11 +121,11 @@ end
 write memory
 ```
 
-### PC-A
+### PC-1
 
 ```text
-PC-A> ip 192.0.2.10/24 192.0.2.1
-PC-A> save
+PC-1> ip 192.0.2.10/24 192.0.2.1
+PC-1> save
 ```
 
 ## Vérification
@@ -133,10 +133,10 @@ PC-A> save
 1. Sur R1 : `show standby brief`. Une ligne : `Gi0/0`, groupe `1`, priorité `110`, `P` (preempt), état **`Active`**, adresse virtuelle `192.0.2.1`.
 2. Sur R2 : `show standby brief` : état **`Standby`**.
 3. Sur R1 : `show standby`. Lis `Virtual MAC address is 0000.0c07.ac01` : l'adresse MAC virtuelle d'un groupe HSRP 1 (`ac` suivi du numéro de groupe).
-4. `PC-A> ping 192.0.2.1 -c 2` : la passerelle virtuelle répond.
-5. `PC-A> ping 203.0.113.1 -c 3` : succès vers « Internet ».
-6. `PC-A> arp` : l'entrée de `192.0.2.1` porte la **MAC virtuelle** `0000.0c07.ac01`, et non celle d'un des routeurs.
-7. `PC-A> trace 203.0.113.1` : le premier saut est `192.0.2.2` (R1, l'actif) : c'est lui qui route.
+4. `PC-1> ping 192.0.2.1 -c 2` : la passerelle virtuelle répond.
+5. `PC-1> ping 203.0.113.1 -c 3` : succès vers « Internet ».
+6. `PC-1> arp` : l'entrée de `192.0.2.1` porte la **MAC virtuelle** `0000.0c07.ac01`, et non celle d'un des routeurs.
+7. `PC-1> trace 203.0.113.1` : le premier saut est `192.0.2.2` (R1, l'actif) : c'est lui qui route.
 
 ## À retenir
 
@@ -150,6 +150,6 @@ PC-A> save
 |---|---|
 | Les deux routeurs sont `Active` | Même numéro de groupe et même adresse virtuelle des deux côtés ? Le switch relie-t-il les deux routeurs ? |
 | `Init` sur une interface | L'interface est-elle `up up` ? |
-| `PC-A` ne joint pas `203.0.113.1` | `show ip route ospf` sur R3 : voit-il `192.0.2.0/24` ? |
+| `PC-1` ne joint pas `203.0.113.1` | `show ip route ospf` sur R3 : voit-il `192.0.2.0/24` ? |
 
 **Suite : [lab 02](lab-02-intermediaire-hsrp-bascule-track.md).**

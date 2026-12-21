@@ -15,19 +15,19 @@ Configurer un port d'accès qui sert un PC (VLAN de données) et un téléphone 
 ## Topologie
 
 ```text
-PC-A ──(e0/1)┐                              ┌(e0/1)── SRV-VOIX
+PC-1 ──(e0/1)┐                              ┌(e0/1)── SRV-VOIX
               SW1 ──(e0/0)──── (e0/0) SW2  │
-TEL-TEST (e0/2)┘                            └(e0/2)── PC-B
+TEL-TEST (e0/2)┘                            └(e0/2)── PC-2
 ```
 
 | Équipement | Adresse | VLAN |
 |---|---|---|
-| PC-A | `192.0.2.10/24` | données 10 BUREAU (+ voix 150 sur le port) |
-| PC-B | `192.0.2.11/24` | données 10 BUREAU (+ voix 150 sur le port) |
+| PC-1 | `192.0.2.10/24` | données 10 BUREAU (+ voix 150 sur le port) |
+| PC-2 | `192.0.2.11/24` | données 10 BUREAU (+ voix 150 sur le port) |
 | TEL-TEST | `198.51.100.10/24` | voix 150 |
 | SRV-VOIX | `198.51.100.20/24` | voix 150 |
 
-TEL-TEST représente un téléphone qui envoie son trafic dans le VLAN voix. Un vrai téléphone IP n'existe pas dans GNS3 : sur les ports PC-A et PC-B, on vérifie la configuration.
+TEL-TEST représente un téléphone qui envoie son trafic dans le VLAN voix. Un vrai téléphone IP n'existe pas dans GNS3 : sur les ports PC-1 et PC-2, on vérifie la configuration.
 
 ## Prérequis
 
@@ -112,8 +112,8 @@ Si ton image refuse `switchport trunk encapsulation dot1q`, ignore l'erreur et c
 ### PC
 
 ```text
-PC-A> ip 192.0.2.10/24
-PC-B> ip 192.0.2.11/24
+PC-1> ip 192.0.2.10/24
+PC-2> ip 192.0.2.11/24
 TEL-TEST> ip 198.51.100.10/24
 SRV-VOIX> ip 198.51.100.20/24
 ```
@@ -122,9 +122,9 @@ SRV-VOIX> ip 198.51.100.20/24
 
 1. Sur SW1 : `show interfaces Ethernet0/1 switchport`. Cherche `Access Mode VLAN: 10 (BUREAU)` et `Voice VLAN: 150 (VOIX)`.
 2. Sur SW1 : `show interfaces trunk`. Les VLAN 10 et 150 sont autorisés et actifs sur `e0/0`.
-3. `PC-A> ping 192.0.2.11 -c 2` : succès à travers le trunk (VLAN 10).
+3. `PC-1> ping 192.0.2.11 -c 2` : succès à travers le trunk (VLAN 10).
 4. `TEL-TEST> ping 198.51.100.20 -c 2` : succès à travers le trunk (VLAN 150).
-5. `PC-A> ping 198.51.100.20 -c 2` : échec. Données et voix sont deux réseaux séparés, sans routeur entre eux.
+5. `PC-1> ping 198.51.100.20 -c 2` : échec. Données et voix sont deux réseaux séparés, sans routeur entre eux.
 6. Sur SW1 : `show vlan brief`. `e0/1` est listé dans le VLAN 10 (le VLAN voix est géré à part et n'apparaît pas à cet endroit).
 
 ## À retenir

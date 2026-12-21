@@ -18,7 +18,7 @@ La maquette commune du [README](README.md).
 
 ## Prérequis
 
-[Lab 01](lab-01-intermediaire-hsrp.md). Reprends sa configuration complète (SW1, R1, R2, R3, PC-A).
+[Lab 01](lab-01-intermediaire-hsrp.md). Reprends sa configuration complète (SW1, R1, R2, R3, PC-1).
 
 ## Configuration
 
@@ -60,9 +60,9 @@ R2 garde la priorité par défaut, `100`. Avec VRRP, la reprise du rôle de maî
 
 1. Sur R1 : `show vrrp brief`. Le groupe `1`, priorité `110`, état **`Master`**, adresse virtuelle `192.0.2.1`.
 2. Sur R2 : `show vrrp brief` : état **`Backup`**.
-3. `PC-A> ping 192.0.2.1 -c 2` et `PC-A> ping 203.0.113.1 -c 3` : succès.
-4. `PC-A> arp` : l'entrée de `192.0.2.1` est la MAC virtuelle VRRP, de la forme `0000.5e00.0101` (`5e00.01` suivi du numéro de groupe en hexadécimal).
-5. Lance `PC-A> ping 203.0.113.1 -t`. Sur R1 : `interface GigabitEthernet0/0` puis `shutdown`. R2 devient `Master` en quelques secondes. `no shutdown` : R1 reprend le rôle.
+3. `PC-1> ping 192.0.2.1 -c 2` et `PC-1> ping 203.0.113.1 -c 3` : succès.
+4. `PC-1> arp` : l'entrée de `192.0.2.1` est la MAC virtuelle VRRP, de la forme `0000.5e00.0101` (`5e00.01` suivi du numéro de groupe en hexadécimal).
+5. Lance `PC-1> ping 203.0.113.1 -t`. Sur R1 : `interface GigabitEthernet0/0` puis `shutdown`. R2 devient `Master` en quelques secondes. `no shutdown` : R1 reprend le rôle.
 
 ## HSRP et VRRP côte à côte
 

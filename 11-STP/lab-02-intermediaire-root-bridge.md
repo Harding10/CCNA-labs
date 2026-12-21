@@ -54,7 +54,7 @@ Les priorités sont des multiples de 4096. Plus la valeur est basse, plus le swi
 2. Sur SW2 : `show spanning-tree vlan 20`. `This bridge is the root`, priorité `4116`.
 3. Sur SW3 : `show spanning-tree vlan 10` puis `vlan 20`. Le port `Root` du VLAN 10 mène vers SW1, celui du VLAN 20 vers SW2 : deux chemins différents.
 4. Sur n'importe quel switch : `show spanning-tree summary`. Le résumé liste le root de chaque VLAN.
-5. Les pings `PC-A` vers `PC-B` et `PC-C` vers `PC-D` répondent.
+5. Les pings `PC-1` vers `PC-2` et `PC-3` vers `PC-4` répondent.
 
 ## À retenir
 

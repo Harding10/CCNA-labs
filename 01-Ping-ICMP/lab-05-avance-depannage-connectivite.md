@@ -14,11 +14,11 @@ Sur la maquette du lab 04, quatre pannes sont introduites une par une. Pour chac
 
 ## Topologie
 
-Celle du [lab 04](lab-04-intermediaire-ping-etendu-traceroute.md) : PC-A, R1, R2, R3, PC-C.
+Celle du [lab 04](lab-04-intermediaire-ping-etendu-traceroute.md) : PC-1, R1, R2, R3, PC-3.
 
 ## Prérequis
 
-Le lab 04 est terminé **avec** la route `10.0.12.0/30` ajoutée sur R3 : `ping` et `trace` de PC-A vers `203.0.113.10` fonctionnent.
+Le lab 04 est terminé **avec** la route `10.0.12.0/30` ajoutée sur R3 : `ping` et `trace` de PC-1 vers `203.0.113.10` fonctionnent.
 
 ## Méthode
 
@@ -33,14 +33,14 @@ Applique **une panne à la fois**, puis remets la configuration d'origine avant 
 
 ## Panne 1
 
-Sur PC-A :
+Sur PC-1 :
 
 ```text
-PC-A> ip 192.0.2.10/24 192.0.2.254
+PC-1> ip 192.0.2.10/24 192.0.2.254
 ```
 
 **Symptôme.** `ping 192.0.2.1` répond, `ping 203.0.113.10` échoue.
-**À trouver :** ce qui est faux, avec une seule commande sur PC-A.
+**À trouver :** ce qui est faux, avec une seule commande sur PC-1.
 
 ## Panne 2
 
@@ -80,9 +80,9 @@ interface GigabitEthernet0/1
 end
 ```
 
-Sur PC-C, change aussi l'adresse : `ip 203.0.113.130/24 203.0.113.1`.
+Sur PC-3, change aussi l'adresse : `ip 203.0.113.130/24 203.0.113.1`.
 
-**Symptôme.** PC-C n'est joignable depuis aucun autre équipement, même depuis R3, alors que toutes les interfaces sont `up up`.
+**Symptôme.** PC-3 n'est joignable depuis aucun autre équipement, même depuis R3, alors que toutes les interfaces sont `up up`.
 **À trouver :** ce que `show ip route connected` sur R3 montre de faux.
 
 ---
@@ -91,8 +91,8 @@ Sur PC-C, change aussi l'adresse : `ip 203.0.113.130/24 203.0.113.1`.
 
 ### Panne 1
 
-**Cause.** La passerelle de PC-A est `192.0.2.254`, une adresse qui n'existe pas. PC-A joint son réseau, mais ne sait pas envoyer le reste.
-**Preuve.** `show ip` sur PC-A affiche la mauvaise passerelle.
+**Cause.** La passerelle de PC-1 est `192.0.2.254`, une adresse qui n'existe pas. PC-1 joint son réseau, mais ne sait pas envoyer le reste.
+**Preuve.** `show ip` sur PC-1 affiche la mauvaise passerelle.
 **Correction.** `ip 192.0.2.10/24 192.0.2.1`
 
 ### Panne 2
@@ -110,7 +110,7 @@ end
 
 ### Panne 3
 
-**Cause.** R3 reçoit les paquets de PC-A mais n'a plus de route vers `192.0.2.0/24` pour répondre. Le trajet aller marche, le retour non.
+**Cause.** R3 reçoit les paquets de PC-1 mais n'a plus de route vers `192.0.2.0/24` pour répondre. Le trajet aller marche, le retour non.
 **Preuve.** `show ip route` sur R3 : pas de ligne pour `192.0.2.0/24`.
 **Correction.**
 
@@ -122,7 +122,7 @@ end
 
 ### Panne 4
 
-**Cause.** Le masque `/25` de R3 réduit son réseau à `203.0.113.0` jusqu'à `203.0.113.127`. L'adresse `203.0.113.130` de PC-C n'en fait plus partie : R3 ne la considère plus comme directement connectée.
+**Cause.** Le masque `/25` de R3 réduit son réseau à `203.0.113.0` jusqu'à `203.0.113.127`. L'adresse `203.0.113.130` de PC-3 n'en fait plus partie : R3 ne la considère plus comme directement connectée.
 **Preuve.** `show ip route connected` sur R3 affiche `203.0.113.0/25` au lieu de `/24`.
 **Correction.**
 
@@ -133,8 +133,8 @@ interface GigabitEthernet0/1
 end
 ```
 
-Puis remets PC-C à son adresse d'origine : `ip 203.0.113.10/24 203.0.113.1`.
+Puis remets PC-3 à son adresse d'origine : `ip 203.0.113.10/24 203.0.113.1`.
 
 ## Retour à l'état de départ
 
-Vérifie que `ping 203.0.113.10` et `trace` fonctionnent de nouveau depuis PC-A.
+Vérifie que `ping 203.0.113.10` et `trace` fonctionnent de nouveau depuis PC-1.

@@ -16,7 +16,7 @@ Configurer deux routes vers le même réseau : une principale, et une de secours
 
 ```text
                       ┌──(e0/1)── lien principal ──(e0/0)──┐
-PC-A ─ SW-A ─(e0/0) R1                                        R2 ── Loopback0
+PC-1 ─ SW-A ─(e0/0) R1                                        R2 ── Loopback0
                       └──(Gi0/2)── lien de secours ─(Gi0/1)──┘
 ```
 
@@ -28,7 +28,7 @@ PC-A ─ SW-A ─(e0/0) R1                                        R2 ── Loop
 | R2 | Gi0/0 | `10.0.12.2/30` (principal) |
 | R2 | Gi0/1 | `10.0.13.2/30` (secours) |
 | R2 | Loopback0 | `203.0.113.1/24` (réseau distant) |
-| PC-A | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
+| PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 
 ## Prérequis
 
@@ -106,10 +106,10 @@ end
 write memory
 ```
 
-### PC-A
+### PC-1
 
 ```text
-PC-A> ip 192.0.2.10/24 192.0.2.1
+PC-1> ip 192.0.2.10/24 192.0.2.1
 ```
 
 ## Vérification
@@ -118,11 +118,11 @@ PC-A> ip 192.0.2.10/24 192.0.2.1
 
 1. Sur R1 : `show ip route 203.0.113.0`. Une seule route active, `via 10.0.12.2`, `[1/0]`.
 2. Sur R1 : `show running-config | include ip route`. Les deux routes sont écrites, mais la seconde n'est pas dans la table de routage.
-3. `PC-A> ping 203.0.113.1 -c 3` : succès.
+3. `PC-1> ping 203.0.113.1 -c 3` : succès.
 
 ### Bascule
 
-1. Lance `PC-A> ping 203.0.113.1 -t`.
+1. Lance `PC-1> ping 203.0.113.1 -t`.
 2. Coupe le lien principal **aux deux extrémités** :
    - sur R1 : `interface GigabitEthernet0/1` puis `shutdown` ;
    - sur R2 : `interface GigabitEthernet0/0` puis `shutdown`.

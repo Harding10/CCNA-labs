@@ -78,7 +78,7 @@ Le niveau indique la **taille du scénario**, pas la difficulté des commandes. 
 | Sujet | Convention |
 |---|---|
 | Adresses | Plages réservées à la documentation : `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24` et `2001:db8::/32` |
-| Équipements | `R1`, `R2` (routeurs), `SW1`, `SW2` (switches), `PC-A`, `PC-B` (PC VPCS) |
+| Équipements | `R1`, `R2` (routeurs), `SW1`, `SW2` (switches), `PC-1`, `PC-2` (PC VPCS) |
 | Interfaces | Routeurs : `GigabitEthernet0/x` ; switches : `Ethernet0/x` (abrégé `e0/x`) |
 | Mots de passe | Exemples de laboratoire `Lab-...-2026` : ne les réutilise jamais ailleurs |
 | Commande refusée | Si ton image ne gère pas une commande, le lab l'indique : passe à la suite |

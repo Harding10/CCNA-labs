@@ -15,15 +15,15 @@ Limiter un port à un seul appareil connu. Si un autre appareil est branché à 
 ## Topologie
 
 ```text
-PC-A ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1
-PC-B (à brancher à la place de PC-A sur e0/1 pendant le test)
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1
+PC-2 (à brancher à la place de PC-1 sur e0/1 pendant le test)
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
 | R1 | Gi0/0 | `192.0.2.1/24` |
-| PC-A | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
-| PC-B | e0 | `192.0.2.11/24`, passerelle `192.0.2.1` |
+| PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
+| PC-2 | e0 | `192.0.2.11/24`, passerelle `192.0.2.1` |
 
 ## Prérequis
 
@@ -47,7 +47,7 @@ interface Ethernet0/0
  no shutdown
 exit
 interface Ethernet0/1
- description PC-A
+ description PC-1
  switchport mode access
  switchport access vlan 10
  switchport port-security
@@ -78,31 +78,31 @@ write memory
 ### PC
 
 ```text
-PC-A> ip 192.0.2.10/24 192.0.2.1
-PC-B> ip 192.0.2.11/24 192.0.2.1
+PC-1> ip 192.0.2.10/24 192.0.2.1
+PC-2> ip 192.0.2.11/24 192.0.2.1
 ```
 
 ## Vérification
 
 ### Apprentissage
 
-1. `PC-A> ping 192.0.2.1 -c 3` : succès. Le switch apprend la MAC de PC-A.
+1. `PC-1> ping 192.0.2.1 -c 3` : succès. Le switch apprend la MAC de PC-1.
 2. Sur SW1 : `show port-security interface Ethernet0/1`. `Port Status: Secure-up`, `Maximum MAC Addresses: 1`, `Total MAC Addresses: 1`, `Sticky MAC Addresses: 1`, `Violation Mode: Shutdown`.
-3. Sur SW1 : `show port-security address`. La MAC de PC-A est listée, type `SecureSticky`.
+3. Sur SW1 : `show port-security address`. La MAC de PC-1 est listée, type `SecureSticky`.
 4. Sur SW1 : `show running-config interface Ethernet0/1`. Une ligne `switchport port-security mac-address sticky <MAC>` a été ajoutée toute seule.
 
 ### Violation
 
-1. Dans GNS3, débranche PC-A de `SW1 e0/1` et branche **PC-B** à sa place.
-2. `PC-B> ping 192.0.2.1 -c 3`. Le ping échoue.
+1. Dans GNS3, débranche PC-1 de `SW1 e0/1` et branche **PC-2** à sa place.
+2. `PC-2> ping 192.0.2.1 -c 3`. Le ping échoue.
 3. Sur la console de SW1 : `%PM-4-ERR_DISABLE: psecure-violation error detected on e0/1, putting e0/1 in err-disable state`.
 4. Sur SW1 : `show interfaces status err-disabled` liste `e0/1`. `show port-security interface Ethernet0/1` : `Port Status: Secure-shutdown`, `Security Violation Count: 1`.
 
 ### Récupérer le port
 
-1. Rebranche PC-A à la place de PC-B.
+1. Rebranche PC-1 à la place de PC-2.
 2. Sur SW1 : `interface Ethernet0/1`, `shutdown`, puis `no shutdown`.
-3. `PC-A> ping 192.0.2.1 -c 2` : succès.
+3. `PC-1> ping 192.0.2.1 -c 2` : succès.
 
 ## Les trois modes de violation
 
@@ -112,7 +112,7 @@ PC-B> ip 192.0.2.11/24 192.0.2.1
 | `restrict` | Jeté | Reste actif | Message et compteur |
 | `shutdown` (défaut) | Jeté | **Coupé** (`err-disabled`) | Message et compteur |
 
-Essaie `restrict` : `interface Ethernet0/1`, `switchport port-security violation restrict`. Remets PC-B : le port reste actif, PC-B est ignoré, et `show port-security interface` compte les violations.
+Essaie `restrict` : `interface Ethernet0/1`, `switchport port-security violation restrict`. Remets PC-2 : le port reste actif, PC-2 est ignoré, et `show port-security interface` compte les violations.
 
 ## Si ça ne marche pas
 
@@ -120,6 +120,6 @@ Essaie `restrict` : `interface Ethernet0/1`, `switchport port-security violation
 |---|---|
 | `switchport port-security` est refusé | Le port est-il en `switchport mode access` ? |
 | Aucune MAC apprise | Le PC a-t-il envoyé du trafic ? Fais un ping. |
-| PC-A est bloqué après le test | `show interfaces status err-disabled` : fais `shutdown` puis `no shutdown`. |
+| PC-1 est bloqué après le test | `show interfaces status err-disabled` : fais `shutdown` puis `no shutdown`. |
 
 **Suite : [lab 02](lab-02-intermediaire-dhcp-snooping.md).**

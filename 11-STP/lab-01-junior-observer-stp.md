@@ -14,7 +14,7 @@ Sur trois switches en triangle, trouver le root bridge, le rôle de chaque port,
 
 ## Topologie
 
-La maquette commune du [README](README.md) : SW1, SW2, SW3 en triangle, PC-A à PC-D.
+La maquette commune du [README](README.md) : SW1, SW2, SW3 en triangle, PC-1 à PC-4.
 
 ## Prérequis
 
@@ -40,7 +40,7 @@ interface range Ethernet0/0 - 1
  no shutdown
 exit
 interface Ethernet0/2
- description PC-A
+ description PC-1
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
@@ -67,7 +67,7 @@ interface range Ethernet0/0 - 1
  no shutdown
 exit
 interface Ethernet0/2
- description PC-C
+ description PC-3
  switchport mode access
  switchport access vlan 20
  spanning-tree portfast
@@ -94,14 +94,14 @@ interface range Ethernet0/0 - 1
  no shutdown
 exit
 interface Ethernet0/2
- description PC-B
+ description PC-2
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
 interface Ethernet0/3
- description PC-D
+ description PC-4
  switchport mode access
  switchport access vlan 20
  spanning-tree portfast
@@ -115,10 +115,10 @@ Si ton image refuse `switchport trunk encapsulation dot1q`, ignore l'erreur et c
 ### PC
 
 ```text
-PC-A> ip 192.0.2.10/24
-PC-B> ip 192.0.2.11/24
-PC-C> ip 198.51.100.10/24
-PC-D> ip 198.51.100.11/24
+PC-1> ip 192.0.2.10/24
+PC-2> ip 192.0.2.11/24
+PC-3> ip 198.51.100.10/24
+PC-4> ip 198.51.100.11/24
 ```
 
 ## Vérification
@@ -138,11 +138,11 @@ Attends environ 50 secondes après le démarrage : STP doit converger.
 | SW2 | | |
 | SW3 | | |
 
-4. `PC-A> ping 192.0.2.11 -c 2` : succès, malgré le port bloqué.
+4. `PC-1> ping 192.0.2.11 -c 2` : succès, malgré le port bloqué.
 
 ### Voir le basculement
 
-1. `PC-A> ping 192.0.2.11 -t` (envoi continu) et note par où passe le trafic : le chemin n'utilise pas le lien bloqué.
+1. `PC-1> ping 192.0.2.11 -t` (envoi continu) et note par où passe le trafic : le chemin n'utilise pas le lien bloqué.
 2. Coupe un lien actif entre deux switches (`shutdown` côté switch).
 3. Le ping se coupe plusieurs secondes (jusqu'à environ 50 s avec le STP classique), puis reprend : le port `Altn BLK` est passé en `FWD`.
 4. Remets `no shutdown`.

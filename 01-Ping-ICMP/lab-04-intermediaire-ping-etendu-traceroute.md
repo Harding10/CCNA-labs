@@ -15,15 +15,15 @@ Sur une chaîne de 3 routeurs, utiliser `ping ... source` et `traceroute`, et co
 ## Topologie
 
 ```text
-PC-A ── SW-A (e0/1)
+PC-1 ── SW-A (e0/1)
 SW-A (e0/0) ── R1 (Gi0/0)
 R1 (Gi0/1) ── R2 (Gi0/0)
 R2 (Gi0/1) ── R3 (Gi0/0)
 R3 (Gi0/1) ── SW-C (e0/0)
-SW-C (e0/1) ── PC-C
+SW-C (e0/1) ── PC-3
 ```
 
-Détail des ports : PC-A sur `SW-A e0/1`, `SW-A e0/0` vers `R1 Gi0/0`. `R1 Gi0/1` vers `R2 Gi0/0`. `R2 Gi0/1` vers `R3 Gi0/0`. `R3 Gi0/1` vers `SW-C e0/0`, PC-C sur `SW-C e0/1`.
+Détail des ports : PC-1 sur `SW-A e0/1`, `SW-A e0/0` vers `R1 Gi0/0`. `R1 Gi0/1` vers `R2 Gi0/0`. `R2 Gi0/1` vers `R3 Gi0/0`. `R3 Gi0/1` vers `SW-C e0/0`, PC-3 sur `SW-C e0/1`.
 
 | Équipement | Interface | Adresse |
 |---|---|---|
@@ -33,8 +33,8 @@ Détail des ports : PC-A sur `SW-A e0/1`, `SW-A e0/0` vers `R1 Gi0/0`. `R1 Gi0/1
 | R2 | Gi0/1 | `10.0.23.1/30` |
 | R3 | Gi0/0 | `10.0.23.2/30` |
 | R3 | Gi0/1 | `203.0.113.1/24` (LAN C) |
-| PC-A | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
-| PC-C | e0 | `203.0.113.10/24`, passerelle `203.0.113.1` |
+| PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
+| PC-3 | e0 | `203.0.113.10/24`, passerelle `203.0.113.1` |
 
 ## Prérequis
 
@@ -120,19 +120,19 @@ write memory
 
 R3 n'a volontairement **pas** de route vers `10.0.12.0/30`.
 
-### PC-A et PC-C
+### PC-1 et PC-3
 
 ```text
-PC-A> ip 192.0.2.10/24 192.0.2.1
-PC-A> save
-PC-C> ip 203.0.113.10/24 203.0.113.1
-PC-C> save
+PC-1> ip 192.0.2.10/24 192.0.2.1
+PC-1> save
+PC-3> ip 203.0.113.10/24 203.0.113.1
+PC-3> save
 ```
 
 ## Vérification
 
-1. `PC-A> ping 203.0.113.10 -c 3` répond.
-2. `PC-A> trace 203.0.113.10` : quatre sauts, `192.0.2.1`, `10.0.12.2`, `10.0.23.2`, puis `203.0.113.10`.
+1. `PC-1> ping 203.0.113.10 -c 3` répond.
+2. `PC-1> trace 203.0.113.10` : quatre sauts, `192.0.2.1`, `10.0.12.2`, `10.0.23.2`, puis `203.0.113.10`.
 3. Sur R1 : `traceroute 203.0.113.10 source GigabitEthernet0/0` : trois sauts, `10.0.12.2`, `10.0.23.2`, puis `203.0.113.10` (R1 ne s'affiche pas lui-même).
 
 ### Pourquoi un ping de R1 peut échouer
@@ -159,7 +159,7 @@ Sur R1 : `ping 203.0.113.1`. Cette fois il répond. Un `traceroute 203.0.113.10`
 
 | Symptôme | À vérifier |
 |---|---|
-| `ping` PC-A vers PC-C échoue | `show ip route` sur R1, R2 et R3 : chaque routeur a-t-il la route vers le LAN opposé ? |
+| `ping` PC-1 vers PC-3 échoue | `show ip route` sur R1, R2 et R3 : chaque routeur a-t-il la route vers le LAN opposé ? |
 | `traceroute` s'arrête sur des `*` | Le dernier routeur affiché a-t-il une route pour renvoyer sa réponse vers `192.0.2.10` ? |
 
 **Suite : [lab 05](lab-05-avance-depannage-connectivite.md).**

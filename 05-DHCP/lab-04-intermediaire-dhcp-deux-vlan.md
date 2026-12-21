@@ -19,16 +19,16 @@ R1 sert deux réseaux depuis une seule interface (router-on-a-stick) : un pool B
                     (Gi0/0)
                        │
                     (e0/1)
-PC-A (VLAN 10) ─(e0/2)  SW1  (e0/0) ─── (e0/0)  SW2 ─(e0/2)─ PC-B (VLAN 10)
-PC-C (VLAN 20) ─(e0/3)                              (e0/3)─ PC-D (VLAN 20)
+PC-1 (VLAN 10) ─(e0/2)  SW1  (e0/0) ─── (e0/0)  SW2 ─(e0/2)─ PC-2 (VLAN 10)
+PC-3 (VLAN 20) ─(e0/3)                              (e0/3)─ PC-4 (VLAN 20)
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
 | R1 | Gi0/0.10 | `192.0.2.1/24` (VLAN 10 BUREAU) |
 | R1 | Gi0/0.20 | `198.51.100.1/24` (VLAN 20 INVITES) |
-| PC-A, PC-B | e0 | DHCP, VLAN 10 |
-| PC-C, PC-D | e0 | DHCP, VLAN 20 |
+| PC-1, PC-2 | e0 | DHCP, VLAN 10 |
+| PC-3, PC-4 | e0 | DHCP, VLAN 20 |
 
 Chaque pool distribue `.100` à `.149` de son réseau. Exclusions : `.1` à `.99` et `.150` à `.254`.
 
@@ -64,14 +64,14 @@ interface Ethernet0/1
  no shutdown
 exit
 interface Ethernet0/2
- description PC-A-BUREAU
+ description PC-1-BUREAU
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
 interface Ethernet0/3
- description PC-C-INVITES
+ description PC-3-INVITES
  switchport mode access
  switchport access vlan 20
  spanning-tree portfast
@@ -101,14 +101,14 @@ interface Ethernet0/0
  no shutdown
 exit
 interface Ethernet0/2
- description PC-B-BUREAU
+ description PC-2-BUREAU
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
 interface Ethernet0/3
- description PC-D-INVITES
+ description PC-4-INVITES
  switchport mode access
  switchport access vlan 20
  spanning-tree portfast
@@ -157,7 +157,7 @@ write memory
 
 R1 choisit le pool selon l'interface qui reçoit la demande : une demande arrivée par `Gi0/0.20` est servie par le pool du réseau `198.51.100.0/24`.
 
-### PC-A, PC-B, PC-C, PC-D
+### PC-1, PC-2, PC-3, PC-4
 
 ```text
 ip dhcp
@@ -166,12 +166,12 @@ ip dhcp
 ## Vérification
 
 1. `show ip` sur chaque PC :
-   - PC-A et PC-B : adresses en `192.0.2.100` et `.101`, passerelle `192.0.2.1`.
-   - PC-C et PC-D : adresses en `198.51.100.100` et `.101`, passerelle `198.51.100.1`.
+   - PC-1 et PC-2 : adresses en `192.0.2.100` et `.101`, passerelle `192.0.2.1`.
+   - PC-3 et PC-4 : adresses en `198.51.100.100` et `.101`, passerelle `198.51.100.1`.
 2. Sur R1 : `show ip dhcp binding` : quatre baux, deux par réseau.
 3. Sur R1 : `show ip dhcp pool` : deux pools, chacun avec 2 adresses louées.
-4. `ping` de PC-A vers PC-B : même VLAN, à travers le trunk SW1-SW2.
-5. `ping` de PC-A vers PC-D : VLANs différents, le trafic passe par R1.
+4. `ping` de PC-1 vers PC-2 : même VLAN, à travers le trunk SW1-SW2.
+5. `ping` de PC-1 vers PC-4 : VLANs différents, le trafic passe par R1.
 
 ## Si ça ne marche pas
 
@@ -179,7 +179,7 @@ ip dhcp
 |---|---|
 | Les PC du VLAN 20 n'ont pas d'adresse | `show interfaces trunk` sur SW1 et SW2 (VLAN 20 autorisé ?), `show ip dhcp pool` sur R1. |
 | Un PC reçoit une adresse du mauvais réseau | `show vlan brief` : le port est-il dans le bon VLAN ? |
-| Le ping PC-A vers PC-D échoue | `show ip interface brief` sur R1 : `Gi0/0.10` et `Gi0/0.20` doivent être `up up`. |
+| Le ping PC-1 vers PC-4 échoue | `show ip interface brief` sur R1 : `Gi0/0.10` et `Gi0/0.20` doivent être `up up`. |
 
 ## Remise à zéro
 

@@ -23,9 +23,9 @@ Une petite agence a deux services : le **bureau** (VLAN 10) et les **invités** 
 ## Topologie
 
 ```text
-PC-A (V10) ─(e0/2)┐                                   ┌(e0/2)─ PC-B (V10)
-PC-C (V20) ─(e0/3)┤ SW1 ──(e0/1)────────(e0/0)── SW2 ┤
-                   │                                   └(e0/3)─ PC-D (V20)
+PC-1 (V10) ─(e0/2)┐                                   ┌(e0/2)─ PC-2 (V10)
+PC-3 (V20) ─(e0/3)┤ SW1 ──(e0/1)────────(e0/0)── SW2 ┤
+                   │                                   └(e0/3)─ PC-4 (V20)
                 (e0/0)
                    │
                 (Gi0/0)
@@ -36,8 +36,8 @@ PC-C (V20) ─(e0/3)┤ SW1 ──(e0/1)────────(e0/0)── SW2
 |---|---|---|
 | R1 | Gi0/0.10 | `192.0.2.1/24` (VLAN 10 BUREAU) |
 | R1 | Gi0/0.20 | `198.51.100.1/24` (VLAN 20 INVITES) |
-| PC-A, PC-B | e0 | DHCP, VLAN 10 |
-| PC-C, PC-D | e0 | DHCP, VLAN 20 |
+| PC-1, PC-2 | e0 | DHCP, VLAN 10 |
+| PC-3, PC-4 | e0 | DHCP, VLAN 20 |
 
 | Nom DNS | Adresse |
 |---|---|
@@ -78,14 +78,14 @@ interface Ethernet0/1
  no shutdown
 exit
 interface Ethernet0/2
- description PC-A
+ description PC-1
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
 interface Ethernet0/3
- description PC-C
+ description PC-3
  switchport mode access
  switchport access vlan 20
  spanning-tree portfast
@@ -117,14 +117,14 @@ interface Ethernet0/0
  no shutdown
 exit
 interface Ethernet0/2
- description PC-B
+ description PC-2
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
 interface Ethernet0/3
- description PC-D
+ description PC-4
  switchport mode access
  switchport access vlan 20
  spanning-tree portfast
@@ -185,23 +185,23 @@ Les trunks du côté de R1 : l'interface `Gi0/0` de R1 n'a pas de VLAN natif con
 ### PC
 
 ```text
-PC-A> ip dhcp
-PC-B> ip dhcp
-PC-C> ip dhcp
-PC-D> ip dhcp
+PC-1> ip dhcp
+PC-2> ip dhcp
+PC-3> ip dhcp
+PC-4> ip dhcp
 ```
 
 ## Liste de tests
 
 | # | Test | Résultat attendu |
 |---|---|---|
-| 1 | `show ip` sur PC-A, PC-B | Adresses `192.0.2.100` et `.101`, passerelle `192.0.2.1`, DNS `192.0.2.1` |
-| 2 | `show ip` sur PC-C, PC-D | Adresses `198.51.100.100` et `.101`, passerelle `198.51.100.1` |
-| 3 | `PC-A> ping 192.0.2.1` | Réponse |
-| 4 | `PC-A> ping <adresse de PC-B>` | Réponse (même VLAN, à travers le trunk SW1-SW2) |
-| 5 | `PC-A> ping <adresse de PC-D>` | Réponse (VLAN différent, routé par R1) |
-| 6 | `PC-A> ping r1.lab.test` | Le nom est résolu, réponse |
-| 7 | `PC-C> ping passerelle-invites.lab.test` | Le nom est résolu, réponse |
+| 1 | `show ip` sur PC-1, PC-2 | Adresses `192.0.2.100` et `.101`, passerelle `192.0.2.1`, DNS `192.0.2.1` |
+| 2 | `show ip` sur PC-3, PC-4 | Adresses `198.51.100.100` et `.101`, passerelle `198.51.100.1` |
+| 3 | `PC-1> ping 192.0.2.1` | Réponse |
+| 4 | `PC-1> ping <adresse de PC-2>` | Réponse (même VLAN, à travers le trunk SW1-SW2) |
+| 5 | `PC-1> ping <adresse de PC-4>` | Réponse (VLAN différent, routé par R1) |
+| 6 | `PC-1> ping r1.lab.test` | Le nom est résolu, réponse |
+| 7 | `PC-3> ping passerelle-invites.lab.test` | Le nom est résolu, réponse |
 | 8 | SW1 : `show interfaces trunk` | Deux trunks, natif `99`, VLAN autorisés `10,20,99` |
 | 9 | R1 : `show ip dhcp binding` | Quatre baux, deux par réseau |
 | 10 | R1 : `show ip route connected` | `192.0.2.0/24` via `Gi0/0.10`, `198.51.100.0/24` via `Gi0/0.20` |
@@ -215,5 +215,5 @@ Applique chaque panne seule, trouve la cause, corrige. Les solutions sont à la 
 
 ### Solutions
 
-1. **PC-D** n'obtient plus d'adresse (VLAN 20 coupé sur SW2) ; PC-B (VLAN 10) fonctionne. `show interfaces trunk` sur SW2 montre `10` seul. Correction : `switchport trunk allowed vlan 10,20,99`.
+1. **PC-4** n'obtient plus d'adresse (VLAN 20 coupé sur SW2) ; PC-2 (VLAN 10) fonctionne. `show interfaces trunk` sur SW2 montre `10` seul. Correction : `switchport trunk allowed vlan 10,20,99`.
 2. Les pings par **adresse IP** fonctionnent toujours ; les pings par **nom** échouent. Correction : `ip dns server`.

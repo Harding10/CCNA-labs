@@ -40,13 +40,13 @@ interface GigabitEthernet0/0
 end
 ```
 
-Teste depuis PC-B :
+Teste depuis PC-2 :
 
-1. `PC-B> ping 198.51.100.10 -c 2` : échec (attendu).
-2. `PC-B> ping 192.0.2.1 -c 2` : **échec aussi**. L'ACL est lue dès l'arrivée sur `Gi0/0`, et elle refuse **tout** paquet venant de PC-B, même à destination de R1.
-3. `PC-A> ping 198.51.100.10 -c 2` : succès.
+1. `PC-2> ping 198.51.100.10 -c 2` : échec (attendu).
+2. `PC-2> ping 192.0.2.1 -c 2` : **échec aussi**. L'ACL est lue dès l'arrivée sur `Gi0/0`, et elle refuse **tout** paquet venant de PC-2, même à destination de R1.
+3. `PC-1> ping 198.51.100.10 -c 2` : succès.
 
-**Conclusion :** une ACL standard ne connaît que la source : près de la source, elle coupe PC-B de tout, pas seulement du réseau B.
+**Conclusion :** une ACL standard ne connaît que la source : près de la source, elle coupe PC-2 de tout, pas seulement du réseau B.
 
 Retire-la :
 
@@ -68,8 +68,8 @@ interface GigabitEthernet0/1
 end
 ```
 
-1. `PC-B> ping 198.51.100.10 -c 2` : échec (attendu).
-2. `PC-B> ping 192.0.2.1 -c 2` : **succès** cette fois. PC-B est coupé du réseau B seulement.
+1. `PC-2> ping 198.51.100.10 -c 2` : échec (attendu).
+2. `PC-2> ping 192.0.2.1 -c 2` : **succès** cette fois. PC-2 est coupé du réseau B seulement.
 
 Retire-la : `interface GigabitEthernet0/1` puis `no ip access-group 10 out`.
 
@@ -85,7 +85,7 @@ interface GigabitEthernet0/1
 end
 ```
 
-Cette ACL n'a **aucun** `permit`. `PC-A> ping 198.51.100.10 -c 2` : échec. `show access-lists 20` : seule la règle de PC-B existe, mais le refus implicite a pris tout le reste.
+Cette ACL n'a **aucun** `permit`. `PC-1> ping 198.51.100.10 -c 2` : échec. `show access-lists 20` : seule la règle de PC-2 existe, mais le refus implicite a pris tout le reste.
 
 Retire-la : `no ip access-group 20 out` puis `no access-list 20`.
 
@@ -101,7 +101,7 @@ interface GigabitEthernet0/1
 end
 ```
 
-1. `PC-A> ping 198.51.100.10 -c 2` : échec. L'ACL bloque tout ce qui traverse R1 vers le réseau B.
+1. `PC-1> ping 198.51.100.10 -c 2` : échec. L'ACL bloque tout ce qui traverse R1 vers le réseau B.
 2. Sur R1 : `ping 198.51.100.10` : **succès**. Les paquets que R1 génère lui-même ne sont jamais filtrés par une ACL de sortie.
 
 Retire-la : `no ip access-group 30 out` puis `no access-list 30`.

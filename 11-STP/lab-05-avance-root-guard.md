@@ -15,7 +15,7 @@ Un switch branché par erreur (ou par malveillance) avec une priorité très bas
 ## Topologie
 
 ```text
-PC-A ──(e0/2)── SW1 ──(e0/0)────(e0/0)── SW2 ──(e0/3)────(e0/0)── SW4 (intrus)
+PC-1 ──(e0/2)── SW1 ──(e0/0)────(e0/0)── SW2 ──(e0/3)────(e0/0)── SW4 (intrus)
 ```
 
 | Équipement | Rôle | Priorité VLAN 10 |
@@ -26,7 +26,7 @@ PC-A ──(e0/2)── SW1 ──(e0/0)────(e0/0)── SW2 ──(e0/3
 
 | Hôte | Adresse |
 |---|---|
-| PC-A | `192.0.2.10/24` |
+| PC-1 | `192.0.2.10/24` |
 
 ## Prérequis
 
@@ -52,7 +52,7 @@ interface Ethernet0/0
  no shutdown
 exit
 interface Ethernet0/2
- description PC-A
+ description PC-1
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
@@ -111,7 +111,7 @@ Si ton image refuse `switchport trunk encapsulation dot1q`, ignore l'erreur et c
 ### PC
 
 ```text
-PC-A> ip 192.0.2.10/24
+PC-1> ip 192.0.2.10/24
 ```
 
 ## Manipulation
@@ -141,7 +141,7 @@ write memory
 1. La console de SW2 affiche `%SPANTREE-2-ROOTGUARD_BLOCK: Root guard blocking port Ethernet0/3 on VLAN0010.`
 2. Sur SW2 : `show spanning-tree inconsistentports` : `e0/3` est listé, `Root Inconsistent`.
 3. Sur SW2 : `show spanning-tree vlan 10`. Le root redevient SW1. Le port `e0/3` est bloqué (`BKN*`).
-4. `PC-A` continue de fonctionner : le réseau légitime n'est pas affecté.
+4. `PC-1` continue de fonctionner : le réseau légitime n'est pas affecté.
 5. Pour libérer le port : retire la priorité de SW4 (`no spanning-tree vlan 10 priority 0`). SW2 affiche `%SPANTREE-2-ROOTGUARD_UNBLOCK` et le port revient tout seul.
 
 ## Loop Guard (à connaître)

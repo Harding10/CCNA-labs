@@ -15,19 +15,19 @@ Accélérer la mise en service des ports de PC avec PortFast, et protéger le r�
 ## Topologie
 
 ```text
-PC-A ──(e0/2)── SW1 ──(e0/3)── SW4  (switch « intrus »)
+PC-1 ──(e0/2)── SW1 ──(e0/3)── SW4  (switch « intrus »)
                   │
                (e0/0)
                   │
-                 PC-B
+                 PC-2
 ```
 
-Détail : PC-A sur `SW1 e0/2`, PC-B sur `SW1 e0/0`, SW4 relié plus tard à `SW1 e0/3`.
+Détail : PC-1 sur `SW1 e0/2`, PC-2 sur `SW1 e0/0`, SW4 relié plus tard à `SW1 e0/3`.
 
 | Équipement | Adresse |
 |---|---|
-| PC-A | `192.0.2.10/24` |
-| PC-B | `192.0.2.11/24` |
+| PC-1 | `192.0.2.10/24` |
+| PC-2 | `192.0.2.11/24` |
 
 ## Prérequis
 
@@ -45,7 +45,7 @@ vlan 10
  name BUREAU
 exit
 interface Ethernet0/0
- description PC-B
+ description PC-2
  switchport mode access
  switchport access vlan 10
  no shutdown
@@ -75,8 +75,8 @@ On ne connecte SW4 qu'à l'étape de test.
 ### PC
 
 ```text
-PC-A> ip 192.0.2.10/24
-PC-B> ip 192.0.2.11/24
+PC-1> ip 192.0.2.10/24
+PC-2> ip 192.0.2.11/24
 ```
 
 ## Vérification
@@ -84,7 +84,7 @@ PC-B> ip 192.0.2.11/24
 ### Partie 1 — PortFast
 
 1. Sur SW1 : `show spanning-tree interface Ethernet0/2 portfast` : `Portfast is enabled`.
-2. Lance `PC-B> ping 192.0.2.10 -t`. Sur SW1, `e0/2` : `shutdown` puis `no shutdown`. Le ping reprend presque tout de suite.
+2. Lance `PC-2> ping 192.0.2.10 -t`. Sur SW1, `e0/2` : `shutdown` puis `no shutdown`. Le ping reprend presque tout de suite.
 3. Retire PortFast : `interface Ethernet0/2` puis `no spanning-tree portfast`. Refais le `shutdown` / `no shutdown` : le port passe par les états d'écoute et d'apprentissage, et le ping reste coupé plusieurs secondes (jusqu'à environ 30 s avec le STP classique).
 4. Remets `spanning-tree portfast`.
 
@@ -93,7 +93,7 @@ PC-B> ip 192.0.2.11/24
 1. Branche SW4 sur `SW1 e0/3`.
 2. SW4 émet des BPDU. Sur la console de SW1, un message apparaît : `%SPANTREE-2-BLOCK_BPDUGUARD`, puis le port passe en `err-disabled`.
 3. Sur SW1 : `show interfaces status err-disabled` : `e0/3` est listé, avec la cause `bpduguard`.
-4. `PC-A` et `PC-B` ne sont pas affectés.
+4. `PC-1` et `PC-2` ne sont pas affectés.
 
 ### Récupérer le port
 

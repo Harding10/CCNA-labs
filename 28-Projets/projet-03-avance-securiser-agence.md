@@ -115,20 +115,20 @@ Après ces ajouts, redemande une adresse aux PC (`ip dhcp -x` puis `ip dhcp`) : 
 
 | # | Test | Résultat attendu |
 |---|---|---|
-| 1 | `PC-A> ping 192.0.2.1` | Réponse |
-| 2 | `PC-A> ping <adresse de PC-B>` | Réponse |
-| 3 | `PC-C> ping 198.51.100.1` | Réponse (passerelle des invités) |
-| 4 | `PC-C> ping 198.18.0.1` | Réponse (Internet, projet 02) |
-| 5 | `PC-C> ping 192.0.2.100` | **Échec** : refusé par `INVITES-IN` |
-| 6 | `PC-C> ping 10.0.12.1` | **Échec** : liaison interne protégée |
-| 7 | `PC-A> ping <adresse de PC-C>` | **Échec** : la réponse du PC invité est refusée par l'ACL, qui ne garde pas l'état des connexions |
-| 8 | `PC-C> ip dhcp -x` puis `ip dhcp` | Une adresse en `198.51.100.x` : l'ACL laisse passer DHCP |
+| 1 | `PC-1> ping 192.0.2.1` | Réponse |
+| 2 | `PC-1> ping <adresse de PC-2>` | Réponse |
+| 3 | `PC-3> ping 198.51.100.1` | Réponse (passerelle des invités) |
+| 4 | `PC-3> ping 198.18.0.1` | Réponse (Internet, projet 02) |
+| 5 | `PC-3> ping 192.0.2.100` | **Échec** : refusé par `INVITES-IN` |
+| 6 | `PC-3> ping 10.0.12.1` | **Échec** : liaison interne protégée |
+| 7 | `PC-1> ping <adresse de PC-3>` | **Échec** : la réponse du PC invité est refusée par l'ACL, qui ne garde pas l'état des connexions |
+| 8 | `PC-3> ip dhcp -x` puis `ip dhcp` | Une adresse en `198.51.100.x` : l'ACL laisse passer DHCP |
 | 9 | R1 : `show access-lists INVITES-IN` | Les compteurs des lignes `permit` et `deny` ont augmenté |
 | 10 | R1 : `show ip ssh` | SSH 2.0 activé |
 | 11 | R1 : `show running-config | section line vty` | `access-class VTY-ADMIN in`, `transport input ssh` |
 | 12 | SW1 : `show port-security interface Ethernet0/2` | `Secure-up`, une MAC apprise |
 | 13 | SW1 : `show ip dhcp snooping binding` | Les liaisons des PC de SW1 |
-| 14 | Branche un autre PC à la place de PC-A sur `SW1 e0/2` | Le port passe en `err-disabled` (`show interfaces status err-disabled`) |
+| 14 | Branche un autre PC à la place de PC-1 sur `SW1 e0/2` | Le port passe en `err-disabled` (`show interfaces status err-disabled`) |
 
 ## À retenir
 

@@ -71,7 +71,7 @@ ip access-list extended LAN-A-VERS-B
 end
 ```
 
-**Symptôme.** Plus rien ne passe depuis LAN A : ni le ping vers le serveur, ni le ping vers la passerelle de PC-A.
+**Symptôme.** Plus rien ne passe depuis LAN A : ni le ping vers le serveur, ni le ping vers la passerelle de PC-1.
 **À trouver :** quelle règle manque, et pourquoi même la passerelle ne répond plus.
 
 ## Panne 4

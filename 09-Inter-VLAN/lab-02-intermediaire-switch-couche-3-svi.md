@@ -15,17 +15,17 @@ Remplacer le routeur par un switch de couche 3 : chaque VLAN reçoit une interfa
 ## Topologie
 
 ```text
-PC-A (VLAN 10) ──(e0/1)┐
+PC-1 (VLAN 10) ──(e0/1)┐
                         SW1 (switch de couche 3)
-PC-C (VLAN 20) ──(e0/2)┘
+PC-3 (VLAN 20) ──(e0/2)┘
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
 | SW1 | Vlan10 | `192.0.2.1/24` |
 | SW1 | Vlan20 | `198.51.100.1/24` |
-| PC-A | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
-| PC-C | e0 | `198.51.100.10/24`, passerelle `198.51.100.1` |
+| PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
+| PC-3 | e0 | `198.51.100.10/24`, passerelle `198.51.100.1` |
 
 ## Prérequis
 
@@ -56,14 +56,14 @@ interface Vlan20
  no shutdown
 exit
 interface Ethernet0/1
- description PC-A
+ description PC-1
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
 interface Ethernet0/2
- description PC-C
+ description PC-3
  switchport mode access
  switchport access vlan 20
  spanning-tree portfast
@@ -77,17 +77,17 @@ write memory
 ### PC
 
 ```text
-PC-A> ip 192.0.2.10/24 192.0.2.1
-PC-C> ip 198.51.100.10/24 198.51.100.1
+PC-1> ip 192.0.2.10/24 192.0.2.1
+PC-3> ip 198.51.100.10/24 198.51.100.1
 ```
 
 ## Vérification
 
 1. Sur SW1 : `show ip interface brief`. `Vlan10` et `Vlan20` sont `up up` (elles montent seulement si un port actif existe dans le VLAN).
 2. Sur SW1 : `show ip route`. Deux réseaux directement connectés, via `Vlan10` et `Vlan20`.
-3. `PC-A> ping 192.0.2.1 -c 2` : la passerelle répond.
-4. `PC-A> ping 198.51.100.10 -c 2` : succès, routé par SW1.
-5. `PC-A> trace 198.51.100.10` : deux sauts, `192.0.2.1` puis `198.51.100.10`.
+3. `PC-1> ping 192.0.2.1 -c 2` : la passerelle répond.
+4. `PC-1> ping 198.51.100.10 -c 2` : succès, routé par SW1.
+5. `PC-1> trace 198.51.100.10` : deux sauts, `192.0.2.1` puis `198.51.100.10`.
 
 ## À retenir
 

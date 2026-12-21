@@ -15,15 +15,15 @@ Voir ce que produit un masque différent sur deux PC du même switch : un PC peu
 ## Topologie
 
 ```text
-PC-A ──(e0/1)── SW1 ──(e0/2)── PC-B
+PC-1 ──(e0/1)── SW1 ──(e0/2)── PC-2
 ```
 
 | Équipement | Adresse |
 |---|---|
-| PC-A | `192.0.2.10/24` |
-| PC-B | `192.0.2.130/25` |
+| PC-1 | `192.0.2.10/24` |
+| PC-2 | `192.0.2.130/25` |
 
-Le réseau de PC-A est `192.0.2.0` à `192.0.2.255`. Celui de PC-B est `192.0.2.128` à `192.0.2.255` : il ne contient pas `192.0.2.10`.
+Le réseau de PC-1 est `192.0.2.0` à `192.0.2.255`. Celui de PC-2 est `192.0.2.128` à `192.0.2.255` : il ne contient pas `192.0.2.10`.
 
 ## Prérequis
 
@@ -46,24 +46,24 @@ end
 write memory
 ```
 
-### PC-A et PC-B
+### PC-1 et PC-2
 
 ```text
-PC-A> ip 192.0.2.10/24
-PC-B> ip 192.0.2.130/25
+PC-1> ip 192.0.2.10/24
+PC-2> ip 192.0.2.130/25
 ```
 
 Aucune passerelle : c'est volontaire.
 
 ## Vérification
 
-1. `PC-A> ping 192.0.2.130 -c 3`. **Échec.** PC-A pense que PC-B est dans son réseau : il envoie la requête (l'ARP réussit). PC-B reçoit la requête, mais pour répondre à `192.0.2.10` il doit passer par une passerelle : il pense que cette adresse est hors de son réseau, et il n'en a pas.
-2. `PC-B> ping 192.0.2.10 -c 3`. **Échec** tout de suite : PC-B voit `192.0.2.10` hors de son réseau et n'a pas de passerelle pour l'atteindre.
-3. `PC-A> arp` : l'entrée de `192.0.2.130` existe, preuve que PC-A a bien envoyé sa demande et reçu une réponse ARP.
+1. `PC-1> ping 192.0.2.130 -c 3`. **Échec.** PC-1 pense que PC-2 est dans son réseau : il envoie la requête (l'ARP réussit). PC-2 reçoit la requête, mais pour répondre à `192.0.2.10` il doit passer par une passerelle : il pense que cette adresse est hors de son réseau, et il n'en a pas.
+2. `PC-2> ping 192.0.2.10 -c 3`. **Échec** tout de suite : PC-2 voit `192.0.2.10` hors de son réseau et n'a pas de passerelle pour l'atteindre.
+3. `PC-1> arp` : l'entrée de `192.0.2.130` existe, preuve que PC-1 a bien envoyé sa demande et reçu une réponse ARP.
 
 ## Corriger
 
-Sur PC-B : `ip 192.0.2.130/24`. Les deux pings répondent.
+Sur PC-2 : `ip 192.0.2.130/24`. Les deux pings répondent.
 
 ## À retenir
 
@@ -73,6 +73,6 @@ Un PC décide seul, avec son masque, si une destination est « dans mon réseau 
 
 | Symptôme | À vérifier |
 |---|---|
-| Le ping marche malgré le masque | `show ip` sur PC-B : le masque est-il bien `/25` ? |
+| Le ping marche malgré le masque | `show ip` sur PC-2 : le masque est-il bien `/25` ? |
 
 **Suite : [lab 02](lab-02-junior-decouper-en-26.md).**

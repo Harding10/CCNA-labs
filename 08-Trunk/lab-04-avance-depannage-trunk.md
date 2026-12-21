@@ -14,11 +14,11 @@ Sur la maquette du lab 01, trois pannes cassent la communication entre SW1 et SW
 
 ## Topologie
 
-Celle du [lab 01](lab-01-junior-trunk-802-1q.md) : SW1, SW2, PC-A et PC-B (VLAN 10), PC-C et PC-D (VLAN 20).
+Celle du [lab 01](lab-01-junior-trunk-802-1q.md) : SW1, SW2, PC-1 et PC-2 (VLAN 10), PC-3 et PC-4 (VLAN 20).
 
 ## Prérequis
 
-Le lab 01 fonctionne : PC-A pingue PC-B, PC-C pingue PC-D. Applique **une panne à la fois**, puis remets l'état d'origine.
+Le lab 01 fonctionne : PC-1 pingue PC-2, PC-3 pingue PC-4. Applique **une panne à la fois**, puis remets l'état d'origine.
 
 ## Méthode
 
@@ -71,7 +71,7 @@ end
 ```
 
 **Symptôme.** Même effet que la panne 2 pour le VLAN 20, alors que la liste des VLAN autorisés est correcte.
-**À trouver :** la différence entre les colonnes « allowed » et « active » de `show interfaces trunk`, et l'état du port de PC-D.
+**À trouver :** la différence entre les colonnes « allowed » et « active » de `show interfaces trunk`, et l'état du port de PC-4.
 
 ---
 
@@ -107,7 +107,7 @@ end
 ### Panne 3
 
 **Cause.** Le VLAN 20 est autorisé sur le trunk mais n'existe plus sur SW2. Un VLAN n'est transporté que s'il est à la fois autorisé **et** actif.
-**Preuve.** `show interfaces trunk` sur SW2 : « Vlans allowed on trunk » contient `10,20` mais « Vlans allowed and active in management domain » ne contient que `10`. `show interfaces status` : le port de PC-D est `inactive`.
+**Preuve.** `show interfaces trunk` sur SW2 : « Vlans allowed on trunk » contient `10,20` mais « Vlans allowed and active in management domain » ne contient que `10`. `show interfaces status` : le port de PC-4 est `inactive`.
 **Correction.**
 
 ```text

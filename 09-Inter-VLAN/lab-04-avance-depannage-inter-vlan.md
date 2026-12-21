@@ -14,11 +14,11 @@ Sur la maquette du lab 01 (router-on-a-stick), quatre pannes empêchent les VLAN
 
 ## Topologie
 
-Celle du [lab 01](lab-01-intermediaire-router-on-a-stick.md) : PC-A (VLAN 10), PC-C (VLAN 20), SW1, R1.
+Celle du [lab 01](lab-01-intermediaire-router-on-a-stick.md) : PC-1 (VLAN 10), PC-3 (VLAN 20), SW1, R1.
 
 ## Prérequis
 
-Le lab 01 fonctionne : PC-A pingue PC-C. Applique **une panne à la fois**, puis remets l'état d'origine.
+Le lab 01 fonctionne : PC-1 pingue PC-3. Applique **une panne à la fois**, puis remets l'état d'origine.
 
 ## Méthode
 
@@ -39,8 +39,8 @@ interface GigabitEthernet0/0.20
 end
 ```
 
-**Symptôme.** PC-A joint sa passerelle, PC-C ne joint plus la sienne.
-**À trouver :** le tag de la sous-interface comparé au VLAN réel de PC-C.
+**Symptôme.** PC-1 joint sa passerelle, PC-3 ne joint plus la sienne.
+**À trouver :** le tag de la sous-interface comparé au VLAN réel de PC-3.
 
 ## Panne 2
 
@@ -58,14 +58,14 @@ end
 
 ## Panne 3
 
-Sur PC-A :
+Sur PC-1 :
 
 ```text
-PC-A> ip 192.0.2.10/24 198.51.100.1
+PC-1> ip 192.0.2.10/24 198.51.100.1
 ```
 
-**Symptôme.** PC-A ne joint plus rien d'extérieur à son réseau. Le ping de sa propre passerelle `192.0.2.1` marche encore.
-**À trouver :** ce qui est faux dans `show ip` sur PC-A.
+**Symptôme.** PC-1 ne joint plus rien d'extérieur à son réseau. Le ping de sa propre passerelle `192.0.2.1` marche encore.
+**À trouver :** ce qui est faux dans `show ip` sur PC-1.
 
 ## Panne 4
 
@@ -78,7 +78,7 @@ interface Ethernet0/0
 end
 ```
 
-**Symptôme.** Même effet que la panne 1 : PC-C ne joint plus sa passerelle, alors que la sous-interface de R1 est correcte.
+**Symptôme.** Même effet que la panne 1 : PC-3 ne joint plus sa passerelle, alors que la sous-interface de R1 est correcte.
 **À trouver :** la commande sur SW1 qui montre la cause.
 
 ---
@@ -87,7 +87,7 @@ end
 
 ### Panne 1
 
-**Cause.** La sous-interface `Gi0/0.20` attend le tag 30, alors que PC-C est dans le VLAN 20 : R1 ignore les trames étiquetées 20.
+**Cause.** La sous-interface `Gi0/0.20` attend le tag 30, alors que PC-3 est dans le VLAN 20 : R1 ignore les trames étiquetées 20.
 **Preuve.** `show running-config interface GigabitEthernet0/0.20` affiche `dot1Q 30`.
 **Correction.**
 
@@ -113,9 +113,9 @@ end
 
 ### Panne 3
 
-**Cause.** La passerelle de PC-A est `198.51.100.1`, une adresse d'un autre réseau que le sien (`192.0.2.0/24`). PC-A ne peut pas l'atteindre pour lui confier le trafic extérieur.
-**Preuve.** `show ip` sur PC-A.
-**Correction.** `PC-A> ip 192.0.2.10/24 192.0.2.1`
+**Cause.** La passerelle de PC-1 est `198.51.100.1`, une adresse d'un autre réseau que le sien (`192.0.2.0/24`). PC-1 ne peut pas l'atteindre pour lui confier le trafic extérieur.
+**Preuve.** `show ip` sur PC-1.
+**Correction.** `PC-1> ip 192.0.2.10/24 192.0.2.1`
 
 ### Panne 4
 

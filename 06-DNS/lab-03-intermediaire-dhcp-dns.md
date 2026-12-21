@@ -15,11 +15,11 @@ R1 distribue les adresses **et** annonce son propre DNS : les PC reçoivent tout
 ## Topologie
 
 ```text
-PC-B ──(e0/2)── SW1 ──(e0/0)── (Gi0/0) R1
+PC-2 ──(e0/2)── SW1 ──(e0/0)── (Gi0/0) R1
                  (Gi0/1)
                     │
                  (e0/0)
-                   SW2 ──(e0/1)── PC-A
+                   SW2 ──(e0/1)── PC-1
                     └────(e0/2)── SRV
 ```
 
@@ -27,7 +27,7 @@ PC-B ──(e0/2)── SW1 ──(e0/0)── (Gi0/0) R1
 |---|---|---|
 | R1 | Gi0/0.10 | `192.0.2.1/24` (passerelle, DHCP et DNS) |
 | SRV | e0 | `192.0.2.10/24` (fixe) |
-| PC-A, PC-B | e0 | DHCP |
+| PC-1, PC-2 | e0 | DHCP |
 
 Pool distribué : `192.0.2.100` à `192.0.2.149`. Noms DNS : `srv.lab.test` et `www.lab.test` vers `192.0.2.10`.
 
@@ -53,7 +53,7 @@ interface range Ethernet0/0 - 1
  no shutdown
 exit
 interface Ethernet0/2
- description PC-B
+ description PC-2
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
@@ -120,25 +120,25 @@ end
 write memory
 ```
 
-### SRV, PC-A, PC-B
+### SRV, PC-1, PC-2
 
 ```text
 SRV> ip 192.0.2.10/24 192.0.2.1
 SRV> save
-PC-A> ip dhcp
-PC-B> ip dhcp
+PC-1> ip dhcp
+PC-2> ip dhcp
 ```
 
 ## Vérification
 
-1. `PC-A> show ip` : adresse `192.0.2.100` ou `.101`, passerelle `192.0.2.1`, DNS `192.0.2.1`, domaine `lab.test`.
-2. `PC-A> ping srv.lab.test -c 2` : le nom est résolu sans que tu aies configuré le DNS sur le PC.
-3. `PC-B> ping www.lab.test -c 2` : même adresse.
+1. `PC-1> show ip` : adresse `192.0.2.100` ou `.101`, passerelle `192.0.2.1`, DNS `192.0.2.1`, domaine `lab.test`.
+2. `PC-1> ping srv.lab.test -c 2` : le nom est résolu sans que tu aies configuré le DNS sur le PC.
+3. `PC-2> ping www.lab.test -c 2` : même adresse.
 4. Sur R1 : `show ip dhcp binding` : deux baux, aucun ne vaut `192.0.2.10`.
 
 ### Ajouter un nom
 
-Sur R1 : `ip host imprimante.lab.test 192.0.2.20`. Sur PC-A : `ping imprimante.lab.test -c 1` : le nom est résolu (l'adresse n'existe pas, donc pas de réponse au ping, mais la résolution réussit).
+Sur R1 : `ip host imprimante.lab.test 192.0.2.20`. Sur PC-1 : `ping imprimante.lab.test -c 1` : le nom est résolu (l'adresse n'existe pas, donc pas de réponse au ping, mais la résolution réussit).
 
 ## Si ça ne marche pas
 

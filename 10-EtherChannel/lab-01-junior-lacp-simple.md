@@ -16,14 +16,14 @@ Relier deux switches par deux câbles, constater que Spanning Tree en bloque un,
 
 ```text
                  ┌───(e0/0)────(e0/0)───┐
-PC-A ──(e0/2)── SW1                      SW2 ──(e0/2)── PC-B
+PC-1 ──(e0/2)── SW1                      SW2 ──(e0/2)── PC-2
                  └───(e0/1)────(e0/1)───┘
 ```
 
 | Équipement | Adresse | VLAN |
 |---|---|---|
-| PC-A | `192.0.2.10/24` | 10 |
-| PC-B | `192.0.2.11/24` | 10 |
+| PC-1 | `192.0.2.10/24` | 10 |
+| PC-2 | `192.0.2.11/24` | 10 |
 
 ## Prérequis
 
@@ -49,7 +49,7 @@ interface range Ethernet0/0 - 1
  no shutdown
 exit
 interface Ethernet0/2
- description PC-A
+ description PC-1
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
@@ -59,16 +59,16 @@ end
 
 #### SW2
 
-Même configuration, avec `hostname SW2` et `description PC-B` sur `e0/2`.
+Même configuration, avec `hostname SW2` et `description PC-2` sur `e0/2`.
 
 #### PC
 
 ```text
-PC-A> ip 192.0.2.10/24
-PC-B> ip 192.0.2.11/24
+PC-1> ip 192.0.2.10/24
+PC-2> ip 192.0.2.11/24
 ```
 
-Vérifie : `show spanning-tree vlan 10` sur le switch qui n'est **pas** racine. Un des deux ports est `Altn BLK` (bloqué) : un câble ne sert à rien. `PC-A> ping 192.0.2.11 -c 2` réussit.
+Vérifie : `show spanning-tree vlan 10` sur le switch qui n'est **pas** racine. Un des deux ports est `Altn BLK` (bloqué) : un câble ne sert à rien. `PC-1> ping 192.0.2.11 -c 2` réussit.
 
 ### Étape 2 — Avec LACP
 
@@ -98,8 +98,8 @@ Si ton image refuse `switchport trunk encapsulation dot1q`, ignore l'erreur et c
 1. Sur SW1 : `show etherchannel summary`. `Po1(SU)`, protocole `LACP`, et `e0/0(P)` `e0/1(P)`.
 2. Sur SW1 : `show interfaces trunk`. Le trunk s'appelle maintenant `Po1`, plus `e0/0` et `e0/1`.
 3. Sur le switch non racine : `show spanning-tree vlan 10`. Le port `Po1` est en `Root FWD` : plus aucun port bloqué.
-4. `PC-A> ping 192.0.2.11 -c 2` : succès.
-5. Sur SW1 : `interface Ethernet0/0` puis `shutdown`. Le ping de PC-A continue de répondre : le canal fonctionne sur un seul câble. `show etherchannel summary` montre `e0/0(D)`.
+4. `PC-1> ping 192.0.2.11 -c 2` : succès.
+5. Sur SW1 : `interface Ethernet0/0` puis `shutdown`. Le ping de PC-1 continue de répondre : le canal fonctionne sur un seul câble. `show etherchannel summary` montre `e0/0(D)`.
 6. Remets `no shutdown` sur `Gi0/0`.
 
 ## À retenir

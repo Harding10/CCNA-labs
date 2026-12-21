@@ -28,7 +28,7 @@ Sur R1 : `show access-lists LAN-A-VERS-B`. Chaque règle porte un numéro (`10`,
 
 ### 2. Insérer une règle en tête
 
-On veut interdire le ping de PC-B vers n'importe où, avant les autres règles :
+On veut interdire le ping de PC-2 vers n'importe où, avant les autres règles :
 
 ```text
 configure terminal
@@ -38,8 +38,8 @@ end
 ```
 
 1. `show access-lists LAN-A-VERS-B` : la règle `1` est en première position.
-2. `PC-B> ping 198.51.100.10 -c 2` : **échec**.
-3. `PC-A> ping 198.51.100.10 -c 2` : succès.
+2. `PC-2> ping 198.51.100.10 -c 2` : **échec**.
+3. `PC-1> ping 198.51.100.10 -c 2` : succès.
 
 ### 3. Supprimer une règle
 
@@ -50,7 +50,7 @@ ip access-list extended LAN-A-VERS-B
 end
 ```
 
-PC-B pingue de nouveau.
+PC-2 pingue de nouveau.
 
 ### 4. L'erreur d'ordre classique
 

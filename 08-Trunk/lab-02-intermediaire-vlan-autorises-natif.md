@@ -14,7 +14,7 @@ Limiter les VLAN qui passent sur un trunk, changer le VLAN natif, et observer ce
 
 ## Topologie
 
-Celle du [lab 01](lab-01-junior-trunk-802-1q.md) : SW1, SW2, PC-A et PC-B (VLAN 10), PC-C et PC-D (VLAN 20).
+Celle du [lab 01](lab-01-junior-trunk-802-1q.md) : SW1, SW2, PC-1 et PC-2 (VLAN 10), PC-3 et PC-4 (VLAN 20).
 
 ## Prérequis
 
@@ -57,13 +57,13 @@ write memory
 ### Partie 1 — VLAN natif
 
 1. Sur SW1 : `show interfaces trunk`. Le VLAN natif de `e0/0` est `99`.
-2. `PC-A> ping 192.0.2.11 -c 2` et `PC-C> ping 198.51.100.11 -c 2` : toujours des succès.
+2. `PC-1> ping 192.0.2.11 -c 2` et `PC-3> ping 198.51.100.11 -c 2` : toujours des succès.
 
 ### Partie 2 — Limiter les VLAN
 
 1. Sur SW1 : `interface Ethernet0/0` puis `switchport trunk allowed vlan remove 20`.
 2. `show interfaces trunk` : la liste des VLAN autorisés ne contient plus le 20.
-3. `PC-C> ping 198.51.100.11 -c 2` : **échec**. `PC-A> ping 192.0.2.11 -c 2` : succès, le VLAN 10 n'est pas touché.
+3. `PC-3> ping 198.51.100.11 -c 2` : **échec**. `PC-1> ping 192.0.2.11 -c 2` : succès, le VLAN 10 n'est pas touché.
 4. Remets le VLAN : `switchport trunk allowed vlan add 20`.
 
 ### Partie 3 — Désaccord de VLAN natif

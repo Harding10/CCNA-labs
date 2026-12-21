@@ -15,7 +15,7 @@ Configurer R1 pour répondre aux questions DNS, et vérifier que des PC trouvent
 ## Topologie
 
 ```text
-PC-A ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1
 SRV  ──(e0/2)──┘
 ```
 
@@ -23,7 +23,7 @@ SRV  ──(e0/2)──┘
 |---|---|---|
 | R1 | Gi0/0 | `192.0.2.1/24` (serveur DNS) |
 | SRV | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
-| PC-A | e0 | `192.0.2.20/24`, passerelle `192.0.2.1` |
+| PC-1 | e0 | `192.0.2.20/24`, passerelle `192.0.2.1` |
 
 Noms enregistrés : `srv.lab.test` et `www.lab.test` pointent tous deux vers `192.0.2.10`.
 
@@ -72,22 +72,22 @@ end
 write memory
 ```
 
-### SRV et PC-A
+### SRV et PC-1
 
 ```text
 SRV> ip 192.0.2.10/24 192.0.2.1
 SRV> save
-PC-A> ip 192.0.2.20/24 192.0.2.1
-PC-A> ip dns 192.0.2.1
-PC-A> save
+PC-1> ip 192.0.2.20/24 192.0.2.1
+PC-1> ip dns 192.0.2.1
+PC-1> save
 ```
 
 ## Vérification
 
-1. `PC-A> ping 192.0.2.10 -c 2` : le réseau fonctionne, avant même le DNS.
-2. `PC-A> ping srv.lab.test -c 2` : le PC affiche l'adresse résolue (`192.0.2.10`), puis les réponses.
-3. `PC-A> ping www.lab.test -c 2` : même adresse, un autre nom.
-4. `PC-A> ping absent.lab.test -c 2` : la résolution échoue (nom inconnu de R1).
+1. `PC-1> ping 192.0.2.10 -c 2` : le réseau fonctionne, avant même le DNS.
+2. `PC-1> ping srv.lab.test -c 2` : le PC affiche l'adresse résolue (`192.0.2.10`), puis les réponses.
+3. `PC-1> ping www.lab.test -c 2` : même adresse, un autre nom.
+4. `PC-1> ping absent.lab.test -c 2` : la résolution échoue (nom inconnu de R1).
 5. Sur R1 : `show hosts` liste les noms configurés.
 6. Sur R1 : `show running-config | include ip dns` affiche `ip dns server`.
 
@@ -95,7 +95,7 @@ PC-A> save
 
 | Symptôme | À vérifier |
 |---|---|
-| Le ping par adresse marche, pas par nom | `show ip` sur PC-A : le DNS est-il `192.0.2.1` ? `ip dns server` est-il dans la configuration de R1 ? |
+| Le ping par adresse marche, pas par nom | `show ip` sur PC-1 : le DNS est-il `192.0.2.1` ? `ip dns server` est-il dans la configuration de R1 ? |
 | Un nom donne la mauvaise adresse | `show hosts` sur R1. |
 
 **Suite : [lab 02](lab-02-junior-routeur-client-dns.md).**

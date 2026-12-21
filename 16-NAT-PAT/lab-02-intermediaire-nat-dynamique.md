@@ -14,7 +14,7 @@ Traduire automatiquement les PC privés avec une adresse prise dans un pool d'ad
 
 ## Topologie
 
-La maquette commune du [README](README.md) : PC-A, PC-B, PC-C, SW1, R1, R2, SRV.
+La maquette commune du [README](README.md) : PC-1, PC-2, PC-3, SW1, R1, R2, SRV.
 
 Le pool contient **deux** adresses publiques : `203.0.113.20` et `203.0.113.21`. Il y a trois PC.
 
@@ -88,19 +88,19 @@ write memory
 ### PC et serveur
 
 ```text
-PC-A> ip 10.0.10.10/24 10.0.10.1
-PC-B> ip 10.0.10.11/24 10.0.10.1
-PC-C> ip 10.0.10.12/24 10.0.10.1
+PC-1> ip 10.0.10.10/24 10.0.10.1
+PC-2> ip 10.0.10.11/24 10.0.10.1
+PC-3> ip 10.0.10.12/24 10.0.10.1
 SRV> ip 198.51.100.10/24 198.51.100.1
 ```
 
 ## Vérification
 
-1. `PC-A> ping 198.51.100.10 -c 2` : succès. Sur R1 : `show ip nat translations` : `10.0.10.10` est traduit en `203.0.113.20`.
-2. `PC-B> ping 198.51.100.10 -c 2` : succès. `10.0.10.11` reçoit `203.0.113.21`.
-3. `PC-C> ping 198.51.100.10 -c 2` : **échec**. Le pool est vide : deux adresses, déjà prises par PC-A et PC-B.
+1. `PC-1> ping 198.51.100.10 -c 2` : succès. Sur R1 : `show ip nat translations` : `10.0.10.10` est traduit en `203.0.113.20`.
+2. `PC-2> ping 198.51.100.10 -c 2` : succès. `10.0.10.11` reçoit `203.0.113.21`.
+3. `PC-3> ping 198.51.100.10 -c 2` : **échec**. Le pool est vide : deux adresses, déjà prises par PC-1 et PC-2.
 4. Sur R1 : `show ip nat statistics`. `Misses` augmente : des paquets n'ont trouvé aucune traduction. La ligne du pool indique `allocated 2` et `misses` pour les demandes refusées.
-5. Libère le pool : `clear ip nat translation *`. Refais `PC-C> ping 198.51.100.10 -c 2` : succès, il prend la première adresse libre.
+5. Libère le pool : `clear ip nat translation *`. Refais `PC-3> ping 198.51.100.10 -c 2` : succès, il prend la première adresse libre.
 
 ## À retenir
 

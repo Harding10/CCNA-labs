@@ -18,15 +18,15 @@ La maquette commune du [README](README.md).
 
 ## Prérequis
 
-[Lab 01](lab-01-intermediaire-hsrp.md). Reprends la configuration complète du lab 01 pour SW1, R1, R2, R3 et PC-A.
+[Lab 01](lab-01-intermediaire-hsrp.md). Reprends la configuration complète du lab 01 pour SW1, R1, R2, R3 et PC-1.
 
 ## Partie 1 — Panne du routeur actif
 
-1. Lance `PC-A> ping 203.0.113.1 -t`.
+1. Lance `PC-1> ping 203.0.113.1 -t`.
 2. Sur R1 : `interface GigabitEthernet0/0` puis `shutdown` (le LAN de R1 tombe).
 3. Quelques pings se perdent (un à trois), puis les réponses reviennent.
 4. Sur R2 : `show standby brief` : R2 est maintenant `Active`.
-5. `PC-A> trace 203.0.113.1` : le premier saut est `192.0.2.3` (R2). Le PC n'a rien changé.
+5. `PC-1> trace 203.0.113.1` : le premier saut est `192.0.2.3` (R2). Le PC n'a rien changé.
 6. Sur R1 : `no shutdown`. R1 a la priorité 110 et `preempt` : il reprend le rôle actif après quelques secondes. `show standby brief` le confirme.
 
 ## Partie 2 — Panne côté sortie : suivre une interface
@@ -34,7 +34,7 @@ La maquette commune du [README](README.md).
 Un défaut : si seul le lien **R1–R3** tombe, R1 reste `Active` (son LAN fonctionne) mais n'a plus de chemin vers Internet.
 
 1. Sur R1 : `interface GigabitEthernet0/1` puis `shutdown`.
-2. Sur R1 : `show standby brief` : R1 est **toujours Active**. Pourtant, `PC-A> ping 203.0.113.1` fonctionne encore, parce que R1 retrouve le chemin par OSPF via R2 sur le LAN : le trafic prend un détour.
+2. Sur R1 : `show standby brief` : R1 est **toujours Active**. Pourtant, `PC-1> ping 203.0.113.1` fonctionne encore, parce que R1 retrouve le chemin par OSPF via R2 sur le LAN : le trafic prend un détour.
 3. Remets `no shutdown`.
 
 Pour que la bascule suive l'état du lien vers l'extérieur, configure le suivi sur **R1** :
@@ -55,7 +55,7 @@ Si `Gi0/1` tombe, la priorité de R1 baisse de 20 : `110 - 20 = 90`, soit moins 
 1. Sur R1 : `show standby brief` : priorité `110`, `Active`. `show track 1` : `Up`.
 2. Sur R1 : `interface GigabitEthernet0/1` puis `shutdown`.
 3. Sur R1 : `show standby brief` : la priorité est maintenant `90`, et R1 est passé en `Standby`. R2 est `Active`.
-4. `PC-A> ping 203.0.113.1 -c 3` : succès, via R2 directement.
+4. `PC-1> ping 203.0.113.1 -c 3` : succès, via R2 directement.
 5. Remets `no shutdown` sur `Gi0/1` : R1 revient à `110` et reprend le rôle actif.
 
 ## À retenir

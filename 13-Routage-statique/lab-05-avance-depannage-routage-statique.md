@@ -14,15 +14,15 @@ Sur la maquette du lab 02, quatre pannes de routage statique sont introduites un
 
 ## Topologie
 
-La maquette du [lab 02](lab-02-junior-routes-statiques-3-routeurs.md) : PC-A, R1, R2, R3, avec PC-C (`203.0.113.10`) et PC-D (`203.0.113.200`) sur le LAN C.
+La maquette du [lab 02](lab-02-junior-routes-statiques-3-routeurs.md) : PC-1, R1, R2, R3, avec PC-3 (`203.0.113.10`) et PC-4 (`203.0.113.200`) sur le LAN C.
 
 ## Prérequis
 
-Le lab 02 fonctionne : PC-A pingue PC-C et PC-D. Applique **une panne à la fois**, puis remets l'état d'origine.
+Le lab 02 fonctionne : PC-1 pingue PC-3 et PC-4. Applique **une panne à la fois**, puis remets l'état d'origine.
 
 ## Méthode
 
-1. `trace` depuis PC-A vers la destination : où ça s'arrête ?
+1. `trace` depuis PC-1 vers la destination : où ça s'arrête ?
 2. `show ip route <destination>` sur le dernier routeur vu : quelle route le routeur choisit-il vraiment ?
 3. Compare `show running-config | include ip route` et `show ip route static` : une route écrite mais absente de la table est un indice.
 
@@ -39,7 +39,7 @@ ip route 203.0.113.0 255.255.255.0 10.0.12.5
 end
 ```
 
-**Symptôme.** PC-A n'atteint plus le LAN C. `trace` ne dépasse pas `192.0.2.1`.
+**Symptôme.** PC-1 n'atteint plus le LAN C. `trace` ne dépasse pas `192.0.2.1`.
 **À trouver :** pourquoi `show ip route static` sur R1 n'affiche plus cette route alors qu'elle est dans la configuration.
 
 ## Panne 2
@@ -52,7 +52,7 @@ no ip route 192.0.2.0 255.255.255.0 10.0.23.1
 end
 ```
 
-**Symptôme.** PC-A n'atteint plus PC-C. `trace` affiche `192.0.2.1`, `10.0.12.2`, `10.0.23.2`, puis des `*`.
+**Symptôme.** PC-1 n'atteint plus PC-3. `trace` affiche `192.0.2.1`, `10.0.12.2`, `10.0.23.2`, puis des `*`.
 **À trouver :** quel routeur reçoit les paquets mais ne peut pas répondre.
 
 ## Panne 3
@@ -66,7 +66,7 @@ ip route 203.0.113.0 255.255.255.128 10.0.12.2
 end
 ```
 
-**Symptôme.** PC-A joint PC-C (`203.0.113.10`) mais pas PC-D (`203.0.113.200`).
+**Symptôme.** PC-1 joint PC-3 (`203.0.113.10`) mais pas PC-4 (`203.0.113.200`).
 **À trouver :** quelles adresses la route couvre-t-elle, et laquelle manque ?
 
 ## Panne 4
@@ -79,7 +79,7 @@ ip route 203.0.113.0 255.255.255.128 Null0
 end
 ```
 
-**Symptôme.** PC-A joint PC-D (`203.0.113.200`) mais pas PC-C (`203.0.113.10`). `trace` vers PC-C s'arrête sur R2.
+**Symptôme.** PC-1 joint PC-4 (`203.0.113.200`) mais pas PC-3 (`203.0.113.10`). `trace` vers PC-3 s'arrête sur R2.
 **À trouver :** la commande qui montre quelle route R2 applique réellement à `203.0.113.10`.
 
 ---
@@ -101,7 +101,7 @@ end
 
 ### Panne 2
 
-**Cause.** Les paquets de PC-A arrivent jusqu'à R3 et PC-C répond, mais R3 n'a plus de route vers `192.0.2.0/24` : sa réponse est perdue.
+**Cause.** Les paquets de PC-1 arrivent jusqu'à R3 et PC-3 répond, mais R3 n'a plus de route vers `192.0.2.0/24` : sa réponse est perdue.
 **Preuve.** `show ip route 192.0.2.10` sur R3 : `% Network not in table`.
 **Correction.**
 
@@ -113,7 +113,7 @@ end
 
 ### Panne 3
 
-**Cause.** La route a un masque `/25` : elle ne couvre que `203.0.113.0` à `203.0.113.127`. PC-D, en `.200`, est en dehors.
+**Cause.** La route a un masque `/25` : elle ne couvre que `203.0.113.0` à `203.0.113.127`. PC-4, en `.200`, est en dehors.
 **Preuve.** `show ip route 203.0.113.200` sur R1 : `% Network not in table`. `show ip route 203.0.113.10` donne la route.
 **Correction.**
 

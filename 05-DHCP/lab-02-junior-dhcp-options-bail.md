@@ -17,14 +17,14 @@ Faire annoncer par R1 un serveur DNS et un nom de domaine, régler la durée de 
 Identique au lab 01.
 
 ```text
-PC-A ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1
-PC-B ──(e0/2)──┘
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1
+PC-2 ──(e0/2)──┘
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
 | R1 | Gi0/0 | `192.0.2.1/24` (fixe) |
-| PC-A, PC-B | e0 | DHCP |
+| PC-1, PC-2 | e0 | DHCP |
 
 Le serveur DNS annoncé, `192.0.2.53`, n'existe pas dans ce lab : on vérifie seulement que le client reçoit l'option. Le DNS sera construit dans un autre dossier.
 
@@ -84,7 +84,7 @@ write memory
 
 ## Vérification
 
-1. Sur PC-A : `ip dhcp -x` puis `ip dhcp`, puis `show ip`. Tu dois lire le DNS `192.0.2.53`, le domaine `lab.test` et une durée de bail proche de 3600 secondes.
+1. Sur PC-1 : `ip dhcp -x` puis `ip dhcp`, puis `show ip`. Tu dois lire le DNS `192.0.2.53`, le domaine `lab.test` et une durée de bail proche de 3600 secondes.
 2. Sur R1 : `show running-config | section ip dhcp pool`. Les options apparaissent dans le pool.
 
 ### Changer la durée de bail
@@ -98,11 +98,11 @@ ip dhcp pool BUREAU
 end
 ```
 
-Sur PC-A : `ip dhcp -x` puis `ip dhcp` puis `show ip`. La durée tombe à environ 1800 secondes. Un bail déjà distribué garde son ancienne durée : il faut le libérer pour voir le changement.
+Sur PC-1 : `ip dhcp -x` puis `ip dhcp` puis `show ip`. La durée tombe à environ 1800 secondes. Un bail déjà distribué garde son ancienne durée : il faut le libérer pour voir le changement.
 
 ### Libérer un bail
 
-Sur PC-A : `ip dhcp -x`. Sur R1 : `show ip dhcp binding`. L'entrée de PC-A a disparu.
+Sur PC-1 : `ip dhcp -x`. Sur R1 : `show ip dhcp binding`. L'entrée de PC-1 a disparu.
 Pour retirer un bail à la main côté serveur : `clear ip dhcp binding 192.0.2.101`.
 
 ## Si ça ne marche pas

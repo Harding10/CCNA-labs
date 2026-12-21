@@ -20,11 +20,11 @@ La maquette du [lab Ping 05](../01-Ping-ICMP/lab-05-avance-depannage-connectivit
 
 ### 1. Rassembler les faits (lecture seule)
 
-Depuis PC-A et les routeurs, relève :
+Depuis PC-1 et les routeurs, relève :
 
 ```text
-PC-A> ping 203.0.113.10 -c 3
-PC-A> trace 203.0.113.10
+PC-1> ping 203.0.113.10 -c 3
+PC-1> trace 203.0.113.10
 R1# show ip route
 R2# show ip route
 R3# show ip interface brief
@@ -38,12 +38,12 @@ Un bon prompt donne le **contexte**, le **symptôme**, les **faits** et le **for
 
 ```text
 Contexte : maquette de laboratoire, trois routeurs Cisco IOSv en chaîne
-(R1 - R2 - R3), PC-A côté R1, PC-C côté R3, routes statiques.
+(R1 - R2 - R3), PC-1 côté R1, PC-3 côté R3, routes statiques.
 
-Symptôme : le ping de PC-A vers 203.0.113.10 échoue.
+Symptôme : le ping de PC-1 vers 203.0.113.10 échoue.
 
 Ce que j'ai déjà observé :
-- trace depuis PC-A : 192.0.2.1, 10.0.12.2, 10.0.23.2, puis des étoiles.
+- trace depuis PC-1 : 192.0.2.1, 10.0.12.2, 10.0.23.2, puis des étoiles.
 - [colle ici les sorties de show ip route, nettoyées]
 
 Ce que je te demande : propose les causes possibles, de la plus probable
@@ -82,7 +82,7 @@ Relis la commande proposée, **compare avec ce que tu sais** (`ip route 192.0.2.
 
 ### 5. Prouver
 
-Rejoue `ping` et `trace` depuis PC-A. Le problème est réparé **quand les tests le montrent**, pas quand l'IA l'affirme.
+Rejoue `ping` et `trace` depuis PC-1. Le problème est réparé **quand les tests le montrent**, pas quand l'IA l'affirme.
 
 ## Ce qu'il faut savoir repérer
 

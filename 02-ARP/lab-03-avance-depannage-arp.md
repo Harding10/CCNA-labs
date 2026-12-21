@@ -18,7 +18,7 @@ Celle du [lab 02](lab-02-intermediaire-arp-passerelle.md).
 
 ## Prérequis
 
-Le lab 02 est terminé et fonctionne : PC-A pingue PC-B. Applique **une panne à la fois**, puis remets l'état d'origine.
+Le lab 02 est terminé et fonctionne : PC-1 pingue PC-2. Applique **une panne à la fois**, puis remets l'état d'origine.
 
 ---
 
@@ -33,7 +33,7 @@ interface Ethernet0/1
 end
 ```
 
-**Symptôme.** PC-A n'arrive plus à joindre sa passerelle. Sur R1, `ping 192.0.2.10` échoue.
+**Symptôme.** PC-1 n'arrive plus à joindre sa passerelle. Sur R1, `ping 192.0.2.10` échoue.
 **À trouver :** ce que `show ip arp` sur R1 affiche pour `192.0.2.10`, et la commande qui montre la cause sur le switch.
 
 ## Panne 2
@@ -46,19 +46,19 @@ arp 198.51.100.10 0000.dead.beef arpa
 end
 ```
 
-**Symptôme.** PC-A n'arrive plus à joindre PC-B, alors que PC-B pingue sa passerelle sans problème.
-**À trouver :** pourquoi R1 n'arrive plus à envoyer de trames à PC-B.
+**Symptôme.** PC-1 n'arrive plus à joindre PC-2, alors que PC-2 pingue sa passerelle sans problème.
+**À trouver :** pourquoi R1 n'arrive plus à envoyer de trames à PC-2.
 
 ## Panne 3
 
-Sur PC-A :
+Sur PC-1 :
 
 ```text
-PC-A> ip 192.0.2.10/1 192.0.2.1
+PC-1> ip 192.0.2.10/1 192.0.2.1
 ```
 
-**Symptôme.** Le ping de PC-A vers PC-B **fonctionne**, et pourtant la configuration est fausse.
-**À trouver :** la ligne de `arp` sur PC-A qui trahit l'erreur, et le mécanisme de R1 qui masque la panne. Pour le prouver, désactive-le : sur R1, `interface GigabitEthernet0/0` puis `no ip proxy-arp`, et reteste.
+**Symptôme.** Le ping de PC-1 vers PC-2 **fonctionne**, et pourtant la configuration est fausse.
+**À trouver :** la ligne de `arp` sur PC-1 qui trahit l'erreur, et le mécanisme de R1 qui masque la panne. Pour le prouver, désactive-le : sur R1, `interface GigabitEthernet0/0` puis `no ip proxy-arp`, et reteste.
 
 ---
 
@@ -66,7 +66,7 @@ PC-A> ip 192.0.2.10/1 192.0.2.1
 
 ### Panne 1
 
-**Cause.** Le port de PC-A est dans le VLAN 99, R1 est dans le VLAN 1. Les deux ne partagent plus de domaine de diffusion : la requête ARP de R1 n'atteint jamais PC-A.
+**Cause.** Le port de PC-1 est dans le VLAN 99, R1 est dans le VLAN 1. Les deux ne partagent plus de domaine de diffusion : la requête ARP de R1 n'atteint jamais PC-1.
 **Preuve.** Sur R1, `show ip arp` montre `192.0.2.10` en `Incomplete`. Sur SW-A, `show vlan brief` place `e0/1` dans le VLAN 99.
 **Correction.**
 
@@ -94,10 +94,10 @@ clear ip arp
 
 ### Panne 3
 
-**Cause.** Avec le masque `/1`, PC-A croit que `198.51.100.10` est dans son propre réseau. Il envoie donc la demande ARP directement. R1 répond à sa place grâce au **proxy ARP**, activé par défaut sur un routeur Cisco, ce qui fait marcher le ping.
-**Preuve.** `arp` sur PC-A montre `198.51.100.10` associé à la MAC de R1 (celle de `192.0.2.1`), pas à celle de PC-B. Après `no ip proxy-arp`, le ping échoue.
+**Cause.** Avec le masque `/1`, PC-1 croit que `198.51.100.10` est dans son propre réseau. Il envoie donc la demande ARP directement. R1 répond à sa place grâce au **proxy ARP**, activé par défaut sur un routeur Cisco, ce qui fait marcher le ping.
+**Preuve.** `arp` sur PC-1 montre `198.51.100.10` associé à la MAC de R1 (celle de `192.0.2.1`), pas à celle de PC-2. Après `no ip proxy-arp`, le ping échoue.
 **Correction.** Remets le bon masque : `ip 192.0.2.10/24 192.0.2.1`, et sur R1 `ip proxy-arp` sur `GigabitEthernet0/0` si tu l'avais désactivé.
 
 ## Retour à l'état de départ
 
-Vérifie que PC-A pingue PC-B et que `show ip arp` sur R1 ne contient que des entrées dynamiques.
+Vérifie que PC-1 pingue PC-2 et que `show ip arp` sur R1 ne contient que des entrées dynamiques.

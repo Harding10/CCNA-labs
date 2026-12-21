@@ -10,7 +10,7 @@
 
 ## Objectif
 
-Bloquer un seul PC (PC-B) pour qu'il n'atteigne plus le réseau des serveurs, sans toucher aux autres. Une ACL standard filtre uniquement sur l'adresse **source**, donc on la place près de la **destination**.
+Bloquer un seul PC (PC-2) pour qu'il n'atteigne plus le réseau des serveurs, sans toucher aux autres. Une ACL standard filtre uniquement sur l'adresse **source**, donc on la place près de la **destination**.
 
 ## Topologie
 
@@ -70,7 +70,7 @@ interface GigabitEthernet0/1
  ip address 198.51.100.1 255.255.255.0
  no shutdown
 exit
-access-list 10 remark BLOQUER-PC-B
+access-list 10 remark BLOQUER-PC-2
 access-list 10 deny host 192.0.2.11
 access-list 10 permit any
 interface GigabitEthernet0/1
@@ -116,16 +116,16 @@ write memory
 ### PC et serveur
 
 ```text
-PC-A> ip 192.0.2.10/24 192.0.2.1
-PC-B> ip 192.0.2.11/24 192.0.2.1
+PC-1> ip 192.0.2.10/24 192.0.2.1
+PC-2> ip 192.0.2.11/24 192.0.2.1
 SRV> ip 198.51.100.10/24 198.51.100.1
 ```
 
 ## Vérification
 
-1. `PC-A> ping 198.51.100.10 -c 2` : succès.
-2. `PC-B> ping 198.51.100.10 -c 2` : **échec**. VPCS affiche un message du type « administratively filtered » : R1 refuse le paquet à la sortie vers LAN B.
-3. `PC-B> ping 192.0.2.1 -c 2` : succès. L'ACL n'est pas sur l'interface de LAN A : PC-B joint toujours son routeur.
+1. `PC-1> ping 198.51.100.10 -c 2` : succès.
+2. `PC-2> ping 198.51.100.10 -c 2` : **échec**. VPCS affiche un message du type « administratively filtered » : R1 refuse le paquet à la sortie vers LAN B.
+3. `PC-2> ping 192.0.2.1 -c 2` : succès. L'ACL n'est pas sur l'interface de LAN A : PC-2 joint toujours son routeur.
 4. Sur R2 : `ping 198.51.100.10` : succès.
 5. Sur R1 : `show access-lists`. Chaque ligne a un compteur : `deny host 192.0.2.11 (… matches)` et `permit any (… matches)`.
 6. Sur R1 : `show ip interface GigabitEthernet0/1 | include access list`. `Outgoing access list is 10`.
@@ -139,7 +139,7 @@ SRV> ip 198.51.100.10/24 198.51.100.1
 
 | Symptôme | À vérifier |
 |---|---|
-| PC-B passe encore | L'ACL est-elle appliquée : `show ip interface Gi0/1` ? Dans le bon sens (`out`) ? |
+| PC-2 passe encore | L'ACL est-elle appliquée : `show ip interface Gi0/1` ? Dans le bon sens (`out`) ? |
 | Plus personne ne passe | Le `permit any` est-il présent ? |
 
 **Suite : [lab 02](lab-02-intermediaire-acl-etendue.md).**

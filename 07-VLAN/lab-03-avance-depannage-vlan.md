@@ -14,11 +14,11 @@ Sur la maquette du lab 01, trois pannes sont introduites une par une. Pour chacu
 
 ## Topologie
 
-Celle du [lab 01](lab-01-junior-creer-vlan.md) : SW1 et quatre PC, `192.0.2.10` à `.13`, VLAN 10 pour PC-A et PC-B, VLAN 20 pour PC-C et PC-D.
+Celle du [lab 01](lab-01-junior-creer-vlan.md) : SW1 et quatre PC, `192.0.2.10` à `.13`, VLAN 10 pour PC-1 et PC-2, VLAN 20 pour PC-3 et PC-4.
 
 ## Prérequis
 
-Le lab 01 fonctionne : PC-A pingue PC-B, PC-C pingue PC-D. Applique **une panne à la fois**, puis remets l'état d'origine.
+Le lab 01 fonctionne : PC-1 pingue PC-2, PC-3 pingue PC-4. Applique **une panne à la fois**, puis remets l'état d'origine.
 
 ## Méthode
 
@@ -40,8 +40,8 @@ interface Ethernet0/2
 end
 ```
 
-**Symptôme.** PC-A ne pingue plus PC-B. En revanche, PC-B pingue PC-C.
-**À trouver :** pourquoi PC-B joint PC-C mais plus PC-A, avec une seule commande sur SW1.
+**Symptôme.** PC-1 ne pingue plus PC-2. En revanche, PC-2 pingue PC-3.
+**À trouver :** pourquoi PC-2 joint PC-3 mais plus PC-1, avec une seule commande sur SW1.
 
 ## Panne 2
 
@@ -53,18 +53,18 @@ no vlan 20
 end
 ```
 
-**Symptôme.** PC-C ne pingue plus PC-D. PC-A et PC-B fonctionnent toujours.
+**Symptôme.** PC-3 ne pingue plus PC-4. PC-1 et PC-2 fonctionnent toujours.
 **À trouver :** l'état des ports `e0/3` et `e0/4` dans `show interfaces status`, et ce qui a changé dans `show vlan brief`.
 
 ## Panne 3
 
-Sur PC-D :
+Sur PC-4 :
 
 ```text
-PC-D> ip 192.0.3.13/24
+PC-4> ip 192.0.3.13/24
 ```
 
-**Symptôme.** PC-D ne joint plus PC-C, alors que les deux sont dans le VLAN 20 et que les ports sont `connected`.
+**Symptôme.** PC-4 ne joint plus PC-3, alors que les deux sont dans le VLAN 20 et que les ports sont `connected`.
 **À trouver :** ce qui, dans la configuration du PC et pas du switch, est faux.
 
 ---
@@ -73,7 +73,7 @@ PC-D> ip 192.0.3.13/24
 
 ### Panne 1
 
-**Cause.** Le port `e0/2` de PC-B est passé dans le VLAN 20. PC-B se retrouve avec PC-C et PC-D, et sa demande ARP vers PC-A n'atteint plus le VLAN 10.
+**Cause.** Le port `e0/2` de PC-2 est passé dans le VLAN 20. PC-2 se retrouve avec PC-3 et PC-4, et sa demande ARP vers PC-1 n'atteint plus le VLAN 10.
 **Preuve.** `show vlan brief` place `e0/2` dans le VLAN 20.
 **Correction.**
 
@@ -101,9 +101,9 @@ Les ports redeviennent `connected` d'eux-mêmes.
 
 ### Panne 3
 
-**Cause.** PC-D est configuré en `192.0.3.13/24`, un autre réseau que PC-C (`192.0.2.12/24`). Sans passerelle, il ne peut pas envoyer de trafic hors de son réseau.
-**Preuve.** `show ip` sur PC-D : adresse en `192.0.3.x`.
-**Correction.** `PC-D> ip 192.0.2.13/24`
+**Cause.** PC-4 est configuré en `192.0.3.13/24`, un autre réseau que PC-3 (`192.0.2.12/24`). Sans passerelle, il ne peut pas envoyer de trafic hors de son réseau.
+**Preuve.** `show ip` sur PC-4 : adresse en `192.0.3.x`.
+**Correction.** `PC-4> ip 192.0.2.13/24`
 
 ## À retenir
 

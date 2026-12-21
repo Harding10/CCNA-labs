@@ -15,10 +15,10 @@ Relier deux LAN séparés par trois routeurs avec des routes statiques, comprend
 ## Topologie
 
 ```text
-PC-A ─(e0/1) SW-A (e0/0)─(Gi0/0) R1 (Gi0/1)─(Gi0/0) R2 (Gi0/1)─(Gi0/0) R3 (Gi0/1)─(e0/0) SW-C ─(e0/1) PC-C
+PC-1 ─(e0/1) SW-A (e0/0)─(Gi0/0) R1 (Gi0/1)─(Gi0/0) R2 (Gi0/1)─(Gi0/0) R3 (Gi0/1)─(e0/0) SW-C ─(e0/1) PC-3
 ```
 
-Le détail des adresses est dans le [README](README.md). PC-D (`203.0.113.200`) se branche sur `SW-C e0/2` ; il sert au lab 05.
+Le détail des adresses est dans le [README](README.md). PC-4 (`203.0.113.200`) se branche sur `SW-C e0/2` ; il sert au lab 05.
 
 ## Prérequis
 
@@ -113,17 +113,17 @@ write memory
 ### PC
 
 ```text
-PC-A> ip 192.0.2.10/24 192.0.2.1
-PC-C> ip 203.0.113.10/24 203.0.113.1
-PC-D> ip 203.0.113.200/24 203.0.113.1
+PC-1> ip 192.0.2.10/24 192.0.2.1
+PC-3> ip 203.0.113.10/24 203.0.113.1
+PC-4> ip 203.0.113.200/24 203.0.113.1
 ```
 
 ## Vérification
 
 1. `show ip route static` sur chaque routeur : les routes écrites ci-dessus, avec `[1/0]`.
-2. `PC-A> ping 203.0.113.10 -c 3` et `PC-A> ping 203.0.113.200 -c 3` : succès.
-3. `PC-C> ping 192.0.2.10 -c 3` : succès dans l'autre sens.
-4. `PC-A> trace 203.0.113.10` : quatre sauts, `192.0.2.1`, `10.0.12.2`, `10.0.23.2`, puis `203.0.113.10`.
+2. `PC-1> ping 203.0.113.10 -c 3` et `PC-1> ping 203.0.113.200 -c 3` : succès.
+3. `PC-3> ping 192.0.2.10 -c 3` : succès dans l'autre sens.
+4. `PC-1> trace 203.0.113.10` : quatre sauts, `192.0.2.1`, `10.0.12.2`, `10.0.23.2`, puis `203.0.113.10`.
 
 **Règle :** chaque routeur doit connaître **tous** les réseaux de la maquette, y compris les liaisons entre routeurs : à l'aller **et** au retour.
 
@@ -139,7 +139,7 @@ end
 ```
 
 1. `show ip route 203.0.113.10` : la route apparaît comme `directly connected, GigabitEthernet0/1`.
-2. `PC-A> ping 203.0.113.10 -c 3` : **fonctionne**. R1 envoie une demande ARP **pour la destination finale** sur le lien, et R2 y répond à la place de PC-C grâce au proxy ARP.
+2. `PC-1> ping 203.0.113.10 -c 3` : **fonctionne**. R1 envoie une demande ARP **pour la destination finale** sur le lien, et R2 y répond à la place de PC-3 grâce au proxy ARP.
 3. Sur R2 : `interface GigabitEthernet0/0` puis `no ip proxy-arp`. Sur R1 : `clear arp-cache`. Retente le ping : **échec**. Personne ne répond à l'ARP.
 4. Corrige avec une route qui indique les deux :
 

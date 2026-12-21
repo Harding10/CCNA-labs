@@ -86,9 +86,9 @@ ip nat inside source list 1 interface GigabitEthernet0/1
 end
 ```
 
-Puis : `clear ip nat translation *`, `PC-A> ping 198.51.100.10`, **puis** `PC-B> ping 198.51.100.10`.
+Puis : `clear ip nat translation *`, `PC-1> ping 198.51.100.10`, **puis** `PC-2> ping 198.51.100.10`.
 
-**Symptôme.** PC-A sort, PC-B ne sort pas, tant que la traduction de PC-A existe.
+**Symptôme.** PC-1 sort, PC-2 ne sort pas, tant que la traduction de PC-1 existe.
 **À trouver :** ce qui manque sur la commande de traduction.
 
 ---
@@ -140,8 +140,8 @@ end
 
 ### Panne 4
 
-**Cause.** Sans `overload`, la traduction associe **une** adresse privée à l'adresse publique de l'interface. Quand PC-A l'occupe, PC-B ne peut pas être traduit.
-**Preuve.** `show ip nat translations` : une seule entrée pour PC-A. `show running-config | include ip nat inside source` : pas de `overload`.
+**Cause.** Sans `overload`, la traduction associe **une** adresse privée à l'adresse publique de l'interface. Quand PC-1 l'occupe, PC-2 ne peut pas être traduit.
+**Preuve.** `show ip nat translations` : une seule entrée pour PC-1. `show running-config | include ip nat inside source` : pas de `overload`.
 **Correction.**
 
 ```text

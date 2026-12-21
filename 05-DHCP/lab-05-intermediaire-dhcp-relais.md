@@ -15,8 +15,8 @@ Le serveur DHCP n'est plus sur le même réseau que les clients : il est sur R2.
 ## Topologie
 
 ```text
-PC-A ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1 (Gi0/1) ──── (Gi0/0) R2
-PC-B ──(e0/2)──┘                                        serveur DHCP
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1 (Gi0/1) ──── (Gi0/0) R2
+PC-2 ──(e0/2)──┘                                        serveur DHCP
 ```
 
 | Équipement | Interface | Adresse |
@@ -24,7 +24,7 @@ PC-B ──(e0/2)──┘                                        serveur DHCP
 | R1 | Gi0/0 | `192.0.2.1/24` (côté clients, relais) |
 | R1 | Gi0/1 | `203.0.113.1/24` |
 | R2 | Gi0/0 | `203.0.113.10/24` (serveur DHCP) |
-| PC-A, PC-B | e0 | DHCP |
+| PC-1, PC-2 | e0 | DHCP |
 
 R2 distribue `192.0.2.100` à `192.0.2.149`.
 
@@ -104,7 +104,7 @@ write memory
 
 La route par défaut sert à R2 pour renvoyer la réponse vers `192.0.2.1`, l'adresse de R1 côté clients.
 
-### PC-A et PC-B
+### PC-1 et PC-2
 
 ```text
 ip dhcp
@@ -113,8 +113,8 @@ ip dhcp
 ## Vérification
 
 1. Sur R1 : `ping 203.0.113.10` répond.
-2. Sur PC-A : `ip dhcp -d` puis `show ip`. Adresse `192.0.2.100/24`, passerelle `192.0.2.1`.
-3. Sur PC-B : `ip dhcp` puis `show ip`. Adresse `192.0.2.101/24`.
+2. Sur PC-1 : `ip dhcp -d` puis `show ip`. Adresse `192.0.2.100/24`, passerelle `192.0.2.1`.
+3. Sur PC-2 : `ip dhcp` puis `show ip`. Adresse `192.0.2.101/24`.
 4. Sur **R2** : `show ip dhcp binding` : deux baux.
 5. Sur **R1** : `show ip dhcp binding` : vide. Preuve que R1 ne fait que relayer.
 6. Sur R2 : `show ip dhcp server statistics` : les compteurs de messages DHCPDISCOVER reçus sont supérieurs à 0.
@@ -122,7 +122,7 @@ ip dhcp
 ### Casser puis réparer le relais
 
 1. Sur R1, retire le relais : `interface GigabitEthernet0/0` puis `no ip helper-address 203.0.113.10`.
-2. Sur PC-A : `ip dhcp -x` puis `ip dhcp`. Aucune adresse n'est obtenue.
+2. Sur PC-1 : `ip dhcp -x` puis `ip dhcp`. Aucune adresse n'est obtenue.
 3. Remets `ip helper-address 203.0.113.10` et redemande. L'adresse revient.
 
 ## Si ça ne marche pas

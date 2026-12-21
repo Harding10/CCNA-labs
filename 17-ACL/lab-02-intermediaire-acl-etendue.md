@@ -47,7 +47,7 @@ write memory
 ### Avant l'ACL
 
 1. Sur R2 : `telnet 198.51.100.20`. La connexion s'ouvre : `Password:`. Tape `Lab-Vty-2026`, puis `exit`.
-2. `PC-A> ping 198.51.100.10 -c 2` : succès.
+2. `PC-1> ping 198.51.100.10 -c 2` : succès.
 
 ### Poser l'ACL
 
@@ -72,8 +72,8 @@ Lecture de la ligne `deny` : **protocole** `tcp`, **source** `192.0.2.0 0.0.0.25
 ## Vérification
 
 1. Sur R2 : `telnet 198.51.100.20` : **échec**, `Destination unreachable; gateway or host down` ou un délai dépassé.
-2. `PC-A> ping 198.51.100.20 -c 2` : succès. Le ping est de l'ICMP, pas du TCP 23.
-3. `PC-A> ping 198.51.100.10 -c 2` : succès.
+2. `PC-1> ping 198.51.100.20 -c 2` : succès. Le ping est de l'ICMP, pas du TCP 23.
+3. `PC-1> ping 198.51.100.10 -c 2` : succès.
 4. Sur R1 : `show access-lists LAN-A-VERS-B`. Le compteur de la ligne `deny tcp` a augmenté après ton essai Telnet.
 5. Sur R1 : `show ip interface GigabitEthernet0/0 | include access list`. `Inbound access list is LAN-A-VERS-B`.
 

@@ -15,12 +15,12 @@ Reconnaître un type de trafic sur un routeur (classification), lui apposer une 
 ## Topologie
 
 ```text
-PC-A ──(Gi0/0)── R1 ──(Gi0/1)────(Gi0/0)── R2 ── Loopback0
+PC-1 ──(Gi0/0)── R1 ──(Gi0/1)────(Gi0/0)── R2 ── Loopback0
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| PC-A | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
+| PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 | R1 | Gi0/0 | `192.0.2.1/24` |
 | R1 | Gi0/1 | `10.0.12.1/30` |
 | R2 | Gi0/0 | `10.0.12.2/30` |
@@ -91,10 +91,10 @@ end
 write memory
 ```
 
-### PC-A
+### PC-1
 
 ```text
-PC-A> ip 192.0.2.10/24 192.0.2.1
+PC-1> ip 192.0.2.10/24 192.0.2.1
 ```
 
 ## Les trois étapes
@@ -107,11 +107,11 @@ PC-A> ip 192.0.2.10/24 192.0.2.1
 
 ## Vérification
 
-1. `PC-A> ping 203.0.113.1 -c 10` : succès.
+1. `PC-1> ping 203.0.113.1 -c 10` : succès.
 2. Sur R1 : `show policy-map interface GigabitEthernet0/1`. Sous `Service-policy output: MARQUAGE`, la classe `CLASSE-ICMP` indique des paquets correspondants (`packets` à 10 ou plus) et `QoS Set dscp af21`. La classe `class-default` compte le reste (protocoles de routage, etc.).
 3. Sur R2 : `show policy-map interface GigabitEthernet0/0`. La classe `RECU-AF21` compte les paquets reçus portant la marque **af21** : la marque posée par R1 a bien traversé le lien.
 4. **Preuve visuelle.** Dans GNS3, clic droit sur le lien `R1`–`R2`, **Start capture**. Relance le ping. Dans Wireshark, ouvre un paquet ICMP et déplie **Internet Protocol** : `Differentiated Services Field: 0x48 (DSCP: AF21)`.
-5. Compare avec un paquet non marqué : `PC-A> ping 192.0.2.1` ne passe pas par le lien (il s'arrête sur R1). Pour du trafic non-ICMP, la valeur est `0x00` (`CS0`).
+5. Compare avec un paquet non marqué : `PC-1> ping 192.0.2.1` ne passe pas par le lien (il s'arrête sur R1). Pour du trafic non-ICMP, la valeur est `0x00` (`CS0`).
 
 ## Valeurs DSCP à connaître
 

@@ -15,14 +15,14 @@ Laisser IPv6 fabriquer l'adresse tout seul : le routeur annonce le préfixe, le 
 ## Topologie
 
 ```text
-PC-A ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1
-PC-B ──(e0/2)──┘
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1
+PC-2 ──(e0/2)──┘
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
 | R1 | Gi0/0 | `2001:db8:10:1::/64` + EUI-64 |
-| PC-A, PC-B | e0 | Auto-configurée (SLAAC) |
+| PC-1, PC-2 | e0 | Auto-configurée (SLAAC) |
 
 ## Prérequis
 
@@ -66,8 +66,8 @@ Avec `eui-64`, R1 complète les 64 bits restants à partir de la MAC de `Gi0/0`.
 ### PC
 
 ```text
-PC-A> ip auto
-PC-B> ip auto
+PC-1> ip auto
+PC-2> ip auto
 ```
 
 ## Vérification
@@ -75,10 +75,10 @@ PC-B> ip auto
 1. Sur R1 : `show interfaces GigabitEthernet0/0 | include address`. Note l'adresse MAC, par exemple `0050.7966.6800`.
 2. Sur R1 : `show ipv6 interface brief`. L'adresse globale se termine par un identifiant dérivé de cette MAC.
 3. Compare : pour une MAC `AABB.CCDD.EEFF`, l'identifiant EUI-64 est `A8BB:CCFF:FEDD:EEFF`. La MAC est coupée en deux, `FFFE` est insérée au milieu, et le **7e bit** du premier octet est inversé (`AA` devient `A8`, `00` devient `02`).
-4. Sur PC-A : `show ipv6`. Une adresse globale en `2001:db8:10:1:...` construite par le PC lui-même, et une adresse locale `fe80::...`. La passerelle affichée est l'adresse locale au lien de R1.
-5. `PC-A> ping 2001:db8:10:1::<identifiant de R1>` : succès. Utilise l'adresse lue à l'étape 2.
+4. Sur PC-1 : `show ipv6`. Une adresse globale en `2001:db8:10:1:...` construite par le PC lui-même, et une adresse locale `fe80::...`. La passerelle affichée est l'adresse locale au lien de R1.
+5. `PC-1> ping 2001:db8:10:1::<identifiant de R1>` : succès. Utilise l'adresse lue à l'étape 2.
 6. Sur R1 : `show ipv6 interface GigabitEthernet0/0`. La ligne `ND router advertisements are sent every 200 seconds` confirme les RA.
-7. Sur R1 : `show ipv6 neighbors` : PC-A et PC-B apparaissent avec leurs adresses auto-configurées.
+7. Sur R1 : `show ipv6 neighbors` : PC-1 et PC-2 apparaissent avec leurs adresses auto-configurées.
 
 ## SLAAC en une phrase
 

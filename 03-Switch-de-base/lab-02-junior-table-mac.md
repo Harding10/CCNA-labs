@@ -15,18 +15,18 @@ Voir comment un switch apprend les adresses MAC, comment elles vieillissent, et 
 ## Topologie
 
 ```text
-PC-A ──(e0/1)── SW1 ──(e0/2)── PC-B
+PC-1 ──(e0/1)── SW1 ──(e0/2)── PC-2
                   │
                (e0/3)
                   │
-                 PC-C
+                 PC-3
 ```
 
 | Équipement | Adresse |
 |---|---|
-| PC-A | `192.0.2.10/24` |
-| PC-B | `192.0.2.11/24` |
-| PC-C | `192.0.2.12/24` |
+| PC-1 | `192.0.2.10/24` |
+| PC-2 | `192.0.2.11/24` |
+| PC-3 | `192.0.2.12/24` |
 
 ## Prérequis
 
@@ -48,25 +48,25 @@ end
 write memory
 ```
 
-### PC-A, PC-B, PC-C
+### PC-1, PC-2, PC-3
 
 ```text
-PC-A> ip 192.0.2.10/24
-PC-B> ip 192.0.2.11/24
-PC-C> ip 192.0.2.12/24
+PC-1> ip 192.0.2.10/24
+PC-2> ip 192.0.2.11/24
+PC-3> ip 192.0.2.12/24
 ```
 
 ## Vérification
 
 1. Sur SW1 : `clear mac address-table dynamic`, puis `show mac address-table dynamic`. La table est vide.
-2. `PC-A> ping 192.0.2.11 -c 2`. Sur SW1 : `show mac address-table dynamic`. Deux lignes : la MAC de PC-A sur `e0/1` et celle de PC-B sur `e0/2`. PC-C n'y est pas : il n'a rien envoyé.
-3. `PC-C> ping 192.0.2.10 -c 2`. La MAC de PC-C apparaît sur `e0/3`.
+2. `PC-1> ping 192.0.2.11 -c 2`. Sur SW1 : `show mac address-table dynamic`. Deux lignes : la MAC de PC-1 sur `e0/1` et celle de PC-2 sur `e0/2`. PC-3 n'y est pas : il n'a rien envoyé.
+3. `PC-3> ping 192.0.2.10 -c 2`. La MAC de PC-3 apparaît sur `e0/3`.
 4. Sur SW1 : `show mac address-table count` : nombre d'entrées dynamiques.
 5. Sur SW1 : `show mac address-table aging-time`. Valeur par défaut : 300 secondes. Une entrée disparaît si son équipement reste silencieux plus longtemps.
 
 ### Ajouter une entrée statique
 
-1. Relève la MAC de PC-C : `PC-C> show ip` (ligne `MAC`).
+1. Relève la MAC de PC-3 : `PC-3> show ip` (ligne `MAC`).
 2. Sur SW1, avec cette MAC au format Cisco (`0050.7966.6802`, par exemple) :
 
 ```text

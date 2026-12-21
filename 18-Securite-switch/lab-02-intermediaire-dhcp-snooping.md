@@ -17,8 +17,8 @@ Un employé branche un routeur qui distribue de fausses adresses et de fausses p
 La maquette commune du [README](README.md).
 
 ```text
-PC-A ──(e0/1)┐
-PC-B ──(e0/2)┤ SW1 ──(e0/0)──── (Gi0/0) R1  (vrai serveur DHCP)
+PC-1 ──(e0/1)┐
+PC-2 ──(e0/2)┤ SW1 ──(e0/0)──── (Gi0/0) R1  (vrai serveur DHCP)
 R2   ──(e0/3)┘                    R2 = faux serveur DHCP
 ```
 
@@ -97,12 +97,12 @@ write memory
 
 ## Partie 1 — L'attaque
 
-Sur PC-A et PC-B, répète plusieurs fois :
+Sur PC-1 et PC-2, répète plusieurs fois :
 
 ```text
-PC-A> ip dhcp -x
-PC-A> ip dhcp
-PC-A> show ip
+PC-1> ip dhcp -x
+PC-1> ip dhcp
+PC-1> show ip
 ```
 
 Selon la rapidité des deux serveurs, un PC reçoit une adresse en `192.0.2.100` à `.149` (vrai serveur, passerelle `192.0.2.1`) ou en `192.0.2.200` à `.220` (faux serveur, passerelle `192.0.2.254`). `DHCP SERVER` dans `show ip` indique qui a répondu. Au bout de quelques essais, un PC se retrouve avec la **mauvaise passerelle** : il ne peut plus sortir du LAN.
@@ -126,7 +126,7 @@ write memory
 - `trust` : seul le port vers le vrai serveur est autorisé à envoyer des réponses DHCP. Tous les autres ports sont **non fiables** par défaut.
 - `no ip dhcp snooping information option` : empêche le switch d'ajouter une option 82 que R1 refuserait.
 
-Sur PC-A et PC-B : recommence `ip dhcp -x` puis `ip dhcp` une dizaine de fois.
+Sur PC-1 et PC-2 : recommence `ip dhcp -x` puis `ip dhcp` une dizaine de fois.
 
 ## Vérification
 

@@ -14,11 +14,11 @@ Sur la maquette du lab 03, trois pannes différentes empêchent la résolution d
 
 ## Topologie
 
-Celle du [lab 03](lab-03-intermediaire-dhcp-dns.md) : R1, SW1, SW2, PC-A, PC-B, SRV.
+Celle du [lab 03](lab-03-intermediaire-dhcp-dns.md) : R1, SW1, SW2, PC-1, PC-2, SRV.
 
 ## Prérequis
 
-Le lab 03 fonctionne : `PC-A> ping srv.lab.test` répond. Applique **une panne à la fois**.
+Le lab 03 fonctionne : `PC-1> ping srv.lab.test` répond. Applique **une panne à la fois**.
 
 ## Méthode
 
@@ -38,7 +38,7 @@ no ip dns server
 end
 ```
 
-**Symptôme.** `PC-A> ping 192.0.2.10` répond, `PC-A> ping srv.lab.test` échoue.
+**Symptôme.** `PC-1> ping 192.0.2.10` répond, `PC-1> ping srv.lab.test` échoue.
 **À trouver :** ce que R1 ne fait plus, et la ligne qui le prouve.
 
 ## Panne 2
@@ -54,9 +54,9 @@ end
 clear ip dhcp binding *
 ```
 
-Sur PC-A : `ip dhcp -x` puis `ip dhcp`.
+Sur PC-1 : `ip dhcp -x` puis `ip dhcp`.
 
-**Symptôme.** PC-A a une adresse et une passerelle correctes, mais aucun nom ne se résout.
+**Symptôme.** PC-1 a une adresse et une passerelle correctes, mais aucun nom ne se résout.
 **À trouver :** où se trouve l'erreur (sur le PC ou sur le serveur DHCP), et pourquoi le DNS de R1 n'est pas en cause.
 
 ## Panne 3
@@ -92,7 +92,7 @@ end
 ### Panne 2
 
 **Cause.** Le pool DHCP annonce `192.0.2.53`, un serveur DNS qui n'existe pas. R1 est un bon serveur, mais les PC n'y vont pas.
-**Preuve.** `show ip` sur PC-A : la ligne DNS vaut `192.0.2.53`.
+**Preuve.** `show ip` sur PC-1 : la ligne DNS vaut `192.0.2.53`.
 **Correction.**
 
 ```text
@@ -102,7 +102,7 @@ ip dhcp pool BUREAU
 end
 ```
 
-Sur PC-A : `ip dhcp -x` puis `ip dhcp`. Un bail déjà obtenu garde l'ancien DNS tant qu'il n'est pas renouvelé.
+Sur PC-1 : `ip dhcp -x` puis `ip dhcp`. Un bail déjà obtenu garde l'ancien DNS tant qu'il n'est pas renouvelé.
 
 ### Panne 3
 

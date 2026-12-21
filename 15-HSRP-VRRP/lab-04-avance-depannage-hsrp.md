@@ -84,14 +84,14 @@ Puis : `shutdown`, 30 secondes d'attente, `no shutdown` sur `Gi0/0` de R1.
 
 ## Panne 4
 
-Sur PC-A :
+Sur PC-1 :
 
 ```text
-PC-A> ip 192.0.2.10/24 192.0.2.2
+PC-1> ip 192.0.2.10/24 192.0.2.2
 ```
 
-**Symptôme.** Tout fonctionne : PC-A joint `203.0.113.1`. Mais quand R1 tombe, PC-A perd la sortie, alors que R2 a repris l'adresse virtuelle.
-**À trouver :** la passerelle de PC-A, et pourquoi le basculement ne le sauve pas.
+**Symptôme.** Tout fonctionne : PC-1 joint `203.0.113.1`. Mais quand R1 tombe, PC-1 perd la sortie, alors que R2 a repris l'adresse virtuelle.
+**À trouver :** la passerelle de PC-1, et pourquoi le basculement ne le sauve pas.
 
 ---
 
@@ -144,9 +144,9 @@ end
 
 ### Panne 4
 
-**Cause.** PC-A utilise l'adresse **réelle** de R1 (`192.0.2.2`) comme passerelle, et non l'adresse virtuelle. Tant que R1 fonctionne, tout marche ; quand R1 tombe, PC-A continue d'envoyer vers une adresse qui ne répond plus.
-**Preuve.** `show ip` sur PC-A : passerelle `192.0.2.2`. Le test de bascule (shutdown de R1) échoue.
-**Correction.** `PC-A> ip 192.0.2.10/24 192.0.2.1`
+**Cause.** PC-1 utilise l'adresse **réelle** de R1 (`192.0.2.2`) comme passerelle, et non l'adresse virtuelle. Tant que R1 fonctionne, tout marche ; quand R1 tombe, PC-1 continue d'envoyer vers une adresse qui ne répond plus.
+**Preuve.** `show ip` sur PC-1 : passerelle `192.0.2.2`. Le test de bascule (shutdown de R1) échoue.
+**Correction.** `PC-1> ip 192.0.2.10/24 192.0.2.1`
 
 ## À retenir
 

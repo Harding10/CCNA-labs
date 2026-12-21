@@ -25,7 +25,7 @@ La maquette commune du [README](README.md).
 ### Mesure 1 — STP classique (PVST+)
 
 1. Sur SW3 : `show spanning-tree summary`. La première ligne indique le mode, `pvst`.
-2. Sur PC-B : `ping 192.0.2.10 -t` (envoi continu vers PC-A).
+2. Sur PC-2 : `ping 192.0.2.10 -t` (envoi continu vers PC-1).
 3. Sur SW3 : `show spanning-tree vlan 10` : repère le port **Root** (`Root FWD`). C'est celui que tu vas couper.
 4. Sur le switch en face de ce port, ou sur SW3, fais `shutdown` sur ce lien.
 5. Note le temps pendant lequel les pings échouent. Avec PVST+, il faut compter jusqu'à environ 30 à 50 secondes.

@@ -15,14 +15,14 @@ Donner un nom au switch, protéger l'accès, lui donner une adresse de gestion e
 ## Topologie
 
 ```text
-PC-A ──(e0/1)── SW1
+PC-1 ──(e0/1)── SW1
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
 | SW1 | Vlan 1 (SVI) | `192.0.2.2/24` |
 | SW1 | passerelle de gestion | `192.0.2.1` |
-| PC-A | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
+| PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 
 La passerelle `192.0.2.1` n'existe pas dans ce lab : elle sert seulement à compléter la configuration de gestion.
 
@@ -53,7 +53,7 @@ interface Vlan1
 exit
 ip default-gateway 192.0.2.1
 interface Ethernet0/1
- description PC-A
+ description PC-1
  switchport mode access
  spanning-tree portfast
  no shutdown
@@ -61,18 +61,18 @@ end
 write memory
 ```
 
-### PC-A
+### PC-1
 
 ```text
-PC-A> ip 192.0.2.10/24 192.0.2.1
+PC-1> ip 192.0.2.10/24 192.0.2.1
 ```
 
 Le mot de passe `Lab-Enable-2026` est un exemple de laboratoire : n'utilise jamais un mot de passe public sur un vrai équipement.
 
 ## Vérification
 
-1. Sur PC-A : `ping 192.0.2.2 -c 3`. Le switch répond : il est joignable pour sa gestion.
-2. Sur SW1 : `show ip interface brief`. `Vlan1` porte `192.0.2.2` et est `up up` (si le port de PC-A est branché).
+1. Sur PC-1 : `ping 192.0.2.2 -c 3`. Le switch répond : il est joignable pour sa gestion.
+2. Sur SW1 : `show ip interface brief`. `Vlan1` porte `192.0.2.2` et est `up up` (si le port de PC-1 est branché).
 3. Sur SW1 : `show interfaces status`. `e0/1` est `connected`.
 4. Ferme la session (`exit`) puis ouvre-la de nouveau : la bannière s'affiche. `enable` demande le mot de passe.
 5. `show running-config | include secret` : le mot de passe n'apparaît **pas** en clair, seulement son empreinte.
@@ -81,8 +81,8 @@ Le mot de passe `Lab-Enable-2026` est un exemple de laboratoire : n'utilise jama
 
 | Symptôme | À vérifier |
 |---|---|
-| `Vlan1` est `down` | Aucun port actif dans le VLAN 1 : branche PC-A et attends quelques secondes. |
-| Le ping échoue | Adresse et masque de PC-A (`show ip`), puis `show interfaces Vlan1`. |
+| `Vlan1` est `down` | Aucun port actif dans le VLAN 1 : branche PC-1 et attends quelques secondes. |
+| Le ping échoue | Adresse et masque de PC-1 (`show ip`), puis `show interfaces Vlan1`. |
 | Une faute de frappe fait attendre la console | `no ip domain-lookup` est-il bien appliqué ? |
 
 **Suite : [lab 02](lab-02-junior-table-mac.md).**

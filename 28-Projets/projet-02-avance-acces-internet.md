@@ -117,12 +117,12 @@ R3 n'a **aucune** route vers les réseaux de l'agence : c'est le rôle du PAT de
 | 1 | R1 : `show ip ospf neighbor` | R2 (`2.2.2.2`) en `FULL` |
 | 2 | R1 : `show ip route ospf` | Une route `O*E2 0.0.0.0/0` via `10.0.12.2` |
 | 3 | R1 : `show ip protocols` | `Gi0/0.10` et `Gi0/0.20` dans les interfaces passives |
-| 4 | `PC-A> ping 198.18.0.1` | Réponse |
-| 5 | `PC-C> ping 198.18.0.1` | Réponse (VLAN invités aussi) |
+| 4 | `PC-1> ping 198.18.0.1` | Réponse |
+| 5 | `PC-3> ping 198.18.0.1` | Réponse (VLAN invités aussi) |
 | 6 | R2 : `show ip nat translations` | Les PC en `192.0.2.x` et `198.51.100.x` traduits en `203.0.113.2` |
 | 7 | R3 : `ping 192.0.2.100` | **Échec** : R3 ne connaît pas le réseau privé |
 | 8 | R3 : `show ip route` | Aucune route vers `192.0.2.0/24`, `198.51.100.0/24` ni `10.0.12.0/30` |
-| 9 | `PC-A> trace 198.18.0.1` | `192.0.2.1`, `10.0.12.2`, `203.0.113.1`, `198.18.0.1` |
+| 9 | `PC-1> trace 198.18.0.1` | `192.0.2.1`, `10.0.12.2`, `203.0.113.1`, `198.18.0.1` |
 
 ## Défis de dépannage
 

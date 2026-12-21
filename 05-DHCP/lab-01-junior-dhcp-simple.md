@@ -15,14 +15,14 @@ R1 devient serveur DHCP. Deux PC reçoivent automatiquement adresse, masque et p
 ## Topologie
 
 ```text
-PC-A ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1
-PC-B ──(e0/2)──┘
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1
+PC-2 ──(e0/2)──┘
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
 | R1 | Gi0/0 | `192.0.2.1/24` (fixe) |
-| PC-A, PC-B | e0 | DHCP |
+| PC-1, PC-2 | e0 | DHCP |
 
 Pool distribué : `192.0.2.100` à `192.0.2.149`. Adresses exclues : `.1` à `.99` et `.150` à `.254`.
 
@@ -78,22 +78,22 @@ end
 write memory
 ```
 
-### PC-A et PC-B
+### PC-1 et PC-2
 
 Rien à configurer : ils demandent leur adresse à l'étape suivante.
 
 ## Vérification
 
-1. Sur PC-A : `ip dhcp -d`. Tu vois les quatre étapes Discover, Offer, Request, Ack, puis l'adresse reçue.
-2. Sur PC-A : `show ip`. Tu dois lire `192.0.2.100/24`, passerelle `192.0.2.1` et serveur DHCP `192.0.2.1`.
-3. Sur PC-B : `ip dhcp` puis `show ip`. Adresse attendue : `192.0.2.101/24`.
+1. Sur PC-1 : `ip dhcp -d`. Tu vois les quatre étapes Discover, Offer, Request, Ack, puis l'adresse reçue.
+2. Sur PC-1 : `show ip`. Tu dois lire `192.0.2.100/24`, passerelle `192.0.2.1` et serveur DHCP `192.0.2.1`.
+3. Sur PC-2 : `ip dhcp` puis `show ip`. Adresse attendue : `192.0.2.101/24`.
 4. Sur R1 : `show ip dhcp binding`. Deux lignes, `192.0.2.100` et `192.0.2.101`, chacune avec une adresse MAC.
 5. Sur R1 : `show ip dhcp pool`. `Leased addresses` vaut 2.
-6. Sur PC-A : `ping 192.0.2.1` puis `ping 192.0.2.101`. Les deux répondent.
+6. Sur PC-1 : `ping 192.0.2.1` puis `ping 192.0.2.101`. Les deux répondent.
 
 ### Voir le DORA côté serveur
 
-Sur R1 : `debug ip dhcp server packet`. Sur PC-A : `ip dhcp -x` puis `ip dhcp`. R1 affiche des lignes contenant DHCPDISCOVER, DHCPOFFER, DHCPREQUEST et DHCPACK. Arrête avec `undebug all`.
+Sur R1 : `debug ip dhcp server packet`. Sur PC-1 : `ip dhcp -x` puis `ip dhcp`. R1 affiche des lignes contenant DHCPDISCOVER, DHCPOFFER, DHCPREQUEST et DHCPACK. Arrête avec `undebug all`.
 
 ## Si ça ne marche pas
 

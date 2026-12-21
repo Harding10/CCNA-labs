@@ -15,15 +15,15 @@ Un switch d'accès est protégé par Port Security, DHCP Snooping et DAI. Trois 
 ## Topologie
 
 ```text
-PC-A ──(e0/1)── SW1 ──(e0/0)──── (Gi0/0) R1
-PC-B (sert à la panne 2)
+PC-1 ──(e0/1)── SW1 ──(e0/0)──── (Gi0/0) R1
+PC-2 (sert à la panne 2)
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
 | R1 | Gi0/0 | `192.0.2.1/24`, serveur DHCP (`.100` à `.149`) |
-| PC-A | e0 | DHCP |
-| PC-B | e0 | DHCP |
+| PC-1 | e0 | DHCP |
+| PC-2 | e0 | DHCP |
 
 ## Prérequis
 
@@ -53,7 +53,7 @@ interface Ethernet0/0
  no shutdown
 exit
 interface Ethernet0/1
- description PC-A
+ description PC-1
  switchport mode access
  switchport access vlan 10
  switchport port-security
@@ -88,7 +88,7 @@ write memory
 
 ### Vérifier l'état normal
 
-`PC-A> ip dhcp` : adresse `192.0.2.100`. `PC-A> ping 192.0.2.1 -c 2` : succès.
+`PC-1> ip dhcp` : adresse `192.0.2.100`. `PC-1> ping 192.0.2.1 -c 2` : succès.
 
 ---
 
@@ -103,16 +103,16 @@ interface Ethernet0/0
 end
 ```
 
-Sur PC-A : `ip dhcp -x` puis `ip dhcp`.
+Sur PC-1 : `ip dhcp -x` puis `ip dhcp`.
 
-**Symptôme.** PC-A n'obtient plus d'adresse. R1 reçoit pourtant la demande.
-**À trouver :** la commande de SW1 qui montre quel port est de confiance, et pourquoi la réponse de R1 ne parvient pas à PC-A.
+**Symptôme.** PC-1 n'obtient plus d'adresse. R1 reçoit pourtant la demande.
+**À trouver :** la commande de SW1 qui montre quel port est de confiance, et pourquoi la réponse de R1 ne parvient pas à PC-1.
 
 ## Panne 2
 
-Dans GNS3, débranche PC-A de `SW1 e0/1` et branche **PC-B** à sa place. Sur PC-B : `ip dhcp`.
+Dans GNS3, débranche PC-1 de `SW1 e0/1` et branche **PC-2** à sa place. Sur PC-2 : `ip dhcp`.
 
-**Symptôme.** PC-B n'obtient rien, alors que le câble est bon. Un message d'erreur apparaît sur la console de SW1.
+**Symptôme.** PC-2 n'obtient rien, alors que le câble est bon. Un message d'erreur apparaît sur la console de SW1.
 **À trouver :** l'état du port dans `show interfaces status err-disabled`, et la MAC mémorisée dans la configuration.
 
 ## Panne 3
@@ -126,9 +126,9 @@ interface Ethernet0/0
 end
 ```
 
-Sur PC-A : `ping 192.0.2.1 -c 2` (PC-A garde son bail).
+Sur PC-1 : `ping 192.0.2.1 -c 2` (PC-1 garde son bail).
 
-**Symptôme.** PC-A a son adresse mais n'atteint plus sa passerelle. La console de SW1 affiche des messages sur des ARP refusés.
+**Symptôme.** PC-1 a son adresse mais n'atteint plus sa passerelle. La console de SW1 affiche des messages sur des ARP refusés.
 **À trouver :** quel port reçoit les ARP jetés, et pourquoi ils ne correspondent à aucune entrée.
 
 ---
@@ -150,7 +150,7 @@ end
 
 ### Panne 2
 
-**Cause.** Port Security a mémorisé (`sticky`) la MAC de PC-A. PC-B a une autre MAC : c'est une violation, le port est coupé.
+**Cause.** Port Security a mémorisé (`sticky`) la MAC de PC-1. PC-2 a une autre MAC : c'est une violation, le port est coupé.
 **Preuve.** `show interfaces status err-disabled` : `e0/1`, cause `psecure-violation`. `show running-config interface Ethernet0/1` : une ligne `mac-address sticky` avec l'ancienne MAC.
 **Correction.** Efface l'ancienne MAC et réactive le port :
 
@@ -163,12 +163,12 @@ interface Ethernet0/1
 end
 ```
 
-PC-B apprend sa propre MAC à son premier trafic. Pour revenir à PC-A, refais l'opération en sens inverse.
+PC-2 apprend sa propre MAC à son premier trafic. Pour revenir à PC-1, refais l'opération en sens inverse.
 
 ### Panne 3
 
-**Cause.** R1 a une adresse fixe : il n'a **aucune** entrée dans la table de snooping. Quand son port n'est plus de confiance, DAI vérifie ses réponses ARP contre cette table, ne trouve rien, et les jette. PC-A ne peut plus résoudre `192.0.2.1`.
-**Preuve.** `show ip arp inspection interfaces` : `e0/0` en `Untrusted`. `show ip arp inspection statistics vlan 10` : `DHCP Drops` en hausse. `PC-A> arp` : pas d'entrée pour `192.0.2.1`.
+**Cause.** R1 a une adresse fixe : il n'a **aucune** entrée dans la table de snooping. Quand son port n'est plus de confiance, DAI vérifie ses réponses ARP contre cette table, ne trouve rien, et les jette. PC-1 ne peut plus résoudre `192.0.2.1`.
+**Preuve.** `show ip arp inspection interfaces` : `e0/0` en `Untrusted`. `show ip arp inspection statistics vlan 10` : `DHCP Drops` en hausse. `PC-1> arp` : pas d'entrée pour `192.0.2.1`.
 **Correction.**
 
 ```text

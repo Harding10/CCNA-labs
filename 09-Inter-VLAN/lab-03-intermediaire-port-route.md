@@ -15,9 +15,9 @@ Relier le switch de couche 3 à un routeur par un **port routé** (`no switchpor
 ## Topologie
 
 ```text
-PC-A (VLAN 10) ──(e0/1)┐
+PC-1 (VLAN 10) ──(e0/1)┐
                         SW1 ──(e0/0)──── (Gi0/0) R1 ── Loopback0 (réseau extérieur)
-PC-C (VLAN 20) ──(e0/2)┘
+PC-3 (VLAN 20) ──(e0/2)┘
 ```
 
 | Équipement | Interface | Adresse |
@@ -27,8 +27,8 @@ PC-C (VLAN 20) ──(e0/2)┘
 | SW1 | e0/0 (port routé) | `10.0.0.2/30` |
 | R1 | Gi0/0 | `10.0.0.1/30` |
 | R1 | Loopback0 | `203.0.113.1/24` (représente Internet) |
-| PC-A | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
-| PC-C | e0 | `198.51.100.10/24`, passerelle `198.51.100.1` |
+| PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
+| PC-3 | e0 | `198.51.100.10/24`, passerelle `198.51.100.1` |
 
 ## Prérequis
 
@@ -63,14 +63,14 @@ interface Ethernet0/0
  no shutdown
 exit
 interface Ethernet0/1
- description PC-A
+ description PC-1
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
 interface Ethernet0/2
- description PC-C
+ description PC-3
  switchport mode access
  switchport access vlan 20
  spanning-tree portfast
@@ -105,8 +105,8 @@ write memory
 ### PC
 
 ```text
-PC-A> ip 192.0.2.10/24 192.0.2.1
-PC-C> ip 198.51.100.10/24 198.51.100.1
+PC-1> ip 192.0.2.10/24 192.0.2.1
+PC-3> ip 198.51.100.10/24 198.51.100.1
 ```
 
 ## Vérification
@@ -114,13 +114,13 @@ PC-C> ip 198.51.100.10/24 198.51.100.1
 1. Sur SW1 : `show interfaces Ethernet0/0 switchport`. La première ligne indique `Switchport: Disabled` : le port n'est plus un port de commutation, c'est un port routé.
 2. Sur SW1 : `ping 10.0.0.1` répond.
 3. Sur SW1 : `show ip route`. Les deux réseaux de VLAN, le réseau `10.0.0.0/30`, et une route par défaut `S*` vers `10.0.0.1`.
-4. `PC-A> ping 203.0.113.1 -c 2` : succès. Le paquet traverse SW1, puis R1.
-5. `PC-C> trace 203.0.113.1` : `198.51.100.1`, `10.0.0.1`, puis `203.0.113.1`.
-6. `PC-A> ping 198.51.100.10 -c 2` : toujours un succès, routé par SW1 seul.
+4. `PC-1> ping 203.0.113.1 -c 2` : succès. Le paquet traverse SW1, puis R1.
+5. `PC-3> trace 203.0.113.1` : `198.51.100.1`, `10.0.0.1`, puis `203.0.113.1`.
+6. `PC-1> ping 198.51.100.10 -c 2` : toujours un succès, routé par SW1 seul.
 
 ## À retenir
 
-Aller vers l'extérieur demande **deux** routes : la route par défaut sur SW1 (pour l'aller) et les routes vers les VLAN sur R1 (pour le retour). Sans les routes de R1, le ping de PC-A atteint `203.0.113.1`, mais R1 ne sait pas répondre.
+Aller vers l'extérieur demande **deux** routes : la route par défaut sur SW1 (pour l'aller) et les routes vers les VLAN sur R1 (pour le retour). Sans les routes de R1, le ping de PC-1 atteint `203.0.113.1`, mais R1 ne sait pas répondre.
 
 ## Si ça ne marche pas
 

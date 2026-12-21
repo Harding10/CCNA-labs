@@ -17,13 +17,13 @@ Voir avec Wireshark ce qui passe réellement sur le câble quand un PC en pingue
 Celle du [lab 01](lab-01-junior-premier-ping.md).
 
 ```text
-PC-A ──(e0/1)── SW1 ──(e0/2)── PC-B
+PC-1 ──(e0/1)── SW1 ──(e0/2)── PC-2
 ```
 
 | Équipement | Adresse |
 |---|---|
-| PC-A | `192.0.2.10/24` |
-| PC-B | `192.0.2.11/24` |
+| PC-1 | `192.0.2.10/24` |
+| PC-2 | `192.0.2.11/24` |
 
 ## Prérequis
 
@@ -31,13 +31,13 @@ PC-A ──(e0/1)── SW1 ──(e0/2)── PC-B
 
 ## Configuration
 
-Recopie la configuration du lab 01 (SW1, PC-A, PC-B).
+Recopie la configuration du lab 01 (SW1, PC-1, PC-2).
 
 ## Manipulation
 
-1. Dans GNS3, clic droit sur le lien entre PC-A et SW1, puis **Start capture**. Wireshark s'ouvre.
+1. Dans GNS3, clic droit sur le lien entre PC-1 et SW1, puis **Start capture**. Wireshark s'ouvre.
 2. Dans Wireshark, mets le filtre d'affichage : `arp || icmp`.
-3. Sur PC-A : `clear arp` puis `ping 192.0.2.11 -c 4`.
+3. Sur PC-1 : `clear arp` puis `ping 192.0.2.11 -c 4`.
 
 ## Ce que tu dois voir
 
@@ -47,7 +47,7 @@ Le paquet 14 visible sur cette capture est une trame STP, indépendante du ping.
 
 ### 1. Résolution ARP (paquets 8 et 9)
 
-Avant le premier ping, PC-A (`192.0.2.10`) connaît l'adresse IP de destination, mais pas encore son adresse MAC.
+Avant le premier ping, PC-1 (`192.0.2.10`) connaît l'adresse IP de destination, mais pas encore son adresse MAC.
 
 - **Paquet 8 (`ARP Request`)** : `Private_66:68:00` envoie une requête en broadcast à tout le réseau : « Qui a `192.0.2.11` ? Dites-le à `192.0.2.10`. »
 - **Paquet 9 (`ARP Reply`)** : `192.0.2.11` répond directement en unicast à `Private_66:68:00` : « `192.0.2.11` est à l'adresse MAC `00:50:79:66:68:01`. »
@@ -67,14 +67,14 @@ Les numéros de paquets peuvent varier selon les autres trames capturées. Repè
 
 ## Vérification
 
-- Relance `ping 192.0.2.11 -c 4` sans `clear arp` : il n'y a plus de paquets ARP, car PC-A a déjà la réponse en mémoire.
-- La MAC de PC-B vue dans la réponse ARP est la même que dans `show ip` sur PC-B.
+- Relance `ping 192.0.2.11 -c 4` sans `clear arp` : il n'y a plus de paquets ARP, car PC-1 a déjà la réponse en mémoire.
+- La MAC de PC-2 vue dans la réponse ARP est la même que dans `show ip` sur PC-2.
 
 ## Si ça ne marche pas
 
 | Symptôme | À vérifier |
 |---|---|
 | Wireshark ne s'ouvre pas | Dans GNS3, Edit puis Preferences puis Capture : vérifie la commande de Wireshark. |
-| Aucun paquet affiché | Retire le filtre, puis vérifie que le ping fonctionne sur la console de PC-A. |
+| Aucun paquet affiché | Retire le filtre, puis vérifie que le ping fonctionne sur la console de PC-1. |
 
 **Suite : [lab 03](lab-03-junior-ping-passerelle.md).**

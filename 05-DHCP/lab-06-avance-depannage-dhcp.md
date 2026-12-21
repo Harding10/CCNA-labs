@@ -14,11 +14,11 @@ Sur la maquette du lab 04, quatre pannes différentes sont introduites une par u
 
 ## Topologie
 
-Celle du [lab 04](lab-04-intermediaire-dhcp-deux-vlan.md) : R1, SW1, SW2, PC-A et PC-B en VLAN 10, PC-C et PC-D en VLAN 20.
+Celle du [lab 04](lab-04-intermediaire-dhcp-deux-vlan.md) : R1, SW1, SW2, PC-1 et PC-2 en VLAN 10, PC-3 et PC-4 en VLAN 20.
 
 ## Prérequis
 
-Le lab 04 est terminé et fonctionne : les quatre PC ont un bail, PC-A pingue PC-D. Si tu n'as plus la maquette, recopie sa configuration.
+Le lab 04 est terminé et fonctionne : les quatre PC ont un bail, PC-1 pingue PC-4. Si tu n'as plus la maquette, recopie sa configuration.
 
 ## Règle du jeu
 
@@ -39,10 +39,10 @@ interface Ethernet0/0
 end
 ```
 
-Sur PC-D : `ip dhcp -x` puis `ip dhcp`.
+Sur PC-4 : `ip dhcp -x` puis `ip dhcp`.
 
-**Symptôme.** PC-D n'obtient pas d'adresse. PC-C, PC-A et PC-B n'ont aucun problème.
-**À trouver :** pourquoi seul PC-D est touché, et la commande qui le montre.
+**Symptôme.** PC-4 n'obtient pas d'adresse. PC-3, PC-1 et PC-2 n'ont aucun problème.
+**À trouver :** pourquoi seul PC-4 est touché, et la commande qui le montre.
 
 ## Panne 2 — Tout le VLAN 20 n'a plus d'adresse
 
@@ -58,10 +58,10 @@ ip dhcp pool INVITES
 end
 ```
 
-Sur PC-C et PC-D : `ip dhcp -x` puis `ip dhcp`.
+Sur PC-3 et PC-4 : `ip dhcp -x` puis `ip dhcp`.
 
 **Symptôme.** Plus aucun PC du VLAN 20 n'obtient d'adresse. Le VLAN 10 fonctionne.
-**À trouver :** la cause côté R1, avec `show ip dhcp pool` et `show ip interface brief`. Pour voir le message de R1, utilise `debug ip dhcp server packet` pendant que PC-C redemande, puis `undebug all`.
+**À trouver :** la cause côté R1, avec `show ip dhcp pool` et `show ip interface brief`. Pour voir le message de R1, utilise `debug ip dhcp server packet` pendant que PC-3 redemande, puis `undebug all`.
 
 ## Panne 3 — Le VLAN 10 n'a plus d'adresse libre
 
@@ -74,9 +74,9 @@ ip dhcp excluded-address 192.0.2.100 192.0.2.149
 end
 ```
 
-Sur PC-A et PC-B : `ip dhcp -x` puis `ip dhcp`.
+Sur PC-1 et PC-2 : `ip dhcp -x` puis `ip dhcp`.
 
-**Symptôme.** PC-A et PC-B n'obtiennent plus d'adresse, alors que le serveur répond bien.
+**Symptôme.** PC-1 et PC-2 n'obtiennent plus d'adresse, alors que le serveur répond bien.
 **À trouver :** ce que `show ip dhcp pool` dit de ce pool, et la ligne de configuration responsable.
 
 ## Panne 4 — Les PC ont une adresse mais n'atteignent pas l'autre VLAN
@@ -90,10 +90,10 @@ ip dhcp pool BUREAU
 end
 ```
 
-Sur PC-A et PC-B : `ip dhcp -x` puis `ip dhcp`.
+Sur PC-1 et PC-2 : `ip dhcp -x` puis `ip dhcp`.
 
-**Symptôme.** PC-A et PC-B ont une adresse. PC-A pingue PC-B, mais `ping 192.0.2.1` et `ping 198.51.100.100` échouent.
-**À trouver :** la valeur de passerelle reçue (`show ip` sur PC-A) comparée à l'adresse réelle de R1 (`show ip interface brief`).
+**Symptôme.** PC-1 et PC-2 ont une adresse. PC-1 pingue PC-2, mais `ping 192.0.2.1` et `ping 198.51.100.100` échouent.
+**À trouver :** la valeur de passerelle reçue (`show ip` sur PC-1) comparée à l'adresse réelle de R1 (`show ip interface brief`).
 
 ---
 
@@ -101,7 +101,7 @@ Sur PC-A et PC-B : `ip dhcp -x` puis `ip dhcp`.
 
 ### Panne 1
 
-**Cause.** Le VLAN 20 n'est plus autorisé sur le trunk de SW2 vers SW1. Les demandes de PC-D n'atteignent jamais R1. PC-C, sur SW1, ne dépend pas de ce trunk pour joindre R1.
+**Cause.** Le VLAN 20 n'est plus autorisé sur le trunk de SW2 vers SW1. Les demandes de PC-4 n'atteignent jamais R1. PC-3, sur SW1, ne dépend pas de ce trunk pour joindre R1.
 **Preuve.** `show interfaces trunk` sur SW2 : le VLAN 20 ne figure plus dans la liste des VLAN autorisés.
 **Correction.**
 
@@ -112,7 +112,7 @@ interface Ethernet0/0
 end
 ```
 
-Sur PC-D : `ip dhcp -x` puis `ip dhcp`. Il reçoit une adresse en `198.51.100.x`.
+Sur PC-4 : `ip dhcp -x` puis `ip dhcp`. Il reçoit une adresse en `198.51.100.x`.
 
 ### Panne 2
 
@@ -145,7 +145,7 @@ end
 ### Panne 4
 
 **Cause.** Le pool annonce `192.0.2.254` comme passerelle, une adresse que personne n'utilise. Le DHCP fonctionne, mais l'option distribuée est fausse : tout ce qui sort du VLAN échoue.
-**Preuve.** `show ip` sur PC-A : passerelle `192.0.2.254`. `show ip interface brief` sur R1 : l'interface du VLAN 10 est en `192.0.2.1`.
+**Preuve.** `show ip` sur PC-1 : passerelle `192.0.2.254`. `show ip interface brief` sur R1 : l'interface du VLAN 10 est en `192.0.2.1`.
 **Correction.**
 
 ```text
@@ -155,7 +155,7 @@ ip dhcp pool BUREAU
 end
 ```
 
-Sur PC-A et PC-B : `ip dhcp -x` puis `ip dhcp`. Les pings vers `192.0.2.1` et `198.51.100.100` répondent de nouveau.
+Sur PC-1 et PC-2 : `ip dhcp -x` puis `ip dhcp`. Les pings vers `192.0.2.1` et `198.51.100.100` répondent de nouveau.
 
 ## Remise à zéro
 

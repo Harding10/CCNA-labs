@@ -15,17 +15,17 @@ Faire communiquer le VLAN 10 et le VLAN 20 grâce à un seul lien entre le switc
 ## Topologie
 
 ```text
-PC-A (VLAN 10) ──(e0/1)┐
+PC-1 (VLAN 10) ──(e0/1)┐
                         SW1 ──(e0/0)──── (Gi0/0) R1
-PC-C (VLAN 20) ──(e0/2)┘
+PC-3 (VLAN 20) ──(e0/2)┘
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
 | R1 | Gi0/0.10 | `192.0.2.1/24` |
 | R1 | Gi0/0.20 | `198.51.100.1/24` |
-| PC-A | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
-| PC-C | e0 | `198.51.100.10/24`, passerelle `198.51.100.1` |
+| PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
+| PC-3 | e0 | `198.51.100.10/24`, passerelle `198.51.100.1` |
 
 ## Prérequis
 
@@ -52,14 +52,14 @@ interface Ethernet0/0
  no shutdown
 exit
 interface Ethernet0/1
- description PC-A
+ description PC-1
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
 interface Ethernet0/2
- description PC-C
+ description PC-3
  switchport mode access
  switchport access vlan 20
  spanning-tree portfast
@@ -98,22 +98,22 @@ L'interface physique `Gi0/0` n'a pas d'adresse : seules les sous-interfaces en o
 ### PC
 
 ```text
-PC-A> ip 192.0.2.10/24 192.0.2.1
-PC-C> ip 198.51.100.10/24 198.51.100.1
+PC-1> ip 192.0.2.10/24 192.0.2.1
+PC-3> ip 198.51.100.10/24 198.51.100.1
 ```
 
 ## Vérification
 
 1. Sur R1 : `show ip interface brief`. `Gi0/0` est `up up`, `Gi0/0.10` et `Gi0/0.20` aussi, avec leurs adresses.
 2. Sur R1 : `show ip route connected`. Les deux réseaux, `192.0.2.0/24` via `Gi0/0.10` et `198.51.100.0/24` via `Gi0/0.20`.
-3. `PC-A> ping 192.0.2.1 -c 2` et `PC-C> ping 198.51.100.1 -c 2` : chaque passerelle répond.
-4. `PC-A> ping 198.51.100.10 -c 2` : succès, de VLAN en VLAN.
-5. `PC-A> trace 198.51.100.10` : deux sauts, `192.0.2.1` puis `198.51.100.10`. Le paquet est passé par R1.
+3. `PC-1> ping 192.0.2.1 -c 2` et `PC-3> ping 198.51.100.1 -c 2` : chaque passerelle répond.
+4. `PC-1> ping 198.51.100.10 -c 2` : succès, de VLAN en VLAN.
+5. `PC-1> trace 198.51.100.10` : deux sauts, `192.0.2.1` puis `198.51.100.10`. Le paquet est passé par R1.
 6. Sur SW1 : `show interfaces trunk`. `e0/0` est en trunk, VLAN `10,20`.
 
 ## À retenir
 
-Le paquet de PC-A entre dans R1 par la sous-interface du VLAN 10, est routé, et ressort par la sous-interface du VLAN 20 : il traverse le même câble physique deux fois, dans deux VLAN différents.
+Le paquet de PC-1 entre dans R1 par la sous-interface du VLAN 10, est routé, et ressort par la sous-interface du VLAN 20 : il traverse le même câble physique deux fois, dans deux VLAN différents.
 
 ## Si ça ne marche pas
 

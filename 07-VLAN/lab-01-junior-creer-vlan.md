@@ -15,18 +15,18 @@ Créer deux VLAN sur un switch, y affecter des ports en access, et vérifier que
 ## Topologie
 
 ```text
-PC-A (VLAN 10) ──(e0/1)┐
-PC-B (VLAN 10) ──(e0/2)┤ SW1
-PC-C (VLAN 20) ──(e0/3)┤
-PC-D (VLAN 20) ──(e0/4)┘
+PC-1 (VLAN 10) ──(e0/1)┐
+PC-2 (VLAN 10) ──(e0/2)┤ SW1
+PC-3 (VLAN 20) ──(e0/3)┤
+PC-4 (VLAN 20) ──(e0/4)┘
 ```
 
 | Équipement | Adresse | VLAN |
 |---|---|---|
-| PC-A | `192.0.2.10/24` | 10 BUREAU |
-| PC-B | `192.0.2.11/24` | 10 BUREAU |
-| PC-C | `192.0.2.12/24` | 20 INVITES |
-| PC-D | `192.0.2.13/24` | 20 INVITES |
+| PC-1 | `192.0.2.10/24` | 10 BUREAU |
+| PC-2 | `192.0.2.11/24` | 10 BUREAU |
+| PC-3 | `192.0.2.12/24` | 20 INVITES |
+| PC-4 | `192.0.2.13/24` | 20 INVITES |
 
 Les quatre PC ont volontairement la **même** plage d'adresses : seul le VLAN les sépare.
 
@@ -67,19 +67,19 @@ write memory
 ### PC
 
 ```text
-PC-A> ip 192.0.2.10/24
-PC-B> ip 192.0.2.11/24
-PC-C> ip 192.0.2.12/24
-PC-D> ip 192.0.2.13/24
+PC-1> ip 192.0.2.10/24
+PC-2> ip 192.0.2.11/24
+PC-3> ip 192.0.2.12/24
+PC-4> ip 192.0.2.13/24
 ```
 
 ## Vérification
 
 1. Sur SW1 : `show vlan brief`. Les VLAN 10 et 20 existent, avec `e0/1-2` dans le premier et `e0/3-4` dans le second. Le VLAN 1 contient les autres ports.
-2. `PC-A> ping 192.0.2.11 -c 2` : **succès**, même VLAN.
-3. `PC-C> ping 192.0.2.13 -c 2` : **succès**, même VLAN.
-4. `PC-A> ping 192.0.2.12 -c 2` : **échec**. PC-C a une adresse du même réseau, mais le switch ne laisse pas la demande ARP de PC-A traverser vers le VLAN 20.
-5. Sur SW1 : `show mac address-table vlan 20`. Seules les MAC de PC-C et PC-D apparaissent.
+2. `PC-1> ping 192.0.2.11 -c 2` : **succès**, même VLAN.
+3. `PC-3> ping 192.0.2.13 -c 2` : **succès**, même VLAN.
+4. `PC-1> ping 192.0.2.12 -c 2` : **échec**. PC-3 a une adresse du même réseau, mais le switch ne laisse pas la demande ARP de PC-1 traverser vers le VLAN 20.
+5. Sur SW1 : `show mac address-table vlan 20`. Seules les MAC de PC-3 et PC-4 apparaissent.
 6. Sur SW1 : `show interfaces Ethernet0/1 switchport`. Lis `Administrative Mode: static access` et `Access Mode VLAN: 10 (BUREAU)`.
 
 ## À retenir

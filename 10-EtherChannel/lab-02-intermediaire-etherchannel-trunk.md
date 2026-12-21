@@ -15,17 +15,17 @@ Transporter les VLAN 10 et 20 sur un seul lien logique composé de deux câbles,
 ## Topologie
 
 ```text
-PC-A (V10) ─(e0/2)┐       ┌───(e0/0)────(e0/0)───┐       ┌(e0/2)─ PC-B (V10)
+PC-1 (V10) ─(e0/2)┐       ┌───(e0/0)────(e0/0)───┐       ┌(e0/2)─ PC-2 (V10)
                    SW1 ────┤                         ├──── SW2
-PC-C (V20) ─(e0/3)┘       └───(e0/1)────(e0/1)───┘       └(e0/3)─ PC-D (V20)
+PC-3 (V20) ─(e0/3)┘       └───(e0/1)────(e0/1)───┘       └(e0/3)─ PC-4 (V20)
 ```
 
 | Équipement | Adresse | VLAN |
 |---|---|---|
-| PC-A | `192.0.2.10/24` | 10 |
-| PC-B | `192.0.2.11/24` | 10 |
-| PC-C | `198.51.100.10/24` | 20 |
-| PC-D | `198.51.100.11/24` | 20 |
+| PC-1 | `192.0.2.10/24` | 10 |
+| PC-2 | `192.0.2.11/24` | 10 |
+| PC-3 | `198.51.100.10/24` | 20 |
+| PC-4 | `198.51.100.11/24` | 20 |
 
 ## Prérequis
 
@@ -56,14 +56,14 @@ interface Port-channel1
  switchport trunk allowed vlan 10,20
 exit
 interface Ethernet0/2
- description PC-A
+ description PC-1
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
 interface Ethernet0/3
- description PC-C
+ description PC-3
  switchport mode access
  switchport access vlan 20
  spanning-tree portfast
@@ -95,14 +95,14 @@ interface Port-channel1
  switchport trunk allowed vlan 10,20
 exit
 interface Ethernet0/2
- description PC-B
+ description PC-2
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
 interface Ethernet0/3
- description PC-D
+ description PC-4
  switchport mode access
  switchport access vlan 20
  spanning-tree portfast
@@ -116,17 +116,17 @@ Si ton image refuse `switchport trunk encapsulation dot1q`, ignore l'erreur et c
 ### PC
 
 ```text
-PC-A> ip 192.0.2.10/24
-PC-B> ip 192.0.2.11/24
-PC-C> ip 198.51.100.10/24
-PC-D> ip 198.51.100.11/24
+PC-1> ip 192.0.2.10/24
+PC-2> ip 192.0.2.11/24
+PC-3> ip 198.51.100.10/24
+PC-4> ip 198.51.100.11/24
 ```
 
 ## Vérification
 
 1. `show etherchannel summary` sur SW1 : `Po1(SU)` avec `e0/0(P)` et `e0/1(P)`, protocole `LACP`.
 2. `show interfaces trunk` sur SW1 : `Po1`, VLAN `10,20` autorisés et actifs.
-3. `PC-A> ping 192.0.2.11 -c 2` et `PC-C> ping 198.51.100.11 -c 2` : succès.
+3. `PC-1> ping 192.0.2.11 -c 2` et `PC-3> ping 198.51.100.11 -c 2` : succès.
 4. Sur SW1 : `show etherchannel 1 port-channel` : état du canal, ports membres, et mode de répartition.
 5. Sur SW1 : `show etherchannel load-balance` : la méthode de répartition du trafic entre les câbles (par défaut : adresses source et destination).
 6. Coupe un câble (`shutdown` sur `e0/1` de SW1) : les deux pings continuent. Remets `no shutdown`.

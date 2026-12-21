@@ -20,8 +20,8 @@ Configurer deux PC et un switch dans le même réseau, vérifier qu'ils se joign
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| PC-A | e0 | `192.0.2.10/24` |
-| PC-B | e0 | `192.0.2.11/24` |
+| PC-1 | e0 | `192.0.2.10/24` |
+| PC-2 | e0 | `192.0.2.11/24` |
 
 Pas de routeur : les deux PC sont dans le même réseau, donc pas de passerelle.
 
@@ -46,26 +46,26 @@ end
 write memory
 ```
 
-### PC-A
+### PC-1
 
 ```text
-PC-A> ip 192.0.2.10/24
-PC-A> save
+PC-1> ip 192.0.2.10/24
+PC-1> save
 ```
 
-### PC-B
+### PC-2
 
 ```text
-PC-B> ip 192.0.2.11/24
-PC-B> save
+PC-2> ip 192.0.2.11/24
+PC-2> save
 ```
 
 ## Vérification
 
-1. Sur PC-A : `ping 192.0.2.11 -c 4`. Quatre réponses. Le premier paquet peut être perdu ou plus lent : le PC doit d'abord demander l'adresse MAC de PC-B (ARP).
-2. Sur PC-A : `arp`. Une ligne associe `192.0.2.11` à l'adresse MAC de PC-B.
+1. Sur PC-1 : `ping 192.0.2.11 -c 4`. Quatre réponses. Le premier paquet peut être perdu ou plus lent : le PC doit d'abord demander l'adresse MAC de PC-2 (ARP).
+2. Sur PC-1 : `arp`. Une ligne associe `192.0.2.11` à l'adresse MAC de PC-2.
 3. Sur SW1 : `show mac address-table dynamic`. Deux lignes, une par PC, avec le port où chaque MAC a été apprise (`e0/1`, `e0/2`).
-4. Sur PC-A : `ping 192.0.2.99 -c 2`. Pas de réponse : personne n'a cette adresse.
+4. Sur PC-1 : `ping 192.0.2.99 -c 2`. Pas de réponse : personne n'a cette adresse.
 
 ## Si ça ne marche pas
 

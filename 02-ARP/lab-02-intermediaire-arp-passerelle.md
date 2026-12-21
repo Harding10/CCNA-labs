@@ -15,15 +15,15 @@ Comprendre qu'un PC ne demande en ARP que l'adresse MAC de sa **passerelle** qua
 ## Topologie
 
 ```text
-PC-A ──(e0/1)── SW-A ──(e0/0)── (Gi0/0) R1 (Gi0/1) ──(e0/0)── SW-B ──(e0/1)── PC-B
+PC-1 ──(e0/1)── SW-A ──(e0/0)── (Gi0/0) R1 (Gi0/1) ──(e0/0)── SW-B ──(e0/1)── PC-2
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
 | R1 | Gi0/0 | `192.0.2.1/24` |
 | R1 | Gi0/1 | `198.51.100.1/24` |
-| PC-A | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
-| PC-B | e0 | `198.51.100.10/24`, passerelle `198.51.100.1` |
+| PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
+| PC-2 | e0 | `198.51.100.10/24`, passerelle `198.51.100.1` |
 
 ## Prérequis
 
@@ -66,29 +66,29 @@ end
 write memory
 ```
 
-### PC-A et PC-B
+### PC-1 et PC-2
 
 ```text
-PC-A> ip 192.0.2.10/24 192.0.2.1
-PC-B> ip 198.51.100.10/24 198.51.100.1
+PC-1> ip 192.0.2.10/24 192.0.2.1
+PC-2> ip 198.51.100.10/24 198.51.100.1
 ```
 
 ## Vérification
 
-1. `PC-A> clear arp`, puis `ping 198.51.100.10 -c 2`, puis `arp`.
-   La table de PC-A contient **`192.0.2.1`** (la passerelle) et **pas** `198.51.100.10`.
+1. `PC-1> clear arp`, puis `ping 198.51.100.10 -c 2`, puis `arp`.
+   La table de PC-1 contient **`192.0.2.1`** (la passerelle) et **pas** `198.51.100.10`.
 2. Sur R1 : `show interfaces GigabitEthernet0/0 | include address`. Note l'adresse MAC de R1 sur ce port (`address is ...`).
-3. Compare avec l'entrée `192.0.2.1` de la table ARP de PC-A : c'est la **même MAC**.
-4. Sur R1 : `show ip arp`. Il contient `192.0.2.10` (PC-A) **et** `198.51.100.10` (PC-B), chacun côté de son interface.
-5. Sur PC-B : `arp`. Elle ne contient que `198.51.100.1`.
+3. Compare avec l'entrée `192.0.2.1` de la table ARP de PC-1 : c'est la **même MAC**.
+4. Sur R1 : `show ip arp`. Il contient `192.0.2.10` (PC-1) **et** `198.51.100.10` (PC-2), chacun côté de son interface.
+5. Sur PC-2 : `arp`. Elle ne contient que `198.51.100.1`.
 
 ## À retenir
 
-Dans le paquet de PC-A vers PC-B :
+Dans le paquet de PC-1 vers PC-2 :
 
 | Champ | Valeur |
 |---|---|
-| IP destination | `198.51.100.10` (PC-B) |
+| IP destination | `198.51.100.10` (PC-2) |
 | MAC destination | MAC de R1 côté `192.0.2.1` (la passerelle) |
 
 L'adresse IP vise la destination finale. L'adresse MAC vise le prochain saut.

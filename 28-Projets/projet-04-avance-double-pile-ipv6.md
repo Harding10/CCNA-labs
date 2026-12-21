@@ -27,8 +27,8 @@ Celle du [projet 01](projet-01-avance-reseau-agence.md). Les switches ne changen
 |---|---|---|---|
 | R1 | Gi0/0.10 | `192.0.2.1/24` | `2001:db8:10:10::1/64` |
 | R1 | Gi0/0.20 | `198.51.100.1/24` | `2001:db8:10:20::1/64` |
-| PC-A, PC-B | e0 | DHCP | SLAAC dans `2001:db8:10:10::/64` |
-| PC-C, PC-D | e0 | DHCP | SLAAC dans `2001:db8:10:20::/64` |
+| PC-1, PC-2 | e0 | DHCP | SLAAC dans `2001:db8:10:10::/64` |
+| PC-3, PC-4 | e0 | DHCP | SLAAC dans `2001:db8:10:20::/64` |
 
 ## Prérequis
 
@@ -62,10 +62,10 @@ write memory
 ### PC (en plus de l'IPv4)
 
 ```text
-PC-A> ip auto
-PC-B> ip auto
-PC-C> ip auto
-PC-D> ip auto
+PC-1> ip auto
+PC-2> ip auto
+PC-3> ip auto
+PC-4> ip auto
 ```
 
 L'adresse IPv4 obtenue par `ip dhcp` reste en place : le PC porte les deux.
@@ -74,13 +74,13 @@ L'adresse IPv4 obtenue par `ip dhcp` reste en place : le PC porte les deux.
 
 | # | Test | Résultat attendu |
 |---|---|---|
-| 1 | `PC-A> show ip` | L'adresse IPv4 `192.0.2.x` **et** une adresse IPv6 `2001:db8:10:10:...` |
-| 2 | `PC-C> show ip` | IPv4 `198.51.100.x` et IPv6 `2001:db8:10:20:...` |
-| 3 | `PC-A> ping 192.0.2.1` | Réponse (IPv4 inchangée) |
-| 4 | `PC-A> ping 2001:db8:10:10::1` | Réponse (passerelle IPv6) |
-| 5 | `PC-A> ping <IPv6 de PC-B>` | Réponse (même VLAN, à travers le trunk) |
-| 6 | `PC-A> ping <IPv6 de PC-D>` | Réponse (VLAN 20, routé par R1) |
-| 7 | `PC-C> ping 2001:db8:10:10::1` | **Échec** : refusé par `INVITES-V6-IN` |
+| 1 | `PC-1> show ip` | L'adresse IPv4 `192.0.2.x` **et** une adresse IPv6 `2001:db8:10:10:...` |
+| 2 | `PC-3> show ip` | IPv4 `198.51.100.x` et IPv6 `2001:db8:10:20:...` |
+| 3 | `PC-1> ping 192.0.2.1` | Réponse (IPv4 inchangée) |
+| 4 | `PC-1> ping 2001:db8:10:10::1` | Réponse (passerelle IPv6) |
+| 5 | `PC-1> ping <IPv6 de PC-2>` | Réponse (même VLAN, à travers le trunk) |
+| 6 | `PC-1> ping <IPv6 de PC-4>` | Réponse (VLAN 20, routé par R1) |
+| 7 | `PC-3> ping 2001:db8:10:10::1` | **Échec** : refusé par `INVITES-V6-IN` |
 | 8 | R1 : `show ipv6 interface brief` | Les deux sous-interfaces portent leur adresse globale et une `FE80::` |
 | 9 | R1 : `show ipv6 route connected` | Les deux préfixes `/64` en `C` |
 | 10 | R1 : `show ipv6 neighbors` | Les PC, avec leurs adresses SLAAC |

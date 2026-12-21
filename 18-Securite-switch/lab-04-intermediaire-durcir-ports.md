@@ -15,7 +15,7 @@ Appliquer les bonnes pratiques de base d'un switch d'accès : fermer les ports i
 ## Topologie
 
 ```text
-PC-A ──(e0/1)── SW1 ──(e0/0, trunk)── (Gi0/0) R1
+PC-1 ──(e0/1)── SW1 ──(e0/0, trunk)── (Gi0/0) R1
                   │
           (e0/2) (e0/3)  ports inutilisés
 ```
@@ -23,7 +23,7 @@ PC-A ──(e0/1)── SW1 ──(e0/0, trunk)── (Gi0/0) R1
 | Équipement | Interface | Adresse |
 |---|---|---|
 | R1 | Gi0/0.10 | `192.0.2.1/24` (VLAN 10) |
-| PC-A | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
+| PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 
 ## Prérequis
 
@@ -52,7 +52,7 @@ interface Ethernet0/0
  no shutdown
 exit
 interface Ethernet0/1
- description PC-A
+ description PC-1
  switchport mode access
  switchport access vlan 10
  switchport nonegotiate
@@ -93,21 +93,21 @@ end
 write memory
 ```
 
-### PC-A
+### PC-1
 
 ```text
-PC-A> ip 192.0.2.10/24 192.0.2.1
+PC-1> ip 192.0.2.10/24 192.0.2.1
 ```
 
 ## Vérification
 
-1. `PC-A> ping 192.0.2.1 -c 2` : succès. Le durcissement n'a rien cassé.
+1. `PC-1> ping 192.0.2.1 -c 2` : succès. Le durcissement n'a rien cassé.
 2. Sur SW1 : `show interfaces status`. `e0/2` et `e0/3` sont `disabled`, dans le VLAN `999`. Branche un PC dessus : aucun lien ne monte.
 3. Sur SW1 : `show vlan brief`. Le VLAN 999 `PARKING` contient `e0/2` et `e0/3`. Personne de légitime n'est dans ce VLAN.
 4. Sur SW1 : `show interfaces trunk`. `e0/0` : `Native vlan 999`, VLAN autorisés `10`.
 5. Sur SW1 : `show interfaces Ethernet0/1 switchport`. `Negotiation of Trunking: Off` : le port ne peut pas être transformé en trunk par un attaquant.
 6. Sur SW1 : `show storm-control broadcast`. Niveau de déclenchement `20.00%` et action `Shutdown` sur `e0/1`.
-7. Sur SW1 : `show cdp neighbors`. Le port de PC-A n'y envoie plus de CDP (il n'y a rien à révéler à un poste).
+7. Sur SW1 : `show cdp neighbors`. Le port de PC-1 n'y envoie plus de CDP (il n'y a rien à révéler à un poste).
 8. Sur SW1 : `show errdisable recovery`. La récupération automatique de `bpduguard` est active au bout de 300 s.
 
 ## Le raisonnement
@@ -129,7 +129,7 @@ La sécurité d'un switch commence par fermer ce qui ne sert pas. La partie nég
 
 | Symptôme | À vérifier |
 |---|---|
-| PC-A ne joint plus R1 | `show interfaces trunk` : le VLAN 10 est-il autorisé ? R1 est-il bien en `Gi0/0.10` sans VLAN natif ? |
+| PC-1 ne joint plus R1 | `show interfaces trunk` : le VLAN 10 est-il autorisé ? R1 est-il bien en `Gi0/0.10` sans VLAN natif ? |
 | `storm-control` refusé | Ton image ne le gère pas : saute cette ligne. |
 
 **Suite : [lab 05](lab-05-avance-depannage-securite-switch.md).**

@@ -15,7 +15,7 @@ Savoir lire `show interfaces status` et `show ip interface brief`, et retrouver 
 ## Topologie
 
 ```text
-PC-A ──(e0/1)── SW1 ──(e0/2)── PC-B
+PC-1 ──(e0/1)── SW1 ──(e0/2)── PC-2
                   │
                (e0/0)
                   │
@@ -25,8 +25,8 @@ PC-A ──(e0/1)── SW1 ──(e0/2)── PC-B
 | Équipement | Interface | Adresse |
 |---|---|---|
 | R1 | Gi0/0 | `192.0.2.1/24` |
-| PC-A | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
-| PC-B | e0 | `192.0.2.11/24`, passerelle `192.0.2.1` |
+| PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
+| PC-2 | e0 | `192.0.2.11/24`, passerelle `192.0.2.1` |
 
 ## Prérequis
 
@@ -72,11 +72,11 @@ end
 write memory
 ```
 
-### PC-A et PC-B
+### PC-1 et PC-2
 
 ```text
-PC-A> ip 192.0.2.10/24 192.0.2.1
-PC-B> ip 192.0.2.11/24 192.0.2.1
+PC-1> ip 192.0.2.10/24 192.0.2.1
+PC-2> ip 192.0.2.11/24 192.0.2.1
 ```
 
 ## Vérification de l'état normal
@@ -101,12 +101,12 @@ Fais-les une par une, puis remets l'état normal.
 
 ### Panne 1
 
-Sur SW1 : `interface Ethernet0/2` puis `shutdown`. PC-B ne répond plus.
+Sur SW1 : `interface Ethernet0/2` puis `shutdown`. PC-2 ne répond plus.
 **À relever :** l'état dans `show ip interface brief` et dans `show interfaces status`.
 
 ### Panne 2
 
-Dans GNS3, supprime le lien entre PC-A et SW1. PC-A ne répond plus.
+Dans GNS3, supprime le lien entre PC-1 et SW1. PC-1 ne répond plus.
 **À relever :** l'état de `Gi0/1`. Compare avec la panne 1 : quelle différence ?
 
 ### Panne 3

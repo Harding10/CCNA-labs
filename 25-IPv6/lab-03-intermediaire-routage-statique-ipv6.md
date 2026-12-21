@@ -17,7 +17,7 @@ Relier deux LAN IPv6 avec des routes statiques : route vers un réseau, route pa
 La maquette commune du [README](README.md).
 
 ```text
-PC-A ─ SW-A ─(e0/0) R1 (Gi0/1)────(Gi0/0) R2 (Gi0/1) ─ SW-B ─ PC-B
+PC-1 ─ SW-A ─(e0/0) R1 (Gi0/1)────(Gi0/0) R2 (Gi0/1) ─ SW-B ─ PC-2
 ```
 
 | Équipement | Interface | Adresse |
@@ -26,8 +26,8 @@ PC-A ─ SW-A ─(e0/0) R1 (Gi0/1)────(Gi0/0) R2 (Gi0/1) ─ SW-B ─ PC
 | R1 | Gi0/1 | `2001:db8:12::1/64` (locale au lien : `FE80::1`) |
 | R2 | Gi0/0 | `2001:db8:12::2/64` (locale au lien : `FE80::2`) |
 | R2 | Gi0/1 | `2001:db8:10:2::1/64` |
-| PC-A | e0 | `2001:db8:10:1::10/64`, passerelle `2001:db8:10:1::1` |
-| PC-B | e0 | `2001:db8:10:2::10/64`, passerelle `2001:db8:10:2::1` |
+| PC-1 | e0 | `2001:db8:10:1::10/64`, passerelle `2001:db8:10:1::1` |
+| PC-2 | e0 | `2001:db8:10:2::10/64`, passerelle `2001:db8:10:2::1` |
 
 ## Prérequis
 
@@ -102,8 +102,8 @@ write memory
 ### PC
 
 ```text
-PC-A> ip 2001:db8:10:1::10/64 2001:db8:10:1::1
-PC-B> ip 2001:db8:10:2::10/64 2001:db8:10:2::1
+PC-1> ip 2001:db8:10:1::10/64 2001:db8:10:1::1
+PC-2> ip 2001:db8:10:2::10/64 2001:db8:10:2::1
 ```
 
 Si ton VPCS refuse la passerelle sur la commande `ip`, utilise `ip auto` : le PC apprend sa passerelle par les annonces du routeur.
@@ -111,8 +111,8 @@ Si ton VPCS refuse la passerelle sur la commande `ip`, utilise `ip auto` : le PC
 ## Vérification
 
 1. Sur R1 : `show ipv6 route`. Les codes : `C` (réseau connecté), `L` (adresse locale), `S` (statique). Une ligne `S  2001:DB8:10:2::/64 [1/0] via 2001:DB8:12::2`.
-2. `PC-A> ping 2001:db8:10:2::10 -c 3` : succès.
-3. `PC-A> trace 2001:db8:10:2::10` : trois sauts, `2001:db8:10:1::1`, `2001:db8:12::2`, puis `2001:db8:10:2::10`.
+2. `PC-1> ping 2001:db8:10:2::10 -c 3` : succès.
+3. `PC-1> trace 2001:db8:10:2::10` : trois sauts, `2001:db8:10:1::1`, `2001:db8:12::2`, puis `2001:db8:10:2::10`.
 4. Sur R1 : `show ipv6 neighbors` : R2 est listé comme voisin sur `Gi0/1`.
 
 ## Variante 1 — Route par défaut
@@ -126,7 +126,7 @@ ipv6 route ::/0 2001:db8:12::2
 end
 ```
 
-`::/0` joue le rôle de `0.0.0.0/0`. `show ipv6 route` affiche `S  ::/0`. Le ping de PC-A vers PC-B répond toujours.
+`::/0` joue le rôle de `0.0.0.0/0`. `show ipv6 route` affiche `S  ::/0`. Le ping de PC-1 vers PC-2 répond toujours.
 
 ## Variante 2 — Voisin désigné par son adresse locale au lien
 

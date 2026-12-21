@@ -17,15 +17,15 @@ Empêcher l'usurpation ARP : le switch compare chaque message ARP avec la table 
 La maquette commune du [README](README.md), sans R2.
 
 ```text
-PC-A ──(e0/1)┐
-PC-B ──(e0/2)┘ SW1 ──(e0/0)──── (Gi0/0) R1
+PC-1 ──(e0/1)┐
+PC-2 ──(e0/2)┘ SW1 ──(e0/0)──── (Gi0/0) R1
 ```
 
 | Équipement | Adresse |
 |---|---|
 | R1 | `192.0.2.1/24` (serveur DHCP) |
-| PC-A | DHCP |
-| PC-B | `192.0.2.50/24` **fixe**, passerelle `192.0.2.1` |
+| PC-1 | DHCP |
+| PC-2 | `192.0.2.50/24` **fixe**, passerelle `192.0.2.1` |
 
 ## Prérequis
 
@@ -53,22 +53,22 @@ write memory
 ### PC
 
 ```text
-PC-A> ip dhcp
-PC-B> ip 192.0.2.50/24 192.0.2.1
+PC-1> ip dhcp
+PC-2> ip 192.0.2.50/24 192.0.2.1
 ```
 
 ## Vérification
 
-1. `PC-A> ping 192.0.2.1 -c 3` : succès. PC-A a une entrée dans la table de snooping : ses ARP sont acceptés.
-2. `PC-B> ping 192.0.2.1 -c 3` : **échec**. PC-B n'a pas de bail DHCP, donc aucune entrée : ses ARP sont jetés.
+1. `PC-1> ping 192.0.2.1 -c 3` : succès. PC-1 a une entrée dans la table de snooping : ses ARP sont acceptés.
+2. `PC-2> ping 192.0.2.1 -c 3` : **échec**. PC-2 n'a pas de bail DHCP, donc aucune entrée : ses ARP sont jetés.
 3. Console de SW1 : un message `%SW_DAI-4-DHCP_SNOOPING_DENY` indique des ARP invalides sur `e0/2`.
 4. Sur SW1 : `show ip arp inspection vlan 10`. DAI est actif pour le VLAN 10.
 5. Sur SW1 : `show ip arp inspection statistics vlan 10`. Colonne `DHCP Drops` en hausse.
-6. Sur SW1 : `show ip dhcp snooping binding`. Seul PC-A est listé.
+6. Sur SW1 : `show ip dhcp snooping binding`. Seul PC-1 est listé.
 
 ## Déclarer un hôte à adresse fixe
 
-1. Relève la MAC de PC-B : `PC-B> show ip` (ligne `MAC`). Au format Cisco, par exemple `0050.7966.6802`.
+1. Relève la MAC de PC-2 : `PC-2> show ip` (ligne `MAC`). Au format Cisco, par exemple `0050.7966.6802`.
 2. Sur SW1 :
 
 ```text
@@ -81,9 +81,9 @@ end
 write memory
 ```
 
-Remplace la MAC par celle de ton PC-B.
+Remplace la MAC par celle de ton PC-2.
 
-3. `PC-B> ping 192.0.2.1 -c 3` : succès. Seule la paire `192.0.2.50` / MAC déclarée est acceptée.
+3. `PC-2> ping 192.0.2.1 -c 3` : succès. Seule la paire `192.0.2.50` / MAC déclarée est acceptée.
 
 ## À retenir
 
@@ -96,6 +96,6 @@ Remplace la MAC par celle de ton PC-B.
 | Symptôme | À vérifier |
 |---|---|
 | Tous les PC perdent la passerelle | `Gi0/0` est-il en `ip arp inspection trust` ? |
-| PC-A est bloqué aussi | PC-A a-t-il bien reçu son adresse **après** l'activation du snooping ? Sinon `ip dhcp -x` puis `ip dhcp`. |
+| PC-1 est bloqué aussi | PC-1 a-t-il bien reçu son adresse **après** l'activation du snooping ? Sinon `ip dhcp -x` puis `ip dhcp`. |
 
 **Suite : [lab 04](lab-04-intermediaire-durcir-ports.md).**

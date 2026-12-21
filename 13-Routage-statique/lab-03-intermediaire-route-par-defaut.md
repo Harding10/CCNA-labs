@@ -15,7 +15,7 @@ Configurer un routeur d'extrémité (stub) avec une seule route par défaut, pui
 ## Topologie
 
 ```text
-PC-A ──(e0/1)── SW-A ──(e0/0)── (Gi0/0) R1 (Gi0/1) ──────── (Gi0/0) R2 ── Loopback0, Loopback1
+PC-1 ──(e0/1)── SW-A ──(e0/0)── (Gi0/0) R1 (Gi0/1) ──────── (Gi0/0) R2 ── Loopback0, Loopback1
 ```
 
 | Équipement | Interface | Adresse |
@@ -25,7 +25,7 @@ PC-A ──(e0/1)── SW-A ──(e0/0)── (Gi0/0) R1 (Gi0/1) ────�
 | R2 | Gi0/0 | `10.0.12.2/30` |
 | R2 | Loopback0 | `203.0.113.1/24` (« Internet » 1) |
 | R2 | Loopback1 | `198.51.100.1/24` (« Internet » 2) |
-| PC-A | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
+| PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 
 ## Prérequis
 
@@ -92,17 +92,17 @@ end
 write memory
 ```
 
-### PC-A
+### PC-1
 
 ```text
-PC-A> ip 192.0.2.10/24 192.0.2.1
+PC-1> ip 192.0.2.10/24 192.0.2.1
 ```
 
 ## Vérification
 
 1. Sur R1 : `show ip route`. En tête : `Gateway of last resort is 10.0.12.2 to network 0.0.0.0`. Une seule route statique : `S*   0.0.0.0/0 [1/0] via 10.0.12.2`.
-2. `PC-A> ping 203.0.113.1 -c 2` et `PC-A> ping 198.51.100.1 -c 2` : succès avec **une seule** route côté R1.
-3. `PC-A> trace 203.0.113.1` : `192.0.2.1`, `10.0.12.2`, puis `203.0.113.1`.
+2. `PC-1> ping 203.0.113.1 -c 2` et `PC-1> ping 198.51.100.1 -c 2` : succès avec **une seule** route côté R1.
+3. `PC-1> trace 203.0.113.1` : `192.0.2.1`, `10.0.12.2`, puis `203.0.113.1`.
 
 ### Bloquer une adresse avec une route hôte
 
@@ -115,8 +115,8 @@ end
 ```
 
 1. `show ip route 203.0.113.77` : la route `/32` vers `Null0`.
-2. `PC-A> ping 203.0.113.77 -c 2` : échec rapide, R1 jette le paquet et renvoie un message « destination inaccessible » à PC-A.
-3. `PC-A> ping 203.0.113.1 -c 2` : toujours un succès.
+2. `PC-1> ping 203.0.113.77 -c 2` : échec rapide, R1 jette le paquet et renvoie un message « destination inaccessible » à PC-1.
+3. `PC-1> ping 203.0.113.1 -c 2` : toujours un succès.
 
 La route `/32` est plus précise que la route par défaut : elle gagne pour cette adresse seulement.
 

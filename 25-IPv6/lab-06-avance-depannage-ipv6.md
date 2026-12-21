@@ -14,11 +14,11 @@ Sur la maquette du lab 03, trois pannes IPv6 sont introduites une par une. Pour 
 
 ## Topologie
 
-La maquette commune du [README](README.md), avec la configuration du [lab 03](lab-03-intermediaire-routage-statique-ipv6.md) : PC-A, R1, R2, PC-B, routes statiques dans les deux sens.
+La maquette commune du [README](README.md), avec la configuration du [lab 03](lab-03-intermediaire-routage-statique-ipv6.md) : PC-1, R1, R2, PC-2, routes statiques dans les deux sens.
 
 ## Prérequis
 
-Le lab 03 fonctionne : PC-A pingue PC-B. Applique **une panne à la fois**, puis remets l'état d'origine.
+Le lab 03 fonctionne : PC-1 pingue PC-2. Applique **une panne à la fois**, puis remets l'état d'origine.
 
 ## Méthode
 
@@ -38,7 +38,7 @@ no ipv6 unicast-routing
 end
 ```
 
-**Symptôme.** PC-A joint toujours R1 (`2001:db8:10:1::1`), mais plus PC-B. Les routes statiques sont toujours dans la configuration.
+**Symptôme.** PC-1 joint toujours R1 (`2001:db8:10:1::1`), mais plus PC-2. Les routes statiques sont toujours dans la configuration.
 **À trouver :** ce que `show running-config | include unicast` montre, et pourquoi R1 ne transmet plus.
 
 ## Panne 2
@@ -53,7 +53,7 @@ interface GigabitEthernet0/1
 end
 ```
 
-**Symptôme.** PC-A n'atteint plus PC-B. `trace` va jusqu'à R2 puis s'arrête. PC-B ne joint pas sa passerelle.
+**Symptôme.** PC-1 n'atteint plus PC-2. `trace` va jusqu'à R2 puis s'arrête. PC-2 ne joint pas sa passerelle.
 **À trouver :** la différence entre le préfixe configuré sur R2 et celui des PC, avec `show ipv6 interface brief` sur R2.
 
 ## Panne 3
@@ -67,7 +67,7 @@ ipv6 route 2001:db8:10:2::/64 2001:db8:12::3
 end
 ```
 
-**Symptôme.** PC-A joint R1 mais pas PC-B. La route existe bien dans `show ipv6 route`.
+**Symptôme.** PC-1 joint R1 mais pas PC-2. La route existe bien dans `show ipv6 route`.
 **À trouver :** ce que `show ipv6 neighbors` affiche pour le prochain saut `2001:DB8:12::3`.
 
 ---
@@ -88,7 +88,7 @@ end
 
 ### Panne 2
 
-**Cause.** R2 porte maintenant `2001:db8:10:3::/64` sur son LAN, alors que PC-B est en `2001:db8:10:2::10/64`. R2 n'a donc plus de réseau `…:10:2::/64` connecté : il ne peut ni être la passerelle de PC-B (`…:10:2::1` n'existe plus), ni lui livrer les paquets de PC-A.
+**Cause.** R2 porte maintenant `2001:db8:10:3::/64` sur son LAN, alors que PC-2 est en `2001:db8:10:2::10/64`. R2 n'a donc plus de réseau `…:10:2::/64` connecté : il ne peut ni être la passerelle de PC-2 (`…:10:2::1` n'existe plus), ni lui livrer les paquets de PC-1.
 **Preuve.** `show ipv6 interface brief` sur R2 : `Gi0/1` en `2001:DB8:10:3::1`. `show ipv6 route` sur R2 : pas de ligne `C 2001:DB8:10:2::/64`.
 **Correction.**
 
