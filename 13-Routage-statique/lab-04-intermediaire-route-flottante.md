@@ -16,7 +16,7 @@ Configurer deux routes vers le même réseau : une principale, et une de secours
 
 ```text
                       ┌──(e0/1)── lien principal ──(e0/0)──┐
-PC-1 ─ SW-A ─(e0/0) R1                                        R2 ── Loopback0
+PC-1 ─ SW-1 ─(e0/0) R1                                        R2 ── Loopback0
                       └──(Gi0/2)── lien de secours ─(Gi0/1)──┘
 ```
 
@@ -36,12 +36,12 @@ PC-1 ─ SW-A ─(e0/0) R1                                        R2 ── Loop
 
 ## Configuration
 
-### SW-A
+### SW-1
 
 ```text
 enable
 configure terminal
-hostname SW-A
+hostname SW-1
 interface range Ethernet0/0 - 1
  switchport mode access
  no shutdown

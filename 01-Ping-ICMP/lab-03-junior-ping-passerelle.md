@@ -30,12 +30,12 @@ Relier deux réseaux avec un routeur, comprendre le rôle de la passerelle par d
 
 ## Configuration
 
-### SW-A
+### SW-1
 
 ```text
 enable
 configure terminal
-hostname SW-A
+hostname SW-1
 interface range Ethernet0/0 - 1
  switchport mode access
  no shutdown
@@ -46,12 +46,12 @@ end
 write memory
 ```
 
-### SW-B
+### SW-2
 
 ```text
 enable
 configure terminal
-hostname SW-B
+hostname SW-2
 interface range Ethernet0/0 - 1
  switchport mode access
  no shutdown

@@ -15,7 +15,7 @@ Comprendre qu'un PC ne demande en ARP que l'adresse MAC de sa **passerelle** qua
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW-A ──(e0/0)── (Gi0/0) R1 (Gi0/1) ──(e0/0)── SW-B ──(e0/1)── PC-2
+PC-1 ──(e0/1)── SW-1 ──(e0/0)── (Gi0/0) R1 (Gi0/1) ──(e0/0)── SW-2 ──(e0/1)── PC-2
 ```
 
 | Équipement | Interface | Adresse |
@@ -31,12 +31,12 @@ PC-1 ──(e0/1)── SW-A ──(e0/0)── (Gi0/0) R1 (Gi0/1) ──(e0/0)�
 
 ## Configuration
 
-### SW-A et SW-B
+### SW-1 et SW-2
 
 ```text
 enable
 configure terminal
-hostname SW-A
+hostname SW-1
 interface range Ethernet0/0 - 1
  switchport mode access
  no shutdown
@@ -47,7 +47,7 @@ end
 write memory
 ```
 
-Même configuration sur SW-B, en remplaçant le nom par `SW-B`.
+Même configuration sur SW-2, en remplaçant le nom par `SW-2`.
 
 ### R1
 

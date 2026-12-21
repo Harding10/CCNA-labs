@@ -24,7 +24,7 @@ Le lab 02 est terminé et fonctionne : PC-1 pingue PC-2. Applique **une panne à
 
 ## Panne 1
 
-Sur SW-A :
+Sur SW-1 :
 
 ```text
 configure terminal
@@ -67,7 +67,7 @@ PC-1> ip 192.0.2.10/1 192.0.2.1
 ### Panne 1
 
 **Cause.** Le port de PC-1 est dans le VLAN 99, R1 est dans le VLAN 1. Les deux ne partagent plus de domaine de diffusion : la requête ARP de R1 n'atteint jamais PC-1.
-**Preuve.** Sur R1, `show ip arp` montre `192.0.2.10` en `Incomplete`. Sur SW-A, `show vlan brief` place `e0/1` dans le VLAN 99.
+**Preuve.** Sur R1, `show ip arp` montre `192.0.2.10` en `Incomplete`. Sur SW-1, `show vlan brief` place `e0/1` dans le VLAN 99.
 **Correction.**
 
 ```text

@@ -15,15 +15,15 @@ Sur une chaîne de 3 routeurs, utiliser `ping ... source` et `traceroute`, et co
 ## Topologie
 
 ```text
-PC-1 ── SW-A (e0/1)
-SW-A (e0/0) ── R1 (Gi0/0)
+PC-1 ── SW-1 (e0/1)
+SW-1 (e0/0) ── R1 (Gi0/0)
 R1 (Gi0/1) ── R2 (Gi0/0)
 R2 (Gi0/1) ── R3 (Gi0/0)
-R3 (Gi0/1) ── SW-C (e0/0)
-SW-C (e0/1) ── PC-3
+R3 (Gi0/1) ── SW-3 (e0/0)
+SW-3 (e0/1) ── PC-3
 ```
 
-Détail des ports : PC-1 sur `SW-A e0/1`, `SW-A e0/0` vers `R1 Gi0/0`. `R1 Gi0/1` vers `R2 Gi0/0`. `R2 Gi0/1` vers `R3 Gi0/0`. `R3 Gi0/1` vers `SW-C e0/0`, PC-3 sur `SW-C e0/1`.
+Détail des ports : PC-1 sur `SW-1 e0/1`, `SW-1 e0/0` vers `R1 Gi0/0`. `R1 Gi0/1` vers `R2 Gi0/0`. `R2 Gi0/1` vers `R3 Gi0/0`. `R3 Gi0/1` vers `SW-3 e0/0`, PC-3 sur `SW-3 e0/1`.
 
 | Équipement | Interface | Adresse |
 |---|---|---|
@@ -42,12 +42,12 @@ Détail des ports : PC-1 sur `SW-A e0/1`, `SW-A e0/0` vers `R1 Gi0/0`. `R1 Gi0/1
 
 ## Configuration
 
-### SW-A et SW-C
+### SW-1 et SW-3
 
 ```text
 enable
 configure terminal
-hostname SW-A
+hostname SW-1
 interface range Ethernet0/0 - 1
  switchport mode access
  no shutdown
@@ -58,7 +58,7 @@ end
 write memory
 ```
 
-Même configuration sur SW-C, en remplaçant le nom par `SW-C`.
+Même configuration sur SW-3, en remplaçant le nom par `SW-3`.
 
 ### R1
 

@@ -18,7 +18,7 @@ La maquette commune du [README](README.md).
 
 ## Prérequis
 
-[Lab 01](lab-01-junior-acl-standard.md). Reprends la configuration de SW-A, SW-B, R2, R3 et des PC du lab 01. Pour R1, remplace l'ACL par celle ci-dessous.
+[Lab 01](lab-01-junior-acl-standard.md). Reprends la configuration de SW-1, SW-2, R2, R3 et des PC du lab 01. Pour R1, remplace l'ACL par celle ci-dessous.
 
 ## Configuration
 

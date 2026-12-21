@@ -23,7 +23,7 @@ Sur un LAN à 3 switches, protéger les adresses fixes d'un serveur et d'une imp
                   (e0/1)        (e0/2)
                      │              │
                   (e0/0)        (e0/0)
-                   SW-A            SW-B
+                   SW-1            SW-2
               (e0/1) (e0/2)  (e0/1) (e0/2) (e0/3)
                PC-1   SRV-FIC   PC-2  IMPRIM.  PC-3
 ```
@@ -63,12 +63,12 @@ write memory
 
 Si ton image refuse `switchport trunk encapsulation dot1q` (elle n'existe pas sur tous les switches), ignore l'erreur et continue.
 
-### SW-A
+### SW-1
 
 ```text
 enable
 configure terminal
-hostname SW-A
+hostname SW-1
 vlan 10
  name BUREAU
 exit
@@ -88,12 +88,12 @@ end
 write memory
 ```
 
-### SW-B
+### SW-2
 
 ```text
 enable
 configure terminal
-hostname SW-B
+hostname SW-2
 vlan 10
  name BUREAU
 exit
@@ -159,7 +159,7 @@ PC-3> ip dhcp
 1. `show ip` sur chaque PC : adresses `192.0.2.100`, `.101`, `.102` (l'ordre dépend de qui demande en premier), passerelle `192.0.2.1`.
 2. Sur R1 : `show ip dhcp binding` : trois baux, aucun ne vaut `.10` ni `.20`.
 3. Sur R1 : `show ip dhcp pool` : `Leased addresses` vaut 3.
-4. Depuis PC-1 : `ping 192.0.2.10`, `ping 192.0.2.20` et `ping 192.0.2.1` répondent (les trames traversent SW-A, SW-CORE puis SW-B).
+4. Depuis PC-1 : `ping 192.0.2.10`, `ping 192.0.2.20` et `ping 192.0.2.1` répondent (les trames traversent SW-1, SW-CORE puis SW-2).
 
 ### Pour aller plus loin (facultatif) : le conflit d'adresse
 
