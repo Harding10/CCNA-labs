@@ -14,9 +14,8 @@ Relier deux réseaux avec un routeur, comprendre le rôle de la passerelle par d
 
 ## Topologie
 
-```text
-PC-A ──(e0/1)── SW-A ──(e0/0)── (Gi0/0) R1 (Gi0/1) ──(e0/0)── SW-B ──(e0/1)── PC-B
-```
+
+![alt text](../image/01-Ping-ICMP/lab-03-junior-ping-passerelle/image.png)
 
 | Équipement | Interface | Adresse |
 |---|---|---|
@@ -103,12 +102,29 @@ Teste toujours dans cet ordre, de près en loin :
 
 ### Voir le rôle de la passerelle
 
-Sur PC-A, retire-la : `ip 192.0.2.10/24`.
+La **passerelle par défaut** est l’adresse du routeur auquel un ordinateur confie les paquets destinés à un autre réseau. PC-A compare l’adresse de destination à son propre réseau (`192.0.2.0/24`) :
 
-- `ping 192.0.2.1` répond toujours (même réseau).
-- `ping 198.51.100.10` échoue : PC-A ne sait plus où envoyer le trafic destiné à un autre réseau.
+- Si la destination est dans `192.0.2.0/24`, PC-A envoie le paquet directement sur le réseau local.
+- Si elle est dans un autre réseau, comme `198.51.100.0/24`, PC-A l’envoie à sa passerelle `192.0.2.1`. R1 le route ensuite vers le réseau de PC-B.
 
-Remets-la : `ip 192.0.2.10/24 192.0.2.1`.
+Pour le vérifier, retire temporairement la passerelle de PC-A :
+
+```text
+PC-A> ip 192.0.2.10/24
+PC-A> ping 192.0.2.1 -c 3
+PC-A> ping 198.51.100.10 -c 3
+```
+
+Le premier ping répond : `192.0.2.1` est sur le réseau local de PC-A, donc la passerelle n’est pas nécessaire pour l’atteindre. Le second échoue : sans passerelle, PC-A n’a pas de prochain saut pour joindre `198.51.100.10`. Cela ne signifie pas que PC-B est en panne.
+
+Rétablis ensuite la configuration et vérifie de nouveau le ping vers PC-B :
+
+```text
+PC-A> ip 192.0.2.10/24 192.0.2.1
+PC-A> ping 198.51.100.10 -c 3
+```
+
+Cette fois, PC-A remet à R1 les paquets destinés au réseau distant, et le ping doit répondre.
 
 ## Si ça ne marche pas
 
