@@ -97,7 +97,7 @@ Sur PC-3, change aussi l'adresse : `ip 203.0.113.130/24 203.0.113.1`.
 
 ### Panne 2
 
-**Cause.** L'interface `gi1/0` de R2 (vers R3) est arrêtée. R2 ne peut plus transmettre.
+**Cause.** L'interface `g1/0` de R2 (vers R3) est arrêtée. R2 ne peut plus transmettre.
 **Preuve.** `show ip interface brief` sur R2 : `GigabitEthernet1/0` est `administratively down`.
 **Correction.**
 

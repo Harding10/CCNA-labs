@@ -22,16 +22,16 @@ L'agence du [projet 01](projet-01-avance-reseau-agence.md) doit rejoindre le si�
 ## Topologie
 
 ```text
-[Agence : projet 01] R1 (fa0/0)
-                     R1 (gi1/0) ──── (fa0/0) R2 siège (gi1/0) ──── (fa0/0) R3 « Internet » (Loopback0)
+[Agence : projet 01] R1 (f0/0)
+                     R1 (g1/0) ──── (f0/0) R2 siège (g1/0) ──── (f0/0) R3 « Internet » (Loopback0)
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | gi1/0 | `10.0.12.1/30` |
-| R2 | fa0/0 | `10.0.12.2/30` (inside) |
-| R2 | gi1/0 | `203.0.113.2/30` (outside) |
-| R3 | fa0/0 | `203.0.113.1/30` |
+| R1 | g1/0 | `10.0.12.1/30` |
+| R2 | f0/0 | `10.0.12.2/30` (inside) |
+| R2 | g1/0 | `203.0.113.2/30` (outside) |
+| R3 | f0/0 | `203.0.113.1/30` |
 | R3 | Loopback0 | `198.18.0.1/32` (« Internet ») |
 
 ## Prérequis
@@ -116,7 +116,7 @@ R3 n'a **aucune** route vers les réseaux de l'agence : c'est le rôle du PAT de
 |---|---|---|
 | 1 | R1 : `show ip ospf neighbor` | R2 (`2.2.2.2`) en `FULL` |
 | 2 | R1 : `show ip route ospf` | Une route `O*E2 0.0.0.0/0` via `10.0.12.2` |
-| 3 | R1 : `show ip protocols` | `fa0/0.10` et `fa0/0.20` dans les interfaces passives |
+| 3 | R1 : `show ip protocols` | `f0/0.10` et `f0/0.20` dans les interfaces passives |
 | 4 | `PC-1> ping 198.18.0.1` | Réponse |
 | 5 | `PC-3> ping 198.18.0.1` | Réponse (VLAN invités aussi) |
 | 6 | R2 : `show ip nat translations` | Les PC en `192.0.2.x` et `198.51.100.x` traduits en `203.0.113.2` |

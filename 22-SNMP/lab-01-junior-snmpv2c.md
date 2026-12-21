@@ -15,7 +15,7 @@ Configurer R1 comme agent SNMP en lecture seule, et l'interroger depuis ta machi
 ## Topologie
 
 ```text
-R1 (fa0/0) ──── Nœud NAT de GNS3 ──── ta machine
+R1 (f0/0) ──── Nœud NAT de GNS3 ──── ta machine
 ```
 
 ## Prérequis
@@ -90,7 +90,7 @@ SNMPv2c envoie la communauté **en clair** : n'importe qui qui capture le trafic
 | Symptôme | À vérifier |
 |---|---|
 | `Timeout: No Response` | Adresse de R1 (`show ip interface brief`), `ping`, communauté exacte (majuscules comprises). |
-| Pas d'adresse DHCP sur R1 | `fa0/0` est-elle bien reliée au nœud NAT ? Le nœud NAT est-il démarré ? |
+| Pas d'adresse DHCP sur R1 | `f0/0` est-elle bien reliée au nœud NAT ? Le nœud NAT est-il démarré ? |
 | `snmpget` introuvable | `sudo apt install snmp`. |
 
 **Suite : [lab 02](lab-02-intermediaire-snmpv3.md).**

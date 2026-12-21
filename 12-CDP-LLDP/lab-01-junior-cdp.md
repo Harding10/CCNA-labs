@@ -15,12 +15,12 @@ Lire la table des voisins CDP d'un routeur et d'un switch, obtenir le détail d'
 ## Topologie
 
 ```text
-R1 ──(fa0/0)────(e0/0)── SW1 ──(e0/1)────(e0/0)── SW2
+R1 ──(f0/0)────(e0/0)── SW1 ──(e0/1)────(e0/0)── SW2
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | fa0/0 | `192.0.2.1/24` |
+| R1 | f0/0 | `192.0.2.1/24` |
 | SW1 | Vlan1 | `192.0.2.11/24` |
 | SW2 | Vlan1 | `192.0.2.12/24` |
 
@@ -84,7 +84,7 @@ CDP est actif par défaut : il n'y a rien à activer.
 1. Sur SW1 : `show cdp neighbors`. Deux lignes : `R1` vu par `e0/0`, `SW2` vu par `e0/1`. Colonnes utiles : `Local Intrfce` (ton port), `Port ID` (le port de l'autre côté), `Platform`.
 2. Sur SW1 : `show cdp neighbors detail`. Pour chaque voisin : `Device ID`, `IP address`, `Platform`, version d'IOS, et les deux ports.
 3. Sur R1 : `show cdp neighbors`. Un seul voisin direct : SW1. R1 ne voit pas SW2 : CDP ne dépasse jamais le voisin direct.
-4. Sur R1 : `show cdp interface`. CDP est actif sur `fa0/0`, avec ses minuteurs (envoi toutes les 60 s).
+4. Sur R1 : `show cdp interface`. CDP est actif sur `f0/0`, avec ses minuteurs (envoi toutes les 60 s).
 5. Sur SW1 : `show cdp traffic`. Les compteurs de paquets CDP envoyés et reçus.
 
 ### Désactiver CDP

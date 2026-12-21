@@ -89,7 +89,7 @@ end
 ### Panne 2
 
 **Cause.** R2 porte maintenant `2001:db8:10:3::/64` sur son LAN, alors que PC-2 est en `2001:db8:10:2::10/64`. R2 n'a donc plus de réseau `…:10:2::/64` connecté : il ne peut ni être la passerelle de PC-2 (`…:10:2::1` n'existe plus), ni lui livrer les paquets de PC-1.
-**Preuve.** `show ipv6 interface brief` sur R2 : `gi1/0` en `2001:DB8:10:3::1`. `show ipv6 route` sur R2 : pas de ligne `C 2001:DB8:10:2::/64`.
+**Preuve.** `show ipv6 interface brief` sur R2 : `g1/0` en `2001:DB8:10:3::1`. `show ipv6 route` sur R2 : pas de ligne `C 2001:DB8:10:2::/64`.
 **Correction.**
 
 ```text

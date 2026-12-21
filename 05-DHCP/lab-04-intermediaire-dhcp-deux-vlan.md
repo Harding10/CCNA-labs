@@ -16,7 +16,7 @@ R1 sert deux réseaux depuis une seule interface (router-on-a-stick) : un pool B
 
 ```text
                       R1
-                    (fa0/0)
+                    (f0/0)
                        │
                     (e0/1)
 PC-1 (VLAN 10) ─(e0/2)  SW1  (e0/0) ─── (e0/0)  SW2 ─(e0/2)─ PC-2 (VLAN 10)
@@ -25,8 +25,8 @@ PC-3 (VLAN 20) ─(e0/3)                              (e0/3)─ PC-4 (VLAN 20)
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | fa0/0.10 | `192.0.2.1/24` (VLAN 10 BUREAU) |
-| R1 | fa0/0.20 | `198.51.100.1/24` (VLAN 20 INVITES) |
+| R1 | f0/0.10 | `192.0.2.1/24` (VLAN 10 BUREAU) |
+| R1 | f0/0.20 | `198.51.100.1/24` (VLAN 20 INVITES) |
 | PC-1, PC-2 | e0 | DHCP, VLAN 10 |
 | PC-3, PC-4 | e0 | DHCP, VLAN 20 |
 
@@ -155,7 +155,7 @@ end
 write memory
 ```
 
-R1 choisit le pool selon l'interface qui reçoit la demande : une demande arrivée par `fa0/0.20` est servie par le pool du réseau `198.51.100.0/24`.
+R1 choisit le pool selon l'interface qui reçoit la demande : une demande arrivée par `f0/0.20` est servie par le pool du réseau `198.51.100.0/24`.
 
 ### PC-1, PC-2, PC-3, PC-4
 
@@ -179,7 +179,7 @@ ip dhcp
 |---|---|
 | Les PC du VLAN 20 n'ont pas d'adresse | `show interfaces trunk` sur SW1 et SW2 (VLAN 20 autorisé ?), `show ip dhcp pool` sur R1. |
 | Un PC reçoit une adresse du mauvais réseau | `show vlan brief` : le port est-il dans le bon VLAN ? |
-| Le ping PC-1 vers PC-4 échoue | `show ip interface brief` sur R1 : `fa0/0.10` et `fa0/0.20` doivent être `up up`. |
+| Le ping PC-1 vers PC-4 échoue | `show ip interface brief` sur R1 : `f0/0.10` et `f0/0.20` doivent être `up up`. |
 
 ## Remise à zéro
 

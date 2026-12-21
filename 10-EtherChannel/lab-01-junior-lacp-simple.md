@@ -100,7 +100,7 @@ Si ton image refuse `switchport trunk encapsulation dot1q`, ignore l'erreur et c
 3. Sur le switch non racine : `show spanning-tree vlan 10`. Le port `Po1` est en `Root FWD` : plus aucun port bloqué.
 4. `PC-1> ping 192.0.2.11 -c 2` : succès.
 5. Sur SW1 : `interface Ethernet0/0` puis `shutdown`. Le ping de PC-1 continue de répondre : le canal fonctionne sur un seul câble. `show etherchannel summary` montre `e0/0(D)`.
-6. Remets `no shutdown` sur `fa0/0`.
+6. Remets `no shutdown` sur `f0/0`.
 
 ## À retenir
 

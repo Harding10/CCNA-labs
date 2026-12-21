@@ -87,7 +87,7 @@ end
 
 ### Panne 1
 
-**Cause.** La sous-interface `fa0/0.20` attend le tag 30, alors que PC-3 est dans le VLAN 20 : R1 ignore les trames étiquetées 20.
+**Cause.** La sous-interface `f0/0.20` attend le tag 30, alors que PC-3 est dans le VLAN 20 : R1 ignore les trames étiquetées 20.
 **Preuve.** `show running-config interface FastEthernet0/0.20` affiche `dot1Q 30`.
 **Correction.**
 
@@ -101,7 +101,7 @@ end
 ### Panne 2
 
 **Cause.** L'interface physique est arrêtée : les sous-interfaces dépendent d'elle et tombent avec.
-**Preuve.** `show ip interface brief` : `fa0/0` est `administratively down`, ses sous-interfaces `down`.
+**Preuve.** `show ip interface brief` : `f0/0` est `administratively down`, ses sous-interfaces `down`.
 **Correction.**
 
 ```text

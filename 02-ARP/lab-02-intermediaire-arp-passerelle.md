@@ -15,13 +15,13 @@ Comprendre qu'un PC ne demande en ARP que l'adresse MAC de sa **passerelle** qua
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW-1 ──(e0/0)── (fa0/0) R1 (gi1/0) ──(e0/0)── SW-2 ──(e0/1)── PC-2
+PC-1 ──(e0/1)── SW-1 ──(e0/0)── (f0/0) R1 (g1/0) ──(e0/0)── SW-2 ──(e0/1)── PC-2
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | fa0/0 | `192.0.2.1/24` |
-| R1 | gi1/0 | `198.51.100.1/24` |
+| R1 | f0/0 | `192.0.2.1/24` |
+| R1 | g1/0 | `198.51.100.1/24` |
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 | PC-2 | e0 | `198.51.100.10/24`, passerelle `198.51.100.1` |
 

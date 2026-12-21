@@ -17,13 +17,13 @@ Distribuer des paramètres IPv6 de deux façons : **sans état** (le client fabr
 R1 est le routeur et le serveur DHCPv6. R2 joue un simple poste du LAN, car le VPCS ne sait pas faire de DHCPv6.
 
 ```text
-R1 ──(fa0/0)── SW1 ──(e0/1)── R2 (poste)
+R1 ──(f0/0)── SW1 ──(e0/1)── R2 (poste)
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | fa0/0 | `2001:db8:10:1::1/64` |
-| R2 (poste) | fa0/0 | Obtenue automatiquement |
+| R1 | f0/0 | `2001:db8:10:1::1/64` |
+| R2 (poste) | f0/0 | Obtenue automatiquement |
 
 ## Prérequis
 

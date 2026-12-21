@@ -15,13 +15,13 @@ Donner une adresse IPv6 à un routeur et à deux PC, lire l'adresse globale et l
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW1 ──(e0/0)── (fa0/0) R1
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (f0/0) R1
 PC-2 ──(e0/2)──┘
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | fa0/0 | `2001:db8:10:1::1/64` |
+| R1 | f0/0 | `2001:db8:10:1::1/64` |
 | PC-1 | e0 | `2001:db8:10:1::10/64` |
 | PC-2 | e0 | `2001:db8:10:1::11/64` |
 
@@ -71,7 +71,7 @@ PC-2> ip 2001:db8:10:1::11/64
 
 ## Vérification
 
-1. Sur R1 : `show ipv6 interface brief`. `fa0/0` affiche **deux** adresses : `FE80::...` (locale au lien, créée automatiquement) et `2001:DB8:10:1::1` (globale).
+1. Sur R1 : `show ipv6 interface brief`. `f0/0` affiche **deux** adresses : `FE80::...` (locale au lien, créée automatiquement) et `2001:DB8:10:1::1` (globale).
 2. Sur R1 : `show ipv6 interface FastEthernet0/0`. Tu lis aussi les groupes de multidiffusion rejoints : `FF02::1` (tous les nœuds), `FF02::2` (tous les routeurs) et `FF02::1:FFxx:xxxx` (nœud sollicité).
 3. Sur PC-1 : `show ipv6`. L'adresse globale et l'adresse locale au lien du PC.
 4. `PC-1> ping 2001:db8:10:1::1 -c 3` : succès. `PC-1> ping 2001:db8:10:1::11 -c 3` : succès.

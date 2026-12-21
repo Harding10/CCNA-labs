@@ -141,7 +141,7 @@ ansible-inventory -i inventaire.ini --list
 2. Prévisualise : `ansible-playbook -i inventaire.ini deployer.yml --check --diff`. Les deux routeurs recevront chacun **leur** adresse.
 3. Applique : `ansible-playbook -i inventaire.ini deployer.yml`. `PLAY RECAP` : une ligne par routeur, `changed` pour la première tâche.
 4. Sur R1 : `show ip interface brief | include Loopback10` : `10.10.10.1`. Sur R2 : `10.10.10.2`.
-5. Dans ton dossier : `sauvegardes/R1.cfg` et `sauvegardes/R2.cfg` existent. Compare-les : `diff sauvegardes/R1.cfg sauvegardes/R2.cfg`. Les différences sont le nom d'hôte, l'adresse de `fa0/0` et la loopback.
+5. Dans ton dossier : `sauvegardes/R1.cfg` et `sauvegardes/R2.cfg` existent. Compare-les : `diff sauvegardes/R1.cfg sauvegardes/R2.cfg`. Les différences sont le nom d'hôte, l'adresse de `f0/0` et la loopback.
 6. Relance : la tâche de la loopback est `ok` (idempotence), la sauvegarde recrée les fichiers.
 7. Viser un seul routeur : `ansible-playbook -i inventaire.ini deployer.yml --limit R2`.
 

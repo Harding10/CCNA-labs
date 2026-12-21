@@ -15,13 +15,13 @@ Lire les tables ARP d'un PC et d'un routeur, provoquer une entrée `Incomplete`,
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW1 ──(e0/0)── (fa0/0) R1
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (f0/0) R1
 PC-2 ──(e0/2)──┘
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | fa0/0 | `192.0.2.1/24` |
+| R1 | f0/0 | `192.0.2.1/24` |
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 | PC-2 | e0 | `192.0.2.11/24`, passerelle `192.0.2.1` |
 

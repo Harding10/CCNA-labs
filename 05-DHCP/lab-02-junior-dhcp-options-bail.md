@@ -17,13 +17,13 @@ Faire annoncer par R1 un serveur DNS et un nom de domaine, régler la durée de 
 Identique au lab 01.
 
 ```text
-PC-1 ──(e0/1)── SW1 ──(e0/0)── (fa0/0) R1
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (f0/0) R1
 PC-2 ──(e0/2)──┘
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | fa0/0 | `192.0.2.1/24` (fixe) |
+| R1 | f0/0 | `192.0.2.1/24` (fixe) |
 | PC-1, PC-2 | e0 | DHCP |
 
 Le serveur DNS annoncé, `192.0.2.53`, n'existe pas dans ce lab : on vérifie seulement que le client reçoit l'option. Le DNS sera construit dans un autre dossier.

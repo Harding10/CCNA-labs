@@ -16,23 +16,23 @@ Sur une chaîne de 3 routeurs, utiliser `ping ... source` et `traceroute`, et co
 
 ```text
 PC-1 ── SW-1 (e0/1)
-SW-1 (e0/0) ── R1 (fa0/0)
-R1 (gi1/0) ── R2 (fa0/0)
-R2 (gi1/0) ── R3 (fa0/0)
-R3 (gi1/0) ── SW-3 (e0/0)
+SW-1 (e0/0) ── R1 (f0/0)
+R1 (g1/0) ── R2 (f0/0)
+R2 (g1/0) ── R3 (f0/0)
+R3 (g1/0) ── SW-3 (e0/0)
 SW-3 (e0/1) ── PC-3
 ```
 
-Détail des ports : PC-1 sur `SW-1 e0/1`, `SW-1 e0/0` vers `R1 fa0/0`. `R1 gi1/0` vers `R2 fa0/0`. `R2 gi1/0` vers `R3 fa0/0`. `R3 gi1/0` vers `SW-3 e0/0`, PC-3 sur `SW-3 e0/1`.
+Détail des ports : PC-1 sur `SW-1 e0/1`, `SW-1 e0/0` vers `R1 f0/0`. `R1 g1/0` vers `R2 f0/0`. `R2 g1/0` vers `R3 f0/0`. `R3 g1/0` vers `SW-3 e0/0`, PC-3 sur `SW-3 e0/1`.
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | fa0/0 | `192.0.2.1/24` (LAN A) |
-| R1 | gi1/0 | `10.0.12.1/30` |
-| R2 | fa0/0 | `10.0.12.2/30` |
-| R2 | gi1/0 | `10.0.23.1/30` |
-| R3 | fa0/0 | `10.0.23.2/30` |
-| R3 | gi1/0 | `203.0.113.1/24` (LAN C) |
+| R1 | f0/0 | `192.0.2.1/24` (LAN A) |
+| R1 | g1/0 | `10.0.12.1/30` |
+| R2 | f0/0 | `10.0.12.2/30` |
+| R2 | g1/0 | `10.0.23.1/30` |
+| R3 | f0/0 | `10.0.23.2/30` |
+| R3 | g1/0 | `203.0.113.1/24` (LAN C) |
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 | PC-3 | e0 | `203.0.113.10/24`, passerelle `203.0.113.1` |
 

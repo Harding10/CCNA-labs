@@ -48,7 +48,7 @@ end
 write memory
 ```
 
-Si `gi1/0` tombe, la priorité de R1 baisse de 20 : `110 - 20 = 90`, soit moins que les `100` de R2. Avec `preempt` sur R2, R2 devient actif.
+Si `g1/0` tombe, la priorité de R1 baisse de 20 : `110 - 20 = 90`, soit moins que les `100` de R2. Avec `preempt` sur R2, R2 devient actif.
 
 ### Test
 
@@ -56,7 +56,7 @@ Si `gi1/0` tombe, la priorité de R1 baisse de 20 : `110 - 20 = 90`, soit moins 
 2. Sur R1 : `interface GigabitEthernet1/0` puis `shutdown`.
 3. Sur R1 : `show standby brief` : la priorité est maintenant `90`, et R1 est passé en `Standby`. R2 est `Active`.
 4. `PC-1> ping 203.0.113.1 -c 3` : succès, via R2 directement.
-5. Remets `no shutdown` sur `gi1/0` : R1 revient à `110` et reprend le rôle actif.
+5. Remets `no shutdown` sur `g1/0` : R1 revient à `110` et reprend le rôle actif.
 
 ## À retenir
 

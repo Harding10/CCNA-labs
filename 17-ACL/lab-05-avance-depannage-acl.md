@@ -14,7 +14,7 @@ Sur la maquette du lab 02, quatre pannes font qu'une ACL ne se comporte pas comm
 
 ## Topologie
 
-La maquette commune du [README](README.md), avec la configuration du [lab 02](lab-02-intermediaire-acl-etendue.md) : l'ACL `LAN-A-VERS-B` en `in` sur `fa0/0` de R1.
+La maquette commune du [README](README.md), avec la configuration du [lab 02](lab-02-intermediaire-acl-etendue.md) : l'ACL `LAN-A-VERS-B` en `in` sur `f0/0` de R1.
 
 ## Prérequis
 
@@ -95,7 +95,7 @@ end
 
 ### Panne 1
 
-**Cause.** L'ACL est posée en `out` sur `fa0/0`, donc elle filtre le trafic qui **sort vers LAN A**, pas celui qui en vient. Le Telnet de R2 vers R3 entre par `fa0/0` et n'est jamais lu.
+**Cause.** L'ACL est posée en `out` sur `f0/0`, donc elle filtre le trafic qui **sort vers LAN A**, pas celui qui en vient. Le Telnet de R2 vers R3 entre par `f0/0` et n'est jamais lu.
 **Preuve.** `show ip interface FastEthernet0/0 | include access list` : `Outgoing access list is LAN-A-VERS-B`.
 **Correction.**
 
@@ -123,7 +123,7 @@ end
 
 ### Panne 3
 
-**Cause.** Sans `permit ip any any`, le refus implicite de fin d'ACL bloque tout ce qui n'est pas explicitement autorisé. L'ACL est lue **à l'arrivée sur `fa0/0`**, y compris pour les paquets adressés à R1 lui-même : la passerelle ne répond donc plus non plus.
+**Cause.** Sans `permit ip any any`, le refus implicite de fin d'ACL bloque tout ce qui n'est pas explicitement autorisé. L'ACL est lue **à l'arrivée sur `f0/0`**, y compris pour les paquets adressés à R1 lui-même : la passerelle ne répond donc plus non plus.
 **Preuve.** `show access-lists LAN-A-VERS-B` : une seule règle `deny`. Les compteurs ne bougent pas pour le reste, qui tombe dans le refus implicite.
 **Correction.**
 

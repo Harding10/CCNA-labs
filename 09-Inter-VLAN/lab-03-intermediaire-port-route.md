@@ -16,7 +16,7 @@ Relier le switch de couche 3 à un routeur par un **port routé** (`no switchpor
 
 ```text
 PC-1 (VLAN 10) ──(e0/1)┐
-                        SW1 ──(e0/0)──── (fa0/0) R1 ── Loopback0 (réseau extérieur)
+                        SW1 ──(e0/0)──── (f0/0) R1 ── Loopback0 (réseau extérieur)
 PC-3 (VLAN 20) ──(e0/2)┘
 ```
 
@@ -25,7 +25,7 @@ PC-3 (VLAN 20) ──(e0/2)┘
 | SW1 | Vlan10 | `192.0.2.1/24` |
 | SW1 | Vlan20 | `198.51.100.1/24` |
 | SW1 | e0/0 (port routé) | `10.0.0.2/30` |
-| R1 | fa0/0 | `10.0.0.1/30` |
+| R1 | f0/0 | `10.0.0.1/30` |
 | R1 | Loopback0 | `203.0.113.1/24` (représente Internet) |
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 | PC-3 | e0 | `198.51.100.10/24`, passerelle `198.51.100.1` |

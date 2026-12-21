@@ -15,13 +15,13 @@ Laisser IPv6 fabriquer l'adresse tout seul : le routeur annonce le préfixe, le 
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW1 ──(e0/0)── (fa0/0) R1
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (f0/0) R1
 PC-2 ──(e0/2)──┘
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | fa0/0 | `2001:db8:10:1::/64` + EUI-64 |
+| R1 | f0/0 | `2001:db8:10:1::/64` + EUI-64 |
 | PC-1, PC-2 | e0 | Auto-configurée (SLAAC) |
 
 ## Prérequis
@@ -61,7 +61,7 @@ end
 write memory
 ```
 
-Avec `eui-64`, R1 complète les 64 bits restants à partir de la MAC de `fa0/0`. Tant que `ipv6 unicast-routing` est actif, R1 envoie aussi des annonces de routeur (RA) qui contiennent le préfixe `2001:db8:10:1::/64`.
+Avec `eui-64`, R1 complète les 64 bits restants à partir de la MAC de `f0/0`. Tant que `ipv6 unicast-routing` est actif, R1 envoie aussi des annonces de routeur (RA) qui contiennent le préfixe `2001:db8:10:1::/64`.
 
 ### PC
 

@@ -15,14 +15,14 @@ Configurer un routeur d'extrémité (stub) avec une seule route par défaut, pui
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW-1 ──(e0/0)── (fa0/0) R1 (gi1/0) ──────── (fa0/0) R2 ── Loopback0, Loopback1
+PC-1 ──(e0/1)── SW-1 ──(e0/0)── (f0/0) R1 (g1/0) ──────── (f0/0) R2 ── Loopback0, Loopback1
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | fa0/0 | `192.0.2.1/24` (LAN A) |
-| R1 | gi1/0 | `10.0.12.1/30` |
-| R2 | fa0/0 | `10.0.12.2/30` |
+| R1 | f0/0 | `192.0.2.1/24` (LAN A) |
+| R1 | g1/0 | `10.0.12.1/30` |
+| R2 | f0/0 | `10.0.12.2/30` |
 | R2 | Loopback0 | `203.0.113.1/24` (« Internet » 1) |
 | R2 | Loopback1 | `198.51.100.1/24` (« Internet » 2) |
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |

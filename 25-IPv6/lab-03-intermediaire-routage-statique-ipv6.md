@@ -17,15 +17,15 @@ Relier deux LAN IPv6 avec des routes statiques : route vers un réseau, route pa
 La maquette commune du [README](README.md).
 
 ```text
-PC-1 ─ SW-1 ─(e0/0) R1 (gi1/0)────(fa0/0) R2 (gi1/0) ─ SW-2 ─ PC-2
+PC-1 ─ SW-1 ─(e0/0) R1 (g1/0)────(f0/0) R2 (g1/0) ─ SW-2 ─ PC-2
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | fa0/0 | `2001:db8:10:1::1/64` |
-| R1 | gi1/0 | `2001:db8:12::1/64` (locale au lien : `FE80::1`) |
-| R2 | fa0/0 | `2001:db8:12::2/64` (locale au lien : `FE80::2`) |
-| R2 | gi1/0 | `2001:db8:10:2::1/64` |
+| R1 | f0/0 | `2001:db8:10:1::1/64` |
+| R1 | g1/0 | `2001:db8:12::1/64` (locale au lien : `FE80::1`) |
+| R2 | f0/0 | `2001:db8:12::2/64` (locale au lien : `FE80::2`) |
+| R2 | g1/0 | `2001:db8:10:2::1/64` |
 | PC-1 | e0 | `2001:db8:10:1::10/64`, passerelle `2001:db8:10:1::1` |
 | PC-2 | e0 | `2001:db8:10:2::10/64`, passerelle `2001:db8:10:2::1` |
 
@@ -113,7 +113,7 @@ Si ton VPCS refuse la passerelle sur la commande `ip`, utilise `ip auto` : le PC
 1. Sur R1 : `show ipv6 route`. Les codes : `C` (réseau connecté), `L` (adresse locale), `S` (statique). Une ligne `S  2001:DB8:10:2::/64 [1/0] via 2001:DB8:12::2`.
 2. `PC-1> ping 2001:db8:10:2::10 -c 3` : succès.
 3. `PC-1> trace 2001:db8:10:2::10` : trois sauts, `2001:db8:10:1::1`, `2001:db8:12::2`, puis `2001:db8:10:2::10`.
-4. Sur R1 : `show ipv6 neighbors` : R2 est listé comme voisin sur `gi1/0`.
+4. Sur R1 : `show ipv6 neighbors` : R2 est listé comme voisin sur `g1/0`.
 
 ## Variante 1 — Route par défaut
 

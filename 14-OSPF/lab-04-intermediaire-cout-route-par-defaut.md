@@ -18,24 +18,24 @@ Un triangle de trois routeurs.
 
 ```text
               R2 (Lo0)
-           (fa0/0)  (gi1/0)
+           (f0/0)  (g1/0)
               │        │
-           (fa0/0)  (fa0/0)
-R1 (Lo0) ──(gi1/0)────(gi1/0)── R3 (Lo0)
+           (f0/0)  (f0/0)
+R1 (Lo0) ──(g1/0)────(g1/0)── R3 (Lo0)
 ```
 
-Détail : `R1 fa0/0` ↔ `R2 fa0/0`, `R2 gi1/0` ↔ `R3 fa0/0`, `R1 gi1/0` ↔ `R3 gi1/0`.
+Détail : `R1 f0/0` ↔ `R2 f0/0`, `R2 g1/0` ↔ `R3 f0/0`, `R1 g1/0` ↔ `R3 g1/0`.
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | fa0/0 | `10.0.12.1/30` |
-| R1 | gi1/0 | `10.0.13.1/30` |
+| R1 | f0/0 | `10.0.12.1/30` |
+| R1 | g1/0 | `10.0.13.1/30` |
 | R1 | Loopback0 | `192.0.2.1/24` |
-| R2 | fa0/0 | `10.0.12.2/30` |
-| R2 | gi1/0 | `10.0.23.1/30` |
+| R2 | f0/0 | `10.0.12.2/30` |
+| R2 | g1/0 | `10.0.23.1/30` |
 | R2 | Loopback0 | `198.51.100.1/24` |
-| R3 | fa0/0 | `10.0.23.2/30` |
-| R3 | gi1/0 | `10.0.13.2/30` |
+| R3 | f0/0 | `10.0.23.2/30` |
+| R3 | g1/0 | `10.0.13.2/30` |
 | R3 | Loopback0 | `203.0.113.1/24` |
 
 ## Prérequis
@@ -145,7 +145,7 @@ end
 
 1. Sur R1 : `show ip route 203.0.113.0`. La route passe maintenant par `10.0.12.2` (via R2), coût `3`.
 2. `traceroute 203.0.113.1 source Loopback0` : deux sauts, `10.0.12.2` (R2) puis R3.
-3. `show ip ospf interface brief` : le coût de `gi1/0` est `100`.
+3. `show ip ospf interface brief` : le coût de `g1/0` est `100`.
 
 Retire la modification : `no ip ospf cost` sur les deux interfaces.
 

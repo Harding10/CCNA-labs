@@ -15,13 +15,13 @@ Faire de R1 un serveur d'heure et synchroniser R2 dessus, puis sécuriser l'éch
 ## Topologie
 
 ```text
-R1 ──(fa0/0)────(fa0/0)── R2
+R1 ──(f0/0)────(f0/0)── R2
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 (serveur NTP) | fa0/0 | `10.0.12.1/30` |
-| R2 (client NTP) | fa0/0 | `10.0.12.2/30` |
+| R1 (serveur NTP) | f0/0 | `10.0.12.1/30` |
+| R2 (client NTP) | f0/0 | `10.0.12.2/30` |
 
 ## Prérequis
 

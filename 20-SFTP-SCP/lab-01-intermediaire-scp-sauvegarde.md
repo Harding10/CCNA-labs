@@ -17,13 +17,13 @@ Envoyer la configuration de R1 vers R2 par SCP, un transfert chiffré qui s'appu
 La maquette commune du [README](README.md).
 
 ```text
-R1 ──(fa0/0)── SW1 ──(e0/1)── R2
+R1 ──(f0/0)── SW1 ──(e0/1)── R2
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 (source) | fa0/0 | `192.0.2.1/24` |
-| R2 (serveur SCP) | fa0/0 | `192.0.2.2/24` |
+| R1 (source) | f0/0 | `192.0.2.1/24` |
+| R2 (serveur SCP) | f0/0 | `192.0.2.2/24` |
 
 ## Prérequis
 

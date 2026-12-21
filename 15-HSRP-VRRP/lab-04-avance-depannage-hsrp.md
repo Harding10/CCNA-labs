@@ -77,7 +77,7 @@ interface FastEthernet0/0
 end
 ```
 
-Puis : `shutdown`, 30 secondes d'attente, `no shutdown` sur `fa0/0` de R1.
+Puis : `shutdown`, 30 secondes d'attente, `no shutdown` sur `f0/0` de R1.
 
 **Symptôme.** Quand R1 revient, il **ne reprend pas** le rôle actif : R2 reste `Active`, alors que R1 a une priorité plus haute.
 **À trouver :** ce qui manque dans la configuration de R1.

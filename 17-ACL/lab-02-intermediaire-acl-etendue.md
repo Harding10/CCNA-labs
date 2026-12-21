@@ -87,7 +87,7 @@ Lecture de la ligne `deny` : **protocole** `tcp`, **source** `192.0.2.0 0.0.0.25
 
 | Symptôme | À vérifier |
 |---|---|
-| Telnet passe encore | L'ACL est-elle bien appliquée en `in` sur `fa0/0` ? Le compteur de `deny` bouge-t-il ? |
+| Telnet passe encore | L'ACL est-elle bien appliquée en `in` sur `f0/0` ? Le compteur de `deny` bouge-t-il ? |
 | Tout est bloqué | La ligne `permit ip any any` est-elle présente après le `deny` ? |
 
 **Suite : [lab 03](lab-03-intermediaire-acl-nommees-ordre.md).**

@@ -37,11 +37,11 @@ ansible-galaxy collection install cisco.ios ansible.netcommon
 ## Maquette commune
 
 ```text
-R1 (fa0/0) ─┐
-R2 (fa0/0) ─┴─ SW1 ──── Nœud NAT de GNS3 ──── ta machine (Ansible)
+R1 (f0/0) ─┐
+R2 (f0/0) ─┴─ SW1 ──── Nœud NAT de GNS3 ──── ta machine (Ansible)
 ```
 
-Détail : `SW1 e0/0` vers le nœud NAT, `SW1 e0/1` vers `R1 fa0/0`, `SW1 e0/2` vers `R2 fa0/0`. Le nœud NAT distribue des adresses en `192.168.122.x/24`. Les labs 01 et 02 n'utilisent que R1.
+Détail : `SW1 e0/0` vers le nœud NAT, `SW1 e0/1` vers `R1 f0/0`, `SW1 e0/2` vers `R2 f0/0`. Le nœud NAT distribue des adresses en `192.168.122.x/24`. Les labs 01 et 02 n'utilisent que R1.
 
 Relève l'adresse de chaque routeur : `show ip interface brief`. Elle sera notée `<IP-R1>` et `<IP-R2>`.
 

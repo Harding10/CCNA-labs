@@ -155,7 +155,7 @@ L'ACL désigne le **trafic intéressant** : seul ce qu'elle autorise est chiffr�
 
 | Symptôme | À vérifier |
 |---|---|
-| `show crypto isakmp sa` est vide | Clé identique des deux côtés ? Les politiques de phase 1 sont-elles identiques ? `crypto map` est-il sur `fa0/0` ? |
+| `show crypto isakmp sa` est vide | Clé identique des deux côtés ? Les politiques de phase 1 sont-elles identiques ? `crypto map` est-il sur `f0/0` ? |
 | Phase 1 `QM_IDLE` mais compteurs à zéro | Les ACL sont-elles en miroir ? Le ping utilise-t-il `source Loopback1` ? |
 | Les premiers pings échouent | Normal : le tunnel se monte au premier paquet. |
 
