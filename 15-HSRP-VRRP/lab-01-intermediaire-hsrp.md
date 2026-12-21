@@ -44,7 +44,7 @@ write memory
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description LAN
  ip address 192.0.2.2 255.255.255.0
  standby 1 ip 192.0.2.1
@@ -52,14 +52,14 @@ interface GigabitEthernet0/0
  standby 1 preempt
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  description VERS-R3
  ip address 10.0.13.1 255.255.255.252
  no shutdown
 exit
 router ospf 1
  router-id 1.1.1.1
- passive-interface GigabitEthernet0/0
+ passive-interface FastEthernet0/0
  network 192.0.2.0 0.0.0.255 area 0
  network 10.0.13.0 0.0.0.3 area 0
 end
@@ -72,7 +72,7 @@ write memory
 enable
 configure terminal
 hostname R2
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description LAN
  ip address 192.0.2.3 255.255.255.0
  standby 1 ip 192.0.2.1
@@ -80,14 +80,14 @@ interface GigabitEthernet0/0
  standby 1 preempt
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  description VERS-R3
  ip address 10.0.23.1 255.255.255.252
  no shutdown
 exit
 router ospf 1
  router-id 2.2.2.2
- passive-interface GigabitEthernet0/0
+ passive-interface FastEthernet0/0
  network 192.0.2.0 0.0.0.255 area 0
  network 10.0.23.0 0.0.0.3 area 0
 end
@@ -100,11 +100,11 @@ write memory
 enable
 configure terminal
 hostname R3
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 10.0.13.2 255.255.255.252
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip address 10.0.23.2 255.255.255.252
  no shutdown
 exit
@@ -130,7 +130,7 @@ PC-1> save
 
 ## Vérification
 
-1. Sur R1 : `show standby brief`. Une ligne : `Gi0/0`, groupe `1`, priorité `110`, `P` (preempt), état **`Active`**, adresse virtuelle `192.0.2.1`.
+1. Sur R1 : `show standby brief`. Une ligne : `Fa0/0`, groupe `1`, priorité `110`, `P` (preempt), état **`Active`**, adresse virtuelle `192.0.2.1`.
 2. Sur R2 : `show standby brief` : état **`Standby`**.
 3. Sur R1 : `show standby`. Lis `Virtual MAC address is 0000.0c07.ac01` : l'adresse MAC virtuelle d'un groupe HSRP 1 (`ac` suivi du numéro de groupe).
 4. `PC-1> ping 192.0.2.1 -c 2` : la passerelle virtuelle répond.

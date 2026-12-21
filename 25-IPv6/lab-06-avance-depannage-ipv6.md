@@ -47,7 +47,7 @@ Sur R2 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  no ipv6 address 2001:db8:10:2::1/64
  ipv6 address 2001:db8:10:3::1/64
 end
@@ -77,7 +77,7 @@ end
 ### Panne 1
 
 **Cause.** Sans `ipv6 unicast-routing`, R1 ne route plus : il joint et répond sur ses propres adresses, mais ne transmet rien d'une interface à l'autre. Il n'envoie plus non plus d'annonces de routeur.
-**Preuve.** `show running-config | include ipv6 unicast-routing` : aucune ligne. `show ipv6 interface GigabitEthernet0/0` ne mentionne plus d'annonces de routeur envoyées.
+**Preuve.** `show running-config | include ipv6 unicast-routing` : aucune ligne. `show ipv6 interface FastEthernet0/0` ne mentionne plus d'annonces de routeur envoyées.
 **Correction.**
 
 ```text
@@ -89,12 +89,12 @@ end
 ### Panne 2
 
 **Cause.** R2 porte maintenant `2001:db8:10:3::/64` sur son LAN, alors que PC-2 est en `2001:db8:10:2::10/64`. R2 n'a donc plus de réseau `…:10:2::/64` connecté : il ne peut ni être la passerelle de PC-2 (`…:10:2::1` n'existe plus), ni lui livrer les paquets de PC-1.
-**Preuve.** `show ipv6 interface brief` sur R2 : `Gi0/1` en `2001:DB8:10:3::1`. `show ipv6 route` sur R2 : pas de ligne `C 2001:DB8:10:2::/64`.
+**Preuve.** `show ipv6 interface brief` sur R2 : `Gi1/0` en `2001:DB8:10:3::1`. `show ipv6 route` sur R2 : pas de ligne `C 2001:DB8:10:2::/64`.
 **Correction.**
 
 ```text
 configure terminal
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  no ipv6 address 2001:db8:10:3::1/64
  ipv6 address 2001:db8:10:2::1/64
 end

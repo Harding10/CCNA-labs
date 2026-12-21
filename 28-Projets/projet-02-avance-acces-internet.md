@@ -22,16 +22,16 @@ L'agence du [projet 01](projet-01-avance-reseau-agence.md) doit rejoindre le si�
 ## Topologie
 
 ```text
-[Agence : projet 01] R1 (Gi0/0)
-                     R1 (Gi0/1) ──── (Gi0/0) R2 siège (Gi0/1) ──── (Gi0/0) R3 « Internet » (Loopback0)
+[Agence : projet 01] R1 (Fa0/0)
+                     R1 (Gi1/0) ──── (Fa0/0) R2 siège (Gi1/0) ──── (Fa0/0) R3 « Internet » (Loopback0)
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/1 | `10.0.12.1/30` |
-| R2 | Gi0/0 | `10.0.12.2/30` (inside) |
-| R2 | Gi0/1 | `203.0.113.2/30` (outside) |
-| R3 | Gi0/0 | `203.0.113.1/30` |
+| R1 | Gi1/0 | `10.0.12.1/30` |
+| R2 | Fa0/0 | `10.0.12.2/30` (inside) |
+| R2 | Gi1/0 | `203.0.113.2/30` (outside) |
+| R3 | Fa0/0 | `203.0.113.1/30` |
 | R3 | Loopback0 | `198.18.0.1/32` (« Internet ») |
 
 ## Prérequis
@@ -44,15 +44,15 @@ Le projet 01 fonctionne. Ses configurations de SW1, SW2 et PC restent **inchang�
 
 ```text
 configure terminal
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  description VERS-SIEGE
  ip address 10.0.12.1 255.255.255.252
  no shutdown
 exit
 router ospf 1
  router-id 1.1.1.1
- passive-interface GigabitEthernet0/0.10
- passive-interface GigabitEthernet0/0.20
+ passive-interface FastEthernet0/0.10
+ passive-interface FastEthernet0/0.20
  network 10.0.12.0 0.0.0.3 area 0
  network 192.0.2.0 0.0.0.255 area 0
  network 198.51.100.0 0.0.0.255 area 0
@@ -66,13 +66,13 @@ write memory
 enable
 configure terminal
 hostname R2
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description VERS-AGENCE
  ip address 10.0.12.2 255.255.255.252
  ip nat inside
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  description VERS-INTERNET
  ip address 203.0.113.2 255.255.255.252
  ip nat outside
@@ -86,7 +86,7 @@ router ospf 1
 exit
 access-list 1 permit 192.0.2.0 0.0.0.255
 access-list 1 permit 198.51.100.0 0.0.0.255
-ip nat inside source list 1 interface GigabitEthernet0/1 overload
+ip nat inside source list 1 interface GigabitEthernet1/0 overload
 end
 write memory
 ```
@@ -97,7 +97,7 @@ write memory
 enable
 configure terminal
 hostname R3
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 203.0.113.1 255.255.255.252
  no shutdown
 exit
@@ -116,7 +116,7 @@ R3 n'a **aucune** route vers les réseaux de l'agence : c'est le rôle du PAT de
 |---|---|---|
 | 1 | R1 : `show ip ospf neighbor` | R2 (`2.2.2.2`) en `FULL` |
 | 2 | R1 : `show ip route ospf` | Une route `O*E2 0.0.0.0/0` via `10.0.12.2` |
-| 3 | R1 : `show ip protocols` | `Gi0/0.10` et `Gi0/0.20` dans les interfaces passives |
+| 3 | R1 : `show ip protocols` | `Fa0/0.10` et `Fa0/0.20` dans les interfaces passives |
 | 4 | `PC-1> ping 198.18.0.1` | Réponse |
 | 5 | `PC-3> ping 198.18.0.1` | Réponse (VLAN invités aussi) |
 | 6 | R2 : `show ip nat translations` | Les PC en `192.0.2.x` et `198.51.100.x` traduits en `203.0.113.2` |
@@ -126,7 +126,7 @@ R3 n'a **aucune** route vers les réseaux de l'agence : c'est le rôle du PAT de
 
 ## Défis de dépannage
 
-1. Sur R2 : `interface GigabitEthernet0/0` puis `no ip nat inside`. Le test 4 échoue, le test 1 reste bon. Pourquoi ?
+1. Sur R2 : `interface FastEthernet0/0` puis `no ip nat inside`. Le test 4 échoue, le test 1 reste bon. Pourquoi ?
 2. Sur R2 : `router ospf 1` puis `no default-information originate`. Que perd R1 ?
 
 ### Solutions

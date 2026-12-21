@@ -15,15 +15,15 @@ Le serveur DHCP n'est plus sur le même réseau que les clients : il est sur R2.
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1 (Gi0/1) ──── (Gi0/0) R2
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (Fa0/0) R1 (Gi1/0) ──── (Fa0/0) R2
 PC-2 ──(e0/2)──┘                                        serveur DHCP
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0 | `192.0.2.1/24` (côté clients, relais) |
-| R1 | Gi0/1 | `203.0.113.1/24` |
-| R2 | Gi0/0 | `203.0.113.10/24` (serveur DHCP) |
+| R1 | Fa0/0 | `192.0.2.1/24` (côté clients, relais) |
+| R1 | Gi1/0 | `203.0.113.1/24` |
+| R2 | Fa0/0 | `203.0.113.10/24` (serveur DHCP) |
 | PC-1, PC-2 | e0 | DHCP |
 
 R2 distribue `192.0.2.100` à `192.0.2.149`.
@@ -65,13 +65,13 @@ write memory
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description LAN-BUREAU
  ip address 192.0.2.1 255.255.255.0
  ip helper-address 203.0.113.10
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  description VERS-R2
  ip address 203.0.113.1 255.255.255.0
  no shutdown
@@ -85,7 +85,7 @@ write memory
 enable
 configure terminal
 hostname R2
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description VERS-R1
  ip address 203.0.113.10 255.255.255.0
  no shutdown
@@ -121,7 +121,7 @@ ip dhcp
 
 ### Casser puis réparer le relais
 
-1. Sur R1, retire le relais : `interface GigabitEthernet0/0` puis `no ip helper-address 203.0.113.10`.
+1. Sur R1, retire le relais : `interface FastEthernet0/0` puis `no ip helper-address 203.0.113.10`.
 2. Sur PC-1 : `ip dhcp -x` puis `ip dhcp`. Aucune adresse n'est obtenue.
 3. Remets `ip helper-address 203.0.113.10` et redemande. L'adresse revient.
 
@@ -129,7 +129,7 @@ ip dhcp
 
 | Symptôme | À vérifier |
 |---|---|
-| Pas d'adresse | `show running-config interface GigabitEthernet0/0` sur R1 : la ligne `ip helper-address` est-elle là ? `show ip dhcp server statistics` sur R2 : les Discover arrivent-ils ? |
+| Pas d'adresse | `show running-config interface FastEthernet0/0` sur R1 : la ligne `ip helper-address` est-elle là ? `show ip dhcp server statistics` sur R2 : les Discover arrivent-ils ? |
 | Les Discover arrivent sur R2 mais le PC ne reçoit rien | R2 n'a pas de route pour joindre `192.0.2.1` : vérifie `ip route 0.0.0.0 0.0.0.0 203.0.113.1` avec `show ip route`. |
 | `service dhcp` désactivé | `show running-config | include service dhcp` : s'il affiche `no service dhcp`, remets `service dhcp`. |
 

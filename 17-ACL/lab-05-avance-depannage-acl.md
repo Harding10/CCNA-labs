@@ -14,7 +14,7 @@ Sur la maquette du lab 02, quatre pannes font qu'une ACL ne se comporte pas comm
 
 ## Topologie
 
-La maquette commune du [README](README.md), avec la configuration du [lab 02](lab-02-intermediaire-acl-etendue.md) : l'ACL `LAN-A-VERS-B` en `in` sur `Gi0/0` de R1.
+La maquette commune du [README](README.md), avec la configuration du [lab 02](lab-02-intermediaire-acl-etendue.md) : l'ACL `LAN-A-VERS-B` en `in` sur `Fa0/0` de R1.
 
 ## Prérequis
 
@@ -34,7 +34,7 @@ Sur R1 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no ip access-group LAN-A-VERS-B in
  ip access-group LAN-A-VERS-B out
 end
@@ -95,13 +95,13 @@ end
 
 ### Panne 1
 
-**Cause.** L'ACL est posée en `out` sur `Gi0/0`, donc elle filtre le trafic qui **sort vers LAN A**, pas celui qui en vient. Le Telnet de R2 vers R3 entre par `Gi0/0` et n'est jamais lu.
-**Preuve.** `show ip interface GigabitEthernet0/0 | include access list` : `Outgoing access list is LAN-A-VERS-B`.
+**Cause.** L'ACL est posée en `out` sur `Fa0/0`, donc elle filtre le trafic qui **sort vers LAN A**, pas celui qui en vient. Le Telnet de R2 vers R3 entre par `Fa0/0` et n'est jamais lu.
+**Preuve.** `show ip interface FastEthernet0/0 | include access list` : `Outgoing access list is LAN-A-VERS-B`.
 **Correction.**
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no ip access-group LAN-A-VERS-B out
  ip access-group LAN-A-VERS-B in
 end
@@ -123,7 +123,7 @@ end
 
 ### Panne 3
 
-**Cause.** Sans `permit ip any any`, le refus implicite de fin d'ACL bloque tout ce qui n'est pas explicitement autorisé. L'ACL est lue **à l'arrivée sur `Gi0/0`**, y compris pour les paquets adressés à R1 lui-même : la passerelle ne répond donc plus non plus.
+**Cause.** Sans `permit ip any any`, le refus implicite de fin d'ACL bloque tout ce qui n'est pas explicitement autorisé. L'ACL est lue **à l'arrivée sur `Fa0/0`**, y compris pour les paquets adressés à R1 lui-même : la passerelle ne répond donc plus non plus.
 **Preuve.** `show access-lists LAN-A-VERS-B` : une seule règle `deny`. Les compteurs ne bougent pas pour le reste, qui tombe dans le refus implicite.
 **Correction.**
 

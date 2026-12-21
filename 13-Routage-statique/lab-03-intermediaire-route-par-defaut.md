@@ -15,14 +15,14 @@ Configurer un routeur d'extrémité (stub) avec une seule route par défaut, pui
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW-1 ──(e0/0)── (Gi0/0) R1 (Gi0/1) ──────── (Gi0/0) R2 ── Loopback0, Loopback1
+PC-1 ──(e0/1)── SW-1 ──(e0/0)── (Fa0/0) R1 (Gi1/0) ──────── (Fa0/0) R2 ── Loopback0, Loopback1
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0 | `192.0.2.1/24` (LAN A) |
-| R1 | Gi0/1 | `10.0.12.1/30` |
-| R2 | Gi0/0 | `10.0.12.2/30` |
+| R1 | Fa0/0 | `192.0.2.1/24` (LAN A) |
+| R1 | Gi1/0 | `10.0.12.1/30` |
+| R2 | Fa0/0 | `10.0.12.2/30` |
 | R2 | Loopback0 | `203.0.113.1/24` (« Internet » 1) |
 | R2 | Loopback1 | `198.51.100.1/24` (« Internet » 2) |
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
@@ -55,12 +55,12 @@ write memory
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description LAN-A
  ip address 192.0.2.1 255.255.255.0
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  description VERS-R2
  ip address 10.0.12.1 255.255.255.252
  no shutdown
@@ -76,7 +76,7 @@ write memory
 enable
 configure terminal
 hostname R2
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description VERS-R1
  ip address 10.0.12.2 255.255.255.252
  no shutdown

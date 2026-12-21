@@ -41,7 +41,7 @@ end
 ```
 
 **Symptôme.** R2 et R3 ne sont plus voisins. R1 ne voit plus `203.0.113.0/24`.
-**À trouver :** la ligne de `show ip ospf interface GigabitEthernet0/0` qui diffère entre R2 et R3, et le message de la console.
+**À trouver :** la ligne de `show ip ospf interface FastEthernet0/0` qui diffère entre R2 et R3, et le message de la console.
 
 ## Panne 2
 
@@ -49,13 +49,13 @@ Sur R1 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip ospf hello-interval 5
 end
 ```
 
 **Symptôme.** R1 perd son voisin R2 après un délai, et ne le retrouve pas.
-**À trouver :** les minuteurs `Hello` et `Dead` de R1 comparés à ceux de R2, sur `Gi0/0`.
+**À trouver :** les minuteurs `Hello` et `Dead` de R1 comparés à ceux de R2, sur `Fa0/0`.
 
 ## Panne 3
 
@@ -64,7 +64,7 @@ Sur R2 :
 ```text
 configure terminal
 router ospf 1
- passive-interface GigabitEthernet0/1
+ passive-interface GigabitEthernet1/0
 end
 ```
 
@@ -92,7 +92,7 @@ end
 ### Panne 1
 
 **Cause.** R3 place la liaison dans la zone 1, alors que R2 est dans la zone 0 : les deux routeurs doivent être dans la même zone sur un lien pour devenir voisins.
-**Preuve.** `show ip ospf interface GigabitEthernet0/0` : `Area 1` sur R3, `Area 0` sur R2. La console de R2 affiche `%OSPF-4-ERRRCV: Received invalid packet: mismatch area ID`.
+**Preuve.** `show ip ospf interface FastEthernet0/0` : `Area 1` sur R3, `Area 0` sur R2. La console de R2 affiche `%OSPF-4-ERRRCV: Received invalid packet: mismatch area ID`.
 **Correction.**
 
 ```text
@@ -106,26 +106,26 @@ end
 ### Panne 2
 
 **Cause.** Un hello de 5 secondes (et donc un dead de 20) ne correspond pas au 10 / 40 de R2. Deux routeurs ne forment un voisinage que si ces minuteurs sont identiques.
-**Preuve.** `show ip ospf interface GigabitEthernet0/0` sur R1 : `Hello 5, Dead 20` ; sur R2 : `Hello 10, Dead 40`.
+**Preuve.** `show ip ospf interface FastEthernet0/0` sur R1 : `Hello 5, Dead 20` ; sur R2 : `Hello 10, Dead 40`.
 **Correction.**
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no ip ospf hello-interval
 end
 ```
 
 ### Panne 3
 
-**Cause.** `Gi0/1` de R2 est passive : OSPF n'y envoie plus de Hello, donc plus de voisin R3. Les réseaux de R3 disparaissent.
-**Preuve.** `show ip protocols` sur R2 : `Gi0/1` dans la liste des interfaces passives.
+**Cause.** `Gi1/0` de R2 est passive : OSPF n'y envoie plus de Hello, donc plus de voisin R3. Les réseaux de R3 disparaissent.
+**Preuve.** `show ip protocols` sur R2 : `Gi1/0` dans la liste des interfaces passives.
 **Correction.**
 
 ```text
 configure terminal
 router ospf 1
- no passive-interface GigabitEthernet0/1
+ no passive-interface GigabitEthernet1/0
 end
 ```
 

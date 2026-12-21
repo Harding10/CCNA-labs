@@ -116,7 +116,7 @@ Sur PC-4 : `ip dhcp -x` puis `ip dhcp`. Il reçoit une adresse en `198.51.100.x`
 
 ### Panne 2
 
-**Cause.** Le pool `INVITES` annonce le réseau `198.51.101.0/24`, alors que l'interface `Gi0/0.20` est en `198.51.100.1/24`. Aucun pool ne correspond au réseau qui reçoit la demande : R1 ne propose rien.
+**Cause.** Le pool `INVITES` annonce le réseau `198.51.101.0/24`, alors que l'interface `Fa0/0.20` est en `198.51.100.1/24`. Aucun pool ne correspond au réseau qui reçoit la demande : R1 ne propose rien.
 **Preuve.** `show ip dhcp pool` affiche le réseau `198.51.101.0`. Le debug mentionne l'absence de pool pour `198.51.100.1`.
 **Correction.**
 

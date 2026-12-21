@@ -18,7 +18,7 @@ Un switch `AP-SIM` remplace le point d'accès : son trunk vers le réseau est le
 
 ```text
 Client BUREAU  ─(e0/2)┐
-                       AP-SIM ──(e0/0)── (e0/1) SW1 ──(e0/0)── (Gi0/0) R1
+                       AP-SIM ──(e0/0)── (e0/1) SW1 ──(e0/0)── (Fa0/0) R1
 Client INVITES ─(e0/3)┘
 ```
 
@@ -44,21 +44,21 @@ vlan 10
 vlan 20
  name SSID-INVITES
 exit
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description LIEN-FILAIRE-DE-L-AP
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10,20
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface GigabitEthernet2/0
  description CLIENT-SSID-BUREAU
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
 exit
-interface GigabitEthernet0/3
+interface GigabitEthernet3/0
  description CLIENT-SSID-INVITES
  switchport mode access
  switchport access vlan 20
@@ -104,15 +104,15 @@ Si ton image refuse `switchport trunk encapsulation dot1q`, ignore l'erreur et c
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no shutdown
 exit
-interface GigabitEthernet0/0.10
+interface FastEthernet0/0.10
  description PASSERELLE-BUREAU
  encapsulation dot1Q 10
  ip address 192.0.2.1 255.255.255.0
 exit
-interface GigabitEthernet0/0.20
+interface FastEthernet0/0.20
  description PASSERELLE-INVITES
  encapsulation dot1Q 20
  ip address 198.51.100.1 255.255.255.0
@@ -173,4 +173,4 @@ Le Wi-Fi à plusieurs SSID est du VLAN : un SSID = un VLAN = un réseau IP = un 
 | Symptôme | À vérifier |
 |---|---|
 | Un client n'obtient pas d'adresse | `show interfaces trunk` sur SW1 et AP-SIM : le VLAN est-il autorisé ? `show ip dhcp pool` sur R1. |
-| Les invités atteignent le réseau interne | L'ACL est-elle appliquée en `in` sur `Gi0/0.20` ? |
+| Les invités atteignent le réseau interne | L'ACL est-elle appliquée en `in` sur `Fa0/0.20` ? |

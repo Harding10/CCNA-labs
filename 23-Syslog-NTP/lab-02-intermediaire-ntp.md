@@ -15,13 +15,13 @@ Faire de R1 un serveur d'heure et synchroniser R2 dessus, puis sécuriser l'éch
 ## Topologie
 
 ```text
-R1 ──(Gi0/0)────(Gi0/0)── R2
+R1 ──(Fa0/0)────(Fa0/0)── R2
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 (serveur NTP) | Gi0/0 | `10.0.12.1/30` |
-| R2 (client NTP) | Gi0/0 | `10.0.12.2/30` |
+| R1 (serveur NTP) | Fa0/0 | `10.0.12.1/30` |
+| R2 (client NTP) | Fa0/0 | `10.0.12.2/30` |
 
 ## Prérequis
 
@@ -35,7 +35,7 @@ R1 ──(Gi0/0)────(Gi0/0)── R2
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 10.0.12.1 255.255.255.252
  no shutdown
 exit
@@ -54,7 +54,7 @@ write memory
 enable
 configure terminal
 hostname R2
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 10.0.12.2 255.255.255.252
  no shutdown
 exit

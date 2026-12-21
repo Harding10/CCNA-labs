@@ -45,7 +45,7 @@ enable
 configure terminal
 hostname R1
 ip domain-name lab.test
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address dhcp
  no shutdown
 exit
@@ -59,7 +59,7 @@ end
 write memory
 ```
 
-Relève l'adresse de `Gi0/0` (`show ip interface brief`) : c'est `<IP-R1>`.
+Relève l'adresse de `Fa0/0` (`show ip interface brief`) : c'est `<IP-R1>`.
 
 ### Sur ta machine : l'inventaire
 

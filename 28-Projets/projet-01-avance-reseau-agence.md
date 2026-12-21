@@ -28,14 +28,14 @@ PC-3 (V20) ─(e0/3)┤ SW1 ──(e0/1)────────(e0/0)── SW2
                    │                                   └(e0/3)─ PC-4 (V20)
                 (e0/0)
                    │
-                (Gi0/0)
+                (Fa0/0)
                    R1
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0.10 | `192.0.2.1/24` (VLAN 10 BUREAU) |
-| R1 | Gi0/0.20 | `198.51.100.1/24` (VLAN 20 INVITES) |
+| R1 | Fa0/0.10 | `192.0.2.1/24` (VLAN 10 BUREAU) |
+| R1 | Fa0/0.20 | `198.51.100.1/24` (VLAN 20 INVITES) |
 | PC-1, PC-2 | e0 | DHCP, VLAN 10 |
 | PC-3, PC-4 | e0 | DHCP, VLAN 20 |
 
@@ -142,15 +142,15 @@ enable
 configure terminal
 hostname R1
 ip domain-name lab.test
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no shutdown
 exit
-interface GigabitEthernet0/0.10
+interface FastEthernet0/0.10
  description PASSERELLE-BUREAU
  encapsulation dot1Q 10
  ip address 192.0.2.1 255.255.255.0
 exit
-interface GigabitEthernet0/0.20
+interface FastEthernet0/0.20
  description PASSERELLE-INVITES
  encapsulation dot1Q 20
  ip address 198.51.100.1 255.255.255.0
@@ -180,7 +180,7 @@ end
 write memory
 ```
 
-Les trunks du côté de R1 : l'interface `Gi0/0` de R1 n'a pas de VLAN natif configuré sur ses sous-interfaces : le VLAN 99 (natif) ne porte aucun trafic utile.
+Les trunks du côté de R1 : l'interface `Fa0/0` de R1 n'a pas de VLAN natif configuré sur ses sous-interfaces : le VLAN 99 (natif) ne porte aucun trafic utile.
 
 ### PC
 
@@ -204,7 +204,7 @@ PC-4> ip dhcp
 | 7 | `PC-3> ping passerelle-invites.lab.test` | Le nom est résolu, réponse |
 | 8 | SW1 : `show interfaces trunk` | Deux trunks, natif `99`, VLAN autorisés `10,20,99` |
 | 9 | R1 : `show ip dhcp binding` | Quatre baux, deux par réseau |
-| 10 | R1 : `show ip route connected` | `192.0.2.0/24` via `Gi0/0.10`, `198.51.100.0/24` via `Gi0/0.20` |
+| 10 | R1 : `show ip route connected` | `192.0.2.0/24` via `Fa0/0.10`, `198.51.100.0/24` via `Fa0/0.20` |
 
 ## Défis de dépannage
 

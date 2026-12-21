@@ -15,14 +15,14 @@ Ces labs **complètent** une préparation, ils ne la remplacent pas : voir [Prog
 | Il te faut | Détail |
 |---|---|
 | **GNS3** | Le simulateur utilisé par presque tous les labs |
-| **Images Cisco IOSv et IOSvL2** | Routeurs et switches virtuels. Elles sont fournies par Cisco avec une licence (par exemple dans Cisco Modeling Labs) et ne sont **pas incluses** dans ce dépôt |
+| **Images Cisco pour GNS3** | Une image de routeur exposant `FastEthernet0/0` puis `GigabitEthernet1/0`, `GigabitEthernet2/0`, etc., et une image de switch compatible avec `Ethernet0/x`. Les images sont sous licence Cisco et ne sont **pas incluses** dans ce dépôt |
 | **VPCS** | Les PC virtuels, intégrés à GNS3 |
 | **Cisco Packet Tracer** | Seulement pour le lab Wi-Fi n° 1 (la radio n'est pas simulée dans GNS3) |
 | Quelques labs | Une machine Linux avec des outils réseau (SNMP, Syslog, Ansible), reliée par le nœud NAT de GNS3 : c'est précisé dans le lab |
 
 ## Par où commencer
 
-1. Installe GNS3 et importe les images IOSv et IOSvL2.
+1. Installe GNS3 et importe les images Cisco dont les interfaces correspondent aux conventions ci-dessous.
 2. Ouvre [01-Ping-ICMP](01-Ping-ICMP/README.md) et suis les dossiers **dans l'ordre**.
 3. Dans chaque dossier, fais les labs dans l'ordre : Junior, puis Intermédiaire, puis Avancé.
 4. Quand tu es à l'aise, passe aux [projets](28-Projets/README.md) qui assemblent plusieurs notions.
@@ -79,7 +79,7 @@ Le niveau indique la **taille du scénario**, pas la difficulté des commandes. 
 |---|---|
 | Adresses | Plages réservées à la documentation : `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24` et `2001:db8::/32` |
 | Équipements | `R1`, `R2` (routeurs), `SW1`, `SW2` (switches), `PC-1`, `PC-2` (PC VPCS) |
-| Interfaces | Routeurs : `GigabitEthernet0/x` ; switches : `Ethernet0/x` (abrégé `e0/x`) |
+| Interfaces | Routeurs : `FastEthernet0/0` (abrégé `Fa0/0`), puis `GigabitEthernet1/0`, `GigabitEthernet2/0`, etc. (abrégés `Gi1/0`, `Gi2/0`, etc.) ; switches : `Ethernet0/x` (abrégé `e0/x`) |
 | Mots de passe | Exemples de laboratoire `Lab-...-2026` : ne les réutilise jamais ailleurs |
 | Commande refusée | Si ton image ne gère pas une commande, le lab l'indique : passe à la suite |
 

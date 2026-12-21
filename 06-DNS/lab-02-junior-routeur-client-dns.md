@@ -15,19 +15,19 @@ Configurer R2 pour utiliser le serveur DNS de R1, comprendre `ip domain-name`, l
 ## Topologie
 
 ```text
-R1 ──(Gi0/0)── SW1 ──(e0/1)── SRV
+R1 ──(Fa0/0)── SW1 ──(e0/1)── SRV
                  │
               (e0/2)
                  │
-                R2 (Gi0/0)
+                R2 (Fa0/0)
 ```
 
-Détail : `SW1 e0/0` vers `R1 Gi0/0`, `SW1 e0/1` vers SRV, `SW1 e0/2` vers `R2 Gi0/0`.
+Détail : `SW1 e0/0` vers `R1 Fa0/0`, `SW1 e0/1` vers SRV, `SW1 e0/2` vers `R2 Fa0/0`.
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0 | `192.0.2.1/24` (serveur DNS) |
-| R2 | Gi0/0 | `192.0.2.2/24` (client DNS) |
+| R1 | Fa0/0 | `192.0.2.1/24` (serveur DNS) |
+| R2 | Fa0/0 | `192.0.2.2/24` (client DNS) |
 | SRV | e0 | `192.0.2.10/24` |
 
 ## Prérequis
@@ -59,7 +59,7 @@ enable
 configure terminal
 hostname R1
 ip domain-name lab.test
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 192.0.2.1 255.255.255.0
  no shutdown
 exit
@@ -79,7 +79,7 @@ hostname R2
 ip domain-name lab.test
 ip name-server 192.0.2.1
 ip domain-lookup
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 192.0.2.2 255.255.255.0
  no shutdown
 end

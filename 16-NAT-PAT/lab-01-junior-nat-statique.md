@@ -52,13 +52,13 @@ write memory
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description INSIDE
  ip address 10.0.10.1 255.255.255.0
  ip nat inside
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  description OUTSIDE
  ip address 203.0.113.2 255.255.255.0
  ip nat outside
@@ -76,11 +76,11 @@ write memory
 enable
 configure terminal
 hostname R2
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 203.0.113.1 255.255.255.0
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip address 198.51.100.1 255.255.255.0
  no shutdown
 end

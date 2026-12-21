@@ -15,7 +15,7 @@ Relier deux LAN séparés par trois routeurs avec des routes statiques, comprend
 ## Topologie
 
 ```text
-PC-1 ─(e0/1) SW-1 (e0/0)─(Gi0/0) R1 (Gi0/1)─(Gi0/0) R2 (Gi0/1)─(Gi0/0) R3 (Gi0/1)─(e0/0) SW-3 ─(e0/1) PC-3
+PC-1 ─(e0/1) SW-1 (e0/0)─(Fa0/0) R1 (Gi1/0)─(Fa0/0) R2 (Gi1/0)─(Fa0/0) R3 (Gi1/0)─(e0/0) SW-3 ─(e0/1) PC-3
 ```
 
 Le détail des adresses est dans le [README](README.md). PC-4 (`203.0.113.200`) se branche sur `SW-3 e0/2` ; il sert au lab 05.
@@ -50,12 +50,12 @@ Même configuration sur SW-3, avec `hostname SW-3`.
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description LAN-A
  ip address 192.0.2.1 255.255.255.0
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  description VERS-R2
  ip address 10.0.12.1 255.255.255.252
  no shutdown
@@ -72,12 +72,12 @@ write memory
 enable
 configure terminal
 hostname R2
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description VERS-R1
  ip address 10.0.12.2 255.255.255.252
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  description VERS-R3
  ip address 10.0.23.1 255.255.255.252
  no shutdown
@@ -94,12 +94,12 @@ write memory
 enable
 configure terminal
 hostname R3
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description VERS-R2
  ip address 10.0.23.2 255.255.255.252
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  description LAN-C
  ip address 203.0.113.1 255.255.255.0
  no shutdown
@@ -134,23 +134,23 @@ Sur R1, remplace la route vers le LAN C :
 ```text
 configure terminal
 no ip route 203.0.113.0 255.255.255.0 10.0.12.2
-ip route 203.0.113.0 255.255.255.0 GigabitEthernet0/1
+ip route 203.0.113.0 255.255.255.0 GigabitEthernet1/0
 end
 ```
 
-1. `show ip route 203.0.113.10` : la route apparaît comme `directly connected, GigabitEthernet0/1`.
+1. `show ip route 203.0.113.10` : la route apparaît comme `directly connected, GigabitEthernet1/0`.
 2. `PC-1> ping 203.0.113.10 -c 3` : **fonctionne**. R1 envoie une demande ARP **pour la destination finale** sur le lien, et R2 y répond à la place de PC-3 grâce au proxy ARP.
-3. Sur R2 : `interface GigabitEthernet0/0` puis `no ip proxy-arp`. Sur R1 : `clear arp-cache`. Retente le ping : **échec**. Personne ne répond à l'ARP.
+3. Sur R2 : `interface FastEthernet0/0` puis `no ip proxy-arp`. Sur R1 : `clear arp-cache`. Retente le ping : **échec**. Personne ne répond à l'ARP.
 4. Corrige avec une route qui indique les deux :
 
 ```text
 configure terminal
-no ip route 203.0.113.0 255.255.255.0 GigabitEthernet0/1
-ip route 203.0.113.0 255.255.255.0 GigabitEthernet0/1 10.0.12.2
+no ip route 203.0.113.0 255.255.255.0 GigabitEthernet1/0
+ip route 203.0.113.0 255.255.255.0 GigabitEthernet1/0 10.0.12.2
 end
 ```
 
-5. Sur R2, remets `ip proxy-arp` sur `GigabitEthernet0/0`.
+5. Sur R2, remets `ip proxy-arp` sur `FastEthernet0/0`.
 
 ## À retenir
 

@@ -15,13 +15,13 @@ R1 devient serveur DHCP. Deux PC reçoivent automatiquement adresse, masque et p
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (Fa0/0) R1
 PC-2 ──(e0/2)──┘
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0 | `192.0.2.1/24` (fixe) |
+| R1 | Fa0/0 | `192.0.2.1/24` (fixe) |
 | PC-1, PC-2 | e0 | DHCP |
 
 Pool distribué : `192.0.2.100` à `192.0.2.149`. Adresses exclues : `.1` à `.99` et `.150` à `.254`.
@@ -63,7 +63,7 @@ write memory
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description LAN-BUREAU
  ip address 192.0.2.1 255.255.255.0
  no shutdown
@@ -100,7 +100,7 @@ Sur R1 : `debug ip dhcp server packet`. Sur PC-1 : `ip dhcp -x` puis `ip dhcp`. 
 | Symptôme | À vérifier |
 |---|---|
 | Le PC n'obtient pas d'adresse | `show ip dhcp pool` sur R1, puis `show vlan brief` sur SW1 (les 3 ports sont-ils en VLAN 10 ?). Relance `ip dhcp` après 30 s. |
-| Le PC a une adresse mais le ping vers `192.0.2.1` échoue | `show ip interface brief` sur R1 : Gi0/0 doit être `up up`. |
+| Le PC a une adresse mais le ping vers `192.0.2.1` échoue | `show ip interface brief` sur R1 : Fa0/0 doit être `up up`. |
 | Une seule adresse distribuée pour deux PC | Les deux PC sont-ils bien dans le même VLAN ? |
 
 ## Remise à zéro

@@ -34,7 +34,7 @@ Sur R2 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no standby 1 ip 192.0.2.1
  no standby 1 priority 100
  no standby 1 preempt
@@ -53,7 +53,7 @@ Sur R2 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no standby 2 ip 192.0.2.1
  no standby 2 priority 100
  no standby 2 preempt
@@ -72,12 +72,12 @@ Sur R1 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no standby 1 preempt
 end
 ```
 
-Puis : `shutdown`, 30 secondes d'attente, `no shutdown` sur `Gi0/0` de R1.
+Puis : `shutdown`, 30 secondes d'attente, `no shutdown` sur `Fa0/0` de R1.
 
 **Symptôme.** Quand R1 revient, il **ne reprend pas** le rôle actif : R2 reste `Active`, alors que R1 a une priorité plus haute.
 **À trouver :** ce qui manque dans la configuration de R1.
@@ -105,7 +105,7 @@ PC-1> ip 192.0.2.10/24 192.0.2.2
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no standby 2 ip 192.0.2.1
  no standby 2 priority 100
  no standby 2 preempt
@@ -123,7 +123,7 @@ end
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no standby 1 ip 192.0.2.254
  standby 1 ip 192.0.2.1
 end
@@ -137,7 +137,7 @@ end
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  standby 1 preempt
 end
 ```

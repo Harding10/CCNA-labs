@@ -32,11 +32,11 @@ R1 (Lo1 192.0.2.1) ──── R3 (ISP) ──── R2 (Lo1 203.0.113.1)
 enable
 configure terminal
 hostname R3
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 198.51.100.2 255.255.255.252
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip address 198.51.100.5 255.255.255.252
  no shutdown
 end
@@ -53,7 +53,7 @@ interface Loopback1
  description LAN-SITE-A
  ip address 192.0.2.1 255.255.255.0
 exit
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description VERS-INTERNET
  ip address 198.51.100.1 255.255.255.252
  no shutdown
@@ -78,7 +78,7 @@ crypto map CMAP-LAB 10 ipsec-isakmp
  set transform-set TS-LAB
  match address VPN-A-VERS-B
 exit
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  crypto map CMAP-LAB
 end
 write memory
@@ -94,7 +94,7 @@ interface Loopback1
  description LAN-SITE-B
  ip address 203.0.113.1 255.255.255.0
 exit
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description VERS-INTERNET
  ip address 198.51.100.6 255.255.255.252
  no shutdown
@@ -119,7 +119,7 @@ crypto map CMAP-LAB 10 ipsec-isakmp
  set transform-set TS-LAB
  match address VPN-B-VERS-A
 exit
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  crypto map CMAP-LAB
 end
 write memory
@@ -155,7 +155,7 @@ L'ACL désigne le **trafic intéressant** : seul ce qu'elle autorise est chiffr�
 
 | Symptôme | À vérifier |
 |---|---|
-| `show crypto isakmp sa` est vide | Clé identique des deux côtés ? Les politiques de phase 1 sont-elles identiques ? `crypto map` est-il sur `Gi0/0` ? |
+| `show crypto isakmp sa` est vide | Clé identique des deux côtés ? Les politiques de phase 1 sont-elles identiques ? `crypto map` est-il sur `Fa0/0` ? |
 | Phase 1 `QM_IDLE` mais compteurs à zéro | Les ACL sont-elles en miroir ? Le ping utilise-t-il `source Loopback1` ? |
 | Les premiers pings échouent | Normal : le tunnel se monte au premier paquet. |
 

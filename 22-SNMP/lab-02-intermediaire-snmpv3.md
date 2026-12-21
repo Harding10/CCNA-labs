@@ -28,7 +28,7 @@ Celle du [lab 01](lab-01-junior-snmpv2c.md) : R1 relié au nœud NAT, ta machine
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address dhcp
  no shutdown
 exit

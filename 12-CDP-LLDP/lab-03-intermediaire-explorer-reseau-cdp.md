@@ -15,17 +15,17 @@ Depuis la console d'un seul routeur, découvrir tout le réseau en suivant les v
 ## Topologie
 
 ```text
-R1 ──(Gi0/0)────(e0/0)── SW1 ──(e0/1)────(e0/0)── SW2 ──(e0/1)────(Gi0/0)── R2 ──(Gi0/1)────(Gi0/0)── R3
+R1 ──(Fa0/0)────(e0/0)── SW1 ──(e0/1)────(e0/0)── SW2 ──(e0/1)────(Fa0/0)── R2 ──(Gi1/0)────(Fa0/0)── R3
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0 | `192.0.2.1/24` |
+| R1 | Fa0/0 | `192.0.2.1/24` |
 | SW1 | Vlan1 | `192.0.2.11/24` |
 | SW2 | Vlan1 | `192.0.2.12/24` |
-| R2 | Gi0/0 | `192.0.2.2/24` |
-| R2 | Gi0/1 | `10.0.23.1/30` |
-| R3 | Gi0/0 | `10.0.23.2/30` |
+| R2 | Fa0/0 | `192.0.2.2/24` |
+| R2 | Gi1/0 | `10.0.23.1/30` |
+| R3 | Fa0/0 | `10.0.23.2/30` |
 
 Dans ce lab, tu ne regardes que la console de R1 une fois la maquette construite.
 
@@ -52,7 +52,7 @@ end
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 192.0.2.1 255.255.255.0
  no shutdown
 end
@@ -96,11 +96,11 @@ end
 enable
 configure terminal
 hostname R2
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 192.0.2.2 255.255.255.0
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip address 10.0.23.1 255.255.255.252
  no shutdown
 end
@@ -112,7 +112,7 @@ end
 enable
 configure terminal
 hostname R3
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 10.0.23.2 255.255.255.252
  no shutdown
 end

@@ -17,16 +17,16 @@ Configurer deux routes vers le même réseau : une principale, et une de secours
 ```text
                       ┌──(e0/1)── lien principal ──(e0/0)──┐
 PC-1 ─ SW-1 ─(e0/0) R1                                        R2 ── Loopback0
-                      └──(Gi0/2)── lien de secours ─(Gi0/1)──┘
+                      └──(Gi2/0)── lien de secours ─(Gi1/0)──┘
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0 | `192.0.2.1/24` (LAN A) |
-| R1 | Gi0/1 | `10.0.12.1/30` (principal) |
-| R1 | Gi0/2 | `10.0.13.1/30` (secours) |
-| R2 | Gi0/0 | `10.0.12.2/30` (principal) |
-| R2 | Gi0/1 | `10.0.13.2/30` (secours) |
+| R1 | Fa0/0 | `192.0.2.1/24` (LAN A) |
+| R1 | Gi1/0 | `10.0.12.1/30` (principal) |
+| R1 | Gi2/0 | `10.0.13.1/30` (secours) |
+| R2 | Fa0/0 | `10.0.12.2/30` (principal) |
+| R2 | Gi1/0 | `10.0.13.2/30` (secours) |
 | R2 | Loopback0 | `203.0.113.1/24` (réseau distant) |
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 
@@ -58,17 +58,17 @@ write memory
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description LAN-A
  ip address 192.0.2.1 255.255.255.0
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  description LIEN-PRINCIPAL
  ip address 10.0.12.1 255.255.255.252
  no shutdown
 exit
-interface GigabitEthernet0/2
+interface GigabitEthernet2/0
  description LIEN-SECOURS
  ip address 10.0.13.1 255.255.255.252
  no shutdown
@@ -87,12 +87,12 @@ Le `200` à la fin de la seconde route est sa **distance administrative** : plus
 enable
 configure terminal
 hostname R2
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description LIEN-PRINCIPAL
  ip address 10.0.12.2 255.255.255.252
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  description LIEN-SECOURS
  ip address 10.0.13.2 255.255.255.252
  no shutdown
@@ -124,8 +124,8 @@ PC-1> ip 192.0.2.10/24 192.0.2.1
 
 1. Lance `PC-1> ping 203.0.113.1 -t`.
 2. Coupe le lien principal **aux deux extrémités** :
-   - sur R1 : `interface GigabitEthernet0/1` puis `shutdown` ;
-   - sur R2 : `interface GigabitEthernet0/0` puis `shutdown`.
+   - sur R1 : `interface GigabitEthernet1/0` puis `shutdown` ;
+   - sur R2 : `interface FastEthernet0/0` puis `shutdown`.
 3. Quelques pings se perdent, puis les réponses reviennent. Sur R1 : `show ip route 203.0.113.0` : la route passe par `10.0.13.2` avec `[200/0]`.
 4. Remets `no shutdown` aux deux extrémités : la route principale revient, `[1/0]`.
 

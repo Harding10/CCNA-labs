@@ -46,7 +46,7 @@ ip access-list extended INVITES-IN
  remark Internet pour le reste
  permit ip 198.51.100.0 0.0.0.255 any
 exit
-interface GigabitEthernet0/0.20
+interface FastEthernet0/0.20
  ip access-group INVITES-IN in
 exit
 ip ssh version 2

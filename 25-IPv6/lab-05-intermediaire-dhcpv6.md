@@ -17,13 +17,13 @@ Distribuer des paramètres IPv6 de deux façons : **sans état** (le client fabr
 R1 est le routeur et le serveur DHCPv6. R2 joue un simple poste du LAN, car le VPCS ne sait pas faire de DHCPv6.
 
 ```text
-R1 ──(Gi0/0)── SW1 ──(e0/1)── R2 (poste)
+R1 ──(Fa0/0)── SW1 ──(e0/1)── R2 (poste)
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0 | `2001:db8:10:1::1/64` |
-| R2 (poste) | Gi0/0 | Obtenue automatiquement |
+| R1 | Fa0/0 | `2001:db8:10:1::1/64` |
+| R2 (poste) | Fa0/0 | Obtenue automatiquement |
 
 ## Prérequis
 
@@ -50,7 +50,7 @@ write memory
 enable
 configure terminal
 hostname R2
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no shutdown
 end
 ```
@@ -70,7 +70,7 @@ ipv6 dhcp pool OPTIONS
  dns-server 2001:db8:10:1::53
  domain-name lab.test
 exit
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ipv6 address 2001:db8:10:1::1/64
  ipv6 nd other-config-flag
  ipv6 dhcp server OPTIONS
@@ -85,7 +85,7 @@ write memory
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ipv6 address autoconfig
 end
 ```
@@ -93,7 +93,7 @@ end
 ### Vérification
 
 1. Sur R2 : `show ipv6 interface brief`. Une adresse `2001:DB8:10:1:...` : fabriquée par **SLAAC**, pas par un serveur.
-2. Sur R2 : `show ipv6 dhcp interface` (selon l'image) ou `show ipv6 interface GigabitEthernet0/0`. R2 a reçu `DNS server 2001:DB8:10:1::53` et le nom de domaine `lab.test` par DHCPv6.
+2. Sur R2 : `show ipv6 dhcp interface` (selon l'image) ou `show ipv6 interface FastEthernet0/0`. R2 a reçu `DNS server 2001:DB8:10:1::53` et le nom de domaine `lab.test` par DHCPv6.
 3. Sur R1 : `show ipv6 dhcp pool`. Le pool `OPTIONS`, avec ses options. **Aucune adresse n'est distribuée** : `show ipv6 dhcp binding` est vide.
 
 ## Partie B — DHCPv6 avec état
@@ -107,7 +107,7 @@ ipv6 dhcp pool ETAT
  dns-server 2001:db8:10:1::53
  domain-name lab.test
 exit
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no ipv6 nd other-config-flag
  ipv6 nd managed-config-flag
  ipv6 nd prefix 2001:db8:10:1::/64 no-autoconfig
@@ -123,7 +123,7 @@ write memory
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  shutdown
  no ipv6 address autoconfig
  ipv6 address dhcp

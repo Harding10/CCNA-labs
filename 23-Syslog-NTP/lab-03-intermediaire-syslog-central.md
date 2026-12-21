@@ -15,12 +15,12 @@ Envoyer les journaux de R1 à un serveur central (ta machine) pour les conserver
 ## Topologie
 
 ```text
-R1 (Gi0/0) ──── Nœud NAT de GNS3 ──── ta machine (serveur syslog)
+R1 (Fa0/0) ──── Nœud NAT de GNS3 ──── ta machine (serveur syslog)
 ```
 
 | Équipement | Adresse |
 |---|---|
-| R1 Gi0/0 | Attribuée par DHCP en `192.168.122.x/24` (à relever) |
+| R1 Fa0/0 | Attribuée par DHCP en `192.168.122.x/24` (à relever) |
 | Ta machine | `192.168.122.1` |
 
 ## Prérequis
@@ -36,21 +36,21 @@ enable
 configure terminal
 hostname R1
 service timestamps log datetime msec localtime show-timezone
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address dhcp
  no shutdown
 exit
 interface Loopback1
  ip address 10.10.10.1 255.255.255.255
 exit
-logging source-interface GigabitEthernet0/0
+logging source-interface FastEthernet0/0
 logging host 192.168.122.1
 logging trap informational
 end
 write memory
 ```
 
-Relève l'adresse de `Gi0/0` : `show ip interface brief` (notée `<IP-R1>`).
+Relève l'adresse de `Fa0/0` : `show ip interface brief` (notée `<IP-R1>`).
 
 ### Ta machine : le serveur rsyslog
 
@@ -94,5 +94,5 @@ Suis le journal en direct : `sudo tail -f /var/log/lab-reseau.log`.
 | Symptôme | À vérifier |
 |---|---|
 | Rien ne s'affiche sur ta machine | `sudo ss -ulnp | grep 514` : `rsyslog` écoute-t-il ? Un pare-feu local bloque-t-il UDP 514 ? L'adresse du filtre est-elle celle de R1 ? |
-| `ping 192.168.122.1` échoue | Le nœud NAT est-il démarré et `Gi0/0` a-t-elle une adresse (DHCP) ? |
+| `ping 192.168.122.1` échoue | Le nœud NAT est-il démarré et `Fa0/0` a-t-elle une adresse (DHCP) ? |
 | Les messages arrivent dans `/var/log/syslog` au lieu du fichier | Le filtre `$fromhost-ip` ne correspond pas : vérifie l'adresse. |

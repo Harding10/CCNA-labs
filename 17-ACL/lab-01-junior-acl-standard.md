@@ -60,12 +60,12 @@ write memory
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description LAN-A
  ip address 192.0.2.1 255.255.255.0
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  description LAN-B
  ip address 198.51.100.1 255.255.255.0
  no shutdown
@@ -73,7 +73,7 @@ exit
 access-list 10 remark BLOQUER-PC-2
 access-list 10 deny host 192.0.2.11
 access-list 10 permit any
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip access-group 10 out
 end
 write memory
@@ -85,7 +85,7 @@ write memory
 enable
 configure terminal
 hostname R2
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 192.0.2.2 255.255.255.0
  no shutdown
 exit
@@ -101,7 +101,7 @@ enable
 configure terminal
 hostname R3
 enable secret Lab-Enable-2026
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 198.51.100.20 255.255.255.0
  no shutdown
 exit
@@ -128,7 +128,7 @@ SRV> ip 198.51.100.10/24 198.51.100.1
 3. `PC-2> ping 192.0.2.1 -c 2` : succès. L'ACL n'est pas sur l'interface de LAN A : PC-2 joint toujours son routeur.
 4. Sur R2 : `ping 198.51.100.10` : succès.
 5. Sur R1 : `show access-lists`. Chaque ligne a un compteur : `deny host 192.0.2.11 (… matches)` et `permit any (… matches)`.
-6. Sur R1 : `show ip interface GigabitEthernet0/1 | include access list`. `Outgoing access list is 10`.
+6. Sur R1 : `show ip interface GigabitEthernet1/0 | include access list`. `Outgoing access list is 10`.
 
 ## À retenir
 
@@ -139,7 +139,7 @@ SRV> ip 198.51.100.10/24 198.51.100.1
 
 | Symptôme | À vérifier |
 |---|---|
-| PC-2 passe encore | L'ACL est-elle appliquée : `show ip interface Gi0/1` ? Dans le bon sens (`out`) ? |
+| PC-2 passe encore | L'ACL est-elle appliquée : `show ip interface Gi1/0` ? Dans le bon sens (`out`) ? |
 | Plus personne ne passe | Le `permit any` est-il présent ? |
 
 **Suite : [lab 02](lab-02-intermediaire-acl-etendue.md).**

@@ -58,7 +58,7 @@ PC-1> ip 192.0.2.10/1 192.0.2.1
 ```
 
 **Symptôme.** Le ping de PC-1 vers PC-2 **fonctionne**, et pourtant la configuration est fausse.
-**À trouver :** la ligne de `arp` sur PC-1 qui trahit l'erreur, et le mécanisme de R1 qui masque la panne. Pour le prouver, désactive-le : sur R1, `interface GigabitEthernet0/0` puis `no ip proxy-arp`, et reteste.
+**À trouver :** la ligne de `arp` sur PC-1 qui trahit l'erreur, et le mécanisme de R1 qui masque la panne. Pour le prouver, désactive-le : sur R1, `interface FastEthernet0/0` puis `no ip proxy-arp`, et reteste.
 
 ---
 
@@ -96,7 +96,7 @@ clear ip arp
 
 **Cause.** Avec le masque `/1`, PC-1 croit que `198.51.100.10` est dans son propre réseau. Il envoie donc la demande ARP directement. R1 répond à sa place grâce au **proxy ARP**, activé par défaut sur un routeur Cisco, ce qui fait marcher le ping.
 **Preuve.** `arp` sur PC-1 montre `198.51.100.10` associé à la MAC de R1 (celle de `192.0.2.1`), pas à celle de PC-2. Après `no ip proxy-arp`, le ping échoue.
-**Correction.** Remets le bon masque : `ip 192.0.2.10/24 192.0.2.1`, et sur R1 `ip proxy-arp` sur `GigabitEthernet0/0` si tu l'avais désactivé.
+**Correction.** Remets le bon masque : `ip 192.0.2.10/24 192.0.2.1`, et sur R1 `ip proxy-arp` sur `FastEthernet0/0` si tu l'avais désactivé.
 
 ## Retour à l'état de départ
 

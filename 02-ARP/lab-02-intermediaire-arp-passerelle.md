@@ -15,13 +15,13 @@ Comprendre qu'un PC ne demande en ARP que l'adresse MAC de sa **passerelle** qua
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW-1 ──(e0/0)── (Gi0/0) R1 (Gi0/1) ──(e0/0)── SW-2 ──(e0/1)── PC-2
+PC-1 ──(e0/1)── SW-1 ──(e0/0)── (Fa0/0) R1 (Gi1/0) ──(e0/0)── SW-2 ──(e0/1)── PC-2
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0 | `192.0.2.1/24` |
-| R1 | Gi0/1 | `198.51.100.1/24` |
+| R1 | Fa0/0 | `192.0.2.1/24` |
+| R1 | Gi1/0 | `198.51.100.1/24` |
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 | PC-2 | e0 | `198.51.100.10/24`, passerelle `198.51.100.1` |
 
@@ -55,11 +55,11 @@ Même configuration sur SW-2, en remplaçant le nom par `SW-2`.
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 192.0.2.1 255.255.255.0
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip address 198.51.100.1 255.255.255.0
  no shutdown
 end
@@ -77,7 +77,7 @@ PC-2> ip 198.51.100.10/24 198.51.100.1
 
 1. `PC-1> clear arp`, puis `ping 198.51.100.10 -c 2`, puis `arp`.
    La table de PC-1 contient **`192.0.2.1`** (la passerelle) et **pas** `198.51.100.10`.
-2. Sur R1 : `show interfaces GigabitEthernet0/0 | include address`. Note l'adresse MAC de R1 sur ce port (`address is ...`).
+2. Sur R1 : `show interfaces FastEthernet0/0 | include address`. Note l'adresse MAC de R1 sur ce port (`address is ...`).
 3. Compare avec l'entrée `192.0.2.1` de la table ARP de PC-1 : c'est la **même MAC**.
 4. Sur R1 : `show ip arp`. Il contient `192.0.2.10` (PC-1) **et** `198.51.100.10` (PC-2), chacun côté de son interface.
 5. Sur PC-2 : `arp`. Elle ne contient que `198.51.100.1`.

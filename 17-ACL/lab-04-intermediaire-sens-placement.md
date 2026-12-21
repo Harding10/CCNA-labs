@@ -18,7 +18,7 @@ La maquette commune du [README](README.md).
 
 ## Prérequis
 
-[Lab 01](lab-01-junior-acl-standard.md). Pars de la configuration du lab 01 **sans** l'ACL sur R1 : retire-la avec `no access-list 10` et `interface GigabitEthernet0/1` puis `no ip access-group 10 out`.
+[Lab 01](lab-01-junior-acl-standard.md). Pars de la configuration du lab 01 **sans** l'ACL sur R1 : retire-la avec `no access-list 10` et `interface GigabitEthernet1/0` puis `no ip access-group 10 out`.
 
 ## Les sens
 
@@ -35,7 +35,7 @@ Sur R1 :
 configure terminal
 access-list 10 deny host 192.0.2.11
 access-list 10 permit any
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip access-group 10 in
 end
 ```
@@ -43,7 +43,7 @@ end
 Teste depuis PC-2 :
 
 1. `PC-2> ping 198.51.100.10 -c 2` : échec (attendu).
-2. `PC-2> ping 192.0.2.1 -c 2` : **échec aussi**. L'ACL est lue dès l'arrivée sur `Gi0/0`, et elle refuse **tout** paquet venant de PC-2, même à destination de R1.
+2. `PC-2> ping 192.0.2.1 -c 2` : **échec aussi**. L'ACL est lue dès l'arrivée sur `Fa0/0`, et elle refuse **tout** paquet venant de PC-2, même à destination de R1.
 3. `PC-1> ping 198.51.100.10 -c 2` : succès.
 
 **Conclusion :** une ACL standard ne connaît que la source : près de la source, elle coupe PC-2 de tout, pas seulement du réseau B.
@@ -52,7 +52,7 @@ Retire-la :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no ip access-group 10 in
 end
 ```
@@ -63,7 +63,7 @@ Sur R1 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip access-group 10 out
 end
 ```
@@ -71,7 +71,7 @@ end
 1. `PC-2> ping 198.51.100.10 -c 2` : échec (attendu).
 2. `PC-2> ping 192.0.2.1 -c 2` : **succès** cette fois. PC-2 est coupé du réseau B seulement.
 
-Retire-la : `interface GigabitEthernet0/1` puis `no ip access-group 10 out`.
+Retire-la : `interface GigabitEthernet1/0` puis `no ip access-group 10 out`.
 
 ## Expérience 3 — Le refus implicite
 
@@ -80,7 +80,7 @@ Sur R1 :
 ```text
 configure terminal
 access-list 20 deny host 192.0.2.11
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip access-group 20 out
 end
 ```
@@ -96,7 +96,7 @@ Sur R1 :
 ```text
 configure terminal
 access-list 30 deny any
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip access-group 30 out
 end
 ```

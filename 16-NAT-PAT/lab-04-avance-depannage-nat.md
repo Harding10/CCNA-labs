@@ -35,11 +35,11 @@ Sur R1 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no ip nat inside
  ip nat outside
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  no ip nat outside
  ip nat inside
 end
@@ -81,8 +81,8 @@ Sur R1 :
 
 ```text
 configure terminal
-no ip nat inside source list 1 interface GigabitEthernet0/1 overload
-ip nat inside source list 1 interface GigabitEthernet0/1
+no ip nat inside source list 1 interface GigabitEthernet1/0 overload
+ip nat inside source list 1 interface GigabitEthernet1/0
 end
 ```
 
@@ -98,16 +98,16 @@ Puis : `clear ip nat translation *`, `PC-1> ping 198.51.100.10`, **puis** `PC-2>
 ### Panne 1
 
 **Cause.** Les rôles `inside` et `outside` sont inversés : R1 traduit dans le mauvais sens, donc ne traduit rien.
-**Preuve.** `show ip nat statistics` : `Outside interfaces: GigabitEthernet0/0`, `Inside interfaces: GigabitEthernet0/1`.
+**Preuve.** `show ip nat statistics` : `Outside interfaces: FastEthernet0/0`, `Inside interfaces: GigabitEthernet1/0`.
 **Correction.**
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no ip nat outside
  ip nat inside
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  no ip nat inside
  ip nat outside
 end
@@ -146,8 +146,8 @@ end
 
 ```text
 configure terminal
-no ip nat inside source list 1 interface GigabitEthernet0/1
-ip nat inside source list 1 interface GigabitEthernet0/1 overload
+no ip nat inside source list 1 interface GigabitEthernet1/0
+ip nat inside source list 1 interface GigabitEthernet1/0 overload
 end
 clear ip nat translation *
 ```

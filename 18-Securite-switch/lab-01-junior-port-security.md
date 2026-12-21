@@ -15,13 +15,13 @@ Limiter un port à un seul appareil connu. Si un autre appareil est branché à 
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (Fa0/0) R1
 PC-2 (à brancher à la place de PC-1 sur e0/1 pendant le test)
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0 | `192.0.2.1/24` |
+| R1 | Fa0/0 | `192.0.2.1/24` |
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 | PC-2 | e0 | `192.0.2.11/24`, passerelle `192.0.2.1` |
 
@@ -68,7 +68,7 @@ write memory
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 192.0.2.1 255.255.255.0
  no shutdown
 end

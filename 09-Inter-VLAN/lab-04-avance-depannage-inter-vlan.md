@@ -34,7 +34,7 @@ Sur R1 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0.20
+interface FastEthernet0/0.20
  encapsulation dot1Q 30
 end
 ```
@@ -48,7 +48,7 @@ Sur R1 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  shutdown
 end
 ```
@@ -87,13 +87,13 @@ end
 
 ### Panne 1
 
-**Cause.** La sous-interface `Gi0/0.20` attend le tag 30, alors que PC-3 est dans le VLAN 20 : R1 ignore les trames étiquetées 20.
-**Preuve.** `show running-config interface GigabitEthernet0/0.20` affiche `dot1Q 30`.
+**Cause.** La sous-interface `Fa0/0.20` attend le tag 30, alors que PC-3 est dans le VLAN 20 : R1 ignore les trames étiquetées 20.
+**Preuve.** `show running-config interface FastEthernet0/0.20` affiche `dot1Q 30`.
 **Correction.**
 
 ```text
 configure terminal
-interface GigabitEthernet0/0.20
+interface FastEthernet0/0.20
  encapsulation dot1Q 20
 end
 ```
@@ -101,12 +101,12 @@ end
 ### Panne 2
 
 **Cause.** L'interface physique est arrêtée : les sous-interfaces dépendent d'elle et tombent avec.
-**Preuve.** `show ip interface brief` : `Gi0/0` est `administratively down`, ses sous-interfaces `down`.
+**Preuve.** `show ip interface brief` : `Fa0/0` est `administratively down`, ses sous-interfaces `down`.
 **Correction.**
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no shutdown
 end
 ```

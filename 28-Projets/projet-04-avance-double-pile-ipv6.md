@@ -25,8 +25,8 @@ Celle du [projet 01](projet-01-avance-reseau-agence.md). Les switches ne changen
 
 | Équipement | Interface | Adresse IPv4 | Adresse IPv6 |
 |---|---|---|---|
-| R1 | Gi0/0.10 | `192.0.2.1/24` | `2001:db8:10:10::1/64` |
-| R1 | Gi0/0.20 | `198.51.100.1/24` | `2001:db8:10:20::1/64` |
+| R1 | Fa0/0.10 | `192.0.2.1/24` | `2001:db8:10:10::1/64` |
+| R1 | Fa0/0.20 | `198.51.100.1/24` | `2001:db8:10:20::1/64` |
 | PC-1, PC-2 | e0 | DHCP | SLAAC dans `2001:db8:10:10::/64` |
 | PC-3, PC-4 | e0 | DHCP | SLAAC dans `2001:db8:10:20::/64` |
 
@@ -41,17 +41,17 @@ Les projets 01 et 03 fonctionnent. Seul **R1** reçoit des ajouts. Le projet 03 
 ```text
 configure terminal
 ipv6 unicast-routing
-interface GigabitEthernet0/0.10
+interface FastEthernet0/0.10
  ipv6 address 2001:db8:10:10::1/64
 exit
-interface GigabitEthernet0/0.20
+interface FastEthernet0/0.20
  ipv6 address 2001:db8:10:20::1/64
 exit
 ipv6 access-list INVITES-V6-IN
  deny ipv6 2001:db8:10:20::/64 2001:db8:10:10::/64
  permit ipv6 any any
 exit
-interface GigabitEthernet0/0.20
+interface FastEthernet0/0.20
  ipv6 traffic-filter INVITES-V6-IN in
 end
 write memory
@@ -95,7 +95,7 @@ L'adresse IPv4 obtenue par `ip dhcp` reste en place : le PC porte les deux.
 ## Défis de dépannage
 
 1. Sur R1 : `no ipv6 unicast-routing`. Qu'est-ce qui cesse de fonctionner, et l'IPv4 est-elle touchée ?
-2. Sur R1 : retire `ipv6 traffic-filter INVITES-V6-IN in` de `Gi0/0.20`. Quel test change de résultat ?
+2. Sur R1 : retire `ipv6 traffic-filter INVITES-V6-IN in` de `Fa0/0.20`. Quel test change de résultat ?
 
 ### Solutions
 

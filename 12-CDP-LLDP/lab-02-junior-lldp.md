@@ -17,12 +17,12 @@ Activer LLDP, lire ses voisins, et comprendre ses différences avec CDP : LLDP f
 Celle du [lab 01](lab-01-junior-cdp.md).
 
 ```text
-R1 ──(Gi0/0)────(e0/0)── SW1 ──(e0/1)────(e0/0)── SW2
+R1 ──(Fa0/0)────(e0/0)── SW1 ──(e0/1)────(e0/0)── SW2
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0 | `192.0.2.1/24` |
+| R1 | Fa0/0 | `192.0.2.1/24` |
 | SW1 | Vlan1 | `192.0.2.11/24` |
 | SW2 | Vlan1 | `192.0.2.12/24` |
 

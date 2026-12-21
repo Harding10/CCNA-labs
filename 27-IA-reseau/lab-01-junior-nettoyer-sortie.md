@@ -25,7 +25,7 @@ enable secret 5 $1$abcd$EXEMPLEDEHASH1234567890
 !
 username admin privilege 15 secret 5 $1$wxyz$AUTREHASH0987654321
 !
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description LIEN-CLIENT-DUPONT
  ip address 203.0.113.2 255.255.255.0
 !

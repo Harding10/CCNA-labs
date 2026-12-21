@@ -15,13 +15,13 @@ Configurer R1 pour répondre aux questions DNS, et vérifier que des PC trouvent
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (Fa0/0) R1
 SRV  ──(e0/2)──┘
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0 | `192.0.2.1/24` (serveur DNS) |
+| R1 | Fa0/0 | `192.0.2.1/24` (serveur DNS) |
 | SRV | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 | PC-1 | e0 | `192.0.2.20/24`, passerelle `192.0.2.1` |
 
@@ -60,7 +60,7 @@ enable
 configure terminal
 hostname R1
 ip domain-name lab.test
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description LAN
  ip address 192.0.2.1 255.255.255.0
  no shutdown

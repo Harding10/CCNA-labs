@@ -26,7 +26,7 @@ Sur **R1** et **R2**, retire d'abord HSRP :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no standby 1 ip
  no standby 1 priority
  no standby 1 preempt
@@ -37,7 +37,7 @@ end
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  vrrp 1 ip 192.0.2.1
  vrrp 1 priority 110
 end
@@ -48,7 +48,7 @@ write memory
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  vrrp 1 ip 192.0.2.1
 end
 write memory
@@ -62,7 +62,7 @@ R2 garde la priorité par défaut, `100`. Avec VRRP, la reprise du rôle de maî
 2. Sur R2 : `show vrrp brief` : état **`Backup`**.
 3. `PC-1> ping 192.0.2.1 -c 2` et `PC-1> ping 203.0.113.1 -c 3` : succès.
 4. `PC-1> arp` : l'entrée de `192.0.2.1` est la MAC virtuelle VRRP, de la forme `0000.5e00.0101` (`5e00.01` suivi du numéro de groupe en hexadécimal).
-5. Lance `PC-1> ping 203.0.113.1 -t`. Sur R1 : `interface GigabitEthernet0/0` puis `shutdown`. R2 devient `Master` en quelques secondes. `no shutdown` : R1 reprend le rôle.
+5. Lance `PC-1> ping 203.0.113.1 -t`. Sur R1 : `interface FastEthernet0/0` puis `shutdown`. R2 devient `Master` en quelques secondes. `no shutdown` : R1 reprend le rôle.
 
 ## HSRP et VRRP côte à côte
 

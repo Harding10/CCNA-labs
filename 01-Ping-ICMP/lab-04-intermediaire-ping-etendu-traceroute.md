@@ -16,23 +16,23 @@ Sur une chaîne de 3 routeurs, utiliser `ping ... source` et `traceroute`, et co
 
 ```text
 PC-1 ── SW-1 (e0/1)
-SW-1 (e0/0) ── R1 (Gi0/0)
-R1 (Gi0/1) ── R2 (Gi0/0)
-R2 (Gi0/1) ── R3 (Gi0/0)
-R3 (Gi0/1) ── SW-3 (e0/0)
+SW-1 (e0/0) ── R1 (Fa0/0)
+R1 (Gi1/0) ── R2 (Fa0/0)
+R2 (Gi1/0) ── R3 (Fa0/0)
+R3 (Gi1/0) ── SW-3 (e0/0)
 SW-3 (e0/1) ── PC-3
 ```
 
-Détail des ports : PC-1 sur `SW-1 e0/1`, `SW-1 e0/0` vers `R1 Gi0/0`. `R1 Gi0/1` vers `R2 Gi0/0`. `R2 Gi0/1` vers `R3 Gi0/0`. `R3 Gi0/1` vers `SW-3 e0/0`, PC-3 sur `SW-3 e0/1`.
+Détail des ports : PC-1 sur `SW-1 e0/1`, `SW-1 e0/0` vers `R1 Fa0/0`. `R1 Gi1/0` vers `R2 Fa0/0`. `R2 Gi1/0` vers `R3 Fa0/0`. `R3 Gi1/0` vers `SW-3 e0/0`, PC-3 sur `SW-3 e0/1`.
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0 | `192.0.2.1/24` (LAN A) |
-| R1 | Gi0/1 | `10.0.12.1/30` |
-| R2 | Gi0/0 | `10.0.12.2/30` |
-| R2 | Gi0/1 | `10.0.23.1/30` |
-| R3 | Gi0/0 | `10.0.23.2/30` |
-| R3 | Gi0/1 | `203.0.113.1/24` (LAN C) |
+| R1 | Fa0/0 | `192.0.2.1/24` (LAN A) |
+| R1 | Gi1/0 | `10.0.12.1/30` |
+| R2 | Fa0/0 | `10.0.12.2/30` |
+| R2 | Gi1/0 | `10.0.23.1/30` |
+| R3 | Fa0/0 | `10.0.23.2/30` |
+| R3 | Gi1/0 | `203.0.113.1/24` (LAN C) |
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 | PC-3 | e0 | `203.0.113.10/24`, passerelle `203.0.113.1` |
 
@@ -66,11 +66,11 @@ Même configuration sur SW-3, en remplaçant le nom par `SW-3`.
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 192.0.2.1 255.255.255.0
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip address 10.0.12.1 255.255.255.252
  no shutdown
 exit
@@ -85,11 +85,11 @@ write memory
 enable
 configure terminal
 hostname R2
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 10.0.12.2 255.255.255.252
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip address 10.0.23.1 255.255.255.252
  no shutdown
 exit
@@ -105,11 +105,11 @@ write memory
 enable
 configure terminal
 hostname R3
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 10.0.23.2 255.255.255.252
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip address 203.0.113.1 255.255.255.0
  no shutdown
 exit
@@ -133,13 +133,13 @@ PC-3> save
 
 1. `PC-1> ping 203.0.113.10 -c 3` répond.
 2. `PC-1> trace 203.0.113.10` : quatre sauts, `192.0.2.1`, `10.0.12.2`, `10.0.23.2`, puis `203.0.113.10`.
-3. Sur R1 : `traceroute 203.0.113.10 source GigabitEthernet0/0` : trois sauts, `10.0.12.2`, `10.0.23.2`, puis `203.0.113.10` (R1 ne s'affiche pas lui-même).
+3. Sur R1 : `traceroute 203.0.113.10 source FastEthernet0/0` : trois sauts, `10.0.12.2`, `10.0.23.2`, puis `203.0.113.10` (R1 ne s'affiche pas lui-même).
 
 ### Pourquoi un ping de R1 peut échouer
 
 1. Sur R1 : `ping 203.0.113.1`. **Échec.** Sans source indiquée, R1 utilise l'adresse de l'interface de sortie, `10.0.12.1`. R3 reçoit le ping mais ne sait pas répondre vers `10.0.12.0/30`.
-2. Sur R1 : `ping 203.0.113.1 source GigabitEthernet0/0 repeat 5`. **Succès.** La source est `192.0.2.1`, et R3 connaît ce réseau.
-3. Sur R1 : `ping 203.0.113.1 source GigabitEthernet0/0 size 1400 repeat 5`. Même résultat avec des paquets plus gros.
+2. Sur R1 : `ping 203.0.113.1 source FastEthernet0/0 repeat 5`. **Succès.** La source est `192.0.2.1`, et R3 connaît ce réseau.
+3. Sur R1 : `ping 203.0.113.1 source FastEthernet0/0 size 1400 repeat 5`. Même résultat avec des paquets plus gros.
 
 ### Corriger
 

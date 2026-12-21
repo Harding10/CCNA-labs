@@ -18,24 +18,24 @@ Un triangle de trois routeurs.
 
 ```text
               R2 (Lo0)
-           (Gi0/0)  (Gi0/1)
+           (Fa0/0)  (Gi1/0)
               │        │
-           (Gi0/0)  (Gi0/0)
-R1 (Lo0) ──(Gi0/1)────(Gi0/1)── R3 (Lo0)
+           (Fa0/0)  (Fa0/0)
+R1 (Lo0) ──(Gi1/0)────(Gi1/0)── R3 (Lo0)
 ```
 
-Détail : `R1 Gi0/0` ↔ `R2 Gi0/0`, `R2 Gi0/1` ↔ `R3 Gi0/0`, `R1 Gi0/1` ↔ `R3 Gi0/1`.
+Détail : `R1 Fa0/0` ↔ `R2 Fa0/0`, `R2 Gi1/0` ↔ `R3 Fa0/0`, `R1 Gi1/0` ↔ `R3 Gi1/0`.
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0 | `10.0.12.1/30` |
-| R1 | Gi0/1 | `10.0.13.1/30` |
+| R1 | Fa0/0 | `10.0.12.1/30` |
+| R1 | Gi1/0 | `10.0.13.1/30` |
 | R1 | Loopback0 | `192.0.2.1/24` |
-| R2 | Gi0/0 | `10.0.12.2/30` |
-| R2 | Gi0/1 | `10.0.23.1/30` |
+| R2 | Fa0/0 | `10.0.12.2/30` |
+| R2 | Gi1/0 | `10.0.23.1/30` |
 | R2 | Loopback0 | `198.51.100.1/24` |
-| R3 | Gi0/0 | `10.0.23.2/30` |
-| R3 | Gi0/1 | `10.0.13.2/30` |
+| R3 | Fa0/0 | `10.0.23.2/30` |
+| R3 | Gi1/0 | `10.0.13.2/30` |
 | R3 | Loopback0 | `203.0.113.1/24` |
 
 ## Prérequis
@@ -54,11 +54,11 @@ interface Loopback0
  ip address 192.0.2.1 255.255.255.0
  ip ospf network point-to-point
 exit
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 10.0.12.1 255.255.255.252
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip address 10.0.13.1 255.255.255.252
  no shutdown
 exit
@@ -81,11 +81,11 @@ interface Loopback0
  ip address 198.51.100.1 255.255.255.0
  ip ospf network point-to-point
 exit
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 10.0.12.2 255.255.255.252
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip address 10.0.23.1 255.255.255.252
  no shutdown
 exit
@@ -108,11 +108,11 @@ interface Loopback0
  ip address 203.0.113.1 255.255.255.0
  ip ospf network point-to-point
 exit
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 10.0.23.2 255.255.255.252
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip address 10.0.13.2 255.255.255.252
  no shutdown
 exit
@@ -138,14 +138,14 @@ Sur R1 **et** sur R3 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip ospf cost 100
 end
 ```
 
 1. Sur R1 : `show ip route 203.0.113.0`. La route passe maintenant par `10.0.12.2` (via R2), coût `3`.
 2. `traceroute 203.0.113.1 source Loopback0` : deux sauts, `10.0.12.2` (R2) puis R3.
-3. `show ip ospf interface brief` : le coût de `Gi0/1` est `100`.
+3. `show ip ospf interface brief` : le coût de `Gi1/0` est `100`.
 
 Retire la modification : `no ip ospf cost` sur les deux interfaces.
 

@@ -15,13 +15,13 @@ Donner une adresse IPv6 à un routeur et à deux PC, lire l'adresse globale et l
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (Fa0/0) R1
 PC-2 ──(e0/2)──┘
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0 | `2001:db8:10:1::1/64` |
+| R1 | Fa0/0 | `2001:db8:10:1::1/64` |
 | PC-1 | e0 | `2001:db8:10:1::10/64` |
 | PC-2 | e0 | `2001:db8:10:1::11/64` |
 
@@ -54,7 +54,7 @@ enable
 configure terminal
 hostname R1
 ipv6 unicast-routing
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description LAN
  ipv6 address 2001:db8:10:1::1/64
  no shutdown
@@ -71,12 +71,12 @@ PC-2> ip 2001:db8:10:1::11/64
 
 ## Vérification
 
-1. Sur R1 : `show ipv6 interface brief`. `Gi0/0` affiche **deux** adresses : `FE80::...` (locale au lien, créée automatiquement) et `2001:DB8:10:1::1` (globale).
-2. Sur R1 : `show ipv6 interface GigabitEthernet0/0`. Tu lis aussi les groupes de multidiffusion rejoints : `FF02::1` (tous les nœuds), `FF02::2` (tous les routeurs) et `FF02::1:FFxx:xxxx` (nœud sollicité).
+1. Sur R1 : `show ipv6 interface brief`. `Fa0/0` affiche **deux** adresses : `FE80::...` (locale au lien, créée automatiquement) et `2001:DB8:10:1::1` (globale).
+2. Sur R1 : `show ipv6 interface FastEthernet0/0`. Tu lis aussi les groupes de multidiffusion rejoints : `FF02::1` (tous les nœuds), `FF02::2` (tous les routeurs) et `FF02::1:FFxx:xxxx` (nœud sollicité).
 3. Sur PC-1 : `show ipv6`. L'adresse globale et l'adresse locale au lien du PC.
 4. `PC-1> ping 2001:db8:10:1::1 -c 3` : succès. `PC-1> ping 2001:db8:10:1::11 -c 3` : succès.
 5. Sur R1 : `show ipv6 neighbors`. Les voisins découverts, avec leur adresse MAC et l'état `REACH` : c'est l'équivalent IPv6 de la table ARP, géré par **NDP** (Neighbor Discovery).
-6. `PC-1> ping fe80::...` n'est pas pratique : une adresse locale au lien exige de préciser l'interface. Sur R1, `ping FE80::<PC-1> GigabitEthernet0/0` l'accepte.
+6. `PC-1> ping fe80::...` n'est pas pratique : une adresse locale au lien exige de préciser l'interface. Sur R1, `ping FE80::<PC-1> FastEthernet0/0` l'accepte.
 
 ## Les types d'adresses
 

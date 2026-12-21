@@ -17,15 +17,15 @@ Relier deux LAN IPv6 avec des routes statiques : route vers un réseau, route pa
 La maquette commune du [README](README.md).
 
 ```text
-PC-1 ─ SW-1 ─(e0/0) R1 (Gi0/1)────(Gi0/0) R2 (Gi0/1) ─ SW-2 ─ PC-2
+PC-1 ─ SW-1 ─(e0/0) R1 (Gi1/0)────(Fa0/0) R2 (Gi1/0) ─ SW-2 ─ PC-2
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0 | `2001:db8:10:1::1/64` |
-| R1 | Gi0/1 | `2001:db8:12::1/64` (locale au lien : `FE80::1`) |
-| R2 | Gi0/0 | `2001:db8:12::2/64` (locale au lien : `FE80::2`) |
-| R2 | Gi0/1 | `2001:db8:10:2::1/64` |
+| R1 | Fa0/0 | `2001:db8:10:1::1/64` |
+| R1 | Gi1/0 | `2001:db8:12::1/64` (locale au lien : `FE80::1`) |
+| R2 | Fa0/0 | `2001:db8:12::2/64` (locale au lien : `FE80::2`) |
+| R2 | Gi1/0 | `2001:db8:10:2::1/64` |
 | PC-1 | e0 | `2001:db8:10:1::10/64`, passerelle `2001:db8:10:1::1` |
 | PC-2 | e0 | `2001:db8:10:2::10/64`, passerelle `2001:db8:10:2::1` |
 
@@ -60,12 +60,12 @@ enable
 configure terminal
 hostname R1
 ipv6 unicast-routing
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description LAN-A
  ipv6 address 2001:db8:10:1::1/64
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  description VERS-R2
  ipv6 address 2001:db8:12::1/64
  ipv6 address FE80::1 link-local
@@ -83,13 +83,13 @@ enable
 configure terminal
 hostname R2
 ipv6 unicast-routing
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description VERS-R1
  ipv6 address 2001:db8:12::2/64
  ipv6 address FE80::2 link-local
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  description LAN-B
  ipv6 address 2001:db8:10:2::1/64
  no shutdown
@@ -113,7 +113,7 @@ Si ton VPCS refuse la passerelle sur la commande `ip`, utilise `ip auto` : le PC
 1. Sur R1 : `show ipv6 route`. Les codes : `C` (réseau connecté), `L` (adresse locale), `S` (statique). Une ligne `S  2001:DB8:10:2::/64 [1/0] via 2001:DB8:12::2`.
 2. `PC-1> ping 2001:db8:10:2::10 -c 3` : succès.
 3. `PC-1> trace 2001:db8:10:2::10` : trois sauts, `2001:db8:10:1::1`, `2001:db8:12::2`, puis `2001:db8:10:2::10`.
-4. Sur R1 : `show ipv6 neighbors` : R2 est listé comme voisin sur `Gi0/1`.
+4. Sur R1 : `show ipv6 neighbors` : R2 est listé comme voisin sur `Gi1/0`.
 
 ## Variante 1 — Route par défaut
 
@@ -135,11 +135,11 @@ Une adresse locale au lien n'a de sens que sur **un** lien : il faut préciser l
 ```text
 configure terminal
 no ipv6 route ::/0 2001:db8:12::2
-ipv6 route 2001:db8:10:2::/64 GigabitEthernet0/1 FE80::2
+ipv6 route 2001:db8:10:2::/64 GigabitEthernet1/0 FE80::2
 end
 ```
 
-`show ipv6 route` : `via FE80::2, GigabitEthernet0/1`. Le ping fonctionne. Si tu retires `GigabitEthernet0/1`, IOS refuse la commande.
+`show ipv6 route` : `via FE80::2, GigabitEthernet1/0`. Le ping fonctionne. Si tu retires `GigabitEthernet1/0`, IOS refuse la commande.
 
 ## À retenir
 

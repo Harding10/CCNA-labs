@@ -15,7 +15,7 @@ Configurer R1 comme agent SNMP en lecture seule, et l'interroger depuis ta machi
 ## Topologie
 
 ```text
-R1 (Gi0/0) ──── Nœud NAT de GNS3 ──── ta machine
+R1 (Fa0/0) ──── Nœud NAT de GNS3 ──── ta machine
 ```
 
 ## Prérequis
@@ -30,7 +30,7 @@ R1 (Gi0/0) ──── Nœud NAT de GNS3 ──── ta machine
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address dhcp
  no shutdown
 exit
@@ -66,7 +66,7 @@ snmpget -v2c -c Lab-Lecture-2026 <IP-R1> 1.3.6.1.2.1.1.5.0
 snmpwalk -v2c -c Lab-Lecture-2026 <IP-R1> 1.3.6.1.2.1.2.2.1.2
 ```
 
-   Tu lis `GigabitEthernet0/0`, `GigabitEthernet0/1`, `Loopback`… une ligne par interface.
+   Tu lis `FastEthernet0/0`, `GigabitEthernet1/0`, `Loopback`… une ligne par interface.
 
 6. Avec une mauvaise communauté : `snmpget -v2c -c mauvaise <IP-R1> 1.3.6.1.2.1.1.5.0` : `Timeout: No Response`.
 7. Sur R1 : `show snmp`. Les compteurs de requêtes reçues (`SNMP packets input`) ont augmenté.
@@ -90,7 +90,7 @@ SNMPv2c envoie la communauté **en clair** : n'importe qui qui capture le trafic
 | Symptôme | À vérifier |
 |---|---|
 | `Timeout: No Response` | Adresse de R1 (`show ip interface brief`), `ping`, communauté exacte (majuscules comprises). |
-| Pas d'adresse DHCP sur R1 | `Gi0/0` est-elle bien reliée au nœud NAT ? Le nœud NAT est-il démarré ? |
+| Pas d'adresse DHCP sur R1 | `Fa0/0` est-elle bien reliée au nœud NAT ? Le nœud NAT est-il démarré ? |
 | `snmpget` introuvable | `sudo apt install snmp`. |
 
 **Suite : [lab 02](lab-02-intermediaire-snmpv3.md).**

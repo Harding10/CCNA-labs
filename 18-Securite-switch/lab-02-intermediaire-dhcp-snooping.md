@@ -18,14 +18,14 @@ La maquette commune du [README](README.md).
 
 ```text
 PC-1 ──(e0/1)┐
-PC-2 ──(e0/2)┤ SW1 ──(e0/0)──── (Gi0/0) R1  (vrai serveur DHCP)
+PC-2 ──(e0/2)┤ SW1 ──(e0/0)──── (Fa0/0) R1  (vrai serveur DHCP)
 R2   ──(e0/3)┘                    R2 = faux serveur DHCP
 ```
 
 | Équipement | Interface | Adresse | Rôle |
 |---|---|---|---|
-| R1 | Gi0/0 | `192.0.2.1/24` | Vrai serveur : distribue `.100` à `.149`, passerelle `192.0.2.1` |
-| R2 | Gi0/0 | `192.0.2.2/24` | Faux serveur : distribue `.200` à `.220`, passerelle `192.0.2.254` |
+| R1 | Fa0/0 | `192.0.2.1/24` | Vrai serveur : distribue `.100` à `.149`, passerelle `192.0.2.1` |
+| R2 | Fa0/0 | `192.0.2.2/24` | Faux serveur : distribue `.200` à `.220`, passerelle `192.0.2.254` |
 
 ## Prérequis
 
@@ -59,7 +59,7 @@ write memory
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 192.0.2.1 255.255.255.0
  no shutdown
 exit
@@ -80,7 +80,7 @@ write memory
 enable
 configure terminal
 hostname R2
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 192.0.2.2 255.255.255.0
  no shutdown
 exit

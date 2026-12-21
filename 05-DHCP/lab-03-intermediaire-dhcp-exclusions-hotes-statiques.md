@@ -15,8 +15,8 @@ Sur un LAN à 3 switches, protéger les adresses fixes d'un serveur et d'une imp
 ## Topologie
 
 ```text
-                         R1 (Gi0/0.10)
-                              │ (Gi0/0)
+                         R1 (Fa0/0.10)
+                              │ (Fa0/0)
                               │
                          (e0/0)
                          SW-CORE
@@ -30,7 +30,7 @@ Sur un LAN à 3 switches, protéger les adresses fixes d'un serveur et d'une imp
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0.10 | `192.0.2.1/24` (VLAN 10) |
+| R1 | Fa0/0.10 | `192.0.2.1/24` (VLAN 10) |
 | SRV-FICHIERS | e0 | `192.0.2.10/24` (fixe) |
 | IMPRIMANTE | e0 | `192.0.2.20/24` (fixe) |
 | PC-1, PC-2, PC-3 | e0 | DHCP |
@@ -119,10 +119,10 @@ write memory
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no shutdown
 exit
-interface GigabitEthernet0/0.10
+interface FastEthernet0/0.10
  description PASSERELLE-BUREAU
  encapsulation dot1Q 10
  ip address 192.0.2.1 255.255.255.0
@@ -172,7 +172,7 @@ PC-3> ip dhcp
 
 | Symptôme | À vérifier |
 |---|---|
-| Aucun PC n'obtient d'adresse | `show interfaces trunk` sur SW-CORE : le VLAN 10 est-il autorisé et actif ? `show ip interface brief` sur R1 : Gi0/0.10 est-elle `up up` ? |
+| Aucun PC n'obtient d'adresse | `show interfaces trunk` sur SW-CORE : le VLAN 10 est-il autorisé et actif ? `show ip interface brief` sur R1 : Fa0/0.10 est-elle `up up` ? |
 | Seuls les PC d'un switch échouent | Le trunk de ce switch vers SW-CORE (`show interfaces trunk`), puis le VLAN du port (`show vlan brief`). |
 | Un hôte fixe reçoit une adresse du pool | Vérifie ses ports en VLAN 10 et l'adresse fixe (`show ip` sur le VPCS). |
 

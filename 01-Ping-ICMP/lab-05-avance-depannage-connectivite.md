@@ -48,7 +48,7 @@ Sur R2 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  shutdown
 end
 ```
@@ -75,7 +75,7 @@ Sur R3 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip address 203.0.113.1 255.255.255.128
 end
 ```
@@ -97,13 +97,13 @@ Sur PC-3, change aussi l'adresse : `ip 203.0.113.130/24 203.0.113.1`.
 
 ### Panne 2
 
-**Cause.** L'interface `Gi0/1` de R2 (vers R3) est arrêtée. R2 ne peut plus transmettre.
-**Preuve.** `show ip interface brief` sur R2 : `GigabitEthernet0/1` est `administratively down`.
+**Cause.** L'interface `Gi1/0` de R2 (vers R3) est arrêtée. R2 ne peut plus transmettre.
+**Preuve.** `show ip interface brief` sur R2 : `GigabitEthernet1/0` est `administratively down`.
 **Correction.**
 
 ```text
 configure terminal
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  no shutdown
 end
 ```
@@ -128,7 +128,7 @@ end
 
 ```text
 configure terminal
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip address 203.0.113.1 255.255.255.0
 end
 ```

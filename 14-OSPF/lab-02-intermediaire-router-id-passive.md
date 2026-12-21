@@ -32,14 +32,14 @@ interface Loopback0
  ip address 192.0.2.1 255.255.255.0
  ip ospf network point-to-point
 exit
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 10.0.12.1 255.255.255.252
  no shutdown
 exit
 router ospf 1
  router-id 1.1.1.1
  passive-interface default
- no passive-interface GigabitEthernet0/0
+ no passive-interface FastEthernet0/0
  network 10.0.12.0 0.0.0.3 area 0
  network 192.0.2.0 0.0.0.255 area 0
 end
@@ -56,19 +56,19 @@ interface Loopback0
  ip address 198.51.100.1 255.255.255.0
  ip ospf network point-to-point
 exit
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 10.0.12.2 255.255.255.252
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip address 10.0.23.1 255.255.255.252
  no shutdown
 exit
 router ospf 1
  router-id 2.2.2.2
  passive-interface default
- no passive-interface GigabitEthernet0/0
- no passive-interface GigabitEthernet0/1
+ no passive-interface FastEthernet0/0
+ no passive-interface GigabitEthernet1/0
  network 10.0.12.0 0.0.0.3 area 0
  network 10.0.23.0 0.0.0.3 area 0
  network 198.51.100.0 0.0.0.255 area 0
@@ -86,14 +86,14 @@ interface Loopback0
  ip address 203.0.113.1 255.255.255.0
  ip ospf network point-to-point
 exit
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 10.0.23.2 255.255.255.252
  no shutdown
 exit
 router ospf 1
  router-id 3.3.3.3
  passive-interface default
- no passive-interface GigabitEthernet0/0
+ no passive-interface FastEthernet0/0
  network 10.0.23.0 0.0.0.3 area 0
  network 203.0.113.0 0.0.0.255 area 0
 end

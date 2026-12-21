@@ -15,13 +15,13 @@ Lire les tables ARP d'un PC et d'un routeur, provoquer une entrée `Incomplete`,
 ## Topologie
 
 ```text
-PC-1 ──(e0/1)── SW1 ──(e0/0)── (Gi0/0) R1
+PC-1 ──(e0/1)── SW1 ──(e0/0)── (Fa0/0) R1
 PC-2 ──(e0/2)──┘
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0 | `192.0.2.1/24` |
+| R1 | Fa0/0 | `192.0.2.1/24` |
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
 | PC-2 | e0 | `192.0.2.11/24`, passerelle `192.0.2.1` |
 
@@ -57,7 +57,7 @@ write memory
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description LAN
  ip address 192.0.2.1 255.255.255.0
  no shutdown

@@ -15,15 +15,15 @@ Reconnaître un type de trafic sur un routeur (classification), lui apposer une 
 ## Topologie
 
 ```text
-PC-1 ──(Gi0/0)── R1 ──(Gi0/1)────(Gi0/0)── R2 ── Loopback0
+PC-1 ──(Fa0/0)── R1 ──(Gi1/0)────(Fa0/0)── R2 ── Loopback0
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
 | PC-1 | e0 | `192.0.2.10/24`, passerelle `192.0.2.1` |
-| R1 | Gi0/0 | `192.0.2.1/24` |
-| R1 | Gi0/1 | `10.0.12.1/30` |
-| R2 | Gi0/0 | `10.0.12.2/30` |
+| R1 | Fa0/0 | `192.0.2.1/24` |
+| R1 | Gi1/0 | `10.0.12.1/30` |
+| R2 | Fa0/0 | `10.0.12.2/30` |
 | R2 | Loopback0 | `203.0.113.1/24` |
 
 ## Prérequis
@@ -38,11 +38,11 @@ PC-1 ──(Gi0/0)── R1 ──(Gi0/1)────(Gi0/0)── R2 ── Loo
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 192.0.2.1 255.255.255.0
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  ip address 10.0.12.1 255.255.255.252
  no shutdown
 exit
@@ -59,7 +59,7 @@ policy-map MARQUAGE
  class class-default
   set dscp default
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  service-policy output MARQUAGE
 end
 write memory
@@ -71,7 +71,7 @@ write memory
 enable
 configure terminal
 hostname R2
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 10.0.12.2 255.255.255.252
  no shutdown
 exit
@@ -85,7 +85,7 @@ exit
 policy-map COMPTE
  class RECU-AF21
 exit
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  service-policy input COMPTE
 end
 write memory
@@ -108,8 +108,8 @@ PC-1> ip 192.0.2.10/24 192.0.2.1
 ## Vérification
 
 1. `PC-1> ping 203.0.113.1 -c 10` : succès.
-2. Sur R1 : `show policy-map interface GigabitEthernet0/1`. Sous `Service-policy output: MARQUAGE`, la classe `CLASSE-ICMP` indique des paquets correspondants (`packets` à 10 ou plus) et `QoS Set dscp af21`. La classe `class-default` compte le reste (protocoles de routage, etc.).
-3. Sur R2 : `show policy-map interface GigabitEthernet0/0`. La classe `RECU-AF21` compte les paquets reçus portant la marque **af21** : la marque posée par R1 a bien traversé le lien.
+2. Sur R1 : `show policy-map interface GigabitEthernet1/0`. Sous `Service-policy output: MARQUAGE`, la classe `CLASSE-ICMP` indique des paquets correspondants (`packets` à 10 ou plus) et `QoS Set dscp af21`. La classe `class-default` compte le reste (protocoles de routage, etc.).
+3. Sur R2 : `show policy-map interface FastEthernet0/0`. La classe `RECU-AF21` compte les paquets reçus portant la marque **af21** : la marque posée par R1 a bien traversé le lien.
 4. **Preuve visuelle.** Dans GNS3, clic droit sur le lien `R1`–`R2`, **Start capture**. Relance le ping. Dans Wireshark, ouvre un paquet ICMP et déplie **Internet Protocol** : `Differentiated Services Field: 0x48 (DSCP: AF21)`.
 5. Compare avec un paquet non marqué : `PC-1> ping 192.0.2.1` ne passe pas par le lien (il s'arrête sur R1). Pour du trafic non-ICMP, la valeur est `0x00` (`CS0`).
 
@@ -130,6 +130,6 @@ La QoS ne crée pas de bande passante : elle décide **qui passe en premier** qu
 
 | Symptôme | À vérifier |
 |---|---|
-| Compteurs à zéro sur R1 | La politique est-elle appliquée en `output` sur `Gi0/1` ? Le ping a-t-il été lancé après ? |
-| Compteurs à zéro sur R2 | La marque `af21` est-elle présente (capture) ? `service-policy input COMPTE` est-il sur `Gi0/0` ? |
+| Compteurs à zéro sur R1 | La politique est-elle appliquée en `output` sur `Gi1/0` ? Le ping a-t-il été lancé après ? |
+| Compteurs à zéro sur R2 | La marque `af21` est-elle présente (capture) ? `service-policy input COMPTE` est-il sur `Fa0/0` ? |
 | `service-policy` refusée | Ton image ne gère pas le MQC sur cette interface virtuelle. |

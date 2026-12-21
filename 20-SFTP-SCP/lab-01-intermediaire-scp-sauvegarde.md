@@ -17,13 +17,13 @@ Envoyer la configuration de R1 vers R2 par SCP, un transfert chiffré qui s'appu
 La maquette commune du [README](README.md).
 
 ```text
-R1 ──(Gi0/0)── SW1 ──(e0/1)── R2
+R1 ──(Fa0/0)── SW1 ──(e0/1)── R2
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 (source) | Gi0/0 | `192.0.2.1/24` |
-| R2 (serveur SCP) | Gi0/0 | `192.0.2.2/24` |
+| R1 (source) | Fa0/0 | `192.0.2.1/24` |
+| R2 (serveur SCP) | Fa0/0 | `192.0.2.2/24` |
 
 ## Prérequis
 
@@ -51,7 +51,7 @@ enable
 configure terminal
 hostname R1
 ip domain-name lab.test
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 192.0.2.1 255.255.255.0
  no shutdown
 end
@@ -65,7 +65,7 @@ enable
 configure terminal
 hostname R2
 ip domain-name lab.test
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 192.0.2.2 255.255.255.0
  no shutdown
 exit

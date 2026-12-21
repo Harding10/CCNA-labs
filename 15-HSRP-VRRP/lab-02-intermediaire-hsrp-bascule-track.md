@@ -23,7 +23,7 @@ La maquette commune du [README](README.md).
 ## Partie 1 — Panne du routeur actif
 
 1. Lance `PC-1> ping 203.0.113.1 -t`.
-2. Sur R1 : `interface GigabitEthernet0/0` puis `shutdown` (le LAN de R1 tombe).
+2. Sur R1 : `interface FastEthernet0/0` puis `shutdown` (le LAN de R1 tombe).
 3. Quelques pings se perdent (un à trois), puis les réponses reviennent.
 4. Sur R2 : `show standby brief` : R2 est maintenant `Active`.
 5. `PC-1> trace 203.0.113.1` : le premier saut est `192.0.2.3` (R2). Le PC n'a rien changé.
@@ -33,7 +33,7 @@ La maquette commune du [README](README.md).
 
 Un défaut : si seul le lien **R1–R3** tombe, R1 reste `Active` (son LAN fonctionne) mais n'a plus de chemin vers Internet.
 
-1. Sur R1 : `interface GigabitEthernet0/1` puis `shutdown`.
+1. Sur R1 : `interface GigabitEthernet1/0` puis `shutdown`.
 2. Sur R1 : `show standby brief` : R1 est **toujours Active**. Pourtant, `PC-1> ping 203.0.113.1` fonctionne encore, parce que R1 retrouve le chemin par OSPF via R2 sur le LAN : le trafic prend un détour.
 3. Remets `no shutdown`.
 
@@ -41,22 +41,22 @@ Pour que la bascule suive l'état du lien vers l'extérieur, configure le suivi 
 
 ```text
 configure terminal
-track 1 interface GigabitEthernet0/1 line-protocol
-interface GigabitEthernet0/0
+track 1 interface GigabitEthernet1/0 line-protocol
+interface FastEthernet0/0
  standby 1 track 1 decrement 20
 end
 write memory
 ```
 
-Si `Gi0/1` tombe, la priorité de R1 baisse de 20 : `110 - 20 = 90`, soit moins que les `100` de R2. Avec `preempt` sur R2, R2 devient actif.
+Si `Gi1/0` tombe, la priorité de R1 baisse de 20 : `110 - 20 = 90`, soit moins que les `100` de R2. Avec `preempt` sur R2, R2 devient actif.
 
 ### Test
 
 1. Sur R1 : `show standby brief` : priorité `110`, `Active`. `show track 1` : `Up`.
-2. Sur R1 : `interface GigabitEthernet0/1` puis `shutdown`.
+2. Sur R1 : `interface GigabitEthernet1/0` puis `shutdown`.
 3. Sur R1 : `show standby brief` : la priorité est maintenant `90`, et R1 est passé en `Standby`. R2 est `Active`.
 4. `PC-1> ping 203.0.113.1 -c 3` : succès, via R2 directement.
-5. Remets `no shutdown` sur `Gi0/1` : R1 revient à `110` et reprend le rôle actif.
+5. Remets `no shutdown` sur `Gi1/0` : R1 revient à `110` et reprend le rôle actif.
 
 ## À retenir
 

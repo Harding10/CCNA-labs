@@ -16,7 +16,7 @@ R1 sert deux réseaux depuis une seule interface (router-on-a-stick) : un pool B
 
 ```text
                       R1
-                    (Gi0/0)
+                    (Fa0/0)
                        │
                     (e0/1)
 PC-1 (VLAN 10) ─(e0/2)  SW1  (e0/0) ─── (e0/0)  SW2 ─(e0/2)─ PC-2 (VLAN 10)
@@ -25,8 +25,8 @@ PC-3 (VLAN 20) ─(e0/3)                              (e0/3)─ PC-4 (VLAN 20)
 
 | Équipement | Interface | Adresse |
 |---|---|---|
-| R1 | Gi0/0.10 | `192.0.2.1/24` (VLAN 10 BUREAU) |
-| R1 | Gi0/0.20 | `198.51.100.1/24` (VLAN 20 INVITES) |
+| R1 | Fa0/0.10 | `192.0.2.1/24` (VLAN 10 BUREAU) |
+| R1 | Fa0/0.20 | `198.51.100.1/24` (VLAN 20 INVITES) |
 | PC-1, PC-2 | e0 | DHCP, VLAN 10 |
 | PC-3, PC-4 | e0 | DHCP, VLAN 20 |
 
@@ -123,15 +123,15 @@ write memory
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no shutdown
 exit
-interface GigabitEthernet0/0.10
+interface FastEthernet0/0.10
  description PASSERELLE-BUREAU
  encapsulation dot1Q 10
  ip address 192.0.2.1 255.255.255.0
 exit
-interface GigabitEthernet0/0.20
+interface FastEthernet0/0.20
  description PASSERELLE-INVITES
  encapsulation dot1Q 20
  ip address 198.51.100.1 255.255.255.0
@@ -155,7 +155,7 @@ end
 write memory
 ```
 
-R1 choisit le pool selon l'interface qui reçoit la demande : une demande arrivée par `Gi0/0.20` est servie par le pool du réseau `198.51.100.0/24`.
+R1 choisit le pool selon l'interface qui reçoit la demande : une demande arrivée par `Fa0/0.20` est servie par le pool du réseau `198.51.100.0/24`.
 
 ### PC-1, PC-2, PC-3, PC-4
 
@@ -179,7 +179,7 @@ ip dhcp
 |---|---|
 | Les PC du VLAN 20 n'ont pas d'adresse | `show interfaces trunk` sur SW1 et SW2 (VLAN 20 autorisé ?), `show ip dhcp pool` sur R1. |
 | Un PC reçoit une adresse du mauvais réseau | `show vlan brief` : le port est-il dans le bon VLAN ? |
-| Le ping PC-1 vers PC-4 échoue | `show ip interface brief` sur R1 : `Gi0/0.10` et `Gi0/0.20` doivent être `up up`. |
+| Le ping PC-1 vers PC-4 échoue | `show ip interface brief` sur R1 : `Fa0/0.10` et `Fa0/0.20` doivent être `up up`. |
 
 ## Remise à zéro
 

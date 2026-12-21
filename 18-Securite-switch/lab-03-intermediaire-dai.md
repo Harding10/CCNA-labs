@@ -18,7 +18,7 @@ La maquette commune du [README](README.md), sans R2.
 
 ```text
 PC-1 ──(e0/1)┐
-PC-2 ──(e0/2)┘ SW1 ──(e0/0)──── (Gi0/0) R1
+PC-2 ──(e0/2)┘ SW1 ──(e0/0)──── (Fa0/0) R1
 ```
 
 | Équipement | Adresse |
@@ -95,7 +95,7 @@ Remplace la MAC par celle de ton PC-2.
 
 | Symptôme | À vérifier |
 |---|---|
-| Tous les PC perdent la passerelle | `Gi0/0` est-il en `ip arp inspection trust` ? |
+| Tous les PC perdent la passerelle | `Fa0/0` est-il en `ip arp inspection trust` ? |
 | PC-1 est bloqué aussi | PC-1 a-t-il bien reçu son adresse **après** l'activation du snooping ? Sinon `ip dhcp -x` puis `ip dhcp`. |
 
 **Suite : [lab 04](lab-04-intermediaire-durcir-ports.md).**

@@ -17,14 +17,14 @@ Savoir lire `show ip route` : les codes `C`, `L` et `S`, les nombres entre croch
 Deux routeurs. Les réseaux derrière chaque routeur sont représentés par des loopbacks.
 
 ```text
-R1 (Loopback0) ──(Gi0/0)────(Gi0/0)── R2 (Loopback0)
+R1 (Loopback0) ──(Fa0/0)────(Fa0/0)── R2 (Loopback0)
 ```
 
 | Équipement | Interface | Adresse |
 |---|---|---|
 | R1 | Loopback0 | `192.0.2.1/24` (réseau A) |
-| R1 | Gi0/0 | `10.0.12.1/30` |
-| R2 | Gi0/0 | `10.0.12.2/30` |
+| R1 | Fa0/0 | `10.0.12.1/30` |
+| R2 | Fa0/0 | `10.0.12.2/30` |
 | R2 | Loopback0 | `203.0.113.1/24` (réseau B) |
 
 ## Prérequis
@@ -42,7 +42,7 @@ hostname R1
 interface Loopback0
  ip address 192.0.2.1 255.255.255.0
 exit
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 10.0.12.1 255.255.255.252
  no shutdown
 end
@@ -58,7 +58,7 @@ hostname R2
 interface Loopback0
  ip address 203.0.113.1 255.255.255.0
 exit
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip address 10.0.12.2 255.255.255.252
  no shutdown
 end

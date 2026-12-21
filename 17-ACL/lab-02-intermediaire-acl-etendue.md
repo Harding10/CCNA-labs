@@ -28,12 +28,12 @@ La maquette commune du [README](README.md).
 enable
 configure terminal
 hostname R1
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  description LAN-A
  ip address 192.0.2.1 255.255.255.0
  no shutdown
 exit
-interface GigabitEthernet0/1
+interface GigabitEthernet1/0
  description LAN-B
  ip address 198.51.100.1 255.255.255.0
  no shutdown
@@ -61,7 +61,7 @@ ip access-list extended LAN-A-VERS-B
  remark Autoriser tout le reste
  permit ip any any
 exit
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  ip access-group LAN-A-VERS-B in
 end
 write memory
@@ -75,7 +75,7 @@ Lecture de la ligne `deny` : **protocole** `tcp`, **source** `192.0.2.0 0.0.0.25
 2. `PC-1> ping 198.51.100.20 -c 2` : succès. Le ping est de l'ICMP, pas du TCP 23.
 3. `PC-1> ping 198.51.100.10 -c 2` : succès.
 4. Sur R1 : `show access-lists LAN-A-VERS-B`. Le compteur de la ligne `deny tcp` a augmenté après ton essai Telnet.
-5. Sur R1 : `show ip interface GigabitEthernet0/0 | include access list`. `Inbound access list is LAN-A-VERS-B`.
+5. Sur R1 : `show ip interface FastEthernet0/0 | include access list`. `Inbound access list is LAN-A-VERS-B`.
 
 ## À retenir
 
@@ -87,7 +87,7 @@ Lecture de la ligne `deny` : **protocole** `tcp`, **source** `192.0.2.0 0.0.0.25
 
 | Symptôme | À vérifier |
 |---|---|
-| Telnet passe encore | L'ACL est-elle bien appliquée en `in` sur `Gi0/0` ? Le compteur de `deny` bouge-t-il ? |
+| Telnet passe encore | L'ACL est-elle bien appliquée en `in` sur `Fa0/0` ? Le compteur de `deny` bouge-t-il ? |
 | Tout est bloqué | La ligne `permit ip any any` est-elle présente après le `deny` ? |
 
 **Suite : [lab 03](lab-03-intermediaire-acl-nommees-ordre.md).**

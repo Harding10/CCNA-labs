@@ -85,7 +85,7 @@ Sur R1 :
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  no crypto map
 end
 ```
@@ -152,7 +152,7 @@ clear crypto sa
 
 ```text
 configure terminal
-interface GigabitEthernet0/0
+interface FastEthernet0/0
  crypto map CMAP-LAB
 end
 ```
