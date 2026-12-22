@@ -12,6 +12,17 @@
 
 Comprendre comment OSPF choisit entre deux chemins (le coût), influencer ce choix, puis faire annoncer une route par défaut aux autres routeurs.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau d'un cœur triangulaire reliant R1 (`192.0.2.0/24`), R2 (`198.51.100.0/24`) et R3 (`203.0.113.0/24`) via les liaisons `10.0.12.0/30`, `10.0.23.0/30` et `10.0.13.0/30`. Votre direction vous demande de piloter les flux entre R1 et R3, d'adapter le calcul des coûts aux interfaces Gigabit et de distribuer la sortie Internet hébergée sur R2 à tout le domaine OSPF.
+
+Votre mission consiste à :
+
+1. Vérifier le chemin le plus court choisi par défaut entre R1 et R3 et son coût cumulé.
+2. Augmenter le coût de `GigabitEthernet1/0` à `100` sur R1 et R3 afin de détourner le trafic par R2, puis rétablir le lien.
+3. Configurer `auto-cost reference-bandwidth 10000` de manière homogène sur les trois routeurs.
+4. Diffuser une route par défaut `0.0.0.0/0` depuis R2 grâce à `default-information originate` et vérifier sa réception sur R1 et R3.
+
 ## Topologie
 
 Un triangle de trois routeurs.

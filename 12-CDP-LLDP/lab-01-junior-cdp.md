@@ -12,6 +12,17 @@
 
 Lire la table des voisins CDP d'un routeur et d'un switch, obtenir le détail d'un voisin, puis désactiver CDP où il ne doit pas fonctionner.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau chargé de mettre à jour la documentation physique d'un local technique reliant le routeur R1 et les commutateurs SW1 et SW2 sur le réseau `192.0.2.0/24`. Avant d'ouvrir une interconnexion vers un réseau externe, votre responsable vous demande également de limiter les informations techniques exposées par les équipements Cisco.
+
+Votre mission consiste à :
+
+1. Consulter les voisins directs détectés par CDP sur SW1 et R1 et relever leurs informations détaillées.
+2. Vérifier l'activation du protocole et les compteurs de trafic sur les interfaces.
+3. Constater la limite de portée de CDP entre R1 et SW2.
+4. Désactiver CDP sur un port précis puis de manière globale avant de le réactiver.
+
 ## Topologie
 
 ```text

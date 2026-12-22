@@ -12,6 +12,19 @@
 
 Sur la maquette du lab 01, quatre pannes empêchent le tunnel de monter. Pour chacune : observer, trouver **dans quelle phase** ça échoue, corriger, prouver. Les solutions sont à la fin.
 
+## Scénario professionnel
+
+Vous êtes ingénieur réseau d'astreinte pour le tunnel IPsec site à site reliant le site A (`192.0.2.0/24`, R1) et le site B (`203.0.113.0/24`, R2) via l'opérateur R3.
+
+Quatre incidents indépendants interrompent la liaison inter-sites : tantôt aucune négociation ne démarre, tantôt la phase 1 s'établit sans qu'aucun paquet applicatif ne soit chiffré. Vous devez diagnostiquer méthodiquement chaque ticket sans recréer le tunnel complet.
+
+Votre mission consiste à :
+
+1. Reproduire chaque incident isolément sur la base fonctionnelle du lab 01 et réinitialiser les SA entre les tests.
+2. Identifier avec `show crypto isakmp sa`, `show crypto ipsec sa`, `show crypto map` et les commandes `debug` la phase défaillante.
+3. Corriger la cause racine sur l'équipement concerné.
+4. Prouver le retour du chiffrement et de la connectivité entre `Loopback1` de R1 et `203.0.113.1`.
+
 ## Topologie
 
 La maquette commune du [README](README.md) avec la configuration du [lab 01](lab-01-intermediaire-vpn-ipsec-site-a-site.md) : R1, R3 (fournisseur d'accès), R2.

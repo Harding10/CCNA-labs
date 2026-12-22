@@ -12,6 +12,19 @@
 
 Envoyer la configuration de R1 vers R2 par SCP, un transfert chiffré qui s'appuie sur SSH, puis la retrouver sur R2.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau dans une entreprise où les sauvegardes de configuration doivent transiter de manière chiffrée afin de protéger les mots de passe hachés, les ACL et la topologie interne.
+
+Avant d'industrialiser la sauvegarde sur un serveur dédié, vous devez qualifier le transfert bidirectionnel SCP entre le routeur R1 (`192.0.2.1/24`) et le routeur serveur R2 (`192.0.2.2/24`) reliés par SW1.
+
+Votre mission consiste à :
+
+1. Préparer la connectivité IP sur SW1, R1 et R2, puis activer SSHv2, AAA local et le serveur SCP sur R2.
+2. Sauvegarder la configuration active de R1 dans la flash de R2 via `copy running-config scp://...`.
+3. Vérifier la présence et le contenu du fichier sur R2 ainsi que l'ouverture de la session SSH durant le transfert.
+4. Tester la restauration inverse du fichier de R2 vers la flash de R1.
+
 ## Topologie
 
 La maquette commune du [README](README.md).

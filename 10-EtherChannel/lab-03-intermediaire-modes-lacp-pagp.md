@@ -12,6 +12,17 @@
 
 Savoir quelles combinaisons de modes forment un EtherChannel, en les testant une par une, et comprendre pourquoi le mode `on` est dangereux.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau dans un parc multi-constructeurs où cohabitent LACP, PAgP et le mode forcé `on`, source d'incidents en maintenance. Sur une maquette reliant SW1 et SW2 (`e0/0` et `e0/1`), vous devez valider chaque combinaison afin de justifier la standardisation vers LACP.
+
+Votre mission consiste à :
+
+1. Configurer `e0/0-1` en mode trunk sur SW1 et SW2.
+2. Tester les huit combinaisons de modes (`active`, `passive`, `desirable`, `auto`, `on`).
+3. Relever dans `show etherchannel summary` les couples qui forment un canal (`Po1(SU)`, ports `P`).
+4. Documenter les risques du mode `on` et retenir LACP `active` comme standard.
+
 ## Topologie
 
 Deux switches, deux câbles. Pas de PC : on lit l'état du canal.

@@ -12,6 +12,17 @@
 
 Modifier la configuration de R1 avec Ansible, prévisualiser le changement avant de l'appliquer, puis constater qu'un second lancement ne change plus rien : c'est l'**idempotence**.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau et devez standardiser une interface de gestion (`Loopback10`) ainsi que la localisation SNMP sur le routeur R1. La direction exige que tout changement soit prévisualisé avant déploiement et qu'une exécution répétée ne perturbe jamais un équipement déjà conforme.
+
+Votre mission consiste à :
+
+1. Écrire le playbook `configurer.yml` avec le module `cisco.ios.ios_config` et la sauvegarde conditionnelle (`save_when: modified`).
+2. Prévisualiser les modifications sans les appliquer grâce aux options `--check --diff`.
+3. Déployer le playbook puis le relancer immédiatement pour vérifier le comportement idempotent (`changed=0`).
+4. Simuler une modification manuelle sur `Loopback10` et constater comment Ansible corrige la dérive.
+
 ## Topologie
 
 Celle du [lab 01](lab-01-junior-premiere-commande.md) : R1, SW1, nœud NAT, ta machine.

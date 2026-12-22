@@ -12,6 +12,19 @@
 
 Relier le LAN `192.0.2.0/24` du site A et le LAN `203.0.113.0/24` du site B par un tunnel IPsec qui traverse un « Internet » incapable de les router, et prouver que le trafic est chiffré.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau dans une entreprise multi-sites qui doit interconnecter le LAN du site A (`192.0.2.0/24`, sur R1) et celui du site B (`203.0.113.0/24`, sur R2) à travers le réseau opérateur R3 (`198.51.100.0/30`).
+
+L'opérateur R3 ne possède aucune route vers vos réseaux privés et le trafic sensible ne doit jamais circuler en clair sur cette liaison publique.
+
+Votre mission consiste à :
+
+1. Configurer l'adressage IP et le routage par défaut sur R1, R2 et R3 et vérifier l'absence de routage LAN sur R3.
+2. Déployer la phase 1 (ISAKMP/IKE) et la phase 2 (transform-set, ACL en miroir et crypto map) en miroir sur R1 et R2.
+3. Générer du trafic intéressant entre `Loopback1` de R1 et `203.0.113.1`, puis vérifier les SA IKE (`QM_IDLE`) et IPsec.
+4. Capturer le trafic entre R1 et R3 dans Wireshark pour prouver l'encapsulation ESP chiffrée.
+
 ## Topologie
 
 La maquette commune du [README](README.md).

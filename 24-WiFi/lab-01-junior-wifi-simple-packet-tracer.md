@@ -12,6 +12,17 @@
 
 Créer un réseau sans fil sécurisé en WPA2 : un point d'accès, deux portables qui s'y connectent, et un routeur qui leur distribue une adresse.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau junior chargé d'équiper une petite salle de réunion en accès Wi-Fi pour les collaborateurs. Deux postes portables (`Laptop-A` et `Laptop-B`) doivent s'associer de façon sécurisée au réseau `192.0.2.0/24` sans configuration IP manuelle.
+
+Votre mission consiste à :
+
+1. Configurer le routeur R1 en passerelle et serveur DHCP pour le réseau `192.0.2.0/24`.
+2. Préparer les ports d'accès du commutateur SW1 pour relier R1 et le point d'accès AP1.
+3. Paramétrer le SSID `LAB-WIFI` avec une sécurité WPA2-PSK (AES) sur AP1 et sur les portables.
+4. Vérifier l'obtention des baux DHCP, la connectivité et le rejet d'un mot de passe erroné.
+
 ## Outil
 
 Cisco Packet Tracer. Ce lab n'est pas faisable dans GNS3 (pas de radio).

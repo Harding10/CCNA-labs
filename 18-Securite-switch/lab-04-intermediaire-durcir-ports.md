@@ -12,6 +12,19 @@
 
 Appliquer les bonnes pratiques de base d'un switch d'accès : fermer les ports inutilisés, les ranger dans un VLAN sans usage, changer le VLAN natif du trunk, couper les négociations inutiles, limiter les tempêtes de diffusion.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau chargé de préparer le commutateur d'accès SW1 avant sa mise en service dans une agence raccordée au routeur R1 (`f0/0.10`, `192.0.2.1/24`).
+
+Le poste PC-1 (`192.0.2.10/24`) utilise le port `e0/1` dans le VLAN 10 `BUREAU`, alors que les ports `e0/2` et `e0/3` restent disponibles. Le service sécurité exige un durcissement complet de SW1 contre les branchements sauvages, le VLAN hopping et les tempêtes de broadcast.
+
+Votre mission consiste à :
+
+1. Créer le VLAN de quarantaine 999 (`PARKING`) et y isoler les ports inutilisés `e0/2` et `e0/3` en état fermé.
+2. Sécuriser le lien trunk `e0/0` vers R1 (VLAN natif 999, VLAN autorisés restreints, DTP désactivé).
+3. Durcir le port utilisateur `e0/1` (DTP désactivé, PortFast, BPDU Guard, contrôle de tempête broadcast et arrêt de CDP).
+4. Vérifier que PC-1 conserve son accès à R1 et contrôler chaque mesure sur SW1.
+
 ## Topologie
 
 ```text

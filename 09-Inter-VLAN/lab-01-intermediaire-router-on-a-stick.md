@@ -12,6 +12,17 @@
 
 Faire communiquer le VLAN 10 et le VLAN 20 grâce à un seul lien entre le switch et le routeur, divisé en deux sous-interfaces.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau dans une agence équipée de SW1 pour séparer les VLAN 10 (`192.0.2.0/24`) et 20 (`198.51.100.0/24`). La direction veut que PC-1 joigne PC-3 sans acheter de switch de couche 3. Un seul lien relie SW1 (`e0/0`) à R1 (`f0/0`) : vous devez déployer une architecture router-on-a-stick.
+
+Votre mission consiste à :
+
+1. Configurer `e0/0` sur SW1 en trunk 802.1Q autorisant les VLAN 10 et 20.
+2. Créer sur R1 les sous-interfaces `f0/0.10` (`192.0.2.1/24`) et `f0/0.20` (`198.51.100.1/24`).
+3. Renseigner les passerelles par défaut sur PC-1 et PC-3.
+4. Vérifier les routes de R1 et valider le routage inter-VLAN avec `ping` et `trace`.
+
 ## Topologie
 
 ```text

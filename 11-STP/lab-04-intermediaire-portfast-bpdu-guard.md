@@ -12,6 +12,17 @@
 
 Accélérer la mise en service des ports de PC avec PortFast, et protéger le réseau avec BPDU Guard : un switch branché par erreur sur un port de PC doit être coupé automatiquement.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau dans un open space où les postes mettent trop longtemps à obtenir le réseau au démarrage. De plus, un switch non autorisé (SW4) a été branché par erreur sur une prise murale. Sur SW1, vous devez accélérer et sécuriser les ports utilisateurs `e0/2-3` du VLAN 10 avec PortFast et BPDU Guard.
+
+Votre mission consiste à :
+
+1. Activer `portfast` et `bpduguard enable` sur `e0/2-3` de SW1.
+2. Comparer la reprise du ping entre PC-2 et PC-1 avec puis sans PortFast sur `e0/2`.
+3. Brancher SW4 sur `e0/3` et vérifier le blocage `err-disabled` (`bpduguard`).
+4. Retirer SW4 et réactiver le port manuellement (ou via `errdisable recovery`).
+
 ## Topologie
 
 ```text

@@ -12,6 +12,19 @@
 
 Configurer R1 pour authentifier les administrateurs auprès d'un serveur RADIUS central, et prévoir un secours : si le serveur ne répond pas, les comptes locaux prennent le relais. Ici, le serveur n'existe pas : tu observes exactement ce qui se passe en cas de panne.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau senior et vous préparez la migration du routeur R1 (`192.0.2.1/24`) vers une authentification centralisée auprès du serveur RADIUS `LAB-RADIUS` (`192.0.2.50`).
+
+Lors d'une panne réseau ou d'une maintenance du serveur d'authentification, les équipes ne doivent jamais se retrouver bloquées hors de l'équipement. Vous devez donc qualifier le mécanisme de bascule locale et démontrer le risque d'une configuration sans secours avant la mise en production.
+
+Votre mission consiste à :
+
+1. Isoler l'accès console de R1 avec une liste d'authentification locale dédiée (`CONSOLE`).
+2. Déclarer le serveur RADIUS (`LAB-RADIUS`), son groupe (`GRP-RADIUS`) et la méthode `default` avec secours local.
+3. Tester la connexion SSH depuis R2 malgré l'indisponibilité du serveur et observer l'état `DEAD` et la bascule en debug.
+4. Constater le blocage total lors du retrait temporaire du secours local, puis rétablir la configuration résiliente.
+
 ## Topologie
 
 La maquette commune du [README](README.md).

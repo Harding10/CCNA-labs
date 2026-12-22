@@ -12,6 +12,17 @@
 
 Faire sortir tous les PC privés avec **une seule** adresse publique, celle de l'interface de sortie de R1. C'est le cas de presque toutes les connexions Internet de maison et d'entreprise.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau et devez donner un accès simultané au serveur externe SRV (`198.51.100.10`) aux trois postes du LAN privé `10.0.10.0/24` (PC-1, PC-2 et PC-3). Ne disposant que de l'unique adresse publique affectée à l'interface `GigabitEthernet1/0` de R1 (`203.0.113.2`), vous devez déployer la traduction d'adresses et de ports (PAT).
+
+Votre mission consiste à :
+
+1. Configurer l'`access-list 1` et activer le PAT avec le mot-clé `overload` sur `GigabitEthernet1/0` de R1.
+2. Vérifier que PC-1, PC-2 et PC-3 joignent simultanément `198.51.100.10` avec la même adresse publique.
+3. Contrôler les traductions et statistiques avec `show ip nat translations`, `show ip nat statistics` et `debug ip nat`.
+4. Vérifier depuis SRV que le PAT n'autorise pas les connexions entrantes initiées vers les postes privés.
+
 ## Topologie
 
 La maquette commune du [README](README.md) : PC-1, PC-2, PC-3, SW1, R1, R2, SRV.

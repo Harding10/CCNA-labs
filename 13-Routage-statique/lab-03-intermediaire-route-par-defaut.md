@@ -12,6 +12,17 @@
 
 Configurer un routeur d'extrémité (stub) avec une seule route par défaut, puis bloquer une adresse précise avec une route hôte vers `Null0`.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau d'une agence distante hébergeant le LAN A (`192.0.2.0/24`, PC-1), reliée à un unique routeur amont R2 par le lien `10.0.12.0/30`. Pour simplifier la configuration du routeur d'extrémité R1, vous devez orienter tout le trafic externe (`203.0.113.0/24` et `198.51.100.0/24`) vers R2 tout en bloquant l'accès à une adresse précise (`203.0.113.77`).
+
+Votre mission consiste à :
+
+1. Configurer une route par défaut unique sur R1 vers `10.0.12.2` et la route retour sur R2.
+2. Vérifier la passerelle de dernier recours et la connectivité de PC-1 vers les deux réseaux distants.
+3. Tracer le chemin emprunté par les paquets vers `203.0.113.1`.
+4. Bloquer l'adresse `203.0.113.77` par une route hôte `/32` vers `Null0` sans couper l'accès à `203.0.113.1`.
+
 ## Topologie
 
 ```text

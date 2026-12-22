@@ -12,6 +12,17 @@
 
 Relier deux switches par deux câbles, constater que Spanning Tree en bloque un, puis les regrouper avec LACP pour qu'ils travaillent ensemble.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau dans une entreprise où la liaison entre SW1 et SW2 arrive à saturation. Un second câble (`e0/1`) a été ajouté en parallèle de `e0/0` pour le VLAN 10 (`192.0.2.0/24`), mais Spanning Tree en bloque un. Vous devez les agréger avec LACP (`Port-channel1`).
+
+Votre mission consiste à :
+
+1. Configurer `e0/0-1` en trunk et observer le port bloqué (`Altn BLK`) par STP.
+2. Créer `channel-group 1 mode active` et configurer `Port-channel1` en trunk VLAN 10.
+3. Vérifier `Po1(SU)` avec `show etherchannel summary` et l'absence de blocage STP.
+4. Couper `e0/0` pour tester la continuité du ping entre PC-1 et PC-2, puis le réactiver.
+
 ## Topologie
 
 ```text

@@ -12,6 +12,19 @@
 
 Modifier une ACL existante sans la reconstruire : lire les numéros de séquence, insérer une règle à un endroit précis, en supprimer une, et voir pourquoi l'ordre des règles est décisif.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau en charge du filtrage sur le routeur R1, où l'ACL étendue `LAN-A-VERS-B` est déjà en production sur l'interface d'entrée `f0/0`.
+
+L'équipe d'exploitation vous demande des ajustements ponctuels — notamment bloquer temporairement le trafic ICMP de PC-2 (`192.0.2.11`) — sans interrompre le filtrage existant ni recréer toute la liste. Vous profitez de cette intervention pour vérifier l'impact de l'ordre des règles sur la sécurité.
+
+Votre mission consiste à :
+
+1. Consulter les numéros de séquence de l'ACL `LAN-A-VERS-B` sur R1.
+2. Insérer puis supprimer une règle ciblée en tête de liste et vérifier son effet sur PC-1 et PC-2.
+3. Reproduire puis corriger une erreur d'ordonnancement avec une règle `permit` trop large placée avant le `deny`.
+4. Renuméroter proprement les entrées de l'ACL avec `resequence`.
+
 ## Topologie
 
 La maquette commune du [README](README.md).

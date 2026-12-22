@@ -12,6 +12,17 @@
 
 Sur la maquette du lab 03, trois pannes différentes empêchent la résolution de noms. Dans chaque cas, le réseau fonctionne : seul le nom pose problème. Pour chacune : observer, trouver la cause, corriger. Solutions à la fin.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau sollicité pour trois incidents distincts sur le VLAN 10 (`192.0.2.0/24`) où `R1` assure les services DHCP et DNS pour `PC-1`, `PC-2` et `SRV`. Les utilisateurs confirment que les accès par adresse IP fonctionnent, mais signalent tour à tour un échec de résolution de `srv.lab.test`, une absence totale de résolution après renouvellement DHCP, et un nom `www.lab.test` qui ne répond pas.
+
+Votre mission consiste à :
+
+1. Isoler chaque incident et confirmer d'abord que la connectivité IP reste opérationnelle.
+2. Vérifier le serveur DNS reçu par le client (`show ip`) ainsi que le service et la table `show hosts` sur `R1`.
+3. Identifier précisément si la défaillance se situe côté service DNS, option DHCP ou enregistrement de nom.
+4. Appliquer le correctif approprié et valider le retour de la résolution et des pings par nom.
+
 ## Topologie
 
 Celle du [lab 03](lab-03-intermediaire-dhcp-dns.md) : R1, SW1, SW2, PC-1, PC-2, SRV.

@@ -12,6 +12,17 @@
 
 Envoyer les journaux de R1 à un serveur central (ta machine) pour les conserver et les consulter au même endroit, avec la bonne heure grâce à NTP.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau dans une PME qui ne souhaite plus consulter les journaux localement sur chaque équipement. Votre responsable vous demande de centraliser les événements du routeur R1 vers le serveur Linux `rsyslog` (`192.168.122.1`) accessible via le réseau de gestion.
+
+Votre mission consiste à :
+
+1. Configurer R1 pour horodater et transmettre ses journaux vers `192.168.122.1` en précisant l'interface source.
+2. Préparer le service `rsyslog` en écoute UDP 514 avec un filtre dédié aux messages de R1.
+3. Générer des événements sur R1 et confirmer leur réception en temps réel dans `/var/log/lab-reseau.log`.
+4. Tester l'impact du niveau `logging trap` sur les messages effectivement transmis au serveur.
+
 ## Topologie
 
 ```text

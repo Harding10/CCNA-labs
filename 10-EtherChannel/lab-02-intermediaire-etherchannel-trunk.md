@@ -12,6 +12,17 @@
 
 Transporter les VLAN 10 et 20 sur un seul lien logique composé de deux câbles, et vérifier que les deux VLAN traversent le canal.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau et vous consolidez l'interconnexion SW1–SW2 portant les VLAN 10 (`192.0.2.0/24`) et 20 (`198.51.100.0/24`). Pour gagner en débit et en tolérance aux pannes, vous devez agréger `e0/0` et `e0/1` dans un EtherChannel LACP (`Port-channel1`) configuré en trunk 802.1Q.
+
+Votre mission consiste à :
+
+1. Créer les VLAN 10 et 20 et affecter les ports des PC-1 à PC-4.
+2. Agréger `e0/0-1` en LACP (`mode active`) et configurer `Port-channel1` en trunk pour les VLAN 10 et 20.
+3. Vérifier `show etherchannel summary`, `show interfaces trunk` et `show etherchannel load-balance`.
+4. Valider les pings des deux VLAN, puis vérifier leur maintien après arrêt temporaire de `e0/1`.
+
 ## Topologie
 
 ```text

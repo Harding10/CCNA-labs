@@ -12,6 +12,17 @@
 
 Découper `192.0.2.0/24` en quatre sous-réseaux égaux, calculer leurs plages, puis les configurer sur un routeur et lire la table de routage.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau junior chargé de segmenter la plage `192.0.2.0/24` attribuée à une nouvelle agence. La direction prévoit quatre services de taille identique pouvant accueillir chacun jusqu'à 62 hôtes, et vous devez maquetter ces quatre sous-réseaux sur le routeur `R1` à l'aide d'interfaces loopback avant le déploiement physique.
+
+Votre mission consiste à :
+
+1. Valider le découpage de `192.0.2.0/24` en quatre sous-réseaux `/26` (`255.255.255.192`).
+2. Configurer `Loopback1` à `Loopback4` sur `R1` avec la première adresse utilisable de chaque bloc.
+3. Inspecter `show ip interface brief` et `show ip route connected` pour vérifier les réseaux `C` et adresses locales `L`.
+4. Tester la correspondance d'une adresse (`192.0.2.100`) et vérifier le comportement d'un ping vers une adresse libre (`192.0.2.150`) et vers `192.0.2.129`.
+
 ## Topologie
 
 Un seul routeur. Chaque sous-réseau est représenté par une interface loopback.

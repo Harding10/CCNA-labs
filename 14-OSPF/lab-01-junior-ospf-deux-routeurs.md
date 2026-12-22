@@ -12,6 +12,17 @@
 
 Activer OSPF sur deux routeurs, vérifier qu'ils deviennent voisins, et que chacun apprend le réseau de l'autre sans route statique.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau chargé d'interconnecter deux sites représentés par `192.0.2.0/24` (R1) et `203.0.113.0/24` (R2), reliés par la liaison `10.0.12.0/30`. Pour préparer une future extension de l'infrastructure sans multiplier les routes statiques, votre équipe vous demande de déployer le protocole de routage dynamique OSPF en zone 0.
+
+Votre mission consiste à :
+
+1. Configurer le processus `router ospf 1` sur R1 et R2 en annonçant les réseaux connectés dans l'`area 0`.
+2. Vérifier l'établissement du voisinage OSPF jusqu'à l'état `FULL` avec `show ip ospf neighbor`.
+3. Contrôler les routes `O` apprises dans la table de routage et la connectivité entre les deux loopbacks.
+4. Inspecter les interfaces actives et les paramètres du protocole avec `show ip ospf interface brief` et `show ip protocols`.
+
 ## Topologie
 
 ```text

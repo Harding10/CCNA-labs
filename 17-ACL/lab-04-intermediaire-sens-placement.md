@@ -12,6 +12,19 @@
 
 Comprendre `in` et `out`, et voir par l'expérience pourquoi une ACL standard se place près de la destination, et pourquoi une ACL de sortie ne filtre pas le trafic que le routeur génère lui-même.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau junior et votre responsable vous confie une maquette de test sur le routeur R1 reliant LAN A (`192.0.2.0/24`) et LAN B (`198.51.100.0/24`).
+
+Avant de valider la mise en production de nouvelles politiques de filtrage, votre équipe souhaite documenter concrètement l'effet du sens d'application (`in` ou `out`), du refus implicite et du traitement des paquets générés localement par le routeur.
+
+Votre mission consiste à :
+
+1. Tester une ACL standard filtrant PC-2 (`192.0.2.11`) en entrée (`f0/0 in`) puis en sortie (`g1/0 out`) et comparer les résultats.
+2. Observer l'impact du refus implicite lorsqu'une ACL ne comporte aucune règle `permit`.
+3. Vérifier qu'une ACL appliquée en sortie ne bloque pas les paquets émis directement par R1.
+4. Nettoyer chaque ACL entre les tests afin de valider chaque comportement isolément.
+
 ## Topologie
 
 La maquette commune du [README](README.md).

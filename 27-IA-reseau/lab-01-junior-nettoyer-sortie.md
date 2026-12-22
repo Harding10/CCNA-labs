@@ -12,6 +12,17 @@
 
 Une configuration de routeur contient des secrets. Avant de la copier dans un assistant d'IA, tu les retires, puis tu **prouves** qu'il n'en reste aucun.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau junior et vous souhaitez soumettre un extrait de configuration de R1 à un assistant d'IA externe pour analyser un dysfonctionnement. La politique de sécurité de l'entreprise interdit formellement la fuite de mots de passe, clés VPN, communautés SNMP ou informations client hors du réseau interne.
+
+Votre mission consiste à :
+
+1. Repérer tous les éléments sensibles présents dans `r1-brut.txt` (secrets, clés, communautés, descriptions).
+2. Masquer automatiquement ces valeurs avec `sed` pour produire `r1-propre.txt` tout en conservant la structure réseau.
+3. Vérifier par recherche (`grep`) qu'aucune valeur confidentielle ne subsiste dans le fichier nettoyé.
+4. Relire intégralement `r1-propre.txt` à l'œil afin d'assurer un contrôle humain final.
+
 ## Matériel
 
 Un fichier texte. Tu peux utiliser la configuration d'un de tes labs (par exemple R1 du [lab SSH 02](../19-SSH-AAA/lab-02-intermediaire-durcir-acces.md)) ou l'exemple ci-dessous.

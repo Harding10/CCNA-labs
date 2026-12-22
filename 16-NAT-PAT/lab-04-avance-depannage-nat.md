@@ -12,6 +12,17 @@
 
 Sur la maquette du lab 03 (PAT), quatre pannes empêchent les PC de sortir. Pour chacune : observer, trouver, corriger, prouver. Les solutions sont à la fin.
 
+## Scénario professionnel
+
+Vous êtes ingénieur support réseau et intervenez sur quatre tickets d'incident affectant la sortie Internet des postes `10.0.10.0/24` (PC-1, PC-2 et PC-3) vers le serveur SRV (`198.51.100.10`) à travers le routeur NAT/PAT R1. Selon les cas, aucun poste ne parvient à sortir malgré une passerelle joignable, ou bien un seul poste accède au serveur externe à la fois.
+
+Votre mission consiste à :
+
+1. Reproduire chaque incident isolément sur la maquette opérationnelle du lab 03 après avoir purgé la table NAT.
+2. Isoler la couche en cause en testant d'abord la passerelle `10.0.10.1`, puis la connectivité depuis R1 vers `198.51.100.10`.
+3. Inspecter `show ip nat statistics`, `show ip nat translations`, les ACL et la table de routage pour identifier la cause exacte.
+4. Appliquer la correction adaptée et prouver que les trois PC accèdent simultanément à `198.51.100.10`.
+
 ## Topologie
 
 La maquette commune du [README](README.md) avec la configuration du [lab 03](lab-03-intermediaire-pat.md).

@@ -12,6 +12,17 @@
 
 Configurer deux routes vers le même réseau : une principale, et une de secours qui n'apparaît dans la table que si la première disparaît. Tu coupes le lien principal et tu vérifies que le trafic bascule.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau chargé de renforcer la disponibilité du LAN A (`192.0.2.0/24`, PC-1) vers le réseau distant `203.0.113.0/24` situé derrière R2. Pour maintenir le service en cas de défaillance du lien principal (`10.0.12.0/30`), votre entreprise a souscrit une liaison de secours (`10.0.13.0/30`) devant prendre le relais automatiquement.
+
+Votre mission consiste à :
+
+1. Configurer les routes principales et les routes flottantes de secours (distance administrative `200`) sur R1 et R2.
+2. Vérifier qu'en état normal seule la route principale apparaît dans la table de routage.
+3. Simuler la coupure du lien principal aux deux extrémités et confirmer la bascule du trafic sur `10.0.13.0/30`.
+4. Rétablir le lien principal et valider le retour automatique sur le chemin nominal.
+
 ## Topologie
 
 ```text

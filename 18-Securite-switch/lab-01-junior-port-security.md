@@ -12,6 +12,19 @@
 
 Limiter un port à un seul appareil connu. Si un autre appareil est branché à la place, le port réagit selon le mode de violation choisi.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau sur un site de bureaux équipé du commutateur d'accès SW1 (VLAN 10 `BUREAU`), relié au routeur R1 (`192.0.2.1/24`).
+
+Pour éviter qu'un visiteur ou un collaborateur ne branche un équipement personnel sur la prise murale dédiée à PC-1 (`192.0.2.10`), la politique de sécurité impose de n'autoriser qu'une seule adresse MAC apprise automatiquement sur le port `e0/1`.
+
+Votre mission consiste à :
+
+1. Configurer SW1, R1 et les postes, puis activer Port Security sur `e0/1` avec apprentissage `sticky` et mode `shutdown`.
+2. Vérifier l'apprentissage automatique de l'adresse MAC de PC-1.
+3. Simuler le remplacement de PC-1 par PC-2 (`192.0.2.11`) et observer la mise en erreur du port.
+4. Remettre le port en service et comparer le comportement avec le mode `restrict`.
+
 ## Topologie
 
 ```text

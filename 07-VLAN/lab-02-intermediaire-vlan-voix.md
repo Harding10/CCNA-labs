@@ -12,6 +12,17 @@
 
 Configurer un port d'accès qui sert un PC (VLAN de données) et un téléphone IP (VLAN voix), sur deux switches reliés par un trunk, et vérifier le résultat.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau dans une entreprise déployant la téléphonie IP sur deux étages (SW1 et SW2). Chaque bureau doit héberger un PC (`192.0.2.0/24`) et un téléphone IP (`198.51.100.0/24`) sur un seul port mural. Vous devez configurer le VLAN voix 150 et valider le transit sur le trunk avec TEL-TEST et SRV-VOIX.
+
+Votre mission consiste à :
+
+1. Créer les VLAN 10 (`BUREAU`) et 150 (`VOIX`) sur SW1 et SW2.
+2. Configurer le trunk `e0/0` entre les deux switches pour les VLAN 10 et 150.
+3. Activer le VLAN voix 150 sur les ports `e0/1` (SW1) et `e0/2` (SW2).
+4. Valider les pings intra-VLAN et vérifier l'isolation entre données et voix.
+
 ## Topologie
 
 ```text

@@ -12,6 +12,17 @@
 
 Associer une adresse privée à une adresse publique fixe, voir que le serveur « Internet » répond à l'adresse publique, et constater qu'un hôte privé non traduit ne peut pas sortir.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau dans une entreprise utilisant le plan privé `10.0.10.0/24` (PC-1 et PC-2 derrière SW1 et R1). Pour permettre à l'hôte PC-1 (`10.0.10.10`) de communiquer dans les deux sens avec le serveur externe SRV (`198.51.100.10`) situé derrière R2, vous devez lui attribuer l'adresse publique fixe `203.0.113.10` grâce au NAT statique.
+
+Votre mission consiste à :
+
+1. Configurer les rôles `ip nat inside` (`FastEthernet0/0`) et `ip nat outside` (`GigabitEthernet1/0`), ainsi que la traduction statique `10.0.10.10` ↔ `203.0.113.10` sur R1.
+2. Vérifier la connectivité sortante depuis PC-1 vers `198.51.100.10` et inspecter `show ip nat translations` et `show ip nat statistics`.
+3. Constater que PC-2 (`10.0.10.11`), dépourvu de règle NAT, ne parvient pas à joindre le serveur externe.
+4. Tester l'accès entrant depuis SRV vers l'adresse publique `203.0.113.10` pour confirmer la bidirectionnalité du NAT statique.
+
 ## Topologie
 
 La maquette commune du [README](README.md). Seuls PC-1 et PC-2 servent ici.

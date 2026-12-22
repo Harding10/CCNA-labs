@@ -12,6 +12,17 @@
 
 Sur la maquette du lab 02, quatre pannes de routage statique sont introduites une par une. Pour chacune : observer le symptôme, trouver la route en cause, corriger, prouver. Les solutions sont à la fin.
 
+## Scénario professionnel
+
+Vous êtes ingénieur support réseau et plusieurs tickets d'incident distincts vous sont remontés concernant la communication entre PC-1 (`192.0.2.0/24`) et le LAN C (`203.0.113.0/24`, hébergeant PC-3 et PC-4) via R1, R2 et R3. Selon les tickets, tout le LAN C devient inaccessible ou seul l'un des deux postes distants ne répond plus.
+
+Votre mission consiste à :
+
+1. Appliquer et reproduire chaque incident isolément sur la maquette opérationnelle.
+2. Localiser le dernier routeur atteint à l'aide de `trace` depuis PC-1.
+3. Comparer `show ip route <destination>` et la configuration active sur le routeur suspecté.
+4. Identifier la cause, appliquer la correction et vérifier la connectivité avant de passer au ticket suivant.
+
 ## Topologie
 
 La maquette du [lab 02](lab-02-junior-routes-statiques-3-routeurs.md) : PC-1, R1, R2, R3, avec PC-3 (`203.0.113.10`) et PC-4 (`203.0.113.200`) sur le LAN C.

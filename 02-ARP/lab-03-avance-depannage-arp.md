@@ -12,6 +12,17 @@
 
 Sur la maquette du lab 02, trois pannes liées à ARP sont introduites une par une. Pour chacune : observer le symptôme, trouver la cause avec les tables ARP et MAC, corriger. Les solutions sont à la fin.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau support niveau 2 sur l'architecture reliant `192.0.2.0/24` et `198.51.100.0/24` via `R1`, `SW-1` et `SW-2`. Trois tickets sont escaladés : `PC-1` ne joint plus sa passerelle, les flux de `PC-1` vers `PC-2` échouent malgré une passerelle joignable, et un troisième poste présente un fonctionnement suspect qui semble pourtant réussir un ping.
+
+Votre mission consiste à :
+
+1. Analyser chaque incident indépendamment en vérifiant les tables ARP, la table MAC et les configurations concernées.
+2. Identifier la cause exacte de chaque anomalie sans modifier inutilement le reste du réseau.
+3. Appliquer le correctif adapté puis remettre l'environnement dans son état nominal.
+4. Valider que `PC-1` joint `PC-2` et que la table ARP de `R1` ne contient que des entrées dynamiques.
+
 ## Topologie
 
 Celle du [lab 02](lab-02-intermediaire-arp-passerelle.md).

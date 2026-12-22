@@ -12,6 +12,17 @@
 
 Une configuration contient six erreurs d'adressage. Tu la colles sur R1, tu lis ce que IOS accepte ou refuse, tu expliques chaque ligne avec un calcul de sous-réseau, puis tu corriges. Aucune explication n'est donnée avant que tu aies essayé : les solutions sont à la fin.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau chargé de reprendre le déploiement d'un routeur `R1` dont la préparation initiale a été réalisée dans l'urgence sur le bloc `192.0.2.0/24` (découpé en quatre `/26`). Plusieurs interfaces `Loopback1` à `Loopback5` sont restées sans adresse valide et le ticket signale des rejets d'IOS lors de l'application de la configuration.
+
+Votre mission consiste à :
+
+1. Appliquer la configuration reçue sur `R1` et relever précisément chaque message de refus d'IOS.
+2. Identifier via `show ip interface brief` quelles interfaces sont affectées ou `unassigned`.
+3. Justifier chaque anomalie par un calcul de sous-réseau (adresse réseau, plage utilisable, diffusion, chevauchement).
+4. Corriger l'ensemble du plan afin d'obtenir cinq réseaux distincts et opérationnels dans `show ip route connected`.
+
 ## Topologie
 
 Un seul routeur, des interfaces loopback.

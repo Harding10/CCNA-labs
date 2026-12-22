@@ -12,6 +12,17 @@
 
 Sur la maquette du lab 02, quatre pannes OSPF sont introduites une par une. Pour chacune : observer le symptôme, trouver si le problème est un **voisinage** ou une **annonce**, corriger, prouver. Les solutions sont à la fin.
 
+## Scénario professionnel
+
+Vous êtes ingénieur réseau de niveau 2 et intervenez sur quatre incidents successifs affectant le domaine OSPF entre R1 (`1.1.1.1`), R2 (`2.2.2.2`) et R3 (`3.3.3.3`). Selon les signalements reçus, les relations de voisinage tombent ou disparaissent, ou bien le réseau `203.0.113.0/24` derrière R3 n'est plus propagé vers R1 et R2.
+
+Votre mission consiste à :
+
+1. Reproduire chaque incident isolément sur la maquette fonctionnelle du lab 02.
+2. Vérifier l'état des voisinages avec `show ip ospf neighbor`.
+3. Diagnostiquer si l'anomalie relève de la formation du voisinage ou de l'annonce des réseaux à l'aide des commandes `show ip ospf interface` et `show ip protocols`.
+4. Corriger la configuration, valider le rétablissement complet et passer au ticket suivant.
+
 ## Topologie
 
 La maquette commune du [README](README.md) avec la configuration du [lab 02](lab-02-intermediaire-router-id-passive.md) : R1, R2, R3 en chaîne, router-ids `1.1.1.1`, `2.2.2.2`, `3.3.3.3`.

@@ -12,6 +12,17 @@
 
 Faire apprendre aux routeurs leurs réseaux IPv6 avec OSPFv3, sans route statique, et comparer avec OSPFv2.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau et votre infrastructure IPv6 s'étend désormais entre deux routeurs R1 et R2 reliés sur `2001:db8:12::/64`. L'exploitation souhaite abandonner les routes statiques pour automatiser l'échange des préfixes `2001:db8:10:1::/64` et `2001:db8:10:2::/64` avec OSPFv3, y compris sur des routeurs sans adressage IPv4.
+
+Votre mission consiste à :
+
+1. Configurer le processus OSPFv3 1 sur R1 et R2 avec un `router-id` explicite (`1.1.1.1` et `2.2.2.2`).
+2. Activer OSPFv3 par interface sur `Loopback1` et `FastEthernet0/0` dans l'aire 0.
+3. Vérifier l'adjacence et la table de routage IPv6 pour identifier les prochains sauts `FE80::`.
+4. Valider la connectivité de bout en bout entre les deux boucles locales avec `ping` sourcé depuis `Loopback1`.
+
 ## Topologie
 
 ```text

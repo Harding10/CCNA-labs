@@ -12,6 +12,17 @@
 
 R1 devient serveur DHCP. Deux PC reçoivent automatiquement adresse, masque et passerelle. Tu configures aussi SW1 : VLAN 10 et ports en access.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau dans une petite agence qui souhaite abandonner l'adressage IP manuel des postes utilisateurs. Le routeur `R1` (`192.0.2.1/24`) doit désormais distribuer automatiquement les paramètres réseau aux postes `PC-1` et `PC-2` raccordés au VLAN 10 (`BUREAU`) sur `SW1`.
+
+Votre mission consiste à :
+
+1. Configurer le VLAN 10 et les ports d'accès sur `SW1`, ainsi que l'interface `FastEthernet0/0` de `R1`.
+2. Définir les exclusions et le pool DHCP `BUREAU` (`192.0.2.100` à `192.0.2.149`) sur `R1`.
+3. Demander un bail DHCP sur `PC-1` et `PC-2` et observer l'échange DORA.
+4. Vérifier les baux actifs (`show ip dhcp binding`), les compteurs du pool et la connectivité IP.
+
 ## Topologie
 
 ```text

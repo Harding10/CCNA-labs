@@ -12,6 +12,17 @@
 
 Voir ce que produit un masque différent sur deux PC du même switch : un PC peut croire que l'autre est « local » alors que l'autre le voit « à distance ».
 
+## Scénario professionnel
+
+Vous êtes technicien réseau appelé sur un ticket concernant deux postes branchés sur le même switch `SW1` : `PC-1` (`192.0.2.10/24`) et `PC-2` (`192.0.2.130/25`). Les deux utilisateurs assurent être dans le même bureau, pourtant aucun ping ne passe entre leurs machines.
+
+Votre mission consiste à :
+
+1. Reproduire la configuration de `SW1`, `PC-1` et `PC-2` sans passerelle par défaut.
+2. Tester la connectivité ICMP dans les deux sens et constater l'asymétrie des symptômes.
+3. Vérifier la table ARP de `PC-1` pour prouver que la résolution de couche 2 fonctionne.
+4. Corriger le masque de `PC-2` et valider le retour de la communication bidirectionnelle.
+
 ## Topologie
 
 ```text

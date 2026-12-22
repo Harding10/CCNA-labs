@@ -12,6 +12,17 @@
 
 Remplacer le routeur par un switch de couche 3 : chaque VLAN reçoit une interface virtuelle (SVI) qui sert de passerelle, et le switch route lui-même entre les VLAN.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau dans une entreprise où le trafic entre les VLAN 10 (`192.0.2.0/24`) et 20 (`198.51.100.0/24`) sature le lien vers le routeur. Pour gagner en performance, vous remplacez ce routage externe par un switch de couche 3 (SW1) portant les passerelles SVI de PC-1 et PC-3.
+
+Votre mission consiste à :
+
+1. Activer `ip routing` sur SW1 et créer les VLAN 10 et 20.
+2. Configurer les SVI `Vlan10` (`192.0.2.1/24`) et `Vlan20` (`198.51.100.1/24`).
+3. Affecter les ports `e0/1` et `e0/2` et définir les passerelles sur PC-1 et PC-3.
+4. Vérifier l'état des SVI, la table de routage, puis tester `ping` et `trace`.
+
 ## Topologie
 
 ```text

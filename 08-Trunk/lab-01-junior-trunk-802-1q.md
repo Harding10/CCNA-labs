@@ -12,6 +12,17 @@
 
 Relier deux switches par un trunk pour que les VLAN 10 et 20 existent des deux côtés, et vérifier que chaque VLAN traverse le câble.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau dans une entreprise dont les équipes bureau (`192.0.2.0/24`) et invités (`198.51.100.0/24`) sont réparties sur SW1 et SW2. Un seul câble (`e0/0`) relie les deux commutateurs. Vous devez monter un trunk 802.1Q pour étendre les VLAN 10 et 20 des deux côtés.
+
+Votre mission consiste à :
+
+1. Créer les VLAN 10 (`BUREAU`) et 20 (`INVITES`) et affecter les ports des PC.
+2. Configurer `e0/0` en trunk 802.1Q autorisant les VLAN 10 et 20 sur SW1 et SW2.
+3. Vérifier le trunk avec `show interfaces trunk` et `show interfaces Ethernet0/0 switchport`.
+4. Valider les pings intra-VLAN et confirmer l'absence de communication inter-VLAN.
+
 ## Topologie
 
 ```text

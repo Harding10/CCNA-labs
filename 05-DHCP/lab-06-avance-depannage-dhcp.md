@@ -12,6 +12,17 @@
 
 Sur la maquette du lab 04, quatre pannes différentes sont introduites une par une. Pour chacune, tu observes le symptôme, tu trouves la cause avec des commandes `show`, tu corriges, puis tu le prouves. Les solutions sont à la fin : essaie d'abord seul.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau de garde sur l'infrastructure double VLAN (`VLAN 10 — BUREAU` et `VLAN 20 — INVITES`) desservie par `R1`, `SW1` et `SW2`. Quatre tickets d'incident successifs remontent du support : un seul poste invité ne reçoit plus d'adresse, l'ensemble du VLAN 20 est bloqué, le VLAN 10 semble ne plus avoir d'adresses libres, et des postes du VLAN 10 communiquent localement sans pouvoir joindre l'autre VLAN.
+
+Votre mission consiste à :
+
+1. Reproduire et analyser chaque panne isolément sans consulter les solutions.
+2. Diagnostiquer la cause exacte à l'aide de `show interfaces trunk`, `show ip dhcp pool`, `show ip interface brief`, `show ip` et, si besoin, `debug ip dhcp server packet`.
+3. Appliquer la correction adaptée et forcer le renouvellement DHCP sur les postes touchés.
+4. Prouver le rétablissement complet avant de passer au ticket suivant.
+
 ## Topologie
 
 Celle du [lab 04](lab-04-intermediaire-dhcp-deux-vlan.md) : R1, SW1, SW2, PC-1 et PC-2 en VLAN 10, PC-3 et PC-4 en VLAN 20.

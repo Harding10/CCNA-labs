@@ -12,6 +12,17 @@
 
 Regrouper deux câbles en un lien **routé** : le `Port-channel` porte directement une adresse IP, sans VLAN.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau chargé de moderniser la dorsale entre les switches de couche 3 SW1 et SW2. Plutôt qu'un trunk de couche 2, vous déployez un EtherChannel routé (`Port-channel2`, `10.0.0.0/30`) sur `e0/0-1`. Deux interfaces `Loopback1` (`192.0.2.1/24` et `198.51.100.1/24`) simulent les réseaux distants.
+
+Votre mission consiste à :
+
+1. Activer `ip routing` et créer `Port-channel2` (`no switchport`) avec son adresse IP sur SW1 et SW2.
+2. Rattacher `e0/0-1` (`no switchport`) au `channel-group 2 mode active`.
+3. Configurer les `Loopback1` et les routes statiques réciproques via `Port-channel2`.
+4. Vérifier `Po2(RU)`, pinger les loopbacks et tester le maintien après coupure de `e0/1`.
+
 ## Topologie
 
 ```text

@@ -12,6 +12,17 @@
 
 Faire partager l'adresse `192.0.2.1` à deux routeurs : R1 est actif, R2 en secours. PC-1 utilise cette adresse virtuelle comme passerelle.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau d'un site utilisant le LAN `192.0.2.0/24` (PC-1 raccordé via SW1) et relié au réseau distant `203.0.113.0/24` derrière R3. Pour éliminer le point de défaillance unique constitué par une passerelle physique, votre entreprise vous demande de déployer HSRP entre R1 (`192.0.2.2`) et R2 (`192.0.2.3`) autour d'une adresse virtuelle unique `192.0.2.1`.
+
+Votre mission consiste à :
+
+1. Configurer le groupe HSRP `1` sur R1 (priorité `110`, `preempt`) et R2 (priorité `100`, `preempt`) avec l'adresse virtuelle `192.0.2.1`.
+2. Vérifier les rôles `Active` et `Standby` ainsi que l'adresse MAC virtuelle générée avec `show standby brief` et `show standby`.
+3. Contrôler que PC-1 joint la passerelle virtuelle et `203.0.113.1` en utilisant cette adresse comme passerelle.
+4. Confirmer via `arp` et `trace` sur PC-1 que le trafic passe bien par l'adresse MAC virtuelle et par R1.
+
 ## Topologie
 
 La maquette commune du [README](README.md).

@@ -12,6 +12,17 @@
 
 Sur la maquette du lab 02, trois pannes touchent l'EtherChannel. Pour chacune : observer, lire `show etherchannel summary`, trouver la cause, corriger. Les solutions sont à la fin.
 
+## Scénario professionnel
+
+Vous êtes technicien senior sur le lien agrégé `Po1` (`e0/0-1`) reliant SW1 et SW2 pour les VLAN 10 et 20. Trois incidents apparaissent : le canal ne se forme plus ; une alerte console accompagne le retrait d'un port membre ; enfin tout semble répondre alors que la redondance a disparu.
+
+Votre mission consiste à :
+
+1. Lire `show etherchannel summary` et analyser l'état de `Po1` et de chaque port membre.
+2. Comparer la configuration des deux switches et des ports physiques avec `Port-channel1`.
+3. Identifier la cause de chaque incident, y compris la panne silencieuse, et corriger.
+4. Confirmer `Po1(SU)` avec deux ports `P` et valider les pings des quatre PC.
+
 ## Topologie
 
 Celle du [lab 02](lab-02-intermediaire-etherchannel-trunk.md) : SW1 et SW2 reliés par `Po1` (`e0/0` et `e0/1`), quatre PC sur les VLAN 10 et 20.

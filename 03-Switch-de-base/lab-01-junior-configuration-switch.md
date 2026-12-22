@@ -12,6 +12,17 @@
 
 Donner un nom au switch, protéger l'accès, lui donner une adresse de gestion et le joindre depuis un PC.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau junior chargé de préparer un commutateur neuf (`SW1`) avant son déploiement en baie. Le service informatique exige une configuration d'administration minimale : nom d'hôte, accès privilégié protégé, bannière légale, confort console et interface de gestion joignable depuis le poste d'administration `PC-1` dans le réseau `192.0.2.0/24`.
+
+Votre mission consiste à :
+
+1. Appliquer le nom d'hôte, la bannière, la protection des mots de passe et les réglages de console sur `SW1`.
+2. Configurer l'interface de gestion `Vlan1` (`192.0.2.2/24`), la passerelle par défaut (`192.0.2.1`) et le port `Ethernet0/1`.
+3. Configurer `PC-1` et vérifier la joignabilité du switch par `ping`.
+4. Contrôler l'affichage de la bannière, la demande de mot de passe et l'état des interfaces.
+
 ## Topologie
 
 ```text

@@ -12,6 +12,17 @@
 
 Un point d'accès diffuse deux réseaux sans fil : `BUREAU` (employés) et `INVITES` (visiteurs). Chaque SSID est rattaché à son VLAN, avec son réseau IP et son DHCP, et les invités sont isolés du réseau interne. Dans GNS3, on construit tout ce qui est **autour** de la radio.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau dans une entreprise accueillant régulièrement des visiteurs. La direction demande de séparer le Wi-Fi des employés (`BUREAU`, VLAN 10) de celui des visiteurs (`INVITES`, VLAN 20) sur l'infrastructure filaire existante, tout en empêchant les invités d'accéder au LAN interne.
+
+Votre mission consiste à :
+
+1. Configurer les VLAN 10 et 20 ainsi que les liens trunks sur SW1 et `AP-SIM`.
+2. Mettre en place le routage inter-VLAN et deux pools DHCP sur R1 (`192.0.2.0/24` et `198.51.100.0/24`).
+3. Appliquer une ACL sur la sous-interface des invités pour bloquer l'accès vers `192.0.2.0/24`.
+4. Valider l'attribution DHCP de chaque client et confirmer l'isolation effective des invités.
+
 ## Topologie
 
 Un switch `AP-SIM` remplace le point d'accès : son trunk vers le réseau est le même que celui d'un vrai AP, et ses ports d'accès représentent les clients de chaque SSID.

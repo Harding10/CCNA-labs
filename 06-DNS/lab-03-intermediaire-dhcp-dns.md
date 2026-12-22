@@ -12,6 +12,17 @@
 
 R1 distribue les adresses **et** annonce son propre DNS : les PC reçoivent tout automatiquement et trouvent le serveur par son nom. Le trafic traverse deux switches reliés par un trunk.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau dans une entreprise répartie sur deux switches (`SW1` et `SW2`) interconnectés par un trunk `802.1Q` dans le VLAN 10 (`BUREAU`). Vous devez automatiser entièrement la configuration des postes `PC-1` et `PC-2` afin qu'ils obtiennent de `R1` (`192.0.2.1/24`) non seulement leur adresse IP et passerelle, mais aussi le serveur DNS permettant de joindre `SRV` (`192.0.2.10/24`) par nom.
+
+Votre mission consiste à :
+
+1. Configurer les trunks et ports d'accès du VLAN 10 sur `SW1` et `SW2`, ainsi que la sous-interface `FastEthernet0/0.10` sur `R1`.
+2. Mettre en place sur `R1` le pool DHCP `BUREAU` (exclusions, DNS `192.0.2.1`, domaine `lab.test`) et le service DNS (`srv.lab.test`, `www.lab.test`).
+3. Vérifier que `PC-1` et `PC-2` reçoivent leurs paramètres complets et résolvent les noms sans réglage manuel.
+4. Contrôler les baux DHCP sur `R1` et tester l'ajout d'un nouvel enregistrement (`imprimante.lab.test`).
+
 ## Topologie
 
 ```text

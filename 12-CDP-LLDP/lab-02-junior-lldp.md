@@ -12,6 +12,17 @@
 
 Activer LLDP, lire ses voisins, et comprendre ses différences avec CDP : LLDP fonctionne avec du matériel d'autres marques.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau dans une entreprise qui déploie progressivement des équipements de plusieurs constructeurs aux côtés de ses routeurs et commutateurs Cisco (R1, SW1 et SW2 sur `192.0.2.0/24`). Pour garantir une découverte de voisinage interopérable, l'équipe vous demande d'activer et d'évaluer le protocole standard LLDP sans dépendre de CDP.
+
+Votre mission consiste à :
+
+1. Activer LLDP sur R1, SW1 et SW2 puis désactiver CDP afin d'observer LLDP seul.
+2. Consulter la table des voisins LLDP et analyser leurs capacités détaillées.
+3. Vérifier les minuteurs globaux et les compteurs d'annonces LLDP sur SW1.
+4. Désactiver la transmission et la réception LLDP sur `e0/1` de SW1 et constater la disparition de SW2.
+
 ## Topologie
 
 Celle du [lab 01](lab-01-junior-cdp.md).

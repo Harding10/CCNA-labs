@@ -20,6 +20,17 @@ L'agence fonctionne et sort sur Internet (projets 01 et 02). Elle doit maintenan
 4. **Aucun faux serveur DHCP** : DHCP Snooping sur les deux VLAN, avec les trunks de confiance.
 5. **Aucun switch intrus** sur les ports des PC : BPDU Guard.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau et un audit de sécurité interne relève plusieurs risques sur le réseau de l'agence déjà en production : accès invités non cloisonné, administration distante insuffisamment restreinte et ports d'accès exposés. La direction vous charge de durcir R1, SW1 et SW2 sans interrompre l'accès Internet des utilisateurs légitimes.
+
+Votre mission consiste à :
+
+1. Filtrer le trafic du VLAN 20 avec l'ACL `INVITES-IN` pour préserver DHCP, DNS et Internet tout en bloquant l'accès interne.
+2. Restreindre l'administration de R1 à SSHv2 depuis le VLAN 10 uniquement via `VTY-ADMIN`.
+3. Activer Port Security, DHCP Snooping (avec trunks fiables) et BPDU Guard sur SW1 et SW2.
+4. Exécuter le plan de tests complet et résoudre les deux défis de dépannage sécurité.
+
 ## Topologie
 
 Celle des projets 01 et 02. Aucun nouvel équipement.

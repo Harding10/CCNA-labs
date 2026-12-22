@@ -12,6 +12,19 @@
 
 Passer à un modèle d'authentification AAA avec la base de comptes locale : deux utilisateurs aux droits différents, un administrateur et un simple observateur.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau et vous devez structurer les droits d'accès sur le routeur R1 (`192.0.2.1/24`) avant la mise en place ultérieure d'un serveur centralisé.
+
+Votre équipe comprend deux profils : l'administrateur `admin` disposant de tous les droits (privilège 15) et un profil en consultation seule `lecture` (privilège 1) réservé au support pour la vérification sans modification de configuration.
+
+Votre mission consiste à :
+
+1. Créer le compte `lecture` (privilège 1) sur R1 en conservant une session console ouverte de secours.
+2. Activer `aaa new-model` avec l'authentification et l'autorisation `exec` basées sur la base locale.
+3. Rattacher les listes de méthodes AAA aux lignes VTY de R1.
+4. Vérifier depuis R2 la différence de droits entre `admin` et `lecture` et observer l'échange avec `debug aaa authentication`.
+
 ## Topologie
 
 La maquette commune du [README](README.md).

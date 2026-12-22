@@ -12,6 +12,17 @@
 
 Comprendre comment deux ports négocient automatiquement un trunk avec DTP, tester les combinaisons de modes, puis figer le trunk proprement.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau chargé de standardiser les liens inter-switches sur SW1 et SW2. Certains ports négocient encore dynamiquement via DTP, ce qui nuit à la prévisibilité et à la sécurité. Vous devez tester les combinaisons DTP sur `e0/0`, puis figer proprement le trunk.
+
+Votre mission consiste à :
+
+1. Configurer SW1 en `dynamic desirable` et SW2 en `dynamic auto` sur `e0/0`.
+2. Tester chaque combinaison de modes (`auto`, `desirable`, `trunk`, `access`).
+3. Relever le mode opérationnel et la négociation avec `show interfaces Ethernet0/0 switchport`.
+4. Figer `e0/0` en mode `trunk` avec `switchport nonegotiate` sur les deux switches.
+
 ## Topologie
 
 Deux switches reliés par `e0/0`. Pas de PC nécessaire : on lit l'état du port.

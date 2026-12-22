@@ -12,6 +12,17 @@
 
 Traduire automatiquement les PC privés avec une adresse prise dans un pool d'adresses publiques, et constater ce qui se passe quand le pool est épuisé.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau d'un bureau regroupant trois postes privés — PC-1 (`10.0.10.10`), PC-2 (`10.0.10.11`) et PC-3 (`10.0.10.12`) — raccordés à R1 via SW1. Votre fournisseur d'accès ne vous a alloué qu'un pool de deux adresses publiques (`203.0.113.20` et `203.0.113.21`) pour joindre le serveur externe SRV (`198.51.100.10`), et vous devez évaluer le comportement du NAT dynamique face à cette contrainte.
+
+Votre mission consiste à :
+
+1. Configurer l'`access-list 1`, le pool `PUBLIC` (`203.0.113.20`–`203.0.113.21`) et la règle NAT dynamique sur R1.
+2. Tester la connectivité successive de PC-1, PC-2 puis PC-3 vers `198.51.100.10` et observer l'épuisement du pool.
+3. Analyser les entrées actives et les compteurs `allocated` et `misses` avec `show ip nat translations` et `show ip nat statistics`.
+4. Vider la table de traduction (`clear ip nat translation *`) et vérifier que PC-3 peut alors accéder au serveur.
+
 ## Topologie
 
 La maquette commune du [README](README.md) : PC-1, PC-2, PC-3, SW1, R1, R2, SRV.

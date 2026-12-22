@@ -12,6 +12,17 @@
 
 Sur un LAN à 3 switches, protéger les adresses fixes d'un serveur et d'une imprimante avec des exclusions DHCP, pendant que les PC reçoivent leur adresse automatiquement. Le trafic passe par un trunk jusqu'à R1 (router-on-a-stick).
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau dans une PME équipée de trois switches (`SW-CORE`, `SW-1` et `SW-2`) reliés en trunk au routeur `R1` (`192.0.2.1/24`). Le VLAN 10 (`BUREAU`) accueille à la fois des postes en DHCP (`PC-1`, `PC-2`, `PC-3`) et des équipements critiques à adresse fixe (`SRV-FICHIERS` en `.10` et `IMPRIMANTE` en `.20`) qu'il faut absolument protéger contre tout conflit d'adresse.
+
+Votre mission consiste à :
+
+1. Configurer les trunks 802.1Q et les ports d'accès du VLAN 10 sur `SW-CORE`, `SW-1` et `SW-2`.
+2. Mettre en place la sous-interface `FastEthernet0/0.10`, les exclusions et le pool DHCP `BUREAU` sur `R1`.
+3. Configurer les adresses statiques de `SRV-FICHIERS` et `IMPRIMANTE`, puis récupérer les baux sur les trois PC.
+4. Vérifier l'absence de chevauchement dans `show ip dhcp binding` et la joignabilité complète sur l'ensemble du LAN.
+
 ## Topologie
 
 ```text

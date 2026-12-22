@@ -12,6 +12,17 @@
 
 Provoquer une panne du routeur actif, voir R2 prendre le relais sans toucher au PC, puis protéger contre une panne **côté sortie** avec le suivi d'une interface (`track`).
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau chargé de valider en conditions réelles la haute disponibilité de la passerelle `192.0.2.1` déployée entre R1 et R2 pour le LAN de PC-1. Avant la mise en production, votre responsable exige la preuve que la bascule fonctionne aussi bien lors d'une panne côté LAN que lors d'une coupure du lien montant R1–R3 (`GigabitEthernet1/0`).
+
+Votre mission consiste à :
+
+1. Simuler la perte de l'interface LAN de R1 et vérifier le passage automatique de R2 à l'état `Active` sans modifier PC-1.
+2. Rétablir R1 et confirmer qu'il reprend le rôle actif.
+3. Simuler une coupure de `GigabitEthernet1/0` sur R1 et constater que R1 conserve le rôle actif malgré la perte de sa sortie directe.
+4. Configurer un objet `track 1` réduisant la priorité de R1 de `20` en cas de panne de `g1/0`, puis valider la bascule vers R2 et le retour nominal.
+
 ## Topologie
 
 La maquette commune du [README](README.md).

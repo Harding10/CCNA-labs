@@ -12,6 +12,17 @@
 
 Remplacer HSRP par VRRP sur la même maquette : même idée (une passerelle virtuelle partagée), mais avec un protocole standard, non propriétaire Cisco.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau dans une organisation qui prévoit d'introduire des routeurs d'un autre constructeur en redondance de passerelle sur le LAN `192.0.2.0/24`. Afin de préparer cette migration vers un standard ouvert de l'IETF, vous devez remplacer HSRP par VRRP entre R1 (`192.0.2.2`) et R2 (`192.0.2.3`) tout en maintenant la passerelle virtuelle `192.0.2.1` pour PC-1.
+
+Votre mission consiste à :
+
+1. Retirer la configuration HSRP existante sur `FastEthernet0/0` de R1 et R2.
+2. Déployer le groupe VRRP `1` avec l'adresse virtuelle `192.0.2.1`, en attribuant la priorité `110` à R1 et la priorité par défaut (`100`) à R2.
+3. Vérifier les rôles `Master` et `Backup` avec `show vrrp brief`, ainsi que l'adresse MAC virtuelle dans le cache ARP de PC-1.
+4. Tester la bascule vers R2 puis le retour automatique de R1 lors de la coupure et du rétablissement de `FastEthernet0/0`.
+
 ## Topologie
 
 La maquette commune du [README](README.md).

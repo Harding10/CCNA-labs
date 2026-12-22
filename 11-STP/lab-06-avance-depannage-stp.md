@@ -12,6 +12,17 @@
 
 Sur la maquette du lab 02, trois pannes liées à Spanning Tree sont introduites une par une. Pour chacune : observer, trouver la cause, corriger, prouver. Les solutions sont à la fin.
 
+## Scénario professionnel
+
+Vous êtes ingénieur réseau sur le triangle SW1–SW2–SW3, où SW1 est racine du VLAN 10 et SW2 racine du VLAN 20. Trois tickets surviennent : la racine du VLAN 10 a changé ; PC-1 attend trente secondes après chaque rebranchement ; le lien SW3–SW1 tombe en basculant le trafic par SW2.
+
+Votre mission consiste à :
+
+1. Vérifier les racines et le port bloqué avec `show spanning-tree summary`, `root` et `vlan 10`.
+2. Observer l'état transitoire de `e0/2` sur SW1 après réactivation.
+3. Contrôler les ports bloqués avec `show interfaces status err-disabled` sur SW3.
+4. Corriger chaque panne et confirmer le retour à l'état nominal.
+
 ## Topologie
 
 La maquette commune du [README](README.md), avec la configuration du [lab 02](lab-02-intermediaire-root-bridge.md) : SW1 racine du VLAN 10, SW2 racine du VLAN 20.

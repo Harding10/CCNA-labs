@@ -12,6 +12,19 @@
 
 Empêcher l'usurpation ARP : le switch compare chaque message ARP avec la table de DHCP Snooping et jette ceux qui ne correspondent pas. Un hôte à adresse fixe doit être déclaré explicitement.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau sur un réseau d'entreprise déjà protégé par DHCP Snooping sur le VLAN 10 `BUREAU` du switch SW1, avec R1 (`192.0.2.1/24`) comme serveur DHCP légitime.
+
+Pour contrer les risques d'usurpation ARP sur le LAN, la direction sécurité demande d'activer l'inspection ARP dynamique (DAI). Le poste PC-1 utilise DHCP, tandis que PC-2 possède une adresse statique (`192.0.2.50/24`) qui devra être prise en compte explicitement.
+
+Votre mission consiste à :
+
+1. Activer DAI sur le VLAN 10 de SW1 et déclarer le port `e0/0` vers R1 comme port de confiance.
+2. Vérifier que PC-1 communique normalement avec R1 tandis que les requêtes ARP de PC-2 sont rejetées.
+3. Consulter les journaux et les statistiques DAI ainsi que la table de liaisons DHCP Snooping.
+4. Créer une ACL ARP (`STATIQUES`) autorisant le couple IP/MAC de PC-2 et valider le retour de sa connectivité.
+
 ## Topologie
 
 La maquette commune du [README](README.md), sans R2.

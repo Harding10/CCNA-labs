@@ -12,6 +12,19 @@
 
 Filtrer selon la source, la destination, le protocole **et** le port : interdire Telnet (TCP 23) de LAN A vers R3, tout en laissant le ping et le reste du trafic. Une ACL étendue se place près de la **source**.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau dans une entreprise où le LAN A (`192.0.2.0/24`) accède aux services hébergés sur le LAN B (`198.51.100.0/24`) via le routeur R1.
+
+Lors d'un audit interne, l'équipe constate que les équipements du LAN A peuvent ouvrir des sessions Telnet non chiffrées vers le routeur serveur R3 (`198.51.100.20`). La direction exige le blocage de ce service sans perturber les tests ICMP ni l'accès au serveur SRV (`198.51.100.10`).
+
+Votre mission consiste à :
+
+1. Constater que Telnet depuis R2 vers R3 et les pings depuis PC-1 fonctionnent initialement.
+2. Créer sur R1 une ACL étendue nommée interdisant uniquement le flux TCP port 23 de LAN A vers R3.
+3. Appliquer cette ACL au plus près de la source sur R1.
+4. Vérifier le blocage de Telnet, le maintien des pings et l'incrémentation des compteurs.
+
 ## Topologie
 
 La maquette commune du [README](README.md).

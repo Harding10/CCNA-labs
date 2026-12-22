@@ -12,6 +12,17 @@
 
 Sur la maquette du lab 04, quatre pannes sont introduites une par une. Pour chacune : observer le symptôme, localiser la panne avec la méthode « du plus proche au plus loin », corriger, prouver. Les solutions sont à la fin.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau d'astreinte pour une entreprise reliant deux sites (`192.0.2.0/24` et `203.0.113.0/24`) à travers trois routeurs (`R1`, `R2` et `R3`). Quatre tickets d'incident distincts signalent des pertes totales de connectivité entre `PC-1` et `PC-3`, parfois malgré des interfaces apparemment actives.
+
+Votre mission consiste à :
+
+1. Traiter chaque incident isolément selon la méthode « du plus proche au plus loin ».
+2. Localiser l'origine exacte du blocage à l'aide de `ping`, `trace`, `show ip`, `show ip interface brief` et `show ip route`.
+3. Appliquer une correction unique et ciblée pour chaque panne.
+4. Prouver le rétablissement de la connectivité de bout en bout entre `PC-1` et `PC-3`.
+
 ## Topologie
 
 Celle du [lab 04](lab-04-intermediaire-ping-etendu-traceroute.md) : PC-1, R1, R2, R3, PC-3.

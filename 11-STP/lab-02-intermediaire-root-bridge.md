@@ -12,6 +12,17 @@
 
 Ne plus laisser le hasard des adresses MAC choisir le root bridge : fixer SW1 comme racine du VLAN 10 et SW2 comme racine du VLAN 20. Chaque VLAN utilise ainsi un chemin différent.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau sur la boucle SW1–SW2–SW3. L'élection STP par défaut laisse le hasard des adresses MAC décider du root bridge et concentre le trafic des VLAN 10 et 20 sur un même chemin. Vous devez répartir la charge en fixant SW1 racine du VLAN 10 et SW2 racine du VLAN 20.
+
+Votre mission consiste à :
+
+1. Fixer sur SW1 les priorités `4096` (VLAN 10) et `8192` (VLAN 20).
+2. Fixer sur SW2 les priorités `4096` (VLAN 20) et `8192` (VLAN 10).
+3. Vérifier les deux racines avec `show spanning-tree vlan 10`, `vlan 20` et `summary`.
+4. Confirmer sur SW3 que les ports `Root` suivent deux chemins distincts et tester les pings.
+
 ## Topologie
 
 La maquette commune du [README](README.md).

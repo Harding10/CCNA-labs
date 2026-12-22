@@ -12,6 +12,17 @@
 
 Savoir lire `show interfaces status` et `show ip interface brief`, et retrouver la cause d'une interface qui ne fonctionne pas : arrêtée, sans câble, ou dans un VLAN supprimé.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau au support d'un bureau où `PC-1` et `PC-2` (`192.0.2.0/24`) sont raccordés au routeur `R1` via le switch `SW1` dans le VLAN 10 (`BUREAU`). Plusieurs appels utilisateurs signalent des coupures soudaines sur des postes différents, et votre responsable vous demande d'intervenir rapidement en vous appuyant sur les états d'interface.
+
+Votre mission consiste à :
+
+1. Déployer le VLAN 10 sur `SW1`, configurer `R1` et les deux postes, puis relever l'état de référence des interfaces.
+2. Reproduire successivement les trois pannes décrites (arrêt administratif, perte de lien physique, suppression de VLAN).
+3. Comparer les sorties de `show ip interface brief`, `show interfaces status` et `show vlan brief` pour différencier chaque cause.
+4. Rétablir le fonctionnement normal après chaque diagnostic.
+
 ## Topologie
 
 ```text

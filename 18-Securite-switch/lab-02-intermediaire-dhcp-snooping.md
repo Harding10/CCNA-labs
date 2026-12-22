@@ -12,6 +12,19 @@
 
 Un employé branche un routeur qui distribue de fausses adresses et de fausses passerelles : tous les PC qui le choisissent sont détournés. DHCP Snooping n'accepte les réponses DHCP que depuis les ports de confiance.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau d'un campus où les postes PC-1 et PC-2 du VLAN 10 `BUREAU` obtiennent leurs paramètres IP depuis le routeur R1 (`192.0.2.1/24`) via le switch SW1.
+
+Des utilisateurs signalent des pertes d'accès hors du LAN après avoir reçu une adresse et une passerelle inhabituelles. Un routeur non autorisé (R2) raccordé sur `e0/3` agit en faux serveur DHCP.
+
+Votre mission consiste à :
+
+1. Reproduire l'incident en renouvelant les baux sur PC-1 et PC-2 afin de constater les offres concurrentes de R1 et R2.
+2. Activer DHCP Snooping sur le VLAN 10 de SW1 en ne déclarant que `e0/0` comme port de confiance et en désactivant l'option 82.
+3. Renouveler les baux et vérifier que seul le vrai serveur R1 attribue les adresses.
+4. Contrôler la table de liaisons (`binding`) et les statistiques de filtrage sur SW1.
+
 ## Topologie
 
 La maquette commune du [README](README.md).

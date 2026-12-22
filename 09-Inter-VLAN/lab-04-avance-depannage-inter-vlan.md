@@ -12,6 +12,17 @@
 
 Sur la maquette du lab 01 (router-on-a-stick), quatre pannes empêchent les VLAN de se parler. Pour chacune : observer le symptôme, trouver la couche en cause (physique, VLAN/trunk, IP), corriger, prouver. Les solutions sont à la fin.
 
+## Scénario professionnel
+
+Vous êtes ingénieur support sur le router-on-a-stick reliant PC-1 (VLAN 10) et PC-3 (VLAN 20) via SW1 et R1. Quatre tickets tombent successivement : PC-3 perd sa passerelle ; plus aucune passerelle ne répond ; PC-1 joint `192.0.2.1` mais rien au-delà ; enfin PC-3 reperd sa passerelle malgré R1 correct.
+
+Votre mission consiste à :
+
+1. Tester depuis PC-1 et PC-3 l'accès à leur propre passerelle.
+2. Vérifier `show ip interface brief` sur R1 et `show interfaces trunk` sur SW1.
+3. Contrôler l'adressage et la passerelle des PC avec `show ip`.
+4. Corriger chaque panne et prouver le retour du ping inter-VLAN.
+
 ## Topologie
 
 Celle du [lab 01](lab-01-intermediaire-router-on-a-stick.md) : PC-1 (VLAN 10), PC-3 (VLAN 20), SW1, R1.

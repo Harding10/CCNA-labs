@@ -12,6 +12,17 @@
 
 R1 sert deux réseaux depuis une seule interface (router-on-a-stick) : un pool BUREAU pour le VLAN 10 et un pool INVITES pour le VLAN 20. Chaque PC reçoit une adresse du pool de son VLAN, quel que soit le switch auquel il est branché.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau dans une entreprise qui sépare désormais le trafic des collaborateurs (`VLAN 10 — BUREAU`, `192.0.2.0/24`) de celui des visiteurs (`VLAN 20 — INVITES`, `198.51.100.0/24`). Les deux populations sont réparties sur les switches `SW1` et `SW2`, et le routeur `R1` doit assurer à la fois le routage inter-VLAN et la distribution DHCP de chaque sous-réseau.
+
+Votre mission consiste à :
+
+1. Créer les VLAN 10 et 20, les trunks `802.1Q` et les ports d'accès sur `SW1` et `SW2`.
+2. Configurer le router-on-a-stick (`f0/0.10` et `f0/0.20`), les exclusions et les pools `BUREAU` et `INVITES` sur `R1`.
+3. Attribuer automatiquement les adresses à `PC-1`, `PC-2`, `PC-3` et `PC-4` et vérifier que chacun reçoit un bail du bon VLAN.
+4. Valider les baux sur `R1` ainsi que la connectivité intra-VLAN et inter-VLAN.
+
 ## Topologie
 
 ```text

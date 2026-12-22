@@ -12,6 +12,17 @@
 
 Sur la maquette du lab 03, trois pannes IPv6 sont introduites une par une. Pour chacune : observer, trouver la couche en cause, corriger, prouver. Les solutions sont à la fin.
 
+## Scénario professionnel
+
+Vous êtes technicien support réseau niveau 2 et trois tickets d'incident IPv6 successifs sont ouverts sur l'interconnexion R1–R2 reliant PC-1 et PC-2. À chaque intervention, la connectivité inter-sites est interrompue alors que la topologie physique reste intacte.
+
+Votre mission consiste à :
+
+1. Isoler chaque incident en testant d'abord la passerelle locale, puis le chemin avec `trace`.
+2. Inspecter l'état IPv6, la table de routage et le voisinage NDP sur l'équipement où le trafic s'interrompt.
+3. Identifier la cause précise de chaque panne et justifier votre diagnostic par une sortie `show`.
+4. Appliquer la correction adaptée et prouver le rétablissement complet de la connectivité IPv6.
+
 ## Topologie
 
 La maquette commune du [README](README.md), avec la configuration du [lab 03](lab-03-intermediaire-routage-statique-ipv6.md) : PC-1, R1, R2, PC-2, routes statiques dans les deux sens.

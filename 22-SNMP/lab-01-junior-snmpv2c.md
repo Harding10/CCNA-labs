@@ -12,6 +12,19 @@
 
 Configurer R1 comme agent SNMP en lecture seule, et l'interroger depuis ta machine pour lire son nom, sa durée de fonctionnement et la liste de ses interfaces.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau et votre équipe met en place un premier suivi de supervision sur le routeur R1, relié à votre poste d'administration via le nœud NAT de GNS3.
+
+Avant d'adopter une version sécurisée en production, vous devez activer SNMPv2c en lecture seule sur R1 afin de remonter les informations système de base et l'inventaire des interfaces sans accorder de droits de modification.
+
+Votre mission consiste à :
+
+1. Configurer R1 avec l'adressage DHCP sur `f0/0`, une communauté SNMPv2c en lecture seule et les métadonnées (`location`, `contact`).
+2. Interroger depuis votre machine les OID `sysName`, `sysUpTime`, l'emplacement et la table `ifDescr` avec `snmpget` et `snmpwalk`.
+3. Vérifier qu'une communauté erronée ne reçoit aucune réponse.
+4. Contrôler les compteurs et la communauté active sur R1 avec `show snmp` et `show snmp community`.
+
 ## Topologie
 
 ```text

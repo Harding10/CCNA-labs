@@ -13,6 +13,17 @@
 
 Configurer deux PC et un switch dans le même réseau, vérifier qu'ils se joignent, et voir comment le switch apprend leurs adresses MAC.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau junior chargé de mettre en service deux nouveaux postes de travail (`PC-1` et `PC-2`) dans un bureau raccordé au commutateur `SW1`. Avant de remettre ces postes aux utilisateurs, vous devez préparer les ports d'accès sur le switch et valider la communication locale dans le réseau `192.0.2.0/24`.
+
+Votre mission consiste à :
+
+1. Configurer les ports d'accès `Ethernet0/1` et `Ethernet0/2` sur `SW1` ainsi que les adresses IP de `PC-1` et `PC-2`.
+2. Vérifier la connectivité ICMP entre les deux postes et tester une adresse inexistante (`192.0.2.99`).
+3. Contrôler la table ARP de `PC-1` pour confirmer la résolution d'adresse.
+4. Consulter la table MAC dynamique de `SW1` afin de vérifier l'apprentissage des ports.
+
 ## Topologie
 
 ![alt text](../image/01-Ping-ICMP/lab-01-junior-premier-ping/image.png)

@@ -12,6 +12,17 @@
 
 Faire exécuter `show ip interface brief` sur R1 par Ansible, sans te connecter toi-même au routeur, et lire le résultat.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau junior dans une équipe qui souhaite automatiser la collecte d'état de ses routeurs Cisco. Plutôt que d'ouvrir manuellement des sessions SSH sur chaque équipement, votre responsable vous demande d'exécuter une première vérification à distance sur R1 avec Ansible.
+
+Votre mission consiste à :
+
+1. Préparer l'accès SSH et le compte administrateur privilégié sur R1, puis tester la connexion.
+2. Rédiger le fichier d'inventaire `inventaire.ini` et le playbook `lire-etat.yml` utilisant `cisco.ios.ios_command`.
+3. Lancer le playbook et interpréter le résultat ainsi que le récapitulatif `PLAY RECAP`.
+4. Exécuter une commande ponctuelle en ligne (ad-hoc) sur le groupe `routeurs` pour vérifier l'horloge.
+
 ## Topologie
 
 La maquette commune du [README](README.md). Seul R1 est utilisé.

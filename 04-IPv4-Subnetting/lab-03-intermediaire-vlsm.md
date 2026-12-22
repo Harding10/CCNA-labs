@@ -12,6 +12,17 @@
 
 Découper `198.51.100.0/24` en réseaux adaptés à des besoins différents (100, 50 et 25 machines) plus deux liaisons entre routeurs, puis configurer et tester le tout sur 3 routeurs.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau dans une entreprise disposant uniquement du bloc `198.51.100.0/24` pour adresser trois sites reliés en série (`R1`, `R2` et `R3`) : le LAN A compte 100 machines, le LAN B 50 machines et le LAN C 25 machines, sans oublier les deux liaisons point à point entre routeurs. Un découpage fixe en `/26` serait insuffisant : vous devez déployer un plan VLSM.
+
+Votre mission consiste à :
+
+1. Vérifier l'allocation VLSM du plus grand besoin au plus petit (`/25`, `/26`, `/27` et deux `/30`).
+2. Configurer les interfaces loopback, les liaisons inter-routeurs et les routes statiques sur `R1`, `R2` et `R3`.
+3. Contrôler les masques dans `show ip route connected` et `show ip route static`.
+4. Valider la connectivité de bout en bout entre `Loopback10` et `Loopback30` à l'aide de `ping` et `traceroute` avec option `source`.
+
 ## Le plan
 
 On commence par le plus grand besoin pour que les blocs restent alignés.

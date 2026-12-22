@@ -12,6 +12,17 @@
 
 Utiliser un assistant d'IA comme un collègue qui propose des pistes : lui donner un contexte précis, puis **tester chaque piste sur la maquette** avant de la croire.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau de garde et recevez un ticket signalant une perte de connectivité entre PC-1 et `203.0.113.10` (PC-3) à travers la chaîne R1–R2–R3. Vous décidez d'utiliser un assistant d'IA générative pour accélérer votre recherche d'hypothèses, sans jamais exécuter aveuglément une commande non vérifiée.
+
+Votre mission consiste à :
+
+1. Collecter les faits en lecture seule (`ping`, `trace`, `show`) et assainir les sorties si nécessaire.
+2. Rédiger un prompt structuré demandant des causes probables et des commandes `show` uniquement.
+3. Évaluer chaque piste de l'IA sur la maquette et renseigner la grille de vérification.
+4. Appliquer uniquement la correction confirmée par vos observations, puis prouver le rétablissement.
+
 ## Matériel
 
 La maquette du [lab Ping 05](../01-Ping-ICMP/lab-05-avance-depannage-connectivite.md), avec la **panne 3** appliquée (R3 sans route de retour vers `192.0.2.0/24`). Tu l'as déjà résolue : ici, tu fais comme si tu ne connaissais pas la cause.

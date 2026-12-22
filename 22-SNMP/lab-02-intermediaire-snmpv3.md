@@ -12,6 +12,19 @@
 
 Remplacer la communauté en clair par un compte SNMPv3 avec authentification et chiffrement, et limiter l'accès SNMP à ta seule machine de supervision.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau et la supervision SNMPv2c en clair sur le routeur R1 ne respecte plus la politique de sécurité de l'entreprise.
+
+La direction exige le passage à SNMPv3 avec authentification et chiffrement complets (`authPriv`), ainsi que le filtrage des requêtes pour n'autoriser que la station de supervision légitime (`192.168.122.1`).
+
+Votre mission consiste à :
+
+1. Créer l'ACL standard `SNMP-GESTIONNAIRE` autorisant uniquement `192.168.122.1` et restreindre la communauté v2c existante.
+2. Configurer une vue de lecture, un groupe SNMPv3 exigeant le niveau `priv` et l'utilisateur `LAB-MON` (SHA et AES-128).
+3. Vérifier les requêtes valides depuis votre machine et le refus en cas de mauvaise clé, de niveau `authNoPriv` ou d'adresse source non autorisée.
+4. Contrôler l'utilisateur, le groupe et les compteurs d'ACL sur R1.
+
 ## Topologie
 
 Celle du [lab 01](lab-01-junior-snmpv2c.md) : R1 relié au nœud NAT, ta machine comme gestionnaire (`192.168.122.1`).

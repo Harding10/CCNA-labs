@@ -20,6 +20,17 @@ Une petite agence a deux services : le **bureau** (VLAN 10) et les **invités** 
 4. Les PC trouvent le routeur par son nom grâce à un DNS hébergé sur le routeur.
 5. Le VLAN natif des trunks est inutilisé (VLAN 99), et seuls les VLAN nécessaires circulent.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau mandaté pour déployer de zéro le LAN d'une nouvelle agence accueillant des collaborateurs (VLAN 10 `BUREAU`) et des visiteurs (VLAN 20 `INVITES`). Les quatre postes doivent communiquer selon leurs besoins à travers SW1, SW2 et R1, avec un adressage automatique et une résolution de noms locale.
+
+Votre mission consiste à :
+
+1. Configurer les VLAN 10, 20 et le VLAN natif 99 sur SW1 et SW2 ainsi que des trunks sécurisés.
+2. Déployer le routage inter-VLAN (router-on-a-stick) sur `f0/0.10` (`192.0.2.1/24`) et `f0/0.20` (`198.51.100.1/24`).
+3. Configurer les pools DHCP `BUREAU` et `INVITES` (`.100` à `.149`) et le serveur DNS local sur R1.
+4. Valider l'ensemble des tests de connectivité et diagnostiquer les deux pannes de vérification finales.
+
 ## Topologie
 
 ```text

@@ -12,6 +12,17 @@
 
 Comprendre qu'un PC ne demande en ARP que l'adresse MAC de sa **passerelle** quand il parle à un autre réseau, et que la destination finale n'apparaît jamais dans sa table ARP.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau dans une entreprise dont le routeur `R1` relie deux sous-réseaux : `192.0.2.0/24` (côté `PC-1` et `SW-1`) et `198.51.100.0/24` (côté `PC-2` et `SW-2`). Un collègue s'étonne de ne pas voir l'adresse de `PC-2` dans la table ARP de `PC-1` alors que les deux postes communiquent normalement.
+
+Votre mission consiste à :
+
+1. Mettre en place l'adressage et la connectivité entre `PC-1` et `PC-2` à travers `R1`.
+2. Vider le cache ARP de `PC-1`, lancer un ping vers `198.51.100.10`, puis inspecter sa table ARP.
+3. Comparer l'adresse MAC enregistrée pour `192.0.2.1` avec celle de l'interface `FastEthernet0/0` de `R1`.
+4. Vérifier les tables ARP de `R1` et de `PC-2` pour confirmer le comportement couche 2 à chaque saut.
+
 ## Topologie
 
 ```text

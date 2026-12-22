@@ -12,6 +12,17 @@
 
 Distribuer des paramètres IPv6 de deux façons : **sans état** (le client fabrique son adresse par SLAAC et demande seulement le DNS à DHCPv6), puis **avec état** (le serveur attribue l'adresse elle-même, comme DHCP en IPv4).
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau dans un service qui déploie IPv6 sur le segment `2001:db8:10:1::/64`. Vos équipes ont besoin d'évaluer deux stratégies de distribution automatique vers les postes clients (représentés par R2) : conserver SLAAC avec un serveur DNS fourni par DHCPv6, ou centraliser complètement l'attribution des adresses et le suivi des baux.
+
+Votre mission consiste à :
+
+1. Déployer DHCPv6 sans état sur R1 (`other-config-flag`) pour diffuser le DNS `2001:db8:10:1::53` et le domaine `lab.test`.
+2. Vérifier sur R2 l'adresse SLAAC obtenue et la réception des options réseau.
+3. Basculer R1 vers DHCPv6 avec état (`managed-config-flag` et `no-autoconfig`) avec le pool `ETAT`.
+4. Contrôler les baux attribués côté serveur avec `show ipv6 dhcp binding` et comparer les trois modes.
+
 ## Topologie
 
 R1 est le routeur et le serveur DHCPv6. R2 joue un simple poste du LAN, car le VPCS ne sait pas faire de DHCPv6.

@@ -12,6 +12,19 @@
 
 Sur la maquette du lab 02, quatre pannes font qu'une ACL ne se comporte pas comme prévu : tantôt elle laisse passer ce qu'elle devrait bloquer, tantôt elle bloque tout. Pour chacune : observer, trouver, corriger, prouver. Les solutions sont à la fin.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau d'astreinte suite à une série de modifications réalisées sur l'ACL `LAN-A-VERS-B` du routeur R1 entre LAN A (`192.0.2.0/24`) et LAN B (`198.51.100.0/24`).
+
+Plusieurs tickets d'incident sont remontés : dans certains cas, le trafic Telnet de R2 vers R3 (`198.51.100.20`) traverse toujours le routeur malgré la règle de refus ; dans un autre cas, tout le LAN A perd l'accès à la fois au serveur et à sa passerelle.
+
+Votre mission consiste à :
+
+1. Reproduire chaque incident isolément sur la maquette opérationnelle du lab 02.
+2. Inspecter le placement de l'ACL, ses compteurs et la syntaxe de chaque règle.
+3. Identifier la cause exacte de chaque dysfonctionnement et appliquer le correctif approprié.
+4. Prouver le retour à la normale avant de passer à l'incident suivant.
+
 ## Topologie
 
 La maquette commune du [README](README.md), avec la configuration du [lab 02](lab-02-intermediaire-acl-etendue.md) : l'ACL `LAN-A-VERS-B` en `in` sur `f0/0` de R1.

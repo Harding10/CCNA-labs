@@ -12,6 +12,17 @@
 
 Sur trois switches en triangle, trouver le root bridge, le rôle de chaque port, et voir quel port STP bloque pour éviter la boucle.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau dans un campus où SW1, SW2 et SW3 sont câblés en triangle pour redonder les VLAN 10 (`192.0.2.0/24`) et 20 (`198.51.100.0/24`). Avant la mise en production des postes (PC-1 à PC-4), vous devez documenter l'élection par défaut du root bridge STP et le basculement sur panne.
+
+Votre mission consiste à :
+
+1. Configurer les VLAN 10 et 20, les trunks `e0/0-1` et les ports d'accès.
+2. Identifier le root bridge et relever les rôles et états des ports pour le VLAN 10.
+3. Vérifier le ping entre PC-1 et PC-2 malgré le port bloqué (`Altn BLK`).
+4. Couper un lien actif pendant un ping continu pour observer la convergence STP.
+
 ## Topologie
 
 La maquette commune du [README](README.md) : SW1, SW2, SW3 en triangle, PC-1 à PC-4.

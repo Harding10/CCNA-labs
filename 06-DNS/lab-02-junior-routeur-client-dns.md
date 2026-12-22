@@ -12,6 +12,17 @@
 
 Configurer R2 pour utiliser le serveur DNS de R1, comprendre `ip domain-name`, lire `show hosts`, et savoir pourquoi un routeur « gèle » quand on se trompe de commande.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau chargé de raccorder un second routeur (`R2`, `192.0.2.2/24`) au réseau local `192.0.2.0/24` déjà desservi par le serveur DNS `R1` (`192.0.2.1/24`) et le serveur `SRV` (`192.0.2.10/24`). L'équipe souhaite administrer les équipements par nom de domaine (`lab.test`) tout en comprenant pourquoi une faute de saisie peut bloquer temporairement une console IOS.
+
+Votre mission consiste à :
+
+1. Configurer `R2` en client DNS avec le domaine `lab.test`, le serveur `192.0.2.1` et `ip domain-lookup`.
+2. Vérifier la résolution d'un nom complet (`srv.lab.test`) et d'un nom court (`srv`), puis consulter `show hosts`.
+3. Simuler un serveur DNS injoignable (`192.0.2.99`) pour observer le blocage de la console sur une commande invalide.
+4. Corriger le comportement avec `no ip domain-lookup`, puis rétablir la configuration DNS nominale.
+
 ## Topologie
 
 ```text

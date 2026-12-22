@@ -12,6 +12,17 @@
 
 Relier deux réseaux avec un routeur, comprendre le rôle de la passerelle par défaut, et tester dans le bon ordre : soi-même, la passerelle, puis l'autre réseau.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau dans une PME qui sépare désormais deux équipes sur deux réseaux locaux distincts : le LAN A (`192.0.2.0/24`) et le LAN B (`198.51.100.0/24`), interconnectés par le routeur `R1`. Un poste de chaque service (`PC-1` et `PC-2`) doit pouvoir échanger avec l'autre en s'appuyant sur sa passerelle par défaut.
+
+Votre mission consiste à :
+
+1. Configurer les commutateurs `SW-1` et `SW-2`, les interfaces de `R1` et l'adressage IP des deux postes.
+2. Valider la connectivité étape par étape, de la passerelle locale jusqu'au poste distant, puis tracer le chemin.
+3. Vérifier les réseaux directement connectés sur `R1`.
+4. Retirer puis rétablir temporairement la passerelle de `PC-1` pour démontrer son rôle.
+
 ## Topologie
 
 

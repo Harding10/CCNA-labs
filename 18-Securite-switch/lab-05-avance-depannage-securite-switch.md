@@ -12,6 +12,19 @@
 
 Un switch d'accès est protégé par Port Security, DHCP Snooping et DAI. Trois pannes sont introduites une par une. Pour chacune : observer, trouver quelle protection a réagi, corriger, prouver. Les solutions sont à la fin.
 
+## Scénario professionnel
+
+Vous intervenez en support niveau 2 sur le switch d'accès SW1 du VLAN 10 `BUREAU`, qui protège les accès utilisateurs vers le routeur et serveur DHCP R1 (`192.0.2.1/24`) grâce à Port Security, DHCP Snooping et DAI.
+
+Trois incidents distincts sont ouverts par le helpdesk : PC-1 n'obtient plus de bail DHCP alors que R1 reçoit la demande, le remplacement par PC-2 sur `e0/1` échoue malgré un câble fonctionnel, et PC-1 perd l'accès à sa passerelle tout en conservant son bail IP.
+
+Votre mission consiste à :
+
+1. Vérifier le fonctionnement nominal de la maquette avant de reproduire chaque panne séparément.
+2. Utiliser les commandes de diagnostic de SW1 et de PC-1/PC-2 pour identifier le mécanisme de sécurité en cause.
+3. Corriger chaque anomalie sans désactiver inutilement la protection du switch.
+4. Valider le rétablissement complet de l'attribution DHCP et de la connectivité vers R1.
+
 ## Topologie
 
 ```text

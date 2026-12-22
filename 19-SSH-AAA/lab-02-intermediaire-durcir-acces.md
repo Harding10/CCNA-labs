@@ -12,6 +12,19 @@
 
 Rendre l'accès à R1 plus difficile à forcer : mots de passe chiffrés, verrouillage après des échecs, délai de session, bannière, et seul le poste d'administration autorisé à se connecter.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau et le routeur R1 (`192.0.2.1/24`) est désormais accessible en SSHv2, mais son plan d'administration reste trop permissif.
+
+Dans le cadre de la mise en conformité, seul le poste d'administration R2 (`192.0.2.2`) doit pouvoir ouvrir une session sur R1, tandis que R3 (`192.0.2.3`) doit être systématiquement refusé. L'équipe exige également une protection contre le force brute, la journalisation et une déconnexion automatique après inactivité.
+
+Votre mission consiste à :
+
+1. Renforcer la sécurité des mots de passe, activer la journalisation des connexions et ajouter une bannière d'avertissement sur R1.
+2. Configurer le verrouillage temporaire (`login block-for`) et les délais d'inactivité sur les lignes VTY et console.
+3. Créer l'ACL standard `VTY-ADMIN` et l'appliquer en entrée sur les lignes VTY pour n'autoriser que R2.
+4. Tester l'accès depuis R2, le refus depuis R3, le déclenchement du mode silencieux et la journalisation.
+
 ## Topologie
 
 La maquette commune du [README](README.md). R2 est l'administrateur, R3 un poste non autorisé.

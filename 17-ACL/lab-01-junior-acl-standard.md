@@ -12,6 +12,19 @@
 
 Bloquer un seul PC (PC-2) pour qu'il n'atteigne plus le réseau des serveurs, sans toucher aux autres. Une ACL standard filtre uniquement sur l'adresse **source**, donc on la place près de la **destination**.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau dans une entreprise dont le routeur R1 sépare le réseau utilisateurs LAN A (`192.0.2.0/24`) du réseau serveurs LAN B (`198.51.100.0/24`).
+
+Suite à une demande du responsable sécurité, le poste PC-2 (`192.0.2.11`) ne doit plus accéder au réseau des serveurs, tandis que PC-1 et R2 doivent conserver un accès normal. PC-2 doit toutefois continuer à joindre sa passerelle locale.
+
+Votre mission consiste à :
+
+1. Configurer l'adressage IP et les équipements de base sur SW-1, SW-2, R1, R2 et R3.
+2. Créer une ACL standard filtrant uniquement PC-2 tout en autorisant le reste du trafic.
+3. Appliquer cette ACL sur l'interface la plus proche de la destination sur R1.
+4. Vérifier le blocage de PC-2 vers LAN B, le maintien des autres accès et les compteurs de l'ACL.
+
 ## Topologie
 
 La maquette commune du [README](README.md).

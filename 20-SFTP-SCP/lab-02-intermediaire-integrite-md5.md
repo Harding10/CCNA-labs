@@ -12,6 +12,19 @@
 
 Après avoir transféré un fichier, prouver qu'il est identique à l'original en comparant sa somme de contrôle MD5. Le même contrôle sert à vérifier une image d'IOS avant de l'installer.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau et vous venez de déployer le transfert chiffré SCP entre R1 (`192.0.2.1/24`) et R2 (`192.0.2.2/24`).
+
+Pour répondre aux exigences d'exploitation — qu'il s'agisse d'archiver une sauvegarde ou de préparer une mise à jour IOS — votre équipe doit prouver qu'un fichier transféré n'a subi aucune altération en comparant son empreinte MD5 avant et après copie.
+
+Votre mission consiste à :
+
+1. Enregistrer la configuration de R1 dans sa flash et calculer son empreinte MD5 d'origine.
+2. Transférer ce fichier vers la flash de R2 via SCP.
+3. Calculer l'empreinte MD5 sur R2 et valider l'identité exacte avec la valeur de référence.
+4. Vérifier l'impact d'une modification mineure de configuration sur l'empreinte et contrôler l'espace disponible sur les systèmes de fichiers.
+
 ## Topologie
 
 Celle du [lab 01](lab-01-intermediaire-scp-sauvegarde.md) : R1, R2, SW1.

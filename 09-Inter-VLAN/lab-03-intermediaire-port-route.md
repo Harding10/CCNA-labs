@@ -12,6 +12,17 @@
 
 Relier le switch de couche 3 à un routeur par un **port routé** (`no switchport`), pour que les deux VLAN accèdent à un réseau extérieur grâce à une route par défaut.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau chargé de relier SW1 au routeur R1 pour ouvrir aux VLAN 10 (`192.0.2.0/24`) et 20 (`198.51.100.0/24`) l'accès au réseau externe `203.0.113.1/24` (`Loopback0`). Plutôt qu'un VLAN de transit, la liaison `e0/0`–`f0/0` doit utiliser un port routé sur `10.0.0.0/30`.
+
+Votre mission consiste à :
+
+1. Passer `e0/0` en port routé (`no switchport`, `10.0.0.2/30`) sur SW1 et configurer `f0/0` (`10.0.0.1/30`) sur R1.
+2. Ajouter la route par défaut sur SW1 et les routes de retour sur R1.
+3. Vérifier `Switchport: Disabled` et les tables de routage.
+4. Valider l'accès vers `203.0.113.1` depuis PC-1 et PC-3 avec `ping` et `trace`.
+
 ## Topologie
 
 ```text

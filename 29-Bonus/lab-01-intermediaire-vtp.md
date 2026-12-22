@@ -12,6 +12,17 @@
 
 Créer un VLAN **une seule fois** sur un switch pour qu'il apparaisse sur les autres grâce à VTP, puis comprendre pourquoi beaucoup d'entreprises désactivent cette fonction.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau dans un campus où plusieurs commutateurs doivent partager la même base de VLAN (`BUREAU` 10 et `INVITES` 20). Avant de déployer VTP en production, votre responsable vous demande de tester la réplication entre SW1 et SW2 et d'évaluer le risque lié au numéro de révision lors de l'ajout d'un switch tiers.
+
+Votre mission consiste à :
+
+1. Configurer SW1 en serveur VTP et SW2 en client VTP dans le domaine `LAB` sur le lien trunk `e0/0`.
+2. Créer les VLAN 10 et 20 sur SW1 et vérifier leur propagation automatique sur SW2.
+3. Observer l'évolution du numéro de révision avec `show vtp status` et le refus de création sur SW2.
+4. Basculer SW2 en mode `transparent` pour constater la réinitialisation de la révision et la protection de la base locale.
+
 ## Topologie
 
 ```text

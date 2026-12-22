@@ -12,6 +12,17 @@
 
 Limiter les VLAN qui passent sur un trunk, changer le VLAN natif, et observer ce que produit un VLAN natif différent aux deux extrémités.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau et vous durcissez le trunk `e0/0` entre SW1 et SW2 après un audit de sécurité. Il recommande d'abandonner le VLAN 1 comme VLAN natif et de filtrer les VLAN autorisés. Vous devez migrer vers le VLAN natif 99 (`NATIF`) et observer l'effet d'un désaccord.
+
+Votre mission consiste à :
+
+1. Créer le VLAN 99 (`NATIF`) sur SW1 et SW2 et l'appliquer comme VLAN natif sur `e0/0`.
+2. Vérifier la continuité des pings sur les VLAN 10 et 20.
+3. Retirer puis réajouter le VLAN 20 de la liste autorisée pour mesurer l'impact.
+4. Provoquer un désaccord de VLAN natif sur SW2, lire les alertes console, puis rétablir la cohérence.
+
 ## Topologie
 
 Celle du [lab 01](lab-01-junior-trunk-802-1q.md) : SW1, SW2, PC-1 et PC-2 (VLAN 10), PC-3 et PC-4 (VLAN 20).

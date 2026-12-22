@@ -12,6 +12,17 @@
 
 Créer deux VLAN sur un switch, y affecter des ports en access, et vérifier que deux PC du même réseau IP ne peuvent plus se joindre s'ils sont dans des VLAN différents.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau dans une PME qui souhaite séparer les postes des collaborateurs et ceux des visiteurs sur SW1. Les quatre PC utilisent la même plage `192.0.2.0/24`, sans aucune isolation de niveau 2. Vous devez déployer les VLAN 10 (`BUREAU`) et 20 (`INVITES`) pour cloisonner les domaines de diffusion.
+
+Votre mission consiste à :
+
+1. Créer les VLAN 10 et 20 sur SW1.
+2. Affecter `e0/1-2` (PC-1, PC-2) au VLAN 10 et `e0/3-4` (PC-3, PC-4) au VLAN 20.
+3. Tester la connectivité intra-VLAN et confirmer l'isolation entre PC-1 et PC-3.
+4. Vérifier `show vlan brief` et la table MAC du VLAN 20.
+
 ## Topologie
 
 ```text

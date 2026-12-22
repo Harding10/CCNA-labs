@@ -12,6 +12,17 @@
 
 Sur la maquette du lab 01, quatre pannes de redondance sont introduites une par une. Certaines se voient tout de suite, d'autres seulement quand le routeur actif tombe. Pour chacune : observer, trouver, corriger, prouver. Les solutions sont à la fin.
 
+## Scénario professionnel
+
+Vous êtes ingénieur réseau d'astreinte suite à un audit de résilience sur la passerelle redondante HSRP (`192.0.2.1`) partagée par R1 et R2 pour le LAN de PC-1. Quatre anomalies ont été signalées : rôles HSRP incohérents, alertes sur la console, absence de reprise du rôle nominal après remise en service, ou perte de connectivité lors du basculement.
+
+Votre mission consiste à :
+
+1. Reproduire chaque incident isolément sur la maquette opérationnelle du lab 01.
+2. Contrôler les états, priorités et paramètres HSRP sur R1 et R2 avec `show standby brief`, `show standby` et les journaux console.
+3. Exécuter un test de basculement réel afin de déceler les défauts invisibles en fonctionnement nominal.
+4. Corriger chaque anomalie et prouver le bon fonctionnement de la redondance avant de passer à la suivante.
+
 ## Topologie
 
 La maquette commune du [README](README.md), avec la configuration du [lab 01](lab-01-intermediaire-hsrp.md) : R1 `Active`, R2 `Standby`.

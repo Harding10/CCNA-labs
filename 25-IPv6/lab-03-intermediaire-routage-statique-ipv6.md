@@ -12,6 +12,17 @@
 
 Relier deux LAN IPv6 avec des routes statiques : route vers un réseau, route par défaut, et route qui désigne un voisin par son adresse locale au lien.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau et deux sites pilotes IPv6 (`2001:db8:10:1::/64` et `2001:db8:10:2::/64`) viennent d'être interconnectés via la liaison `2001:db8:12::/64` entre R1 et R2. En l'absence de protocole de routage dynamique, les deux équipes doivent pouvoir communiquer rapidement par routage statique.
+
+Votre mission consiste à :
+
+1. Configurer l'adressage IPv6 (global et `link-local`) sur R1, R2, PC-1 et PC-2.
+2. Mettre en place des routes statiques bidirectionnelles pour relier les deux LAN.
+3. Tester la connectivité et vérifier le chemin suivi avec `trace` et `show ipv6 route`.
+4. Expérimenter les variantes par défaut (`::/0`) et avec prochain saut `FE80::2` en précisant l'interface de sortie.
+
 ## Topologie
 
 La maquette commune du [README](README.md).

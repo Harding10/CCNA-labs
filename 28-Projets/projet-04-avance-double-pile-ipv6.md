@@ -19,6 +19,17 @@ L'agence continue de fonctionner en IPv4 (projets 01 à 03) et reçoit **en plus
 3. Les invités n'atteignent pas le VLAN bureau en IPv6, comme en IPv4.
 4. L'IPv4 continue de fonctionner sans aucune modification.
 
+## Scénario professionnel
+
+Vous êtes ingénieur réseau pilotant la migration progressive de l'agence vers IPv6 sans interruption de l'existant IPv4. La direction exige une coexistence double pile sur R1 et les postes PC-1 à PC-4, avec le même niveau de cloisonnement entre le bureau et les invités.
+
+Votre mission consiste à :
+
+1. Activer `ipv6 unicast-routing` sur R1 et adresser les sous-interfaces `f0/0.10` (`2001:db8:10:10::1/64`) et `f0/0.20` (`2001:db8:10:20::1/64`).
+2. Activer l'auto-configuration SLAAC (`ip auto`) sur les quatre PC en parallèle de leur bail DHCPv4.
+3. Appliquer l'ACL IPv6 `INVITES-V6-IN` sur `f0/0.20` pour bloquer l'accès invité vers le VLAN bureau.
+4. Vérifier le bon fonctionnement simultané IPv4/IPv6 et analyser les deux défis de dépannage.
+
 ## Topologie
 
 Celle du [projet 01](projet-01-avance-reseau-agence.md). Les switches ne changent pas : ils transportent l'IPv6 comme l'IPv4.

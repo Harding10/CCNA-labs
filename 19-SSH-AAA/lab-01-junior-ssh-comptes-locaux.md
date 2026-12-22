@@ -12,6 +12,19 @@
 
 Remplacer Telnet (qui envoie les mots de passe en clair) par SSH : générer des clés, créer un compte nommé, n'autoriser que SSH sur les lignes VTY, et se connecter depuis R2.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau dans une entreprise où l'administration du routeur R1 (`192.0.2.1/24`) repose encore sur Telnet, exposant les identifiants en clair sur le réseau local.
+
+Avant d'ouvrir l'accès à d'autres équipements, vous devez migrer l'administration à distance de R1 vers SSH version 2 avec un compte nominatif local dans le domaine `lab.test`, depuis le poste d'administration R2 (`192.0.2.2/24`).
+
+Votre mission consiste à :
+
+1. Configurer le nom d'hôte, le nom de domaine et le compte local privilégié `admin` sur R1.
+2. Générer la paire de clés RSA 2048 bits et activer SSH version 2.
+3. Restreindre les lignes VTY de R1 au seul protocole SSH avec authentification locale.
+4. Valider la connexion SSH depuis R2, vérifier les sessions actives et confirmer le refus de Telnet.
+
 ## Topologie
 
 La maquette commune du [README](README.md).

@@ -12,6 +12,17 @@
 
 Faire de R1 un serveur d'heure et synchroniser R2 dessus, puis sécuriser l'échange avec une clé d'authentification.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau dans une entreprise dont les routeurs R1 et R2 présentent des horloges décalées. Sans heure commune, l'équipe a du mal à corréler les événements survenus sur la liaison `10.0.12.0/30` lors des audits et des analyses d'incidents.
+
+Votre mission consiste à :
+
+1. Configurer R1 comme référence NTP locale (strate 3) avec le fuseau horaire UTC.
+2. Synchroniser R2 sur R1 via `ntp server 10.0.12.1` et vérifier la strate obtenue.
+3. Contrôler l'état des associations et la source d'horloge avec les commandes de diagnostic NTP.
+4. Sécuriser facultativement l'échange NTP par authentification MD5 afin d'éviter toute source non autorisée.
+
 ## Topologie
 
 ```text

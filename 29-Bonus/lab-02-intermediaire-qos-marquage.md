@@ -12,6 +12,17 @@
 
 Reconnaître un type de trafic sur un routeur (classification), lui apposer une marque de priorité (marquage DSCP), et prouver que la marque est bien arrivée de l'autre côté, avec les compteurs et avec Wireshark.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau et la liaison WAN `10.0.12.0/30` reliant R1 à R2 risque la congestion lors des heures de pointe. Pour préparer une future politique de priorisation, votre équipe souhaite d'abord classifier un flux test depuis PC-1 (`192.0.2.10`) vers `203.0.113.1`, le marquer en DSCP `af21`, et confirmer sa conservation à l'arrivée sur R2.
+
+Votre mission consiste à :
+
+1. Configurer le routage de base entre PC-1, R1 et R2 ainsi que la boucle `Loopback0` sur R2.
+2. Créer sur R1 l'ACL `TRAFIC-ICMP`, la `class-map` et la `policy-map MARQUAGE` en sortie sur `g1/0`.
+3. Mettre en place sur R2 la `policy-map COMPTE` en entrée sur `f0/0` pour compter les paquets marqués `af21`.
+4. Valider le marquage par les compteurs `show policy-map interface` et par une capture Wireshark sur le lien R1–R2.
+
 ## Topologie
 
 ```text

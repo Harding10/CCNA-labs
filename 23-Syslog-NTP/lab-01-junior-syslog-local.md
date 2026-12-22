@@ -12,6 +12,17 @@
 
 Comprendre comment un routeur journalise ses événements : horodatage, niveau de gravité, mémoire tampon, et ce qui s'affiche sur la console.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau junior et l'équipe d'exploitation vous confie la mise en service d'un nouveau routeur R1. Lors des premières interventions, les messages d'état saturent la console alors que l'équipe souhaite conserver un historique exploitable en mémoire.
+
+Votre mission consiste à :
+
+1. Activer l'horodatage des journaux et configurer le tampon mémoire local sur R1.
+2. Filtrer le niveau de gravité affiché sur la console pour limiter le bruit.
+3. Générer des changements d'état sur `Loopback1` et consulter les journaux avec `show logging`.
+4. Ajuster le niveau console et vérifier l'affichage des messages lors des sessions distantes.
+
 ## Topologie
 
 Un seul routeur.

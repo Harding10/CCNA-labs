@@ -12,6 +12,17 @@
 
 Donner une adresse IPv6 à un routeur et à deux PC, lire l'adresse globale et l'adresse locale au lien, et voir les voisins découverts.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau junior dans une organisation qui lance un pilote IPv6 sur un segment local isolé. Avant de généraliser le protocole, votre responsable vous demande de valider l'adressage manuel du routeur R1 et des postes PC-1 et PC-2 dans le préfixe `2001:db8:10:1::/64`.
+
+Votre mission consiste à :
+
+1. Préparer SW1 et activer le routage IPv6 sur le routeur R1.
+2. Attribuer les adresses globales IPv6 à R1, PC-1 et PC-2 dans le sous-réseau `2001:db8:10:1::/64`.
+3. Identifier les adresses locales au lien (`FE80::`) et les groupes de multidiffusion rejoints par R1.
+4. Tester la connectivité IPv6 et inspecter la table de voisinage NDP avec `show ipv6 neighbors`.
+
 ## Topologie
 
 ```text

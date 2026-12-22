@@ -12,6 +12,19 @@
 
 Au lieu d'attendre qu'on l'interroge, R1 prévient lui-même ta machine quand une interface change d'état. Tu reçois les alertes `linkDown` et `linkUp` avec `snmptrapd`.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau et l'interrogation SNMP périodique ne suffit plus : lors d'une coupure d'interface, votre équipe veut être alertée immédiatement sans attendre le prochain cycle de collecte.
+
+Vous devez configurer le routeur R1 pour qu'il transmette des alertes SNMP (`linkDown`/`linkUp`) au collecteur `snmptrapd` exécuté sur votre poste (`192.168.122.1`), en utilisant `Loopback10` (`10.10.10.1/32`) pour simuler les changements d'état.
+
+Votre mission consiste à :
+
+1. Configurer sur R1 l'interface `Loopback10`, l'activation des traps `linkdown` et `linkup`, la cible `192.168.122.1` et l'interface source.
+2. Préparer et démarrer le récepteur `snmptrapd` sur votre machine avec la communauté dédiée aux alertes.
+3. Provoquer la désactivation puis la réactivation de `Loopback10` et observer les alertes `linkDown` et `linkUp`.
+4. Vérifier les compteurs de traps et le récepteur déclaré sur R1 avec `show snmp` et `show snmp host`.
+
 ## Topologie
 
 Celle du [lab 01](lab-01-junior-snmpv2c.md) : R1 relié au nœud NAT, ta machine comme récepteur (`192.168.122.1`). On ajoute `Loopback10` sur R1 pour provoquer des alertes sans toucher à la liaison.

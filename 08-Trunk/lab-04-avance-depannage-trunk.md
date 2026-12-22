@@ -12,6 +12,17 @@
 
 Sur la maquette du lab 01, trois pannes cassent la communication entre SW1 et SW2. Pour chacune : observer le symptôme, trouver la cause avec `show interfaces trunk`, corriger, prouver. Les solutions sont à la fin.
 
+## Scénario professionnel
+
+Vous êtes technicien d'astreinte alors que le trunk `e0/0` entre SW1 et SW2 connaît trois pannes successives : coupure totale inter-switches pour les VLAN 10 et 20, perte isolée du VLAN 20, puis nouveau blocage du VLAN 20 malgré une liste autorisée en apparence correcte.
+
+Votre mission consiste à :
+
+1. Repérer quelles paires de PC échouent pour chaque incident.
+2. Comparer `show interfaces trunk` sur SW1 et SW2 (colonnes « allowed » et « active »).
+3. Vérifier `show vlan brief` et l'état des ports avec `show interfaces status`.
+4. Corriger chaque panne et confirmer la connectivité sur les VLAN 10 et 20.
+
 ## Topologie
 
 Celle du [lab 01](lab-01-junior-trunk-802-1q.md) : SW1, SW2, PC-1 et PC-2 (VLAN 10), PC-3 et PC-4 (VLAN 20).

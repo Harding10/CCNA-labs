@@ -12,6 +12,17 @@
 
 Sur la maquette du lab 01, trois pannes sont introduites une par une. Pour chacune : décrire le symptôme, trouver la cause, corriger, prouver. Les solutions sont à la fin.
 
+## Scénario professionnel
+
+Vous êtes technicien support après une maintenance sur SW1. Trois tickets s'enchaînent : PC-1 ne joint plus PC-2 alors que PC-2 joint PC-3 ; PC-3 et PC-4 ne communiquent plus tandis que le VLAN 10 fonctionne ; enfin PC-4 ne joint plus PC-3 malgré des ports `connected`.
+
+Votre mission consiste à :
+
+1. Relever quelles paires de PC communiquent ou échouent pour chaque incident.
+2. Vérifier les VLAN, l'état des ports sur SW1 et l'adressage IP des PC.
+3. Identifier la cause exacte de chaque panne et appliquer le correctif.
+4. Prouver le rétablissement des pings dans les VLAN 10 et 20.
+
 ## Topologie
 
 Celle du [lab 01](lab-01-junior-creer-vlan.md) : SW1 et quatre PC, `192.0.2.10` à `.13`, VLAN 10 pour PC-1 et PC-2, VLAN 20 pour PC-3 et PC-4.

@@ -12,6 +12,17 @@
 
 Voir avec Wireshark ce qui passe réellement sur le câble quand un PC en pingue un autre : d'abord ARP, puis ICMP.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau au support niveau 1. Votre responsable vous demande de documenter précisément les échanges produits sur le câble lorsqu'un poste (`PC-1`, `192.0.2.10/24`) contacte un voisin (`PC-2`, `192.0.2.11/24`) via `SW1`, afin d'aider les nouveaux techniciens à lire une capture réseau.
+
+Votre mission consiste à :
+
+1. Démarrer une capture Wireshark sur la liaison entre `PC-1` et `SW1` et appliquer le filtre `arp || icmp`.
+2. Vider le cache ARP de `PC-1`, puis lancer un ping vers `PC-2`.
+3. Identifier la requête et la réponse ARP ainsi que les quatre allers-retours ICMP et leur TTL.
+4. Relancer le ping sans vider le cache pour constater l'absence de nouvelle résolution ARP.
+
 ## Topologie
 
 Celle du [lab 01](lab-01-junior-premier-ping.md).

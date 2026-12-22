@@ -12,6 +12,17 @@
 
 Relier deux LAN séparés par trois routeurs avec des routes statiques, comprendre la différence entre « prochain saut » et « interface de sortie », et voir pourquoi la seconde peut s'appuyer sur le proxy ARP.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau et devez établir une connectivité fiable entre deux sites : le LAN A (`192.0.2.0/24`, PC-1) et le LAN C (`203.0.113.0/24`, PC-3 et PC-4), séparés par trois routeurs (R1, R2 et R3). L'équipe vous demande également de valider les bonnes pratiques d'écriture des routes statiques sur des liaisons Ethernet.
+
+Votre mission consiste à :
+
+1. Configurer les routes statiques aller et retour sur R1, R2 et R3 pour tous les LAN et liaisons inter-routeurs.
+2. Vérifier la connectivité et le chemin emprunté entre PC-1, PC-3 et PC-4 avec `ping` et `trace`.
+3. Tester une route ne spécifiant que l'interface de sortie et observer l'impact de la désactivation du proxy ARP sur R2.
+4. Corriger la route en indiquant à la fois l'interface de sortie et le prochain saut.
+
 ## Topologie
 
 ```text

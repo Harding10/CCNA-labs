@@ -12,6 +12,17 @@
 
 Gérer deux routeurs avec un seul playbook : une adresse différente pour chacun grâce aux variables, puis sauvegarde automatique de leurs configurations dans des fichiers.
 
+## Scénario professionnel
+
+Vous êtes ingénieur automatisation réseau chargé d'homogénéiser l'administration des routeurs R1 et R2 depuis un poste de contrôle unique. L'équipe d'exploitation réclame un playbook réutilisable, capable d'attribuer des adresses spécifiques à chaque routeur et d'archiver systématiquement leurs configurations.
+
+Votre mission consiste à :
+
+1. Construire l'inventaire et les fichiers `host_vars/R1.yml` et `host_vars/R2.yml` définissant `loopback_ip`.
+2. Rédiger `deployer.yml` pour configurer `Loopback10` et sauvegarder chaque routeur dans `./sauvegardes/`.
+3. Prévisualiser, appliquer le playbook et comparer les fichiers de sauvegarde générés.
+4. Tester l'exécution ciblée avec `--limit R2` et repérer une dérive de configuration via `--check --diff`.
+
 ## Topologie
 
 La maquette commune du [README](README.md) : R1 et R2 sur SW1, relié au nœud NAT.

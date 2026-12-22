@@ -12,6 +12,17 @@
 
 Faire annoncer par R1 un serveur DNS et un nom de domaine, régler la durée de bail, puis libérer et renouveler un bail depuis le PC.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau chargé de faire évoluer le serveur DHCP de l'agence (`R1`, `192.0.2.1/24`) avant l'arrivée d'un futur annuaire interne. Les postes du VLAN 10 (`PC-1` et `PC-2`) doivent désormais recevoir automatiquement l'adresse DNS (`192.0.2.53`) et le nom de domaine (`lab.test`), avec une durée de bail réduite pour faciliter les changements planifiés.
+
+Votre mission consiste à :
+
+1. Compléter le pool DHCP `BUREAU` sur `R1` avec les options `dns-server`, `domain-name` et une durée de bail initiale d'une heure.
+2. Libérer puis renouveler le bail sur `PC-1` et vérifier la réception de toutes les options avec `show ip`.
+3. Modifier la durée de bail à 30 minutes sur `R1` et constater qu'un renouvellement est nécessaire pour la prendre en compte.
+4. Tester la libération d'un bail côté client et côté serveur (`clear ip dhcp binding`).
+
 ## Topologie
 
 Identique au lab 01.

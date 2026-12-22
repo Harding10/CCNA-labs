@@ -12,6 +12,17 @@
 
 Lire les tables ARP d'un PC et d'un routeur, provoquer une entrée `Incomplete`, et relier ARP à la table MAC du switch.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau junior chargé d'auditer un petit segment local (`192.0.2.0/24`) composé de `PC-1`, `PC-2`, du switch `SW1` et du routeur `R1`. Avant de diagnostiquer de futurs incidents, votre chef d'équipe souhaite que vous sachiez corréler les tables ARP des équipements avec la table MAC du commutateur.
+
+Votre mission consiste à :
+
+1. Déployer la configuration de `SW1`, `R1`, `PC-1` et `PC-2`.
+2. Observer la création d'une entrée ARP dynamique sur `PC-1` et sur `R1` après un ping.
+3. Tester une adresse inexistante (`192.0.2.99`) depuis `R1` afin d'identifier une entrée `Incomplete`.
+4. Comparer les adresses apprises dans la table MAC dynamique de `SW1` avec celles des tables ARP.
+
 ## Topologie
 
 ```text

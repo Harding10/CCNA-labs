@@ -12,6 +12,17 @@
 
 Voir comment un switch apprend les adresses MAC, comment elles vieillissent, et comment ajouter une entrée statique.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau sur un site local regroupant trois postes (`PC-1`, `PC-2` et `PC-3`) dans le réseau `192.0.2.0/24`, tous reliés à `SW1`. Avant de mettre en place des règles de sécurité sur les ports, vous devez vérifier le mécanisme d'apprentissage dynamique du switch et tester l'enregistrement d'une adresse MAC statique pour un équipement critique.
+
+Votre mission consiste à :
+
+1. Configurer les ports d'accès `Ethernet0/1` à `Ethernet0/3` sur `SW1` et adresser les trois PC.
+2. Vider la table MAC dynamique puis générer du trafic entre les postes pour observer l'apprentissage progressif.
+3. Vérifier le nombre d'entrées et le délai d'expiration (`aging-time`) par défaut.
+4. Ajouter une entrée MAC statique pour `PC-3`, constater sa persistance, puis la retirer proprement.
+
 ## Topologie
 
 ```text

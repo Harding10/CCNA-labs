@@ -12,6 +12,17 @@
 
 Sur un réseau Ethernet partagé par trois routeurs, voir comment OSPF élit un routeur désigné (DR) et un suppléant (BDR), les influencer avec les priorités, et constater que l'élection ne change pas toute seule.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau sur un segment Ethernet partagé (`192.0.2.0/24`) interconnecté par SW1 et regroupant trois routeurs : R1 (`192.0.2.1`), R2 (`192.0.2.2`) et R3 (`192.0.2.3`). Pour maîtriser la répartition des rôles OSPF, votre architecte souhaite que R1 soit routeur désigné (DR), R2 suppléant (BDR) et que R3 ne participe jamais à l'élection.
+
+Votre mission consiste à :
+
+1. Configurer les priorités OSPF (`100` sur R1, `50` sur R2, `0` sur R3) sur `FastEthernet0/0`.
+2. Vérifier l'élection effective du DR, du BDR et du `DROTHER` avec `show ip ospf neighbor` et `show ip ospf interface`.
+3. Augmenter la priorité de R2 à `200` et constater l'absence de préemption tant que le DR reste actif.
+4. Recharger le processus OSPF sur R1 pour observer la nouvelle répartition des rôles DR/BDR.
+
 ## Topologie
 
 ```text

@@ -12,6 +12,17 @@
 
 Configurer R1 pour répondre aux questions DNS, et vérifier que des PC trouvent un serveur par son nom.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau dans une petite structure où les utilisateurs accèdent encore au serveur interne `SRV` (`192.0.2.10/24`) par son adresse IP. En attendant un serveur DNS dédié, votre responsable vous demande d'activer la résolution de noms sur le routeur `R1` (`192.0.2.1/24`) pour le domaine `lab.test`, afin que `PC-1` puisse joindre le serveur sous les noms `srv.lab.test` et `www.lab.test`.
+
+Votre mission consiste à :
+
+1. Configurer `SW1`, l'adressage IP de `R1`, `SRV` et `PC-1`, ainsi que l'adresse DNS sur `PC-1`.
+2. Activer le service DNS (`ip dns server`) et créer les enregistrements `ip host` sur `R1`.
+3. Tester la résolution des noms valides et d'un nom inexistant (`absent.lab.test`) depuis `PC-1`.
+4. Vérifier la table des hôtes et la configuration DNS active sur `R1`.
+
 ## Topologie
 
 ```text

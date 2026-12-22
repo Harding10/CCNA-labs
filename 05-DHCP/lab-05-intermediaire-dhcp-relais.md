@@ -12,6 +12,17 @@
 
 Le serveur DHCP n'est plus sur le même réseau que les clients : il est sur R2. R1 reçoit les demandes des PC et les relaie en unicast vers R2. R1 ne distribue aucune adresse lui-même.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau chargé de centraliser la distribution d'adresses IP de l'entreprise. Les postes du VLAN 10 (`PC-1` et `PC-2`, réseau `192.0.2.0/24`) ne doivent plus dépendre d'un pool local sur `R1` : le service DHCP est désormais hébergé sur un équipement distant, `R2` (`203.0.113.10/24`), de l'autre côté d'un lien routé.
+
+Votre mission consiste à :
+
+1. Configurer `SW1`, `R1` comme relais DHCP (`ip helper-address 203.0.113.10`) et `R2` comme serveur DHCP avec sa route par défaut.
+2. Vérifier que `PC-1` et `PC-2` obtiennent bien leurs adresses dans `192.0.2.100–149`.
+3. Confirmer via `show ip dhcp binding` et `show ip dhcp server statistics` que seul `R2` attribue les baux.
+4. Retirer puis rétablir temporairement le relais sur `R1` pour valider son rôle indispensable.
+
 ## Topologie
 
 ```text

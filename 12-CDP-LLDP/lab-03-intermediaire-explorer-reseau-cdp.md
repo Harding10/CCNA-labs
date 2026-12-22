@@ -12,6 +12,17 @@
 
 Depuis la console d'un seul routeur, découvrir tout le réseau en suivant les voisins CDP de proche en proche : lire un voisin, s'y connecter, lire ses voisins, et ainsi de suite.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau et intervenez sur un segment d'infrastructure dont le plan de câblage a été égaré. Vous ne disposez d'un accès console direct que sur le routeur R1 (`192.0.2.1/24`), et devez cartographier l'ensemble des commutateurs et routeurs raccordés en aval jusqu'au bout de la chaîne sans quitter cette session.
+
+Votre mission consiste à :
+
+1. Identifier le premier voisin direct de R1 et relever son adresse IP de gestion via CDP.
+2. Vous connecter de proche en proche en Telnet jusqu'au dernier équipement du réseau.
+3. Recenser les voisins directs et les paires de ports interconnectés sur chaque équipement traversé.
+4. Compléter le tableau de découverte et confirmer sa correspondance avec la topologie réelle.
+
 ## Topologie
 
 ```text

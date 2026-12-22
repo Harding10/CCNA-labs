@@ -12,6 +12,17 @@
 
 Laisser IPv6 fabriquer l'adresse tout seul : le routeur annonce le préfixe, le PC y ajoute un identifiant construit à partir de sa MAC (SLAAC). Sur le routeur, EUI-64 fait de même.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau et devez simplifier l'attribution d'adresses IPv6 sur un réseau local où les administrateurs ne souhaitent pas maintenir de serveur DHCP ni saisir d'adresses manuellement sur chaque poste. Le segment `2001:db8:10:1::/64` doit permettre l'auto-configuration des équipements connectés à SW1.
+
+Votre mission consiste à :
+
+1. Activer `ipv6 unicast-routing` sur R1 et configurer `f0/0` avec le préfixe `2001:db8:10:1::/64` en mode `eui-64`.
+2. Configurer PC-1 et PC-2 en auto-configuration SLAAC (`ip auto`).
+3. Vérifier comment l'identifiant d'interface EUI-64 de R1 est dérivé de l'adresse MAC de `f0/0`.
+4. Confirmer l'émission des annonces de routeur (RA), la passerelle apprise et la connectivité entre PC-1 et R1.
+
 ## Topologie
 
 ```text

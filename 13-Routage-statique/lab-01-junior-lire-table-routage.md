@@ -12,6 +12,17 @@
 
 Savoir lire `show ip route` : les codes `C`, `L` et `S`, les nombres entre crochets, et la règle qui choisit la route la plus précise.
 
+## Scénario professionnel
+
+Vous êtes technicien réseau junior chargé d'interconnecter deux réseaux distants représentés par `192.0.2.0/24` sur R1 et `203.0.113.0/24` sur R2, reliés via `10.0.12.0/30`. Avant d'intervenir sur des routeurs de production, votre responsable vous confie l'analyse détaillée de la table de routage et la vérification des règles de sélection de routes sur IOS.
+
+Votre mission consiste à :
+
+1. Identifier les routes connectées (`C`) et locales (`L`) créées automatiquement sur R1.
+2. Configurer une route statique vers `203.0.113.0/24`, puis la route retour sur R2, et tester le ping depuis `Loopback0`.
+3. Interpréter le code `S`, la distance administrative et la métrique affichés par `show ip route`.
+4. Vérifier la règle du préfixe le plus long en ajoutant une route `203.0.0.0/16` vers `Null0`.
+
 ## Topologie
 
 Deux routeurs. Les réseaux derrière chaque routeur sont représentés par des loopbacks.

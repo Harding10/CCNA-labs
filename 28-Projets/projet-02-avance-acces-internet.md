@@ -19,6 +19,17 @@ L'agence du [projet 01](projet-01-avance-reseau-agence.md) doit rejoindre le si�
 3. Tout le trafic privé de l'agence sort sous **une seule adresse publique** (PAT sur R2).
 4. R3, le fournisseur d'accès, ne connaît aucun réseau privé.
 
+## Scénario professionnel
+
+Vous êtes ingénieur réseau en charge de raccorder l'agence (R1) au siège social (R2) et à la sortie Internet simulée par l'opérateur (R3, `198.18.0.1/32`). Les réseaux `192.0.2.0/24` et `198.51.100.0/24` doivent sortir sur Internet via l'adresse publique `203.0.113.2` sans être annoncés au fournisseur d'accès.
+
+Votre mission consiste à :
+
+1. Interconnecter R1 et R2 sur `10.0.12.0/30` et configurer OSPF (aire 0) avec des interfaces LAN passives sur R1.
+2. Configurer sur R2 la route par défaut vers R3 (`203.0.113.1`) et sa diffusion dans OSPF.
+3. Mettre en place la translation d'adresses PAT (`overload`) sur R2 pour tout le trafic privé de l'agence.
+4. Vérifier les voisinages, les traductions NAT et résoudre les deux scénarios de panne proposés.
+
 ## Topologie
 
 ```text

@@ -12,6 +12,17 @@
 
 Un switch branché par erreur (ou par malveillance) avec une priorité très basse peut devenir root bridge et détourner tout le trafic. Tu le provoques, puis tu l'empêches avec Root Guard.
 
+## Scénario professionnel
+
+Vous êtes ingénieur réseau sur le VLAN 10 (`BUREAU`), où SW1 est le root bridge légitime (priorité `4096`). Un switch tiers (SW4) doit être raccordé au port `e0/3` de SW2, avec un risque d'usurpation de racine s'il émet des BPDU prioritaires. Vous devez démontrer ce risque puis verrouiller la topologie avec Root Guard.
+
+Votre mission consiste à :
+
+1. Vérifier que SW1 est bien la racine initiale du VLAN 10 sur SW2.
+2. Brancher SW4 (priorité `0`) sur `SW2 e0/3` et constater la prise de contrôle STP.
+3. Activer `spanning-tree guard root` sur `SW2 e0/3` et vérifier `Root Inconsistent` (`BKN*`).
+4. Retirer la priorité de SW4 pour observer le déblocage automatique et noter le rôle de Loop Guard.
+
 ## Topologie
 
 ```text

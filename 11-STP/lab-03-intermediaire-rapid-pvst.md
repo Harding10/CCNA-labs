@@ -12,6 +12,17 @@
 
 Mesurer combien de temps le réseau est coupé quand un lien tombe, avec STP classique puis avec Rapid PVST+.
 
+## Scénario professionnel
+
+Vous êtes administrateur réseau dans une entreprise dont les services tolèrent mal les coupures de plusieurs dizaines de secondes. Sur la topologie SW1–SW2–SW3 (VLAN 10 et 20), PVST+ est encore actif. Avant de déployer Rapid PVST+ (802.1w) partout, vous devez mesurer le gain de convergence entre PC-2 et PC-1.
+
+Votre mission consiste à :
+
+1. Vérifier le mode `pvst` sur SW3 et repérer le port `Root FWD` du VLAN 10.
+2. Chronométrer la perte d'un ping continu (`PC-2` vers `PC-1`) après coupure de ce lien.
+3. Passer SW1, SW2 et SW3 en `spanning-tree mode rapid-pvst`.
+4. Répéter le test et comparer les deux temps de coupure.
+
 ## Topologie
 
 La maquette commune du [README](README.md).
