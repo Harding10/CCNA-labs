@@ -60,6 +60,11 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `interface Loopback0` : crée une interface virtuelle toujours active simulant le réseau LAN A (`192.0.2.0/24`).
+- `ip address 10.0.12.1 255.255.255.252` : adresse le lien point à point `/30` vers R2.
+
 ### R2
 
 ```text
@@ -99,6 +104,10 @@ ip route 203.0.113.0 255.255.255.0 10.0.12.2
 end
 ```
 
+**Explication :**
+
+- `ip route 203.0.113.0 255.255.255.0 10.0.12.2` : ajoute une route statique vers le réseau `203.0.113.0/24` en désignant R2 (`10.0.12.2`) comme prochain saut.
+
 `show ip route` affiche maintenant :
 
 ```text
@@ -129,6 +138,11 @@ ip route 203.0.0.0 255.255.0.0 Null0
 end
 ```
 
+**Explication :**
+
+- `203.0.0.0 255.255.0.0` : préfixe englobant `/16`, volontairement moins précis que la route `/24` existante.
+- `Null0` : interface virtuelle poubelle qui détruit les paquets dirigés vers elle.
+
 Cette route englobe tout `203.0.0.0/16` et envoie le trafic dans le vide (`Null0`).
 
 1. `show ip route 203.0.113.1` : R1 utilise **`203.0.113.0/24`** (via `10.0.12.2`), plus précis que le `/16`.
@@ -150,5 +164,16 @@ Le routeur choisit toujours la route dont le préfixe est le plus long (le plus 
 |---|---|
 | La route `S` n'apparaît pas | Le prochain saut est-il joignable ? `ping 10.0.12.2`. Une route dont le prochain saut est hors des réseaux connectés n'est pas installée. |
 | `ping ... source Loopback0` échoue | Il manque la route de retour vers l'adresse source sur le routeur d'en face, comme dans le lab Ping, lab 04. |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Distinguer les routes connectées (`C`) et locales (`L` en `/32`) via `show ip route`, `show ip route connected` et `show ip route local`.
+- [ ] Interpréter la ligne `S 203.0.113.0/24 [1/0] via 10.0.12.2` (code, préfixe, distance administrative, métrique, prochain saut).
+- [ ] Expliquer la différence de résultat entre `ping 203.0.113.1` et `ping 203.0.113.1 source Loopback0` avant l'ajout de la route retour sur R2.
+- [ ] Démontrer la règle du préfixe le plus long en comparant `show ip route 203.0.113.1` et `show ip route 203.5.5.5` après ajout de la route `/16` vers `Null0`.
+
+**Résultat attendu :** être capable de lire une table de routage Cisco IOS et d'expliquer quelle route sera effectivement sélectionnée pour une destination donnée.
 
 **Suite : [lab 02](lab-02-junior-routes-statiques-3-routeurs.md).**

@@ -50,6 +50,10 @@ ip access-list extended LAN-A-VERS-B
 end
 ```
 
+**Explication :**
+
+- `1 deny icmp host 192.0.2.11 any` : insère la règle en numéro de séquence `1` (avant les règles `10`, `20`, …) pour bloquer le trafic ICMP provenant de PC-2 avant qu'un `permit` plus large ne soit évalué.
+
 1. `show access-lists LAN-A-VERS-B` : la règle `1` est en première position.
 2. `PC-2> ping 198.51.100.10 -c 2` : **échec**.
 3. `PC-1> ping 198.51.100.10 -c 2` : succès.
@@ -62,6 +66,10 @@ ip access-list extended LAN-A-VERS-B
  no 1
 end
 ```
+
+**Explication :**
+
+- `no 1` : supprime uniquement l'entrée portant le numéro de séquence `1` sans effacer le reste de l'ACL.
 
 PC-2 pingue de nouveau.
 
@@ -88,6 +96,10 @@ ip access-list resequence LAN-A-VERS-B 10 10
 end
 ```
 
+**Explication :**
+
+- `ip access-list resequence LAN-A-VERS-B 10 10` : renumérote toutes les règles de l'ACL en partant de `10` avec un pas de `10` pour faciliter les insertions futures.
+
 `show access-lists` : les règles sont renumérotées 10, 20, 30…
 
 ## À retenir
@@ -102,5 +114,17 @@ end
 |---|---|
 | `1 deny ...` est refusé | Es-tu bien dans `ip access-list extended LAN-A-VERS-B` ? |
 | Le comportement ne change pas | Efface les ARP/connexions de test et réessaie ; vérifie `show access-lists`. |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Afficher les numéros de séquence de `LAN-A-VERS-B` avec `show access-lists LAN-A-VERS-B`.
+- [ ] Insérer une règle `1 deny icmp host 192.0.2.11 any` et vérifier que PC-2 est bloqué mais pas PC-1.
+- [ ] Supprimer une règle précise avec `no 1` sans recréer l'ACL complète.
+- [ ] Expliquer et corriger l'effet d'une règle `1 permit ip any any` placée avant un `deny`.
+- [ ] Renuméroter l'ACL par pas de 10 avec `ip access-list resequence LAN-A-VERS-B 10 10`.
+
+**Résultat attendu :** l'ACL nommée est modifiée dynamiquement par numéros de séquence et ordonnée des règles les plus précises aux plus larges.
 
 **Suite : [lab 04](lab-04-intermediaire-sens-placement.md).**

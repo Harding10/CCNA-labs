@@ -81,6 +81,10 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `ip route 0.0.0.0 0.0.0.0 10.0.12.2` : installe une route par défaut (`S*`) qui envoie tout trafic vers un réseau inconnu à R2 (`10.0.12.2`).
+
 ### R2
 
 ```text
@@ -125,6 +129,11 @@ ip route 203.0.113.77 255.255.255.255 Null0
 end
 ```
 
+**Explication :**
+
+- `203.0.113.77 255.255.255.255` : route hôte `/32` ciblant une unique adresse IP, plus précise que la route par défaut `/0`.
+- `Null0` : supprime immédiatement les paquets correspondants et renvoie un message ICMP d'inaccessibilité.
+
 1. `show ip route 203.0.113.77` : la route `/32` vers `Null0`.
 2. `PC-1> ping 203.0.113.77 -c 2` : échec rapide, R1 jette le paquet et renvoie un message « destination inaccessible » à PC-1.
 3. `PC-1> ping 203.0.113.1 -c 2` : toujours un succès.
@@ -142,5 +151,16 @@ La route `/32` est plus précise que la route par défaut : elle gagne pour cett
 |---|---|
 | Pas de `Gateway of last resort` | La route par défaut est-elle installée ? Le prochain saut `10.0.12.2` est-il joignable ? |
 | Les pings partent mais ne reviennent pas | R2 a-t-il la route de retour vers `192.0.2.0/24` ? |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Configurer la route par défaut `0.0.0.0/0` sur R1 et la route retour vers `192.0.2.0/24` sur R2.
+- [ ] Vérifier `Gateway of last resort is 10.0.12.2 to network 0.0.0.0` et l'entrée `S*` dans `show ip route`.
+- [ ] Valider le ping depuis PC-1 vers `203.0.113.1` et `198.51.100.1`, ainsi que `trace 203.0.113.1`.
+- [ ] Bloquer uniquement `203.0.113.77` avec une route `/32` vers `Null0` tout en maintenant le ping vers `203.0.113.1`.
+
+**Résultat attendu :** être capable de simplifier le routage d'un site d'extrémité avec une route par défaut et de filtrer un hôte précis via `Null0`.
 
 **Suite : [lab 04](lab-04-intermediaire-route-flottante.md).**

@@ -26,7 +26,7 @@ Votre mission consiste à :
 
 ## Topologie
 
-![alt text](../image/01-Ping-ICMP/lab-01-junior-premier-ping/image.png)
+![Topologie du lab 01 : PC-1 et PC-2 reliés à SW1](../image/01-Ping-ICMP/lab-01-junior-premier-ping/image.png)
 
 
 | Équipement | Interface | Adresse |
@@ -57,12 +57,24 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `interface range Ethernet0/1 - 2` : sélectionne simultanément les ports reliés à PC-1 et PC-2.
+- `description PC` : ajoute un libellé documentaire sur les deux interfaces.
+- `switchport mode access` : place les ports en mode accès pour des équipements finaux.
+- `spanning-tree portfast` : fait passer immédiatement les ports en état *forwarding* sans attendre les délais STP.
+
 ### PC-1
 
 ```text
 PC-1> ip 192.0.2.10/24
 PC-1> save
 ```
+
+**Explication :**
+
+- `ip 192.0.2.10/24` : attribue l'adresse IPv4 et le masque `/24` sans passerelle par défaut (communication locale uniquement).
+- `save` : enregistre la configuration VPCS pour qu'elle persiste après redémarrage.
 
 ### PC-2
 
@@ -85,5 +97,18 @@ PC-2> save
 | Aucune réponse au début | Attends 30 s (le switch démarre ses ports), puis relance le ping. |
 | Aucune réponse du tout | `show ip` sur chaque PC : les deux adresses sont-elles bien en `192.0.2.x/24` ? |
 | La table MAC est vide | Fais d'abord un ping : le switch apprend les MAC en voyant passer les trames. |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Configurer les ports d'accès `Ethernet0/1` et `Ethernet0/2` sur `SW1`.
+- [ ] Attribuer une adresse IPv4 en `192.0.2.0/24` à `PC-1` et `PC-2` puis sauvegarder.
+- [ ] Valider la connectivité entre `PC-1` et `PC-2` avec `ping 192.0.2.11 -c 4`.
+- [ ] Vérifier l'entrée ARP de `192.0.2.11` sur `PC-1` avec `arp`.
+- [ ] Identifier les ports appris pour chaque PC avec `show mac address-table dynamic` sur `SW1`.
+- [ ] Constater l'absence de réponse vers une adresse inutilisée (`192.0.2.99`).
+
+**Résultat attendu :** `PC-1` et `PC-2` communiquent sur le même réseau local et `SW1` associe dynamiquement chaque adresse MAC à son port.
 
 **Suite : [lab 02](lab-02-junior-capturer-ping.md).**

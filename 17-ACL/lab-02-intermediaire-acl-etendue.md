@@ -80,6 +80,13 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `ip access-list extended LAN-A-VERS-B` : crée une ACL étendue nommée filtrant source, destination, protocole et port.
+- `deny tcp 192.0.2.0 0.0.0.255 host 198.51.100.20 eq 23` : bloque uniquement le trafic TCP destiné au port 23 (Telnet) de R3 depuis LAN A (`0.0.0.255` est le masque inversé de `/24`).
+- `permit ip any any` : autorise tout autre trafic IP afin d'éviter le refus implicite en fin d'ACL.
+- `ip access-group LAN-A-VERS-B in` : applique l'ACL en entrée de `FastEthernet0/0`, au plus près de la source.
+
 Lecture de la ligne `deny` : **protocole** `tcp`, **source** `192.0.2.0 0.0.0.255` (tout LAN A), **destination** `host 198.51.100.20` (R3), **port destination** `eq 23` (Telnet).
 
 ## Vérification
@@ -102,5 +109,17 @@ Lecture de la ligne `deny` : **protocole** `tcp`, **source** `192.0.2.0 0.0.0.25
 |---|---|
 | Telnet passe encore | L'ACL est-elle bien appliquée en `in` sur `f0/0` ? Le compteur de `deny` bouge-t-il ? |
 | Tout est bloqué | La ligne `permit ip any any` est-elle présente après le `deny` ? |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Vérifier que Telnet vers R3 (`198.51.100.20`) et les pings vers SRV réussissent avant la pose de l'ACL.
+- [ ] Créer une ACL étendue nommée `LAN-A-VERS-B` bloquant uniquement `tcp` vers `198.51.100.20 eq 23` depuis `192.0.2.0/24`.
+- [ ] Appliquer l'ACL en entrée (`in`) sur `FastEthernet0/0` de R1 et confirmer avec `show ip interface FastEthernet0/0 | include access list`.
+- [ ] Confirmer que Telnet depuis R2 échoue tandis que les pings de PC-1 vers `198.51.100.10` et `198.51.100.20` réussissent.
+- [ ] Vérifier l'incrémentation du compteur de la ligne `deny tcp` avec `show access-lists LAN-A-VERS-B`.
+
+**Résultat attendu :** seul le trafic Telnet (TCP 23) du LAN A vers R3 est bloqué au plus près de la source, sans perturber les autres flux IP.
 
 **Suite : [lab 03](lab-03-intermediaire-acl-nommees-ordre.md).**

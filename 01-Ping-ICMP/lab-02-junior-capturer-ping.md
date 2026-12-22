@@ -88,4 +88,16 @@ Les numéros de paquets peuvent varier selon les autres trames capturées. Repè
 | Wireshark ne s'ouvre pas | Dans GNS3, Edit puis Preferences puis Capture : vérifie la commande de Wireshark. |
 | Aucun paquet affiché | Retire le filtre, puis vérifie que le ping fonctionne sur la console de PC-1. |
 
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Lancer une capture Wireshark sur la liaison `PC-1`–`SW1` avec le filtre `arp || icmp`.
+- [ ] Vider le cache ARP de `PC-1` (`clear arp`) avant de lancer `ping 192.0.2.11 -c 4`.
+- [ ] Distinguer l'`ARP Request` en broadcast et l'`ARP Reply` en unicast dans la capture.
+- [ ] Repérer les quatre paires `Echo request` / `Echo reply` et expliquer pourquoi `ttl=64`.
+- [ ] Relancer le ping sans `clear arp` pour vérifier qu'aucune nouvelle résolution ARP n'a lieu.
+
+**Résultat attendu :** vous savez lire une capture Wireshark d'un ping local et distinguer la phase ARP des échanges ICMP.
+
 **Suite : [lab 03](lab-03-junior-ping-passerelle.md).**

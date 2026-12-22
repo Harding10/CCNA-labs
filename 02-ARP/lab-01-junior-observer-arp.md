@@ -62,6 +62,11 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `Ethernet0/0` (`VERS-R1`) : port d'accès relié au routeur `R1` sans `spanning-tree portfast` obligatoire.
+- `Ethernet0/1 - 2` (`PC`) : ports d'accès avec `spanning-tree portfast` pour éviter le délai STP au branchement des postes.
+
 ### R1
 
 ```text
@@ -97,5 +102,17 @@ PC-2> ip 192.0.2.11/24 192.0.2.1
 |---|---|
 | `arp` vide après le ping | Le ping a-t-il réussi ? Sans réponse, pas d'entrée. |
 | `show ip arp` ne montre pas PC-1 | Fais d'abord `ping 192.0.2.10` depuis R1. |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Configurer `SW1`, `R1`, `PC-1` et `PC-2` dans le réseau `192.0.2.0/24`.
+- [ ] Vider le cache ARP de `PC-1` (`clear arp`) et vérifier sa création après `ping 192.0.2.11 -c 2`.
+- [ ] Lire les entrées dynamiques et locales dans `show ip arp` sur `R1`.
+- [ ] Provoquer puis identifier une entrée `Incomplete` en pinguant `192.0.2.99` depuis `R1`.
+- [ ] Corréler les adresses MAC des tables ARP avec `show mac address-table dynamic` sur `SW1`.
+
+**Résultat attendu :** vous savez lire et interpréter les tables ARP d'un PC et d'un routeur ainsi que leur lien avec la table MAC d'un switch.
 
 **Suite : [lab 02](lab-02-intermediaire-arp-passerelle.md).**

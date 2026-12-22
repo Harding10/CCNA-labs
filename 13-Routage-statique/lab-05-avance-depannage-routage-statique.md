@@ -110,6 +110,11 @@ ip route 203.0.113.0 255.255.255.0 10.0.12.2
 end
 ```
 
+**Explication :**
+
+- `no ip route ... 10.0.12.5` : supprime la route pointant vers un prochain saut hors du sous-réseau `10.0.12.0/30`.
+- `ip route ... 10.0.12.2` : rétablit R2 comme prochain saut joignable pour installer la route dans la table.
+
 ### Panne 2
 
 **Cause.** Les paquets de PC-1 arrivent jusqu'à R3 et PC-3 répond, mais R3 n'a plus de route vers `192.0.2.0/24` : sa réponse est perdue.
@@ -135,6 +140,10 @@ ip route 203.0.113.0 255.255.255.0 10.0.12.2
 end
 ```
 
+**Explication :**
+
+- `255.255.255.0` (`/24`) : remplace le masque trop restrictif `/25` afin de couvrir aussi bien PC-3 (`.10`) que PC-4 (`.200`).
+
 ### Panne 4
 
 **Cause.** R2 a deux routes qui correspondent à `203.0.113.10` : la route correcte `203.0.113.0/24` et la route `/25` vers `Null0`. La plus précise gagne : tout le trafic vers la moitié basse du LAN C est jeté.
@@ -147,6 +156,21 @@ no ip route 203.0.113.0 255.255.255.128 Null0
 end
 ```
 
+**Explication :**
+
+- `no ip route ... 255.255.255.128 Null0` : retire la route `/25` plus précise qui détournait le trafic vers `Null0` pour la moitié basse du LAN C.
+
 ## À retenir
 
 Les pannes de routage statique se trouvent avec `show ip route <adresse>` : il montre la route **réellement choisie**, pas celle qu'on croit avoir écrite.
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Diagnostiquer et corriger la panne 1 en comparant `show running-config | include ip route` et `show ip route static`.
+- [ ] Localiser la panne 2 à l'aide de `trace` depuis PC-1 et de `show ip route 192.0.2.10` sur le routeur concerné.
+- [ ] Identifier l'erreur de masque de la panne 3 en testant `show ip route 203.0.113.10` et `show ip route 203.0.113.200` sur R1.
+- [ ] Détecter le conflit de préfixe le plus long de la panne 4 avec `show ip route 203.0.113.10` sur R2 et restaurer la joignabilité de PC-3 et PC-4.
+
+**Résultat attendu :** être capable de diagnostiquer méthodiquement et de corriger quatre classes courantes d'incidents de routage statique.

@@ -82,6 +82,14 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `switchport trunk encapsulation dot1q` : force l'encapsulation 802.1Q avant de passer `Ethernet0/0` en trunk.
+- `switchport mode trunk` : configure le lien inter-switches pour transporter plusieurs VLAN.
+- `switchport trunk allowed vlan 10,150` : autorise uniquement les VLAN `10` (données) et `150` (voix) sur le trunk.
+- `switchport access vlan 10` : définit le VLAN de données non étiqueté utilisé par PC-1 sur `Ethernet0/1`.
+- `switchport voice vlan 150` : déclare le VLAN voix étiqueté destiné au téléphone IP sur le même port.
+
 ### SW2
 
 ```text
@@ -148,5 +156,17 @@ Le téléphone apprend son VLAN voix grâce au protocole de découverte (CDP ou 
 |---|---|
 | Le ping voix échoue | `show interfaces trunk` : le VLAN 150 est-il autorisé des deux côtés ? Existe-t-il sur les deux switches ? |
 | `Voice VLAN` indique `none` | La commande `switchport voice vlan 150` est-elle sur le bon port ? |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Créer les VLAN 10 (`BUREAU`) et 150 (`VOIX`) sur SW1 et SW2.
+- [ ] Configurer le trunk 802.1Q sur `Ethernet0/0` en autorisant les VLAN 10 et 150 des deux côtés.
+- [ ] Associer le VLAN de données 10 et le VLAN voix 150 sur `Ethernet0/1` (SW1) et `Ethernet0/2` (SW2).
+- [ ] Vérifier `Access Mode VLAN` et `Voice VLAN` avec `show interfaces Ethernet0/1 switchport`.
+- [ ] Valider que PC-1 joint PC-2 et TEL-TEST joint SRV-VOIX, sans communication entre `192.0.2.0/24` et `198.51.100.0/24`.
+
+**Résultat attendu :** les flux données (VLAN 10) et voix (VLAN 150) transitent de façon isolée sur le trunk et sont correctement associés sur les ports utilisateurs.
 
 **Suite : [lab 03](lab-03-avance-depannage-vlan.md).**

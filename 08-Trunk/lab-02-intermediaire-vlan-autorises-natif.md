@@ -49,6 +49,12 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `vlan 99` / `name NATIF` : crée un VLAN dédié au trafic non étiqueté afin de ne plus utiliser le VLAN 1.
+- `switchport trunk native vlan 99` : définit le VLAN 99 comme VLAN natif sur `Ethernet0/0` (à aligner sur SW1 et SW2).
+- `switchport trunk allowed vlan 10,20,99` : autorise les VLAN de données et le nouveau VLAN natif sur le trunk.
+
 ### SW2 (ajouts)
 
 ```text
@@ -95,5 +101,16 @@ write memory
 |---|---|
 | Plus rien ne passe après `allowed vlan` | Tu as écrit `allowed vlan 10` au lieu de `add` : la commande **remplace** la liste. Utilise `add` ou `remove`. |
 | Pas de message de désaccord | CDP est actif par défaut ; vérifie `show cdp neighbors`. |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Créer le VLAN 99 (`NATIF`) et le configurer comme VLAN natif sur `Ethernet0/0` des deux switches.
+- [ ] Vérifier avec `show interfaces trunk` que le VLAN natif est `99` et que les pings des VLAN 10 et 20 réussissent.
+- [ ] Retirer temporairement le VLAN 20 avec `switchport trunk allowed vlan remove 20`, constater l'échec PC-3→PC-4, puis le réajouter avec `add 20`.
+- [ ] Provoquer un désaccord de VLAN natif sur SW2, identifier l'alerte console (`NATIVE_VLAN_MISMATCH` / `RECV_PVID_ERR`), puis rétablir `99`.
+
+**Résultat attendu :** le trunk transporte uniquement les VLAN autorisés 10, 20 et 99 avec un VLAN natif 99 cohérent sur SW1 et SW2.
 
 **Suite : [lab 03](lab-03-intermediaire-dtp.md).**

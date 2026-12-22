@@ -57,6 +57,12 @@ line vty 0 4
 end
 ```
 
+**Explication :**
+
+- `enable secret Lab-Enable-2026` : définit un mot de passe chiffré pour accéder au mode privilégié à distance.
+- `line vty 0 4` : ouvre le paramétrage des 5 premières sessions d'accès distant (Telnet/SSH).
+- `password Lab-Vty-2026` et `login` : exigent le mot de passe VTY lors de la connexion Telnet.
+
 ### R1
 
 ```text
@@ -171,3 +177,15 @@ CDP ne montre que les voisins directs ; en suivant les adresses de gestion, on r
 | Un voisin n'a pas d'adresse dans `detail` | L'interface du voisin n'a pas d'IP : CDP n'a rien à annoncer. |
 
 Remplace Telnet par SSH dès que tu as vu le dossier SSH-AAA.
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Configurer l'accès VTY (`enable secret`, `line vty 0 4`, `password`, `login`) sur les cinq équipements.
+- [ ] Relever l'adresse IP de gestion de chaque voisin avec `show cdp neighbors detail` sans quitter la console de R1.
+- [ ] Rebondir en Telnet de R1 vers SW1 (`192.0.2.11`), SW2 (`192.0.2.12`), R2 (`192.0.2.2`) puis R3 (`10.0.23.2`).
+- [ ] Compléter le tableau des voisins et des paires de ports pour les cinq équipements et vérifier qu'il correspond à la topologie réelle.
+- [ ] Naviguer entre les sessions ouvertes avec `exit` ou `Ctrl+Maj+6` puis `x`.
+
+**Résultat attendu :** être capable de cartographier un réseau Cisco inconnu de proche en proche grâce à CDP depuis une seule console.

@@ -51,6 +51,11 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `switchport mode access` : place les ports utilisés en mode accès pour les équipements finaux.
+- `spanning-tree portfast` : fait passer immédiatement les ports reliés aux hôtes/routeurs en état de transfert (à ne pas activer vers un autre commutateur).
+
 ### SW-2
 
 ```text
@@ -91,6 +96,13 @@ interface GigabitEthernet1/0
 end
 write memory
 ```
+
+**Explication :**
+
+- `access-list 10 remark BLOQUER-PC-2` : documente le rôle de l'ACL standard numéro `10` (plage `1–99`).
+- `access-list 10 deny host 192.0.2.11` : refuse uniquement les paquets provenant de l'adresse source PC-2 (`192.0.2.11`).
+- `access-list 10 permit any` : autorise toutes les autres sources afin d'éviter le refus implicite en fin d'ACL.
+- `ip access-group 10 out` : applique l'ACL en sortie de `GigabitEthernet1/0`, au plus près de la destination (LAN B).
 
 ### R2 (client)
 
@@ -154,5 +166,17 @@ SRV> ip 198.51.100.10/24 198.51.100.1
 |---|---|
 | PC-2 passe encore | L'ACL est-elle appliquée : `show ip interface g1/0` ? Dans le bon sens (`out`) ? |
 | Plus personne ne passe | Le `permit any` est-il présent ? |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Configurer les interfaces de R1, R2, R3, SW-1, SW-2 ainsi que PC-1, PC-2 et SRV.
+- [ ] Créer l'ACL standard `10` bloquant uniquement `host 192.0.2.11` et autorisant le reste avec `permit any`.
+- [ ] Appliquer `ip access-group 10 out` sur `GigabitEthernet1/0` de R1 (près de la destination).
+- [ ] Vérifier que PC-2 est bloqué vers `198.51.100.10` mais joint toujours sa passerelle `192.0.2.1`.
+- [ ] Confirmer que PC-1 et R2 joignent `198.51.100.10` et observer les compteurs dans `show access-lists`.
+
+**Résultat attendu :** seul PC-2 est empêché d'atteindre le réseau des serveurs LAN B, sans bloquer son accès à la passerelle ni affecter les autres postes.
 
 **Suite : [lab 02](lab-02-intermediaire-acl-etendue.md).**

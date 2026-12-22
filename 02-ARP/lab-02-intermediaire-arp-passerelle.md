@@ -111,4 +111,16 @@ L'adresse IP vise la destination finale. L'adresse MAC vise le prochain saut.
 | `arp` ne contient pas la passerelle | `show ip` sur le PC : une passerelle est-elle définie ? |
 | Le ping échoue | `show ip interface brief` sur R1, puis `ping` vers la passerelle seule. |
 
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Configurer `R1`, `SW-1`, `SW-2`, `PC-1` et `PC-2` sur les réseaux `192.0.2.0/24` et `198.51.100.0/24`.
+- [ ] Vider le cache ARP de `PC-1`, lancer `ping 198.51.100.10 -c 2` et vérifier que seule la passerelle `192.0.2.1` apparaît dans `arp`.
+- [ ] Confirmer avec `show interfaces FastEthernet0/0 | include address` que la MAC associée à `192.0.2.1` est celle de `R1`.
+- [ ] Vérifier dans `show ip arp` sur `R1` la présence des entrées de `PC-1` et `PC-2`.
+- [ ] Expliquer la différence entre l'adresse IP de destination (finale) et l'adresse MAC de destination (prochain saut).
+
+**Résultat attendu :** `PC-1` joint `PC-2` à travers `R1` et sa table ARP ne contient que l'adresse MAC de sa passerelle par défaut.
+
 **Suite : [lab 03](lab-03-avance-depannage-arp.md).**

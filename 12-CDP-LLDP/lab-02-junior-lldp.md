@@ -52,6 +52,10 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `lldp run` : active le protocole standard IEEE 802.1AB (LLDP) globalement sur l'équipement, car il est désactivé par défaut sur Cisco IOS.
+
 Pour voir LLDP seul, coupe CDP sur les trois équipements :
 
 ```text
@@ -59,6 +63,10 @@ configure terminal
 no cdp run
 end
 ```
+
+**Explication :**
+
+- `no cdp run` : désactive globalement CDP afin de vérifier que la découverte de voisinage repose uniquement sur LLDP.
 
 ## Vérification
 
@@ -88,5 +96,17 @@ Sur un réseau mixte (téléphones IP, matériel d'autres marques), c'est LLDP q
 |---|---|
 | `show lldp neighbors` est vide | `lldp run` est-il présent des deux côtés ? Attends 30 secondes. |
 | La commande `lldp run` est inconnue | Ton image ne gère pas LLDP : fais seulement le lab CDP. |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Activer LLDP (`lldp run`) sur R1, SW1 et SW2 et désactiver CDP (`no cdp run`).
+- [ ] Identifier `R1` et `SW2` ainsi que leurs capacités (`R` / `B`) et ports via `show lldp neighbors`.
+- [ ] Consulter les informations détaillées d'un voisin avec `show lldp neighbors detail`.
+- [ ] Vérifier les minuteurs (30 s / 120 s) et les compteurs avec `show lldp` et `show lldp traffic`.
+- [ ] Désactiver l'envoi et la réception LLDP sur `SW1 e0/1` (`no lldp transmit`, `no lldp receive`) et constater la disparition de SW2.
+
+**Résultat attendu :** être capable de déployer et d'exploiter LLDP dans un environnement potentiellement multi-constructeurs et de le comparer à CDP.
 
 **Suite : [lab 03](lab-03-intermediaire-explorer-reseau-cdp.md).**

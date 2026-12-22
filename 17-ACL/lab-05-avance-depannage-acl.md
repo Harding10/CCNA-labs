@@ -120,6 +120,10 @@ interface FastEthernet0/0
 end
 ```
 
+**Explication :**
+
+- `no ip access-group LAN-A-VERS-B out` puis `ip access-group LAN-A-VERS-B in` : replace le filtrage sur le flux entrant depuis LAN A au lieu du flux sortant vers LAN A.
+
 ### Panne 2
 
 **Cause.** Un masque inversé se lit à l'envers du masque de sous-réseau : `255.255.255.0` signifie « ignore les trois premiers octets, compare le dernier à 0 ». La règle ne correspond qu'à `x.x.x.0`, jamais à `192.0.2.2`.
@@ -134,6 +138,10 @@ ip access-list extended LAN-A-VERS-B
 end
 ```
 
+**Explication :**
+
+- `0.0.0.255` : masque inversé correct pour `/24` (vérifie les 3 premiers octets `192.0.2` et ignore le dernier), à insérer en séquence `1` avant `permit ip any any`.
+
 ### Panne 3
 
 **Cause.** Sans `permit ip any any`, le refus implicite de fin d'ACL bloque tout ce qui n'est pas explicitement autorisé. L'ACL est lue **à l'arrivée sur `f0/0`**, y compris pour les paquets adressés à R1 lui-même : la passerelle ne répond donc plus non plus.
@@ -146,6 +154,10 @@ ip access-list extended LAN-A-VERS-B
  permit ip any any
 end
 ```
+
+**Explication :**
+
+- `permit ip any any` : ajouté en fin de liste, il empêche le refus implicite de bloquer le reste du trafic (y compris vers la passerelle R1).
 
 ### Panne 4
 
@@ -160,6 +172,22 @@ ip access-list extended LAN-A-VERS-B
  1 deny tcp 192.0.2.0 0.0.0.255 host 198.51.100.20 eq 23
 end
 ```
+
+**Explication :**
+
+- `host 198.51.100.20` : corrige l'IP cible vers celle réellement attribuée à R3 (`198.51.100.20` au lieu de `.21`).
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Contrôler le placement et le sens d'une ACL avec `show ip interface <interface> | include access list`.
+- [ ] Interpréter les compteurs de `show access-lists` pour repérer une règle jamais atteinte.
+- [ ] Diagnostiquer et corriger un mauvais sens d'application (`out` au lieu de `in` sur `FastEthernet0/0`).
+- [ ] Corriger un masque de sous-réseau inversé erroné (`255.255.255.0` → `0.0.0.255`) et une adresse de destination inexacte.
+- [ ] Rétablir le `permit ip any any` manquant pour lever un blocage total dû au refus implicite.
+
+**Résultat attendu :** les quatre pannes sont diagnostiquées, corrigées et prouvées isolément, avec le filtrage Telnet rétabli et les pings fonctionnels.
 
 ## À retenir
 

@@ -75,6 +75,14 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `vlan 10` / `name BUREAU` : crée le VLAN 10 et lui attribue un nom explicite (idem pour le VLAN 20 `INVITES`).
+- `interface range Ethernet0/1 - 2` : applique simultanément la configuration aux ports de PC-1 et PC-2.
+- `switchport mode access` : force les ports en mode accès (un seul VLAN de données).
+- `switchport access vlan 10` : affecte les ports au VLAN 10 (et `20` pour `Ethernet0/3 - 4`).
+- `spanning-tree portfast` : fait passer immédiatement les ports d'accès en état `forwarding` pour les PC.
+
 ### PC
 
 ```text
@@ -103,5 +111,17 @@ Un VLAN, c'est un domaine de diffusion séparé : une trame de diffusion (comme 
 |---|---|
 | Un port apparaît dans le mauvais VLAN | `show vlan brief`, puis `show running-config interface GigabitEthernet0/x`. |
 | Le ping entre PC du même VLAN échoue | Adresses des PC (`show ip`) et état du port (`show interfaces status`). |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Créer et nommer les VLAN 10 (`BUREAU`) et 20 (`INVITES`) sur SW1.
+- [ ] Affecter `Ethernet0/1 - 2` au VLAN 10 et `Ethernet0/3 - 4` au VLAN 20 en mode `access`.
+- [ ] Vérifier la présence et l'affectation des ports avec `show vlan brief`.
+- [ ] Confirmer que PC-1 joint PC-2 et PC-3 joint PC-4, mais que PC-1 ne joint pas PC-3 malgré le même réseau IP.
+- [ ] Contrôler les adresses MAC apprises dans le VLAN 20 avec `show mac address-table vlan 20`.
+
+**Résultat attendu :** SW1 isole les domaines de diffusion des VLAN 10 et 20 sur un même plan d'adressage `192.0.2.0/24`.
 
 **Suite : [lab 02](lab-02-intermediaire-vlan-voix.md).**

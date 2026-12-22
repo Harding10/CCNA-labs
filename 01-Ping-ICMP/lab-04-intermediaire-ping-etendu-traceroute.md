@@ -8,7 +8,7 @@
 
 </div>
 
-## 01 — Objectif
+## Objectif
 
 Dans ce laboratoire, nous allons utiliser les commandes `ping` et `traceroute` pour analyser la connectivité entre deux réseaux locaux reliés par trois routeurs Cisco.
 
@@ -16,7 +16,7 @@ Nous allons également apprendre à utiliser une adresse IP source spécifique p
 
 À la fin du laboratoire, nous serons capables de vérifier la connectivité, d'identifier le chemin emprunté par les paquets et de comprendre les problèmes liés au routage retour.
 
-## 02 — Compétences visées
+## Compétences visées
 
 À la fin de ce laboratoire, vous serez capable de :
 
@@ -29,7 +29,7 @@ Nous allons également apprendre à utiliser une adresse IP source spécifique p
 - Comprendre l'importance des routes aller-retour.
 - Diagnostiquer un problème de connectivité.
 
-## 03 — Scénario professionnel
+## Scénario professionnel
 
 Vous êtes technicien réseau dans une entreprise qui possède deux réseaux locaux séparés par trois routeurs Cisco.
 
@@ -47,7 +47,7 @@ Votre mission consiste à :
 4. Comprendre le rôle de l'adresse IP source.
 5. Identifier et corriger un éventuel problème de routage retour.
 
-## 04 — Topologie réseau
+## Topologie réseau
 
 ![Topologie du laboratoire](../image/01-Ping-ICMP/lab-04-intermediaire-ping-etendu-traceroute/image.png)
 
@@ -62,7 +62,7 @@ Votre mission consiste à :
 
 Les trois routeurs assurent le transfert des paquets entre les deux réseaux locaux.
 
-## 05 — Plan d'adressage IP
+## Plan d'adressage IP
 
 | Équipement | Interface | Adresse IP | Réseau |
 |---|---|---|---|
@@ -82,7 +82,7 @@ Les trois routeurs assurent le transfert des paquets entre les deux réseaux loc
 | PC-1 | 192.0.2.10/24 | 192.0.2.1 |
 | PC-3 | 203.0.113.10/24 | 203.0.113.1 |
 
-## 06 — Prérequis
+## Prérequis
 
 Avant de commencer, vous devez :
 
@@ -95,9 +95,9 @@ Avant de commencer, vous devez :
 
 Les routes statiques nécessaires sont fournies dans ce laboratoire. Leur fonctionnement sera étudié plus en détail dans le dossier consacré au routage statique.
 
-## 07 — Configuration du laboratoire
+## Configuration du laboratoire
 
-### 7.1 Configuration des commutateurs
+### Configuration des commutateurs
 
 #### SW-1
 
@@ -129,7 +129,7 @@ write memory
 
 Appliquez la même configuration sur SW-3 en adaptant le nom.
 
-### 7.2 Configuration de R1
+### Configuration de R1
 
 ```cisco
 enable
@@ -159,7 +159,7 @@ write memory
 - `ip route` ajoute une route statique vers le LAN C.
 - `10.0.12.2` représente l'adresse du prochain routeur.
 
-### 7.3 Configuration de R2
+### Configuration de R2
 
 ```cisco
 enable
@@ -192,7 +192,7 @@ Il possède deux routes statiques :
 - Une route vers le LAN A via R1.
 - Une route vers le LAN C via R3.
 
-### 7.4 Configuration de R3
+### Configuration de R3
 
 ```cisco
 enable
@@ -225,7 +225,7 @@ R3 ne possède volontairement aucune route vers `10.0.12.0/30`.
 
 Cette absence permettra d'étudier le comportement d'un paquet lorsque le routeur distant ne connaît pas le réseau de son adresse source.
 
-### 7.5 Configuration des ordinateurs
+### Configuration des ordinateurs
 
 #### PC-1
 
@@ -241,7 +241,7 @@ ip 203.0.113.10/24 203.0.113.1
 save
 ```
 
-## 08 — Vérification de la connectivité
+## Vérification de la connectivité
 
 Nous allons maintenant vérifier que le réseau fonctionne et observer le chemin emprunté par les paquets.
 
@@ -354,9 +354,9 @@ Son adresse IP source est donc `192.0.2.1`.
 
 Parce que le traceroute commence à partir de R1. Il affiche les équipements traversés après son point de départ.
 
-## 09 — Comprendre le ping avec adresse source
+## Comprendre le ping avec adresse source
 
-### 9.1 Pourquoi effectuer un ping depuis un routeur ?
+### Pourquoi effectuer un ping depuis un routeur ?
 
 Un ping depuis un ordinateur permet de vérifier la connectivité depuis le point de vue de l'utilisateur.
 
@@ -369,7 +369,7 @@ Il est utile pour :
 - Identifier un problème de routage.
 - Tester la connectivité en utilisant différentes adresses sources.
 
-### 9.2 Comprendre l'adresse source
+### Comprendre l'adresse source
 
 Lorsqu'un routeur envoie un paquet, celui-ci possède une adresse IP source et une adresse IP de destination.
 
@@ -397,7 +397,7 @@ R1 utilise alors `192.0.2.1` comme adresse source.
 
 La différence est importante : R3 doit connaître le chemin de retour vers l'adresse source utilisée.
 
-## 10 — Mise en évidence du problème de routage retour
+## Mise en évidence du problème de routage retour
 
 Avant la correction, R3 ne possède pas de route vers `10.0.12.0/30`.
 
@@ -443,7 +443,7 @@ Ce test permet de vérifier si des paquets de taille plus importante peuvent tra
 
 Il peut contribuer au diagnostic des problèmes de MTU, mais ne suffit pas à lui seul à démontrer que tous les problèmes de MTU sont absents.
 
-## 11 — Correction du problème
+## Correction du problème
 
 Pour permettre à R3 de retrouver le réseau `10.0.12.0/30`, nous allons ajouter une route statique.
 
@@ -476,7 +476,7 @@ ping 203.0.113.1
 
 Le ping doit maintenant réussir.
 
-## 12 — Dépannage
+## Dépannage
 
 | Symptôme | Cause possible | Vérification |
 |---|---|---|
@@ -486,24 +486,7 @@ Le ping doit maintenant réussir.
 | Interface inactive | Interface administrativement désactivée | `show ip interface brief` |
 | PC-1 ne joint pas sa passerelle | Problème de connexion ou d'adressage | Vérifier l'IP, le masque et le câblage |
 
-## 13 — Exercice autonome
-
-Vous êtes maintenant chargé de diagnostiquer une panne sur cette infrastructure.
-
-**Mission :**
-
-1. Supprimez temporairement la route de R3 vers le LAN A.
-2. Effectuez un ping depuis PC-1 vers PC-3.
-3. Effectuez un ping depuis R1 vers PC-3.
-4. Effectuez un ping depuis R1 avec une adresse source imposée.
-5. Comparez les résultats.
-6. Identifiez le problème.
-7. Corrigez la configuration de R3.
-8. Vérifiez à nouveau la connectivité.
-
-**Indice :** observez attentivement l'adresse IP source utilisée par R1 et les routes disponibles sur R3.
-
-## 14 — Validation du laboratoire
+## Validation du laboratoire
 
 Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
 
@@ -519,7 +502,7 @@ Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
 
 **Résultat attendu :** être capable d'utiliser les commandes ping et traceroute pour vérifier et diagnostiquer la connectivité d'une infrastructure réseau.
 
-## 15 — À retenir
+## À retenir
 
 - `ping` vérifie la connectivité entre deux équipements.
 - `traceroute` permet d'identifier les routeurs traversés.

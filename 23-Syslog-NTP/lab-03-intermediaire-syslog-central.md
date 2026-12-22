@@ -61,6 +61,13 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `ip address dhcp` : récupère automatiquement une adresse en `192.168.122.x/24` depuis le nœud NAT.
+- `logging source-interface FastEthernet0/0` : impose l'IP de `f0/0` comme adresse source des paquets syslog.
+- `logging host 192.168.122.1` : envoie les journaux vers le serveur `rsyslog` hébergé sur votre machine.
+- `logging trap informational` : transmet les messages de gravité 0 à 6 (jusqu'à `informational`).
+
 Relève l'adresse de `f0/0` : `show ip interface brief` (notée `<IP-R1>`).
 
 ### Ta machine : le serveur rsyslog
@@ -75,6 +82,12 @@ if $fromhost-ip == '<IP-R1>' then /var/log/lab-reseau.log
 & stop
 ```
 
+**Explication :**
+
+- `module(load="imudp")` / `input(type="imudp" port="514")` : active la réception syslog en UDP sur le port 514.
+- `if $fromhost-ip == '<IP-R1>' then ...` : redirige uniquement les journaux provenant de R1 vers `/var/log/lab-reseau.log`.
+- `& stop` : empêche le message d'être aussi recopié dans le fichier syslog général.
+
 Remplace `<IP-R1>` par l'adresse relevée. Prépare le fichier et relance le service :
 
 ```text
@@ -82,6 +95,11 @@ sudo touch /var/log/lab-reseau.log
 sudo chmod 640 /var/log/lab-reseau.log
 sudo systemctl restart rsyslog
 ```
+
+**Explication :**
+
+- `sudo touch` / `sudo chmod 640` : crée le fichier de log et restreint sa lecture au propriétaire et au groupe autorisé.
+- `sudo systemctl restart rsyslog` : recharge `rsyslog` pour appliquer la nouvelle règle UDP 514.
 
 Suis le journal en direct : `sudo tail -f /var/log/lab-reseau.log`.
 
@@ -107,3 +125,15 @@ Suis le journal en direct : `sudo tail -f /var/log/lab-reseau.log`.
 | Rien ne s'affiche sur ta machine | `sudo ss -ulnp | grep 514` : `rsyslog` écoute-t-il ? Un pare-feu local bloque-t-il UDP 514 ? L'adresse du filtre est-elle celle de R1 ? |
 | `ping 192.168.122.1` échoue | Le nœud NAT est-il démarré et `f0/0` a-t-elle une adresse (DHCP) ? |
 | Les messages arrivent dans `/var/log/syslog` au lieu du fichier | Le filtre `$fromhost-ip` ne correspond pas : vérifie l'adresse. |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Configurer R1 pour obtenir son IP par DHCP et envoyer ses journaux vers `192.168.122.1` avec `logging source-interface FastEthernet0/0`.
+- [ ] Activer l'écoute UDP 514 dans `rsyslog` avec un filtre `$fromhost-ip` pointant vers `<IP-R1>`.
+- [ ] Vérifier avec `show logging` que le niveau `informational` et la cible UDP 514 sont actifs sur R1.
+- [ ] Générer un événement sur `Loopback1` et observer sa réception en direct dans `/var/log/lab-reseau.log`.
+- [ ] Tester le filtrage `logging trap warnings` et constater que les messages de niveau 5 ne sont plus transmis.
+
+**Résultat attendu :** être capable de centraliser les journaux Cisco IOS vers un serveur `rsyslog` Linux et d'en contrôler le niveau d'envoi.

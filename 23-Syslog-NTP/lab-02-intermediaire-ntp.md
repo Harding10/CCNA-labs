@@ -57,6 +57,12 @@ clock set 10:00:00 19 December 2026
 write memory
 ```
 
+**Explication :**
+
+- `clock timezone UTC 0` : fixe le fuseau horaire de R1 sur UTC sans décalage.
+- `ntp master 3` : déclare R1 comme source NTP locale de strate 3.
+- `clock set 10:00:00 19 December 2026` : règle manuellement l'heure système en mode EXEC privilégié.
+
 `ntp master 3` fait de R1 une source d'heure de niveau (strate) 3, à partir de sa propre horloge, sans serveur externe. `clock set` s'exécute en mode privilégié, pas en configuration.
 
 ### R2
@@ -74,6 +80,11 @@ ntp server 10.0.12.1
 end
 write memory
 ```
+
+**Explication :**
+
+- `clock timezone UTC 0` : aligne le fuseau horaire de R2 sur celui de R1.
+- `ntp server 10.0.12.1` : désigne R1 comme serveur NTP à interroger.
 
 ## Vérification
 
@@ -95,6 +106,11 @@ ntp trusted-key 1
 end
 ```
 
+**Explication :**
+
+- `ntp authentication-key 1 md5 Lab-Ntp-2026` : définit la clé secrète MD5 numéro 1 partagée entre serveur et client.
+- `ntp trusted-key 1` : autorise l'utilisation de la clé 1 comme clé de confiance NTP.
+
 Sur **R2** :
 
 ```text
@@ -106,6 +122,12 @@ no ntp server 10.0.12.1
 ntp server 10.0.12.1 key 1
 end
 ```
+
+**Explication :**
+
+- `ntp authenticate` : active l'exigence d'authentification pour les serveurs NTP.
+- `no ntp server 10.0.12.1` : retire l'association NTP non authentifiée existante.
+- `ntp server 10.0.12.1 key 1` : réassocie R1 en exigeant la clé d'authentification 1.
 
 Attends quelques minutes : `show ntp associations detail` affiche `authenticated`. Pour voir l'effet, change la clé de R2 (`Autre-Cle-2026`) : la synchronisation tombe.
 
@@ -122,5 +144,16 @@ Attends quelques minutes : `show ntp associations detail` affiche `authenticated
 | `Clock is unsynchronized` | Attends plusieurs minutes. `ping 10.0.12.1` depuis R2. |
 | `show ntp associations` est vide | `ntp server 10.0.12.1` est-il configuré sur R2 ? |
 | Strate 16 | R1 a-t-il bien `ntp master 3` ? |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Régler le fuseau horaire (`UTC 0`), l'heure et `ntp master 3` sur R1.
+- [ ] Configurer `ntp server 10.0.12.1` sur R2 pour le synchroniser sur R1.
+- [ ] Vérifier la synchronisation (`*` devant `10.0.12.1` et strate 4) avec `show ntp associations`, `show ntp status` et `show clock detail`.
+- [ ] Activer l'authentification MD5 NTP avec la clé `1` (`Lab-Ntp-2026`) et vérifier `authenticated` dans `show ntp associations detail`.
+
+**Résultat attendu :** être capable de synchroniser deux routeurs Cisco par NTP et de sécuriser leur association par authentification MD5.
 
 **Suite : [lab 03](lab-03-intermediaire-syslog-central.md).**

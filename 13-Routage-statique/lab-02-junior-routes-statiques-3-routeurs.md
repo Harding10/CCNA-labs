@@ -77,6 +77,12 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `ip route 203.0.113.0 255.255.255.0 10.0.12.2` : route le trafic destiné au LAN C via R2.
+- `ip route 10.0.23.0 255.255.255.252 10.0.12.2` : permet à R1 de joindre et de répondre au lien intermédiaire `10.0.23.0/30`.
+- `description` : documente le rôle de chaque interface (`LAN-A`, `VERS-R2`) dans la configuration.
+
 ### R2
 
 ```text
@@ -149,6 +155,10 @@ ip route 203.0.113.0 255.255.255.0 GigabitEthernet1/0
 end
 ```
 
+**Explication :**
+
+- `ip route ... GigabitEthernet1/0` : route statique ne précisant que l'interface de sortie ; sur Ethernet, elle apparaît comme directement connectée et provoque une requête ARP par destination (dépendant du proxy ARP sur R2).
+
 1. `show ip route 203.0.113.10` : la route apparaît comme `directly connected, GigabitEthernet1/0`.
 2. `PC-1> ping 203.0.113.10 -c 3` : **fonctionne**. R1 envoie une demande ARP **pour la destination finale** sur le lien, et R2 y répond à la place de PC-3 grâce au proxy ARP.
 3. Sur R2 : `interface FastEthernet0/0` puis `no ip proxy-arp`. Sur R1 : `clear arp-cache`. Retente le ping : **échec**. Personne ne répond à l'ARP.
@@ -160,6 +170,10 @@ no ip route 203.0.113.0 255.255.255.0 GigabitEthernet1/0
 ip route 203.0.113.0 255.255.255.0 GigabitEthernet1/0 10.0.12.2
 end
 ```
+
+**Explication :**
+
+- `GigabitEthernet1/0 10.0.12.2` : route entièrement spécifiée (interface de sortie **et** prochain saut), ce qui évite le recours au proxy ARP sur une liaison Ethernet.
 
 5. Sur R2, remets `ip proxy-arp` sur `FastEthernet0/0`.
 
@@ -173,5 +187,17 @@ Sur un lien Ethernet, écris toujours le **prochain saut** (ou l'interface **et*
 |---|---|
 | Le ping aller-retour échoue | `show ip route` sur chaque routeur : y a-t-il une route vers **les deux** LAN et vers les liaisons ? |
 | `trace` s'arrête sur des `*` | Le dernier routeur affiché ne sait pas renvoyer sa réponse. |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Configurer les routes statiques aller et retour sur R1, R2 et R3 pour les deux LAN et les deux liens `/30`.
+- [ ] Vérifier les routes installées avec `show ip route static` sur chaque routeur.
+- [ ] Valider la connectivité de PC-1 vers PC-3 (`203.0.113.10`) et PC-4 (`203.0.113.200`) ainsi que le sens inverse.
+- [ ] Retrouver les quatre sauts attendus avec `PC-1> trace 203.0.113.10` (`192.0.2.1`, `10.0.12.2`, `10.0.23.2`, `203.0.113.10`).
+- [ ] Démontrer la dépendance au proxy ARP d'une route à interface seule et corriger avec interface + prochain saut (`GigabitEthernet1/0 10.0.12.2`).
+
+**Résultat attendu :** être capable d'interconnecter plusieurs routeurs par routage statique complet et d'écrire correctement les routes sur lien Ethernet.
 
 **Suite : [lab 03](lab-03-intermediaire-route-par-defaut.md).**

@@ -92,6 +92,12 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `ip address 192.0.2.1 255.255.255.0` : assigne la passerelle du LAN A sur `FastEthernet0/0`.
+- `ip address 198.51.100.1 255.255.255.0` : assigne la passerelle du LAN B sur `GigabitEthernet1/0`.
+- `description LAN-A` / `LAN-B` : identifie clairement le réseau raccordé à chaque interface de routage.
+
 ### PC-1 et PC-2
 
 ```text
@@ -100,6 +106,10 @@ PC-1> save
 PC-2> ip 198.51.100.10/24 198.51.100.1
 PC-2> save
 ```
+
+**Explication :**
+
+- `ip <adresse>/<masque> <passerelle>` : configure à la fois l'adresse IP du poste et le routeur par défaut à utiliser pour les réseaux distants.
 
 ## Vérification
 
@@ -126,6 +136,10 @@ PC-1> ping 192.0.2.1 -c 3
 PC-1> ping 198.51.100.10 -c 3
 ```
 
+**Explication :**
+
+- `ip 192.0.2.10/24` (sans passerelle) : efface temporairement la passerelle par défaut de `PC-1` pour isoler le trafic local du trafic routé.
+
 Le premier ping répond : `192.0.2.1` est sur le réseau local de PC-1, donc la passerelle n’est pas nécessaire pour l’atteindre. Le second échoue : sans passerelle, PC-1 n’a pas de prochain saut pour joindre `198.51.100.10`. Cela ne signifie pas que PC-2 est en panne.
 
 Rétablis ensuite la configuration et vérifie de nouveau le ping vers PC-2 :
@@ -143,5 +157,17 @@ Cette fois, PC-1 remet à R1 les paquets destinés au réseau distant, et le pin
 |---|---|
 | Le ping vers la passerelle échoue | `show ip interface brief` sur R1 : f0/0 doit être `up up`. L'adresse du PC est-elle dans `192.0.2.0/24` ? |
 | Le ping vers la passerelle marche, pas celui vers l'autre réseau | Passerelle du PC (`show ip`) puis passerelle de PC-2. |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Configurer les interfaces `FastEthernet0/0` et `GigabitEthernet1/0` de `R1` comme passerelles des deux LAN.
+- [ ] Configurer l'adresse IP et la passerelle par défaut sur `PC-1` et `PC-2`.
+- [ ] Tester la connectivité du plus proche au plus loin (`192.0.2.1`, `198.51.100.1`, puis `198.51.100.10`).
+- [ ] Vérifier les deux sauts avec `trace 198.51.100.10` et les réseaux connectés (`C`) avec `show ip route connected` sur `R1`.
+- [ ] Démontrer puis rétablir le rôle de la passerelle par défaut en la retirant temporairement de `PC-1`.
+
+**Résultat attendu :** `PC-1` et `PC-2` communiquent à travers `R1`, et vous savez expliquer pourquoi la passerelle est indispensable vers un réseau distant.
 
 **Suite : [lab 04](lab-04-intermediaire-ping-etendu-traceroute.md).**

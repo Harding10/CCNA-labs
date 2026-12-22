@@ -79,6 +79,13 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `vlan 10` / `vlan 20` : associe un VLAN distinct à chaque SSID (`BUREAU` et `INVITES`).
+- `switchport trunk encapsulation dot1q` / `switchport mode trunk` : active le marquage 802.1Q sur le lien filaire de l'AP.
+- `switchport trunk allowed vlan 10,20` : n'autorise que les VLAN des deux SSID sur le trunk.
+- `switchport access vlan 10` / `20` et `spanning-tree portfast` : simulent l'attachement des clients à leur SSID sans délai STP.
+
 ### SW1
 
 ```text
@@ -106,6 +113,11 @@ interface Ethernet0/1
 end
 write memory
 ```
+
+**Explication :**
+
+- `switchport mode trunk` et `allowed vlan 10,20` : transportent les deux VLAN marqués de bout en bout entre `AP-SIM` et R1.
+- `description` : documente le rôle respectif des liens vers le routeur et le point d'accès.
 
 Si ton image refuse `switchport trunk encapsulation dot1q`, ignore l'erreur et continue.
 
@@ -150,12 +162,23 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `interface FastEthernet0/0.10` / `.20` et `encapsulation dot1Q` : créent les sous-interfaces Router-on-a-Stick pour chaque VLAN/SSID.
+- `ip access-list extended INVITES-ISOLES` : bloque le trafic des invités (`198.51.100.0/24`) vers le réseau interne (`192.0.2.0/24`) et autorise le reste.
+- `ip access-group INVITES-ISOLES in` : filtre le trafic dès son entrée sur la passerelle des invités (`f0/0.20`).
+- `lease 0 8` / `lease 0 1` : attribue un bail de 8 heures aux employés et de 1 heure aux visiteurs.
+
 ### Clients
 
 ```text
 Client-BUREAU> ip dhcp
 Client-INVITES> ip dhcp
 ```
+
+**Explication :**
+
+- `ip dhcp` : demande un bail IP dynamique sur chaque VPCS pour vérifier son rattachement au bon VLAN.
 
 ## Vérification
 
@@ -185,3 +208,14 @@ Le Wi-Fi à plusieurs SSID est du VLAN : un SSID = un VLAN = un réseau IP = un 
 |---|---|
 | Un client n'obtient pas d'adresse | `show interfaces trunk` sur SW1 et AP-SIM : le VLAN est-il autorisé ? `show ip dhcp pool` sur R1. |
 | Les invités atteignent le réseau interne | L'ACL est-elle appliquée en `in` sur `f0/0.20` ? |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Configurer les VLAN 10 (`BUREAU`) et 20 (`INVITES`) ainsi que les trunks autorisant `10,20` sur `AP-SIM` et SW1.
+- [ ] Mettre en place les sous-interfaces `f0/0.10` et `f0/0.20` et les pools DHCP correspondants sur R1.
+- [ ] Vérifier avec `show interfaces trunk` et `show ip` que chaque client reçoit une IP dans son réseau respectif (`192.0.2.x` ou `198.51.100.x`).
+- [ ] Appliquer l'ACL `INVITES-ISOLES` en entrée sur `f0/0.20` et confirmer le blocage vers `192.0.2.100` via `ping` et `show access-lists INVITES-ISOLES`.
+
+**Résultat attendu :** être capable de segmenter plusieurs SSID sur des VLAN dédiés avec DHCP par VLAN et isolation des invités par ACL.

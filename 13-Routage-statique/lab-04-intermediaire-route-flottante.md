@@ -90,6 +90,11 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `ip route ... 10.0.12.2` : route principale avec la distance administrative par défaut (`1`).
+- `ip route ... 10.0.13.2 200` : route statique flottante de secours ; sa distance administrative `200` la maintient hors de la table tant que la route principale est active.
+
 Le `200` à la fin de la seconde route est sa **distance administrative** : plus elle est haute, moins la route est préférée (une route statique normale vaut 1).
 
 ### R2
@@ -152,5 +157,16 @@ PC-1> ip 192.0.2.10/24 192.0.2.1
 |---|---|
 | Le ping ne reprend pas après la coupure | La route de secours existe-t-elle sur **R2** aussi (`show running-config | include ip route`) ? |
 | Les deux routes sont dans la table | La distance `200` est-elle bien écrite après le prochain saut ? |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Configurer les routes principales et flottantes (AD `200`) dans les deux sens sur R1 et R2.
+- [ ] Vérifier en état normal que `show ip route 203.0.113.0` affiche uniquement `via 10.0.12.2` (`[1/0]`) tandis que `show running-config | include ip route` montre les deux.
+- [ ] Couper le lien principal aux deux extrémités et constater la bascule vers `10.0.13.2` (`[200/0]`) ainsi que la reprise du ping continu.
+- [ ] Réactiver le lien principal et confirmer le retour automatique de la route `[1/0]` via `10.0.12.2`.
+
+**Résultat attendu :** être capable de mettre en place une redondance de niveau routage à l'aide de routes statiques flottantes bidirectionnelles.
 
 **Suite : [lab 05](lab-05-avance-depannage-routage-statique.md).**

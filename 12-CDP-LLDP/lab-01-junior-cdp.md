@@ -71,6 +71,12 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `interface range Ethernet0/0 - 1` : sélectionne simultanément les ports reliés à R1 et SW2.
+- `switchport mode access` : fixe ces ports en mode accès pour le trafic utilisateur/local.
+- `interface Vlan1` : attribue l'adresse IP de gestion `192.0.2.11/24` que CDP pourra annoncer à ses voisins.
+
 ### SW2
 
 ```text
@@ -116,5 +122,17 @@ CDP fonctionne en couche 2 : pas besoin d'adresse IP pour voir ses voisins. Il n
 |---|---|
 | Table vide | Les interfaces sont-elles `up up` ? Attends une minute : CDP envoie toutes les 60 s. |
 | Un voisin manque | `show cdp interface` : CDP est-il actif sur ce port ? `no cdp run` global ? |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Lire `show cdp neighbors` sur SW1 pour identifier R1 (`e0/0`) et SW2 (`e0/1`) avec `Local Intrfce`, `Port ID` et `Platform`.
+- [ ] Relever l'adresse IP de gestion, la plateforme et la version d'IOS d'un voisin avec `show cdp neighbors detail`.
+- [ ] Expliquer pourquoi R1 voit uniquement SW1 et ne découvre pas SW2 via CDP.
+- [ ] Vérifier l'état et les compteurs CDP avec `show cdp interface` et `show cdp traffic`.
+- [ ] Désactiver puis réactiver CDP sur `e0/1` (`no cdp enable` / `cdp enable`) et globalement (`no cdp run` / `cdp run`).
+
+**Résultat attendu :** être capable d'inventorier les voisins Cisco directs via CDP et de contrôler son activation par interface ou globalement.
 
 **Suite : [lab 02](lab-02-junior-lldp.md).**

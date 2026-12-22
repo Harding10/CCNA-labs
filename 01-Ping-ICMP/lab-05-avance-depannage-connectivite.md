@@ -87,9 +87,13 @@ Sur R3 :
 ```text
 configure terminal
 interface GigabitEthernet1/0
- ip address 203.0.113.1 255.255.255.128
+ ip address 203.0.113.1 255.255.255.0
 end
 ```
+
+**Explication :**
+
+- `ip address 203.0.113.1 255.255.255.0` : rétablit le masque `/24` cohérent sur le LAN C afin que `R3` inclue bien l'ensemble du réseau `203.0.113.0/24`.
 
 Sur PC-3, change aussi l'adresse : `ip 203.0.113.130/24 203.0.113.1`.
 
@@ -131,6 +135,10 @@ ip route 192.0.2.0 255.255.255.0 10.0.23.1
 end
 ```
 
+**Explication :**
+
+- `ip route 192.0.2.0 255.255.255.0 10.0.23.1` : restaure la route de retour sur `R3` vers le LAN A en passant par `R2` (`10.0.23.1`).
+
 ### Panne 4
 
 **Cause.** Le masque `/25` de R3 réduit son réseau à `203.0.113.0` jusqu'à `203.0.113.127`. L'adresse `203.0.113.130` de PC-3 n'en fait plus partie : R3 ne la considère plus comme directement connectée.
@@ -149,3 +157,16 @@ Puis remets PC-3 à son adresse d'origine : `ip 203.0.113.10/24 203.0.113.1`.
 ## Retour à l'état de départ
 
 Vérifie que `ping 203.0.113.10` et `trace` fonctionnent de nouveau depuis PC-1.
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Appliquer la méthode « du plus proche au plus loin » pour isoler une panne IP.
+- [ ] Détecter une passerelle erronée sur un poste avec `show ip`.
+- [ ] Repérer une interface arrêtée administrativement avec `show ip interface brief`.
+- [ ] Identifier une route retour absente grâce à `trace` et `show ip route`.
+- [ ] Diagnostiquer une incohérence de masque avec `show ip route connected`.
+- [ ] Corriger chaque panne une par une et valider le retour du `ping` et du `trace` de `PC-1` vers `203.0.113.10`.
+
+**Résultat attendu :** les quatre pannes ont été diagnostiquées, corrigées isolément et la connectivité de bout en bout est rétablie entre `PC-1` et `PC-3`.

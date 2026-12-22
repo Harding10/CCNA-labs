@@ -52,6 +52,8 @@ end
 write memory
 ```
 
+**Explication :**
+
 - `service timestamps log datetime msec ...` : chaque message porte la date et l'heure.
 - `logging buffered 16384 informational` : garde en mémoire (16 Ko) les messages jusqu'au niveau 6.
 - `logging console warnings` : n'affiche sur la console que les niveaux 0 à 4, pour ne pas la noyer.
@@ -92,5 +94,17 @@ Les niveaux **plus bas en numéro sont plus graves**. Choisir `warnings` signifi
 |---|---|
 | `show logging` est vide | `logging buffered` est-il configuré, et les événements ont-ils été générés après ? |
 | Pas d'heure dans les messages | `service timestamps log datetime` est-il présent ? |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Activer l'horodatage (`service timestamps log datetime msec localtime show-timezone`) et le tampon `logging buffered 16384 informational` sur R1.
+- [ ] Filtrer l'affichage console avec `logging console warnings`, puis passer à `notifications`.
+- [ ] Générer un événement sur `Loopback1` (`shutdown` / `no shutdown`) et lire les journaux via `show logging`.
+- [ ] Expliquer le format `%FACILITÉ-NIVEAU-MNÉMONIQUE` et l'ordre de gravité des niveaux.
+- [ ] Activer l'affichage en session distante avec `terminal monitor` et vider le tampon avec `clear logging`.
+
+**Résultat attendu :** être capable de configurer la journalisation locale sur Cisco IOS et de filtrer les messages selon leur niveau de gravité.
 
 **Suite : [lab 02](lab-02-intermediaire-ntp.md).**

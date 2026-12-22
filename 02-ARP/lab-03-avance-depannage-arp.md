@@ -90,6 +90,11 @@ no vlan 99
 end
 ```
 
+**Explication :**
+
+- `switchport access vlan 1` : replace le port de `PC-1` dans le même domaine de diffusion que `R1` (VLAN 1).
+- `no vlan 99` : supprime le VLAN 99 créé par erreur pour revenir à l'état nominal.
+
 ### Panne 2
 
 **Cause.** Une entrée ARP statique associe `198.51.100.10` à une MAC inexistante. R1 envoie ses trames vers cette fausse MAC, que personne ne reçoit.
@@ -103,6 +108,11 @@ end
 clear ip arp
 ```
 
+**Explication :**
+
+- `no arp 198.51.100.10 0000.dead.beef arpa` : supprime l'entrée ARP statique erronée sur `R1`.
+- `clear ip arp` : force la réinitialisation du cache ARP dynamique afin que `R1` résolve de nouveau la vraie MAC de `PC-2`.
+
 ### Panne 3
 
 **Cause.** Avec le masque `/1`, PC-1 croit que `198.51.100.10` est dans son propre réseau. Il envoie donc la demande ARP directement. R1 répond à sa place grâce au **proxy ARP**, activé par défaut sur un routeur Cisco, ce qui fait marcher le ping.
@@ -112,3 +122,15 @@ clear ip arp
 ## Retour à l'état de départ
 
 Vérifie que PC-1 pingue PC-2 et que `show ip arp` sur R1 ne contient que des entrées dynamiques.
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Diagnostiquer une séparation de VLAN empêchant la résolution ARP (`Incomplete` dans `show ip arp` et `show vlan brief`).
+- [ ] Repérer et supprimer une entrée ARP statique erronée (âge `-` dans `show ip arp`).
+- [ ] Identifier un mauvais masque masqué par le mécanisme de **proxy ARP** sur `R1`.
+- [ ] Tester l'impact de `no ip proxy-arp` sur `FastEthernet0/0` avant de rétablir la configuration d'origine.
+- [ ] Vérifier que `PC-1` pingue `PC-2` et que `show ip arp` sur `R1` ne contient plus que des entrées dynamiques.
+
+**Résultat attendu :** les trois anomalies ARP sont identifiées, expliquées et corrigées, et la communication nominale entre `PC-1` et `PC-2` est rétablie.

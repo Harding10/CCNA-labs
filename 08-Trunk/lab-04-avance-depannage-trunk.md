@@ -102,6 +102,11 @@ interface Ethernet0/0
 end
 ```
 
+**Explication :**
+
+- `switchport mode trunk` : rétablit le mode trunk sur `Ethernet0/0` de SW2.
+- `switchport trunk allowed vlan 10,20` : aligne la liste des VLAN autorisés avec SW1.
+
 ### Panne 2
 
 **Cause.** La commande `switchport trunk allowed vlan 10` **remplace** la liste : le VLAN 20 n'est plus autorisé sur SW2.
@@ -114,6 +119,10 @@ interface Ethernet0/0
  switchport trunk allowed vlan add 20
 end
 ```
+
+**Explication :**
+
+- `allowed vlan add 20` : ajoute le VLAN 20 sans écraser le VLAN 10 déjà autorisé sur le trunk.
 
 ### Panne 3
 
@@ -128,6 +137,21 @@ vlan 20
 end
 ```
 
+**Explication :**
+
+- `vlan 20` / `name INVITES` : recrée localement le VLAN 20 sur SW2 afin qu'il devienne actif sur le trunk et sur le port de PC-4.
+
 ## À retenir
 
 Pour un trunk : mode des deux côtés, liste des VLAN autorisés des deux côtés, et existence du VLAN sur chaque switch. Dans cet ordre.
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Repérer un désaccord de mode `access`/`trunk` avec `show interfaces trunk` sur SW1 et SW2.
+- [ ] Distinguer le remplacement (`allowed vlan 10`) de l'ajout (`allowed vlan add 20`) dans la liste autorisée.
+- [ ] Interpréter l'écart entre les colonnes `allowed` et `active` lorsqu'un VLAN est absent sur un switch.
+- [ ] Corriger chaque panne et prouver le retour des pings sur les VLAN 10 et 20.
+
+**Résultat attendu :** les trois pannes de trunk sont identifiées méthodiquement, corrigées et validées sur les deux VLAN entre SW1 et SW2.

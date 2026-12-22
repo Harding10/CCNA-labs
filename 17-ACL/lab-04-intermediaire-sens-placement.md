@@ -53,6 +53,10 @@ interface FastEthernet0/0
 end
 ```
 
+**Explication :**
+
+- `ip access-group 10 in` : applique l'ACL standard dès l'arrivée des paquets sur `FastEthernet0/0` (avant le routage), ce qui bloque aussi le trafic de PC-2 destiné à R1 lui-même.
+
 Teste depuis PC-2 :
 
 1. `PC-2> ping 198.51.100.10 -c 2` : échec (attendu).
@@ -81,6 +85,10 @@ interface GigabitEthernet1/0
 end
 ```
 
+**Explication :**
+
+- `ip access-group 10 out` : applique la même ACL après la décision de routage, à la sortie vers LAN B, afin de préserver l'accès de PC-2 à sa passerelle.
+
 1. `PC-2> ping 198.51.100.10 -c 2` : échec (attendu).
 2. `PC-2> ping 192.0.2.1 -c 2` : **succès** cette fois. PC-2 est coupé du réseau B seulement.
 
@@ -98,6 +106,10 @@ interface GigabitEthernet1/0
 end
 ```
 
+**Explication :**
+
+- L'absence de `permit any` laisse agir le refus implicite en fin d'ACL, qui rejette même le trafic de PC-1.
+
 Cette ACL n'a **aucun** `permit`. `PC-1> ping 198.51.100.10 -c 2` : échec. `show access-lists 20` : seule la règle de PC-2 existe, mais le refus implicite a pris tout le reste.
 
 Retire-la : `no ip access-group 20 out` puis `no access-list 20`.
@@ -113,6 +125,10 @@ interface GigabitEthernet1/0
  ip access-group 30 out
 end
 ```
+
+**Explication :**
+
+- `access-list 30 deny any` : bloque tout le trafic **transitant** vers LAN B en sortie de `GigabitEthernet1/0`, mais ne filtre pas les paquets générés localement par R1.
 
 1. `PC-1> ping 198.51.100.10 -c 2` : échec. L'ACL bloque tout ce qui traverse R1 vers le réseau B.
 2. Sur R1 : `ping 198.51.100.10` : **succès**. Les paquets que R1 génère lui-même ne sont jamais filtrés par une ACL de sortie.
@@ -132,5 +148,17 @@ Retire-la : `no ip access-group 30 out` puis `no access-list 30`.
 |---|---|
 | Le comportement ne change pas | `show ip interface <interface> | include access list` : l'ACL est-elle sur la bonne interface, dans le bon sens ? |
 | Un test donne un résultat inattendu | Une ancienne ACL est encore appliquée : retire-les une par une. |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Distinguer l'effet de `in` (avant routage) et `out` (après routage) sur une ACL standard.
+- [ ] Constater que `access-list 10` en `in` sur `f0/0` coupe PC-2 de sa passerelle, alors qu'en `out` sur `g1/0` elle ne le coupe que de LAN B.
+- [ ] Mettre en évidence le refus implicite avec une ACL sans règle `permit`.
+- [ ] Vérifier qu'une ACL `deny any` en `out` bloque PC-1 mais laisse passer un ping émis directement depuis R1.
+- [ ] Retirer proprement chaque association `ip access-group` et chaque ACL entre les tests.
+
+**Résultat attendu :** vous maîtrisez l'impact du sens (`in`/`out`), du placement, du refus implicite et du trafic auto-généré par le routeur.
 
 **Suite : [lab 05](lab-05-avance-depannage-acl.md).**

@@ -95,6 +95,11 @@ interface Ethernet0/2
 end
 ```
 
+**Explication :**
+
+- `interface Ethernet0/2` : cible le port de PC-2 affecté par erreur au VLAN 20.
+- `switchport access vlan 10` : replace PC-2 dans le même VLAN que PC-1.
+
 ### Panne 2
 
 **Cause.** Le VLAN 20 est supprimé, mais les ports `e0/3` et `e0/4` gardent la commande `switchport access vlan 20` : ils pointent vers un VLAN qui n'existe plus.
@@ -108,6 +113,10 @@ vlan 20
 end
 ```
 
+**Explication :**
+
+- `vlan 20` / `name INVITES` : recrée le VLAN supprimé afin de réactiver automatiquement les ports `Ethernet0/3` et `Ethernet0/4` restés `inactive`.
+
 Les ports redeviennent `connected` d'eux-mêmes.
 
 ### Panne 3
@@ -119,3 +128,14 @@ Les ports redeviennent `connected` d'eux-mêmes.
 ## À retenir
 
 Un port `connected` ne garantit pas qu'il est dans le bon VLAN ni que le PC a la bonne adresse : le diagnostic va du câble, au VLAN, puis à la configuration du PC.
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Diagnostiquer une mauvaise affectation de VLAN avec `show vlan brief`.
+- [ ] Repérer des ports `inactive` liés à un VLAN supprimé via `show interfaces status`.
+- [ ] Identifier une erreur de sous-réseau IP côté poste avec `show ip`.
+- [ ] Corriger successivement les trois pannes et rétablir les pings PC-1↔PC-2 et PC-3↔PC-4.
+
+**Résultat attendu :** les trois incidents VLAN et adressage sont diagnostiqués avec preuves, corrigés et validés sur SW1 et les quatre PC.

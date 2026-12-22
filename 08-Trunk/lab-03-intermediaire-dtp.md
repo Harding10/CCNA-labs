@@ -55,6 +55,10 @@ interface Ethernet0/0
 end
 ```
 
+**Explication :**
+
+- `switchport mode dynamic desirable` : demande activement la négociation DTP pour monter un trunk sur `Ethernet0/0`.
+
 ### SW2
 
 ```text
@@ -72,6 +76,10 @@ interface Ethernet0/0
  no shutdown
 end
 ```
+
+**Explication :**
+
+- `switchport mode dynamic auto` : attend une proposition DTP du voisin pour passer en trunk (reste en `access` face à un autre `auto`).
 
 Si ton image refuse `switchport trunk encapsulation dot1q`, ignore l'erreur et continue.
 
@@ -119,6 +127,11 @@ interface Ethernet0/0
 end
 ```
 
+**Explication :**
+
+- `switchport mode trunk` : force statiquement le port en trunk sans attendre DTP.
+- `switchport nonegotiate` : désactive l'envoi de trames DTP (`Negotiation of Trunking: Off`).
+
 `show interfaces Ethernet0/0 switchport` affiche alors `Negotiation of Trunking: Off`.
 
 ## Si ça ne marche pas
@@ -127,5 +140,16 @@ end
 |---|---|
 | Le port reste `access` | Les deux côtés sont-ils en `auto` ? Au moins un doit être `desirable` ou `trunk`. |
 | `nonegotiate` est refusé | Le port doit être en mode `trunk` ou `access` d'abord, pas `dynamic`. |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Tester les cinq combinaisons de modes DTP (`desirable`, `auto`, `trunk`, `access`) entre SW1 et SW2.
+- [ ] Relever `Administrative Mode`, `Operational Mode` et `Negotiation of Trunking` avec `show interfaces Ethernet0/0 switchport`.
+- [ ] Expliquer pourquoi `dynamic auto` face à `dynamic auto` et `trunk` face à `access` ne forment pas de trunk.
+- [ ] Figer `Ethernet0/0` en mode `trunk` avec `switchport nonegotiate` sur les deux switches.
+
+**Résultat attendu :** la liaison `Ethernet0/0` fonctionne en trunk statique sans aucune négociation DTP active.
 
 **Suite : [lab 04](lab-04-avance-depannage-trunk.md).**

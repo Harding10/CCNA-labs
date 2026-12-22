@@ -79,6 +79,13 @@ end
 write memory
 ```
 
+**Explication :**
+
+- `switchport trunk encapsulation dot1q` : impose l'étiquetage IEEE 802.1Q sur la liaison inter-switches `Ethernet0/0`.
+- `switchport mode trunk` : active le mode trunk pour transporter plusieurs VLAN sur un même câble.
+- `switchport trunk allowed vlan 10,20` : limite explicitement le trunk aux VLAN 10 et 20.
+- `switchport access vlan 10` / `20` : affecte `Ethernet0/2` (PC-1) au VLAN 10 et `Ethernet0/3` (PC-3) au VLAN 20.
+
 ### SW2
 
 ```text
@@ -144,5 +151,17 @@ Sur un trunk 802.1Q, chaque trame est étiquetée avec son numéro de VLAN, sauf
 |---|---|
 | Un VLAN ne passe pas | `show interfaces trunk` : le VLAN est-il dans la liste « allowed » et « active » ? Existe-t-il sur **les deux** switches ? |
 | `show interfaces trunk` est vide | Le mode du port : un seul côté en trunk ne suffit pas. |
+
+## Validation du laboratoire
+
+Avant de passer au laboratoire suivant, vérifiez que vous êtes capable de :
+
+- [ ] Créer les VLAN 10 (`BUREAU`) et 20 (`INVITES`) sur SW1 et SW2 et affecter les ports `Ethernet0/2` et `Ethernet0/3`.
+- [ ] Configurer `Ethernet0/0` en trunk 802.1Q autorisant les VLAN 10 et 20 sur les deux switches.
+- [ ] Vérifier le mode `trunking`, le VLAN natif `1` et les VLAN actifs avec `show interfaces trunk`.
+- [ ] Valider que PC-1 joint PC-2 et PC-3 joint PC-4 à travers le trunk, mais que PC-1 ne joint pas PC-4.
+- [ ] Observer les MAC de PC-1 et PC-3 apprises sur `Ethernet0/0` de SW2 via `show mac address-table dynamic`.
+
+**Résultat attendu :** les VLAN 10 et 20 traversent le trunk 802.1Q entre SW1 et SW2 tout en restant isolés l'un de l'autre.
 
 **Suite : [lab 02](lab-02-intermediaire-vlan-autorises-natif.md).**
